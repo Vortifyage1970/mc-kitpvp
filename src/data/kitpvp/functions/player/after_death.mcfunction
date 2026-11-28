@@ -32,7 +32,7 @@ execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/respaw
 
 # 药剂师的四条秘药是"每条命一套"：重生解锁并补满
 execute if score @s kitpvp.kit matches 12 run function kitpvp:skill/alchemist/restock_elixir
-execute if score @s kitpvp.kit matches 45 run function kitpvp:kit/chaos_start
+execute if score @s kitpvp.kit matches 45 run function kitpvp:skill/chaos/start
 
 playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.2
 

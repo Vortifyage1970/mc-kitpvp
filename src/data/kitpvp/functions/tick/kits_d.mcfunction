@@ -123,13 +123,13 @@ execute as @a[scores={kitpvp.bomb_nuke_cd=1..}] run scoreboard players remove @s
 # ===== 混沌战士（kit 45）：弓 / 弩 / 三叉戟的"使用"各扣一次 =====
 execute as @a[scores={kitpvp.kit=45}] unless score @s kitpvp.chaos_bow_last matches -2147483648.. run scoreboard players operation @s kitpvp.chaos_bow_last = @s kitpvp.chaos_bow_used
 execute as @a[scores={kitpvp.kit=45}] unless score @s kitpvp.chaos_tri_last matches -2147483648.. run scoreboard players operation @s kitpvp.chaos_tri_last = @s kitpvp.chaos_tri_used
-execute as @a[scores={kitpvp.kit=45}] if score @s kitpvp.chaos_tri_used > @s kitpvp.chaos_tri_last run function kitpvp:kit/chaos_shot_tri
+execute as @a[scores={kitpvp.kit=45}] if score @s kitpvp.chaos_tri_used > @s kitpvp.chaos_tri_last run function kitpvp:skill/chaos/shot_tri
 # 三叉戟待结算：飞完（或超时 6 秒）才扣次数
 execute as @a[scores={kitpvp.chaos_tri_pending=1}] run scoreboard players add @s kitpvp.chaos_tri_wait 1
-execute as @a[scores={kitpvp.chaos_tri_pending=1}] at @s unless entity @e[type=minecraft:trident,nbt={Trident:{tag:{ChaosBlade:1b}}},distance=..96] run function kitpvp:kit/chaos_tri_settle
-execute as @a[scores={kitpvp.chaos_tri_wait=120..}] run function kitpvp:kit/chaos_tri_settle
-execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:bow"}}] run function kitpvp:kit/chaos_arrow_check
-execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:crossbow"}}] run function kitpvp:kit/chaos_xbow_check
+execute as @a[scores={kitpvp.chaos_tri_pending=1}] at @s unless entity @e[type=minecraft:trident,nbt={Trident:{tag:{ChaosBlade:1b}}},distance=..96] run function kitpvp:skill/chaos/tri_settle
+execute as @a[scores={kitpvp.chaos_tri_wait=120..}] run function kitpvp:skill/chaos/tri_settle
+execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:bow"}}] run function kitpvp:skill/chaos_archer/arrow_check
+execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:crossbow"}}] run function kitpvp:skill/chaos_archer/xbow_check
 # 混沌重铸：右键令牌（统计 spyglass 使用）→ 清武器并随机重铸，冷却 30 秒；混沌·金斧：持有时隐身（effect 类被动只能走 tick）
 execute as @a[scores={kitpvp.kit=45}] at @s if data entity @s SelectedItem.tag.ChaosInvisible run effect give @s minecraft:invisibility 1 0 true
 # 陷阱师（kit 77）：两个补货倒计时按每刻走（不要搬进 slow2，否则冷却会变 2 倍长）

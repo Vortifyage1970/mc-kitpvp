@@ -655,7 +655,7 @@ KITS = [
                 ("护腿", "皮革护腿", hover("minecraft:leather_leggings")),
                 ("靴子", "—", None)],
          items=[("熟牛排 x24", hover("minecraft:cooked_beef"))],
-         passive="永久隐身 + 抗性提升 V；鹦鹉分身「冥王星」一死，本体立刻跟着死", passiveCol="dark_blue",
+         passive="永久隐身 + 抗性提升 V；开局出现鹦鹉分身「冥王星」，它一死本体立刻跟着死", passiveCol="dark_blue",
          skill=("无", ""), cd=None, lives="3", livesCol="white", livesBold=False),
 
     dict(id="civil", name="文明小子", cat="抽象", color="light_purple", brief="惩奸除恶的板砖美猴王",

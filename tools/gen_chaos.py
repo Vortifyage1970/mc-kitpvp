@@ -20,6 +20,8 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "src", "data", "kitpvp", "functions", "kit")
+# 混沌战士的技能函数在 skill/chaos（kit/ 只留部署）
+CHAOS = os.path.join(ROOT, "src", "data", "kitpvp", "functions", "skill", "chaos")
 
 MAX_DURA = {
     "minecraft:iron_sword": 250, "minecraft:diamond_sword": 1561, "minecraft:diamond_axe": 1561,
@@ -178,57 +180,57 @@ def main() -> int:
     # 忠诚三叉戟扔出去后是一个独立实体：武器用尽时它也得清掉，否则会飞回来变成白嫖的第二把
     # 1.20.1 里飞行中的三叉戟把物品存在 Trident 字段（不是 Item）
     wipe.append('execute at @s run kill @e[type=minecraft:trident,nbt={Trident:{tag:{ChaosBlade:1b}}},distance=..96]')
-    open(os.path.join(KIT, "chaos_wipe.mcfunction"), "w", encoding="utf-8", newline="\n").write("\n".join(wipe) + "\n")
+    open(os.path.join(CHAOS, "wipe.mcfunction"), "w", encoding="utf-8", newline="\n").write("\n".join(wipe) + "\n")
 
-    open(os.path.join(KIT, "chaos_start.mcfunction"), "w", encoding="utf-8", newline="\n").write(
-        "# 混沌战士：开局/重生发第一把「默认」\nfunction kitpvp:kit/chaos_wipe\n" + "\n".join(give_block(1, WEAPONS[0])) + "\n")
+    open(os.path.join(CHAOS, "start.mcfunction"), "w", encoding="utf-8", newline="\n").write(
+        "# 混沌战士：开局/重生发第一把「默认」\nfunction kitpvp:skill/chaos/wipe\n" + "\n".join(give_block(1, WEAPONS[0])) + "\n")
 
     lines = ["# 武器用尽：随机发下一把（池子大小由 tools/gen_chaos.py 写出）",
              "# 发之前先把带 ChaosBlade 标签的武器全清掉（任何格子），杜绝叠刀",
-             "function kitpvp:kit/chaos_wipe",
+             "function kitpvp:skill/chaos/wipe",
              "scoreboard players set @s kitpvp.rng 0"]
     for bit in (1, 2, 4, 8, 16, 32, 64):
         lines.append("execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng %d" % bit)
     lines.append("scoreboard players set #chaos_pool kitpvp.game %d" % n)
     lines.append("scoreboard players operation @s kitpvp.rng %= #chaos_pool kitpvp.game")
     for i in range(n):
-        lines.append("execute if score @s kitpvp.rng matches %d run function kitpvp:kit/chaos_give_%d" % (i, i + 1))
-    open(os.path.join(KIT, "chaos_next.mcfunction"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
+        lines.append("execute if score @s kitpvp.rng matches %d run function kitpvp:skill/chaos/give_%d" % (i, i + 1))
+    open(os.path.join(CHAOS, "next.mcfunction"), "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
 
     for i, w in enumerate(WEAPONS, start=1):
-        open(os.path.join(KIT, "chaos_give_%d.mcfunction" % i), "w", encoding="utf-8", newline="\n").write(
+        open(os.path.join(CHAOS, "give_%d.mcfunction" % i), "w", encoding="utf-8", newline="\n").write(
             "\n".join(give_block(i, w)) + "\n")
 
-    open(os.path.join(KIT, "chaos_use.mcfunction"), "w", encoding="utf-8", newline="\n").write(
+    open(os.path.join(CHAOS, "use.mcfunction"), "w", encoding="utf-8", newline="\n").write(
 """# 消耗一次：数到 0 就碎（记分板是权威，武器耐久条只是演出）
 scoreboard players remove @s kitpvp.chaos_uses 1
-execute unless score @s kitpvp.chaos_uses matches 1.. run function kitpvp:kit/chaos_break
+execute unless score @s kitpvp.chaos_uses matches 1.. run function kitpvp:skill/chaos/break
 """)
-    open(os.path.join(KIT, "chaos_break.mcfunction"), "w", encoding="utf-8", newline="\n").write(
+    open(os.path.join(CHAOS, "break.mcfunction"), "w", encoding="utf-8", newline="\n").write(
 """# 武器损坏：不改主手（主手可能是牛排/望远镜），只按 tag 清混沌武器再发下一把
 playsound minecraft:entity.item.break master @s ~ ~ ~ 1.0 1.0
-function kitpvp:kit/chaos_next
+function kitpvp:skill/chaos/next
 """)
-    open(os.path.join(KIT, "chaos_hit.mcfunction"), "w", encoding="utf-8", newline="\n").write(
+    open(os.path.join(CHAOS, "hit.mcfunction"), "w", encoding="utf-8", newline="\n").write(
 """# 打到人（advancement 触发）：只对近战类武器计数
 advancement revoke @s only kitpvp:player/chaos_hit
 # 诅咒剑：先判定（chaos_use 可能在第五次命中时就换掉手里的武器）
 execute if score @s kitpvp.kit matches 45 if data entity @s SelectedItem.tag.ChaosCurse run function kitpvp:skill/mars/target
-execute if score @s kitpvp.kit matches 45 if data entity @s SelectedItem.tag.ChaosMelee run function kitpvp:kit/chaos_use
+execute if score @s kitpvp.kit matches 45 if data entity @s SelectedItem.tag.ChaosMelee run function kitpvp:skill/chaos/use
 """)
     for kind, obj in (("bow", "chaos_bow"), ("xbow", "chaos_xbow"), ("tri", "chaos_tri")):
         cond = ("tag=kitpvp.chaos_tri" if kind == "tri" else None)
         if kind == "tri":
             body = """# 三叉戟扔出去那一刻手上已经空了（而且忠诚会飞回来），所以只能按"当前武器是三叉戟"的 tag 判定
 scoreboard players operation @s kitpvp.%s_last = @s kitpvp.%s_used
-execute if entity @s[tag=kitpvp.chaos_tri] run function kitpvp:kit/chaos_use
+execute if entity @s[tag=kitpvp.chaos_tri] run function kitpvp:skill/chaos/use
 """ % (obj, obj)
         else:
             body = """# 弓/弩用了一次：推进快照，若手上是对应类武器就扣一次
 scoreboard players operation @s kitpvp.%s_last = @s kitpvp.%s_used
-execute if data entity @s SelectedItem.tag.%s run function kitpvp:kit/chaos_use
+execute if data entity @s SelectedItem.tag.%s run function kitpvp:skill/chaos/use
 """ % (obj, obj, KIND_TAG[kind])
-        open(os.path.join(KIT, "chaos_shot_%s.mcfunction" % kind), "w", encoding="utf-8", newline="\n").write(body)
+        open(os.path.join(CHAOS, "shot_%s.mcfunction" % kind), "w", encoding="utf-8", newline="\n").write(body)
 
     open(os.path.join(KIT, "chaos.mcfunction"), "w", encoding="utf-8", newline="\n").write(
 """# 混沌战士（kit = 45）：铁盔 + 锁链胸甲 + 锁链护腿 + 锁链靴（合计护甲 12）
@@ -244,7 +246,7 @@ item replace entity @s armor.chest with minecraft:chainmail_chestplate{Unbreakab
 item replace entity @s armor.legs with minecraft:chainmail_leggings{Unbreakable:1b}
 item replace entity @s armor.feet with minecraft:chainmail_boots{Unbreakable:1b}
 scoreboard players set @s kitpvp.lives 3
-function kitpvp:kit/chaos_start
+function kitpvp:skill/chaos/start
 
 give @s minecraft:cooked_beef 13
 give @s minecraft:spyglass{ChaosToken:1b,Unbreakable:1b,display:{Name:'{"text":"混沌重铸","color":"dark_purple","italic":false}',Lore:['{"text":"右键：清掉手上的武器，随机重铸一把（冷却 30 秒）","color":"dark_purple","italic":false}']}} 1

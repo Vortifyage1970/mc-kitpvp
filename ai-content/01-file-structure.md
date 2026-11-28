@@ -131,44 +131,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─burger.mcfunction
 │   │   │   │   ├─chaos.mcfunction
 │   │   │   │   ├─chaos_archer.mcfunction
-│   │   │   │   ├─chaos_arrow_check.mcfunction
-│   │   │   │   ├─chaos_arrow_spent.mcfunction
-│   │   │   │   ├─chaos_break.mcfunction
-│   │   │   │   ├─chaos_farm.mcfunction
-│   │   │   │   ├─chaos_give_1.mcfunction
-│   │   │   │   ├─chaos_give_10.mcfunction
-│   │   │   │   ├─chaos_give_11.mcfunction
-│   │   │   │   ├─chaos_give_12.mcfunction
-│   │   │   │   ├─chaos_give_13.mcfunction
-│   │   │   │   ├─chaos_give_14.mcfunction
-│   │   │   │   ├─chaos_give_15.mcfunction
-│   │   │   │   ├─chaos_give_16.mcfunction
-│   │   │   │   ├─chaos_give_17.mcfunction
-│   │   │   │   ├─chaos_give_18.mcfunction
-│   │   │   │   ├─chaos_give_19.mcfunction
-│   │   │   │   ├─chaos_give_2.mcfunction
-│   │   │   │   ├─chaos_give_20.mcfunction
-│   │   │   │   ├─chaos_give_21.mcfunction
-│   │   │   │   ├─chaos_give_3.mcfunction
-│   │   │   │   ├─chaos_give_4.mcfunction
-│   │   │   │   ├─chaos_give_5.mcfunction
-│   │   │   │   ├─chaos_give_6.mcfunction
-│   │   │   │   ├─chaos_give_7.mcfunction
-│   │   │   │   ├─chaos_give_8.mcfunction
-│   │   │   │   ├─chaos_give_9.mcfunction
-│   │   │   │   ├─chaos_hit.mcfunction
-│   │   │   │   ├─chaos_next.mcfunction
-│   │   │   │   ├─chaos_shot_bow.mcfunction
-│   │   │   │   ├─chaos_shot_tri.mcfunction
-│   │   │   │   ├─chaos_shot_xbow.mcfunction
-│   │   │   │   ├─chaos_skill.mcfunction
-│   │   │   │   ├─chaos_skill_do.mcfunction
-│   │   │   │   ├─chaos_start.mcfunction
-│   │   │   │   ├─chaos_tri_settle.mcfunction
-│   │   │   │   ├─chaos_use.mcfunction
-│   │   │   │   ├─chaos_wipe.mcfunction
-│   │   │   │   ├─chaos_xbow_check.mcfunction
-│   │   │   │   ├─chaos_xbow_fired.mcfunction
 │   │   │   │   ├─civil.mcfunction
 │   │   │   │   ├─earth.mcfunction
 │   │   │   │   ├─enderman.mcfunction
@@ -685,9 +647,48 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─assign_slot.mcfunction
 │   │   │   │   │   ├─charge.mcfunction
 │   │   │   │   │   └─summon.mcfunction
+│   │   │   │   ├─chaos
+│   │   │   │   │   ├─break.mcfunction
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─cast_do.mcfunction
+│   │   │   │   │   ├─farm.mcfunction
+│   │   │   │   │   ├─give_1.mcfunction
+│   │   │   │   │   ├─give_10.mcfunction
+│   │   │   │   │   ├─give_11.mcfunction
+│   │   │   │   │   ├─give_12.mcfunction
+│   │   │   │   │   ├─give_13.mcfunction
+│   │   │   │   │   ├─give_14.mcfunction
+│   │   │   │   │   ├─give_15.mcfunction
+│   │   │   │   │   ├─give_16.mcfunction
+│   │   │   │   │   ├─give_17.mcfunction
+│   │   │   │   │   ├─give_18.mcfunction
+│   │   │   │   │   ├─give_19.mcfunction
+│   │   │   │   │   ├─give_2.mcfunction
+│   │   │   │   │   ├─give_20.mcfunction
+│   │   │   │   │   ├─give_21.mcfunction
+│   │   │   │   │   ├─give_3.mcfunction
+│   │   │   │   │   ├─give_4.mcfunction
+│   │   │   │   │   ├─give_5.mcfunction
+│   │   │   │   │   ├─give_6.mcfunction
+│   │   │   │   │   ├─give_7.mcfunction
+│   │   │   │   │   ├─give_8.mcfunction
+│   │   │   │   │   ├─give_9.mcfunction
+│   │   │   │   │   ├─hit.mcfunction
+│   │   │   │   │   ├─next.mcfunction
+│   │   │   │   │   ├─shot_bow.mcfunction
+│   │   │   │   │   ├─shot_tri.mcfunction
+│   │   │   │   │   ├─shot_xbow.mcfunction
+│   │   │   │   │   ├─start.mcfunction
+│   │   │   │   │   ├─tri_settle.mcfunction
+│   │   │   │   │   ├─use.mcfunction
+│   │   │   │   │   └─wipe.mcfunction
 │   │   │   │   ├─chaos_archer
 │   │   │   │   │   ├─arrow.mcfunction
-│   │   │   │   │   └─cast.mcfunction
+│   │   │   │   │   ├─arrow_check.mcfunction
+│   │   │   │   │   ├─arrow_spent.mcfunction
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─xbow_check.mcfunction
+│   │   │   │   │   └─xbow_fired.mcfunction
 │   │   │   │   ├─civil
 │   │   │   │   │   ├─auto.mcfunction
 │   │   │   │   │   ├─cast.mcfunction

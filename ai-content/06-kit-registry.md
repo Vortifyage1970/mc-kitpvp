@@ -1524,7 +1524,7 @@
 | 30 | 里·驯兽师 | `KitTtGroup1` / `KitTtGroup2` + 七枚蛋各自一枚（`KitTtZombie` … `KitTtBlaze`） | `ttamer_*`（技能函数在 `skill/tainted_tamer/`，召唤物在 `summon/tainted_tamer_*`） |
 | 33 | 里·末影人 | `KitPortalGun`（魂石版是蛋上的 tag `soul_ep_token`） | `enderman_*` 里的传送门那批（`portal_*` / `ent_through_*`） |
 | 45 | 混沌战士 | `ChaosBlade` / `ChaosId` / `ChaosUses` / `ChaosMelee` / `ChaosBow` / `ChaosXbow` / `ChaosTri` / `ChaosToken` / `ChaosCurse`（全部由 `tools/gen_chaos.py` 生成） | `chaos_*`（`chaos_give_1..20` / `chaos_use` / `chaos_hit` / `chaos_wipe`） |
-| 46 | 混沌弓箭手 | `ChaosBow`（与混沌武器池的弓共用标记，靠 `kit=46` 与 `ChaosId` 分流） | `kit/chaos_arrow_check` / `chaos_arrow_spent` / `chaos_shot_bow`、`skill/chaos_archer/` |
+| 46 | 混沌弓箭手 | `ChaosBow`（与混沌武器池的弓共用标记，靠 `kit=46` 与 `ChaosId` 分流） | `skill/chaos_archer/{arrow,arrow_check,arrow_spent,xbow_check,xbow_fired}`、`skill/chaos/{shot_bow,use}` |
 | 65 | 太阳 | `KitSunBow` / `KitSunFlareEgg` / `KitSunspotEgg` | `sun_*` |
 | 66 | 水星 | —（无私有标记；常驻移速用玩家属性修饰符 `kitpvp.mercury_speed`） | `skill/mercury/`（仅 `passive`，无技能） |
 | 67 | 金星 | `KitVenusChill` / `KitVenusArm` / `KitVenusBomb` | `venus_*`（召唤物在 `summon/venus_dog`、`summon/venus_bomb`） |

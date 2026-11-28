@@ -55,12 +55,12 @@ Minecraft **1.20.1 纯数据包**版「职业战争 / KitPvP」：**41 个职业
 
 | 机制 | 入口 | 要点 |
 |---|---|---|
-| 混沌战士：耗材武器池 | `kit/chaos.mcfunction`、`kit/chaos_use/break/next/wipe`、`tools/gen_chaos.py` 生成 21 把 | 武器 "碎不碎" 由 `chaos_uses` 决定，物品一律 `Unbreakable:1b`；`chaos_wipe` 每行都要 `if data` 守卫（clear 匹配 0 个会中止整份函数） |
-| 诅咒剑（火星 & 混沌池） | `skill/mars/target|curse_hit|curse`、`kit/chaos_hit` | **先判诅咒再 chaos_use**（chaos_use 会在第四次命中时换掉武器）；命中目标用"3.2 格最近实体"，必须排除施法者 |
+| 混沌战士：耗材武器池 | `kit/chaos.mcfunction`（部署）+ `skill/chaos/{use,break,next,wipe}`、`tools/gen_chaos.py` 生成 21 把 | 武器 "碎不碎" 由 `chaos_uses` 决定，物品一律 `Unbreakable:1b`；`skill/chaos/wipe` 每行都要 `if data` 守卫（clear 匹配 0 个会中止整份函数） |
+| 诅咒剑（火星 & 混沌池） | `skill/mars/target|curse_hit|curse`、`skill/chaos/hit` | **先判诅咒再 chaos_use**（chaos_use 会在第四次命中时换掉武器）；命中目标用"3.2 格最近实体"，必须排除施法者 |
 | 火星：地鸣 | `skill/mars/domain_cast|giant_spawn|giant_tick|giant_end|song_end|wild_*` | `#mars_active` 状态机；巨人死→驾驶员连坐；驾驶员死→只停音乐；歌放完（1810t）清巨人；生灵走地球召唤池（`skill/earth/random`） |
 | 混沌弓箭手：魔法箭 | `skill/chaos_archer/arrow|cast` | 17 支箭，`Duration` 必须整数；`archer_shot` 必须带 `kitpvp.kit=46` 闸门 |
-| 手炮（混沌池） | `kit/chaos_xbow_check|chaos_xbow_fired`、`predicates/chaos_xbow_charged.json` | 预装填弩用 `Charged` 1→0 判定 |
-| 三叉戟 | `kit/chaos_shot_tri|chaos_tri_settle` | 投掷挂 pending，飞完才扣；飞行中的混沌三叉戟在 `wipe` 里按 `Trident.tag` 清理 |
+| 手炮（混沌池） | `skill/chaos_archer/{xbow_check,xbow_fired}`、`predicates/chaos_xbow_charged.json` | 预装填弩用 `Charged` 1→0 判定 |
+| 三叉戟 | `skill/chaos/{shot_tri,tri_settle}` | 投掷挂 pending，飞完才扣；飞行中的混沌三叉戟在 `wipe` 里按 `Trident.tag` 清理 |
 | 哈雷彗星 | `kit/halley`、`skill/halley/*` | 护甲 15（钻石靴 +1 甲 / +2 韧）；岩浆怪蛋 `Size:0`；温度升高**全服广播**；天堂制造 actionbar 只给自己 |
 | 音乐 | `debug/music*`、`debug/music_rumbling`、rumbling 数据包 | 点歌要同时起音乐 + 歌词；`debug/music_stop` 一并停 |
 | 清场 | `game/li_purge|li_purge_verify`、`game/reset` | 狼 + iLsacuL 共用"拖到玩家身上→杀→隔刻复核" |

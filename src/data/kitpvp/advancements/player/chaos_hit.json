@@ -5,6 +5,6 @@
     }
   },
   "rewards": {
-    "function": "kitpvp:kit/chaos_hit"
+    "function": "kitpvp:skill/chaos/hit"
   }
 }
