@@ -1,5 +1,4 @@
-# 太阳（kit 65）：全套金装 + 火焰附加 I 金剑（实际伤害 4）+ 火矢 I 弓（日冕物质抛射，换弹 3 发）+ 两个上限 1 的令牌。
-# 被动"免疫一切状态效果"由 tick 每刻调 skill/sun/passive 施加，不在这里挂（重生后也一样，不用补挂）。
+# 太阳（kit 65）：全套金装 + 火焰附加 I 金剑（实际伤害 4）+ 火矢 I 弓（日冕物质抛射，换弹 3 发）+ 两个上限 1 的令牌。被动"免疫一切状态效果"由 tick 每刻调 skill/sun/passive 施加，不在这里挂（重生后也一样，不用补挂）。
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 65

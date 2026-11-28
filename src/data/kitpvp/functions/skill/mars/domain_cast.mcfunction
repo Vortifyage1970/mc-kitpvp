@@ -14,8 +14,7 @@ particle minecraft:dust 0.6 0.05 0.05 3 ~ ~1 ~ 3 2 3 0.2 200 normal
 # 巨人从施法者脚下 +8 落地（原来写 @r 随机玩家：多人会生在别人头上，没人可选时干脆不生）
 execute at @s run function kitpvp:skill/mars/giant_spawn
 
-# ⚠ 先清载体再碰音乐：万一存档没装 rumbling 歌包、调用外部函数出错中止，
-#   这几行清不掉就会留下一只到处咬人的恼鬼（2026-11-15 实机就是这个现象）
+# ⚠ 先清载体再碰音乐：万一存档没装 rumbling 歌包、调用外部函数出错中止，；这几行清不掉就会留下一只到处咬人的恼鬼（2026-11-15 实机就是这个现象）
 execute at @s run kill @e[tag=kitpvp.mars_token,distance=..32]
 execute at @s run kill @e[name="地鸣",distance=..32]
 execute at @s run kill @e[type=minecraft:vex,distance=..8,tag=!kitpvp.displayitem]

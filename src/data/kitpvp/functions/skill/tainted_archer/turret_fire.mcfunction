@@ -1,5 +1,4 @@
-# 就地生成：刷怪蛋已经按玩家的瞄点刷出一只流浪者，炮台就起在它那个位置（找不到才退化到脚下）
-# 靠蛋的 EntityTag 打的 tag 认它，不用生物名字
+# 就地生成：刷怪蛋已经按玩家的瞄点刷出一只流浪者，炮台就起在它那个位置（找不到才退化到脚下）；靠蛋的 EntityTag 打的 tag 认它，不用生物名字
 scoreboard players set #tfound kitpvp.game 0
 execute if entity @e[tag=kitpvp.token_turret] run scoreboard players set #tfound kitpvp.game 1
 execute at @e[tag=kitpvp.token_turret,sort=nearest,limit=1] run function kitpvp:summon/turret
@@ -14,8 +13,7 @@ scoreboard players operation @e[tag=kitpvp.turret_new] kitpvp.turret_seq = #turr
 function kitpvp:skill/tainted_archer/team_slot
 scoreboard players operation @e[tag=kitpvp.turret_new] kitpvp.turret_owner = @s kitpvp.ttid
 
-# 炮台 join 到「主人当前所在的队」：主人无队时 team_slot 已把他 join 进 turret_ttid，
-# 有队（魂石/阴兵…）时就跟着主人那套走。借 util/team_join（临时给炮台打 team_new 标记）。
+# 炮台 join 到「主人当前所在的队」：主人无队时 team_slot 已把他 join 进 turret_ttid，；有队（魂石/阴兵…）时就跟着主人那套走。借 util/team_join（临时给炮台打 team_new 标记）。
 function kitpvp:util/team_index
 tag @e[tag=kitpvp.turret_new] add kitpvp.team_new
 function kitpvp:util/team_join
@@ -33,6 +31,5 @@ execute if score #tcnt kitpvp.game matches 4.. as @e[tag=kitpvp.turret] if score
 title @s actionbar {"text":"炮台已部署（存在上限 3）","color":"dark_red"}
 playsound minecraft:block.piston.extend master @s ~ ~ ~ 0.8 1.0
 
-# 部署一个就进补货计时：满仓部署也要等满 60 秒才补回令牌。
-# ..0 守卫：计时中再部署不重置，否则连续部署会把补货推得越来越远（见 03 §2.13）
+# 部署一个就进补货计时：满仓部署也要等满 60 秒才补回令牌。..0 守卫：计时中再部署不重置，否则连续部署会把补货推得越来越远（见 03 §2.13）
 execute if score @s kitpvp.cd matches ..0 run scoreboard players set @s kitpvp.cd 1200

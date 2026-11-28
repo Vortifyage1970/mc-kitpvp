@@ -1,5 +1,4 @@
-# 农民队的槽位（farmer_1..6）：分配 tfid（若为 0）并把主人 join 回自己的队。
-# ⚠ 开局 game/start_impl 会把 tfid 清零（队槽每局重建），所以选职与每次召唤都要跑一次
+# 农民队的槽位（farmer_1..6）：分配 tfid（若为 0）并把主人 join 回自己的队。⚠ 开局 game/start_impl 会把 tfid 清零（队槽每局重建），所以选职与每次召唤都要跑一次
 execute if score @s kitpvp.tfid matches 0 run scoreboard players add #tfid kitpvp.game 1
 execute if score @s kitpvp.tfid matches 0 if score #tfid kitpvp.game matches 7.. run scoreboard players set #tfid kitpvp.game 1
 execute if score @s kitpvp.tfid matches 0 run scoreboard players operation @s kitpvp.tfid = #tfid kitpvp.game

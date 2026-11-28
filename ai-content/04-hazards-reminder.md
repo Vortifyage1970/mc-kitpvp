@@ -936,53 +936,6 @@ function kitpvp:util/team_join            # 把 team_new 加进 #steam 那套队
 - **分流用 tag 而不是中文名字**：名字跨控制台/编码易失真（`name=地鸣` 之类），tag 是 ASCII 且蛋的 `EntityTag` 已写好。
 - **dispatch 首行必须无条件推进快照**（`operation @s xxx_last = @s xxx_used`），否则"用了别人的蛋"会积压，下次真用时提前触发。
 
-### 17.13 「每刻 tp 贴身」的跟随物，别的玩家可能根本看不见（2026-11-26 实机）
-
-冥王星（kit 71）的鹦鹉分身原本每刻 `tp @s ~ ~1.85 ~` 钉在本体头顶：
-**本体视角正常跟随，其他玩家完全看不到这只鸟**（连 `CustomNameVisible` 的名字都没有），
-而实体 NBT 里没有任何 `Invisible` —— 服务端一切正常，问题出在"每刻传送到玩家身上"这种跟随方式上。
-
-佐证：玩家的旧经验是"**强行杀一次鸟再复活就正常了**"，本质就是让实体重新注册一次。
-
-结论：**贴在某个实体身上的跟随物，用「骑」而不是「每刻 tp」**。
-乘客随载具移动，所有客户端都会渲染，也不占用每刻的 tp 预算：
-
-```mcfunction
-# mount：@s = 本体
-tag @s add kitpvp.pluto_self
-execute as @e[type=minecraft:parrot,tag=kitpvp.pluto_parrot] if score @s kitpvp.parrot_owner = #ptid kitpvp.game run ride @s mount @e[tag=kitpvp.pluto_self,limit=1]
-tag @s remove kitpvp.pluto_self
-
-# follow：先判"身上有没有这只乘客"，没有再上鞍；实在骑不上退回每刻 tp 兜底
-execute unless data entity @s Passengers[{id:"minecraft:parrot"}] run function kitpvp:skill/pluto/mount
-execute unless data entity @s Passengers[{id:"minecraft:parrot"}] as @e[...归属匹配...] run tp @s ~ ~1.85 ~
-```
-
-`execute if data entity @s Passengers[{id:"minecraft:parrot"}]` 是判断"有没有骑着"的可靠写法（已在测试服用 mob 验过：
-上鞍前 `unless` 命中、上鞍后 `if` 命中）。
-
-### 17.12 刷怪蛋载体：一律打 tag，且清理**绝不能早于判定**（2026-11-26 实机两连）
-
-**刺客（kit 4）**：令牌是末影人蛋，`skill/assassin/dispatch` 在 `slow2`（每 2 刻）里靠
-`@e[type=enderman,name="隐匿",distance=..8]` 判定技能；而 `tick/kits_a` 里有一行每刻的
-`kill @e[type=enderman,distance=..16,name="隐匿"]`。**kits_a 跑在 slow2 之前** → 载体先被清掉，
-dispatch 永远判不到 → 表现是"技能召出的末影人立刻消失、没有技能效果、也不补货"（handout 窗口没开）。
-另外末影人有随机瞬移，2 刻窗口里也可能跳出 8 格。
-
-**渔夫（kit 7）**：寻戟载体只按 `name="寻戟"` + 主人 16 格清，海洋图里它会游走 / 渔夫死后没人清，
-而 `reset_entities` 只按 tag 清 → **跨局残留**（"溺尸不会被正常处死"）。
-
-两条统一成同一个写法：
-
-1. 蛋的 `EntityTag` 里给载体打 tag（顺手加 `NoAI:1b,Silent:1b` 免得它乱跑/乱叫）：
-   `EntityTag:{Tags:["kitpvp.<职业>_token"],NoAI:1b,Silent:1b}`。
-2. 清理按 tag 走，并且**放在判定之后**（通常就在 `cast` 里，与技能效果同刻）：
-   `execute at @s run kill @e[tag=kitpvp.<职业>_token,distance=..8]`。
-3. `tools/gen_cleanup.py` 会自动把该 tag 收进 `reset_entities`，跨局兜底不用手写。
-
-**判断口诀**：凡是"蛋生出来、只为让 `used` 有个落点"的载体，都必须能回答两个问题——
-「它在判定之前会不会被清掉？」「它跑远了 / 主人死了，谁清它？」
-
 ### 17.10 改动过的统计判据必须 `objectives remove` 再 `add`（2026-11-26 实机）
 
 `scoreboard objectives add` 对**已经存在**的目标是**静默空操作**：改数据包里的 `add` 行不会改变老存档里那个目标的判据。
@@ -1013,6 +966,104 @@ execute as @a[scores={kitpvp.kit=77,...}] if score @s <pick>_used > @s <pick>_la
 
 正确闸门是所有参战玩家：`@a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator]`，
 归属判定靠物品 NBT 里的 `KitTrapOwner` 与持有者自己的 `kitpvp.trap_id` 比较（不是靠"谁在用这个技能"）。
+
+### 17.12 刷怪蛋载体：一律打 tag，且清理**绝不能早于判定**（2026-11-26 实机两连）
+
+**刺客（kit 4）**：令牌是末影人蛋，`skill/assassin/dispatch` 在 `slow2`（每 2 刻）里靠
+`@e[type=enderman,name="隐匿",distance=..8]` 判定技能；而 `tick/kits_a` 里有一行每刻的
+`kill @e[type=enderman,distance=..16,name="隐匿"]`。**kits_a 跑在 slow2 之前** → 载体先被清掉，
+dispatch 永远判不到 → 表现是"技能召出的末影人立刻消失、没有技能效果、也不补货"（handout 窗口没开）。
+另外末影人有随机瞬移，2 刻窗口里也可能跳出 8 格。
+
+**渔夫（kit 7）**：寻戟载体只按 `name="寻戟"` + 主人 16 格清，海洋图里它会游走 / 渔夫死后没人清，
+而 `reset_entities` 只按 tag 清 → **跨局残留**（"溺尸不会被正常处死"）。
+
+两条统一成同一个写法：
+
+1. 蛋的 `EntityTag` 里给载体打 tag（顺手加 `NoAI:1b,Silent:1b` 免得它乱跑/乱叫）：
+   `EntityTag:{Tags:["kitpvp.<职业>_token"],NoAI:1b,Silent:1b}`。
+2. 清理按 tag 走，并且**放在判定之后**（通常就在 `cast` 里，与技能效果同刻）：
+   `execute at @s run kill @e[tag=kitpvp.<职业>_token,distance=..8]`。
+3. `tools/gen_cleanup.py` 会自动把该 tag 收进 `reset_entities`，跨局兜底不用手写。
+
+**判断口诀**：凡是"蛋生出来、只为让 `used` 有个落点"的载体，都必须能回答两个问题——
+「它在判定之前会不会被清掉？」「它跑远了 / 主人死了，谁清它？」
+
+### 17.13 跟随物：**别 `ride` 到玩家身上**；`tp` 贴身的可见性仍未定论（2026-11-28 更正）
+
+冥王星（kit 71）的鹦鹉分身，跟随方式踩了两次坑：
+
+1. **每刻 `tp @s ~ ~1.85 ~`**（现行）：本体视角正常，但**其他玩家有时完全看不到它**（连名字都没有）。
+   已排除：NBT 里没有 `Invisible`、`CustomNameVisible:1b` 正常、召唤模板干净、没有 `Passengers`。
+2. **改 `ride` 挂到本体身上**（2026-11-26 试过，已回退）：**连本体自己也看不见了**，
+   整只鹦鹉等于消失 —— 玩家当载具时客户端不渲染乘客。这是一个"看起来更对、实际更糟"的改动，
+   当时只在自己的单机视角验证过就下了结论，属于教训。
+
+结论：
+
+- **不要用 `ride ... mount` 把跟随物挂到玩家身上。**
+- 要"跟随物稳定可见"，参考 `skill/venus/dog_follow`：**保留原版 AI**（别 `NoAI`）、给 `Owner`、
+  只在距离超过 12 格时 `tp`。狼/猫/鹦鹉这类原版会自己跟主的生物，靠 AI 走是最稳的，
+  每刻 tp 反而是异类写法。
+- **最终采取的修法（2026-11-28）**：把生成点收敛成**一个** —— 只在开局
+  `game/start_impl → skill/pluto/enter_map → respawn` 生成，`respawn` 自身再守 `#state=1`；
+  `kit/pluto` 不再召唤，`tick/kits_c` 里"大厅丢了就补"那条也删掉。
+  大厅↔局内之间反复 kill/补，每一次都制造一个"实体不存在"的空窗，收敛后这类空窗就没有了。
+  实测四种情形：大厅+respawn=0 只、开局+enter_map=1 只、回大厅+respawn 仍 1 只、局内杀鸟+respawn 补回 1 只。
+- 无头测试服验证不了"别人看不看得见"，这类改动**必须两个客户端实测**，别只看 `data get`。
+
+### 17.14 离线服（online-mode=false）的玩家头必须写 base64（2026-11-26）
+
+服务端离线后，`SkullOwner:"名字"` 这种写法**解析不到皮肤**——客户端要拿名字去 Mojang 会话服务器换纹理，
+离线环境拿不到，结果就是一律显示默认皮肤（Steve）。**只有把纹理塞进物品 NBT 才会本地出皮肤**：
+
+```mcfunction
+# ✅ 离线可用
+give @s minecraft:player_head{SkullOwner:{Id:[I;-1220463536,1462192721,-1857779687,666763920],Properties:{textures:[{Value:"ewogICJ0aW1lc3RhbXAi…"}]}}}
+
+# ❌ 离线只剩默认皮肤
+give @s minecraft:player_head{SkullOwner:"Ghost"}
+```
+
+要点：
+
+- `Id` 是 UUID 拆成 4 个**有符号 int**（大端）：`b741345057274a519144881927be0290` → `[I;a,b,c,d]`。
+  写不写 `Id` 都能显示皮肤，但写上是 vanilla 的规范写法（客户端不再尝试解析）。
+- `Value` 是 textures 属性值（base64），来自会话服务器：
+  `https://sessionserver.mojang.com/session/minecraft/profile/<32位uuid>` 返回的 `properties[name=textures].value`。
+- 名字 → UUID：`https://api.mojang.com/users/profiles/minecraft/<名字>`（**404 表示这个号不存在，皮肤查不到**）。
+- base64 很长（300~1000 字符），**手抄必错**（本次就抄错过一个字符，导致 `Incorrect padding`）。
+  用脚本抓下来落盘再拼进函数，别手打。
+- 卡片 `hoverEvent` 里的同一件物品也要同步改（`kit/info/*.mcfunction`），否则悬停看到的是另一张皮。
+
+自检方式（无头可验）：把头塞进盔甲架再回读——
+
+```mcfunction
+item replace entity @e[tag=bench,limit=1] armor.head with <带 NBT 的头>
+data get entity @e[tag=bench,limit=1] ArmorItems[3].tag.SkullOwner.Id
+execute store result score #len kitpvp.game run data get entity @e[tag=bench,limit=1] ArmorItems[3].tag.SkullOwner.Properties.textures[0].Value
+```
+
+`Id` 能打印成 4 个 int、`#len` 等于 base64 长度，就说明 NBT 正确。
+
+### 17.15 「猜施法者」永远会猜错：魂石的载体是会自己跑的生物（2026-11-28 实机）
+
+太阳魂石（`skill/soul/sun_apply`）原本这样排除施法者：
+
+```mcfunction
+# ❌ 令牌是悦灵，会自己飞走
+execute as @a[distance=..8,sort=nearest,limit=1] run tag @s add kitpvp.soul_sun_owner
+```
+
+悦灵一飞远，`@a[distance=..8]` 一个都选不到 → **没有玩家被打上排除标记** → 施法者自己被罩进 20 秒失明。
+
+正确做法：**`@s` 本身就是施法者**。魂石的链路是
+`use_sun`（读 used）→ `sun_at`（`at @s`）→ `sun_apply`，`@s` 全程不变，
+所以直接 `execute if entity @s[type=minecraft:player] run tag @s add <owner>` 即可，
+不需要按位置猜。
+
+通用结论：凡是"排除施法者/排除自己"，都靠 `@s` 或 UUID，**绝不靠"离某个实体最近"**——
+载体是生物（悦灵/狐狸/鸡）时会跑会飞，判定必然不稳。
 
 ### 17.6 1.20.1 已删掉的字段 / 选择器细节
 - **两个分数比较时，源选择器后面不能再跟 objective**：写

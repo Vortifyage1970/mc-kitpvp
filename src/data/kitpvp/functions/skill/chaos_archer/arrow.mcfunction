@@ -1,6 +1,4 @@
-# 混沌弓箭手：每射一箭后随机装填一支魔法箭（17 种）
-# ⚠ Duration 必须写整数（Duration:200），写 200b 会当成字节溢出成 -56 → 效果直接消失
-# 首行推进快照（同表渔夫），漏写会连放
+# 混沌弓箭手：每射一箭后随机装填一支魔法箭（17 种）；⚠ Duration 必须写整数（Duration:200），写 200b 会当成字节溢出成 -56 → 效果直接消失；首行推进快照（同表渔夫），漏写会连放
 scoreboard players operation @s kitpvp.archer_shot_last = @s kitpvp.archer_shot
 
 # 随机 0..16：1in2 连掷 5 次（0..31）再对 #archer_pool 取模

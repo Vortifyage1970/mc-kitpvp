@@ -1,6 +1,4 @@
-# 召唤物归属：队槽只用于"不攻击召唤者"，玩家与召唤物必须都进同一队（见 04 §五）
-# 玩家留在队里不影响互相伤害：team 的 friendlyFire 默认 true 只对"同队玩家"开放攻击
-# 补零：中途加入的玩家没有这个分数，不加这一步 matches 0 永远不成立
+# 召唤物归属：队槽只用于"不攻击召唤者"，玩家与召唤物必须都进同一队（见 04 §五）；玩家留在队里不影响互相伤害：team 的 friendlyFire 默认 true 只对"同队玩家"开放攻击；补零：中途加入的玩家没有这个分数，不加这一步 matches 0 永远不成立
 scoreboard players add @s kitpvp.ttamer_tid 0
 execute if score @s kitpvp.ttamer_tid matches 0 run scoreboard players add #ttamer kitpvp.game 1
 execute if score @s kitpvp.ttamer_tid matches 0 if score #ttamer kitpvp.game matches 7.. run scoreboard players set #ttamer kitpvp.game 1

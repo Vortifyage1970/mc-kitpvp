@@ -1,5 +1,4 @@
-# 射线：从眼睛沿视线每 0.5 格采样（最多 20 格），第一次命中实心方块就在它前面 1.0 格开门
-# 第二个颜色由玩家身上的 kitpvp.tep_col2 tag 标记（不用全局分数，两个人同一 tick 开枪也不会串）
+# 射线：从眼睛沿视线每 0.5 格采样（最多 20 格），第一次命中实心方块就在它前面 1.0 格开门；第二个颜色由玩家身上的 kitpvp.tep_col2 tag 标记（不用全局分数，两个人同一 tick 开枪也不会串）
 scoreboard players set #tep_hit kitpvp.game 0
 tag @s remove kitpvp.tep_col2
 execute if predicate kitpvp:sneaking run tag @s add kitpvp.tep_col2

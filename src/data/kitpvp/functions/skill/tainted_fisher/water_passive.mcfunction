@@ -1,5 +1,4 @@
-# 水中被动：脚 / 脚下一格 / 胸 / 头四点采样（含气泡柱），任一点是水即算在水中；
-# 多高度是为了"灵敏又不误判"——只露头的自由泳能命中，站在桥上不会误判
+# 水中被动：脚 / 脚下一格 / 胸 / 头四点采样（含气泡柱），任一点是水即算在水中；多高度是为了"灵敏又不误判"——只露头的自由泳能命中，站在桥上不会误判
 tag @s remove kitpvp.in_water
 execute if block ~ ~ ~ water run tag @s add kitpvp.in_water
 execute if block ~ ~-0.2 ~ water run tag @s add kitpvp.in_water

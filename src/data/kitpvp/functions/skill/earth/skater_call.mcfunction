@@ -1,5 +1,4 @@
-# 滑冰者的"寒带动静"：每 2 次滑行（≈4 秒）来一声，四种轮着来，靠 #skater_sel 递增取模（不用随机，听得出是循环）
-# 北极熊闷吼 / 狐狸尖哨 / 狼嚎 / 山羊咩 —— 都是雪原生物音色，跟它脚下的细雪对得上
+# 滑冰者的"寒带动静"：每 2 次滑行（≈4 秒）来一声，四种轮着来，靠 #skater_sel 递增取模（不用随机，听得出是循环）；北极熊闷吼 / 狐狸尖哨 / 狼嚎 / 山羊咩 —— 都是雪原生物音色，跟它脚下的细雪对得上
 scoreboard players add #skater_sel kitpvp.game 1
 scoreboard players operation #skater_sel kitpvp.game %= #skater_four kitpvp.game
 execute if score #skater_sel kitpvp.game matches 0 run playsound minecraft:entity.polar_bear.ambient master @a[distance=..24] ~ ~ ~ 0.8 0.7

@@ -1,5 +1,4 @@
-# 随机起始出生点 #cur ∈ 1..7，再由 pass 环绕分配：#cur, #cur+1, ... 环一圈。
-# 7 个点都有机会被用到，且同一局不重复；人数不足时占用的是一段随机的环。
+# 随机起始出生点 #cur ∈ 1..7，再由 pass 环绕分配：#cur, #cur+1, ... 环一圈。7 个点都有机会被用到，且同一局不重复；人数不足时占用的是一段随机的环。
 scoreboard players set #cur kitpvp.tmp 0
 execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in7 run scoreboard players set #cur kitpvp.tmp 1
 execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in6 run scoreboard players set #cur kitpvp.tmp 2

@@ -1,6 +1,4 @@
-# 以执行位置为球心铺半径 1 的水球（球心 = 脚下 +1）：7 格，即"欧氏距离 ≤ 1"的方块
-# 三条轴线相交 = 中心 + 六个轴向邻居
-# replace air：只把空气换成水，不动已有方块
+# 以执行位置为球心铺半径 1 的水球（球心 = 脚下 +1）：7 格，即"欧氏距离 ≤ 1"的方块；三条轴线相交 = 中心 + 六个轴向邻居；replace air：只把空气换成水，不动已有方块
 fill ~ ~ ~ ~ ~2 ~ minecraft:water replace air
 fill ~-1 ~1 ~ ~1 ~1 ~ minecraft:water replace air
 fill ~ ~1 ~-1 ~ ~1 ~1 minecraft:water replace air

@@ -1,5 +1,4 @@
-# 渔夫（kit = 7）：无被动。护甲与武器数值全部写在 AttributeModifiers 上
-# （写了 AttributeModifiers 就会整体覆盖物品默认修饰符，故攻伤与攻速必须写全）
+# 渔夫（kit = 7）：无被动。护甲与武器数值全部写在 AttributeModifiers 上（写了 AttributeModifiers 就会整体覆盖物品默认修饰符，故攻伤与攻速必须写全）
 function kitpvp:util/clear_player
 scoreboard players set @s kitpvp.kit 7
 scoreboard players set @s kitpvp.fisher_no_tri 0

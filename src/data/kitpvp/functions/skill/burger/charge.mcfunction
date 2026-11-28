@@ -1,5 +1,4 @@
-# 汉堡小子蓄力（每刻，由 tick/burger 对 kit=89 存活玩家调用）
-# 按住 Shift 时 +1，松手暂停并保留进度；上限 1000 = 50 秒
+# 汉堡小子蓄力（每刻，由 tick/burger 对 kit=89 存活玩家调用）；按住 Shift 时 +1，松手暂停并保留进度；上限 1000 = 50 秒
 execute if predicate kitpvp:sneaking run scoreboard players add @s kitpvp.burger_charge 1
 execute if score @s kitpvp.burger_charge matches 1001.. run scoreboard players set @s kitpvp.burger_charge 1000
 

@@ -1,5 +1,4 @@
-# 在 @s（金星玩家）脚下生成舔狗，并补上主人 UUID 与归属编号
-# 狼是否"已驯服"只取决于 Owner 是否为空：set from entity @s UUID 就是自动驯服
+# 在 @s（金星玩家）脚下生成舔狗，并补上主人 UUID 与归属编号；狼是否"已驯服"只取决于 Owner 是否为空：set from entity @s UUID 就是自动驯服
 
 # 幂等闸门：同号只允许一只。复活计时误判、重选职业的竞态都会走到这里，先清掉可见的残留再生成
 scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid

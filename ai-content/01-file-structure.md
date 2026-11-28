@@ -818,7 +818,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─die.mcfunction
 │   │   │   │   │   ├─enter_map.mcfunction
 │   │   │   │   │   ├─follow.mcfunction
-│   │   │   │   │   ├─mount.mcfunction
 │   │   │   │   │   ├─passive.mcfunction
 │   │   │   │   │   ├─respawn.mcfunction
 │   │   │   │   │   └─spawn.mcfunction

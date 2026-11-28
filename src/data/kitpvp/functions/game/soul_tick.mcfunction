@@ -1,6 +1,4 @@
-# 每 20 刻调用一次；@s = 一名已进入突然死亡的存活玩家
-# 间隔按剩余命数：3 命 45 秒（900 刻）/ 2 命 35 秒（700）/ 1 命 25 秒（500）
-# 掉命当刻就收紧倒计时，否则 3 命转 1 命还要把旧的 45 秒走完
+# 每 20 刻调用一次；@s = 一名已进入突然死亡的存活玩家；间隔按剩余命数：3 命 45 秒（900 刻）/ 2 命 35 秒（700）/ 1 命 25 秒（500）；掉命当刻就收紧倒计时，否则 3 命转 1 命还要把旧的 45 秒走完
 execute if score @s kitpvp.lives matches 2 if score @s kitpvp.soul_next matches 701.. run scoreboard players set @s kitpvp.soul_next 700
 execute if score @s kitpvp.lives matches ..1 if score @s kitpvp.soul_next matches 501.. run scoreboard players set @s kitpvp.soul_next 500
 

@@ -1,10 +1,8 @@
-# @s = 使用者；执行位置/朝向 = 被攻击者（由上层 execute at @s as @a[...] 保留）
-# ⚠ 本函数内不能再调 at @s，否则阴兵会出现在使用者身边而不是被攻击者身边
+# @s = 使用者；执行位置/朝向 = 被攻击者（由上层 execute at @s as @a[...] 保留）；⚠ 本函数内不能再调 at @s，否则阴兵会出现在使用者身边而不是被攻击者身边
 execute positioned ^1 ^ ^ run function kitpvp:summon/ghost_minion
 execute positioned ^-1 ^ ^ run function kitpvp:summon/ghost_minion
 
-# 队伍：主人已经在某套队里就绝不动他的队（换队会让他原有的炮台 / 阴兵 / 生灵 / 起义军翻脸）。
-# 只有他一个队都没有（战士之类，或这局被 start_impl 清空过）才开一个幽灵槽，并把他 join 进去。
+# 队伍：主人已经在某套队里就绝不动他的队（换队会让他原有的炮台 / 阴兵 / 生灵 / 起义军翻脸）。只有他一个队都没有（战士之类，或这局被 start_impl 清空过）才开一个幽灵槽，并把他 join 进去。
 function kitpvp:util/team_index
 execute if score #steam kitpvp.game matches 0 run scoreboard players add #ghost_tid kitpvp.game 1
 execute if score #steam kitpvp.game matches 0 if score #ghost_tid kitpvp.game matches 7.. run scoreboard players set #ghost_tid kitpvp.game 1

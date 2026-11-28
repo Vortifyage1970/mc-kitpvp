@@ -1,5 +1,4 @@
-# Notch 模式：饱和 I + 生命恢复 X（amplifier 9）都设成无限，再点一次关掉
-# 开关状态记在 #notch（0 关 / 1 开），用 %2 翻转；是否生效另挂 tag，debug/off 好一次收干净
+# Notch 模式：饱和 I + 生命恢复 X（amplifier 9）都设成无限，再点一次关掉；开关状态记在 #notch（0 关 / 1 开），用 %2 翻转；是否生效另挂 tag，debug/off 好一次收干净
 scoreboard players set #notch_cap kitpvp.game 2
 scoreboard players add #notch kitpvp.game 1
 scoreboard players operation #notch kitpvp.game %= #notch_cap kitpvp.game

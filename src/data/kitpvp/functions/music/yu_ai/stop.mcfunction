@@ -1,5 +1,4 @@
-# 停止雨爱：把链上任意一个还没发射的 schedule 清掉（同一时刻只有一个后继在排队）
-# 逐条 clear 是唯一可靠写法：schedule clear 必须写确切的函数名
+# 停止雨爱：把链上任意一个还没发射的 schedule 清掉（同一时刻只有一个后继在排队）；逐条 clear 是唯一可靠写法：schedule clear 必须写确切的函数名
 schedule clear kitpvp:music/yu_ai/ev_0000
 schedule clear kitpvp:music/yu_ai/ev_0001
 schedule clear kitpvp:music/yu_ai/ev_0002

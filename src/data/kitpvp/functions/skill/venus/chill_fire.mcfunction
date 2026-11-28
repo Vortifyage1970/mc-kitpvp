@@ -1,5 +1,4 @@
-# 制冷模块：舔狗周围 10 格生成 10 秒冷气（冷度由 tick 维护）
-# 找不到自己的舔狗就不放，也不进冷却
+# 制冷模块：舔狗周围 10 格生成 10 秒冷气（冷度由 tick 维护）；找不到自己的舔狗就不放，也不进冷却
 scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid
 scoreboard players set #vdog kitpvp.game 0
 execute as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run scoreboard players set #vdog kitpvp.game 1

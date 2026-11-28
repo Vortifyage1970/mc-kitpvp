@@ -18,8 +18,7 @@ execute as @e[tag=kitpvp.venus_armed,scores={kitpvp.venus_arm_timer=..0}] run fu
 
 # 令牌补货（自愈口径，同太阳）：只在游戏进行中发，避免在大厅反复刷
 
-# 舔狗跟随：每刻把落在 12 格外的狗拉回主人身边。狗只要一直在主人所在区块，
-# 就不会出现"区块卸载→看不见→误判丢了→再召一只"的两只狗（见 04 §十四）
+# 舔狗跟随：每刻把落在 12 格外的狗拉回主人身边。狗只要一直在主人所在区块，；就不会出现"区块卸载→看不见→误判丢了→再召一只"的两只狗（见 04 §十四）
 execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=67,kitpvp.alive=1},tag=!kitpvp.spectator] at @s run function kitpvp:skill/venus/dog_follow
 
 # 舔狗复活：没有狗就开始 30 秒计时（自爆模块会自己置好计时，这里兜住掉虚空等意外）

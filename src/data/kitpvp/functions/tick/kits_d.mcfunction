@@ -1,6 +1,5 @@
 # ===== 文明小子（kit 87）=====
-# 技能组 1：喷溅口水。喷溅药水在本服有三个来源（纵火狂 / 药剂师 / 本职业），
-# 靠"上一刻手持的是不是自己的口水"分流；last 无条件推进（见 05 §12）。
+# 技能组 1：喷溅口水。喷溅药水在本服有三个来源（纵火狂 / 药剂师 / 本职业），；靠"上一刻手持的是不是自己的口水"分流；last 无条件推进（见 05 §12）。
 tag @a remove kitpvp.hold_cb_prev
 tag @a[tag=kitpvp.hold_cb] add kitpvp.hold_cb_prev
 tag @a[scores={kitpvp.kit=87}] remove kitpvp.hold_cb
@@ -41,8 +40,7 @@ execute if score #li_active kitpvp.game matches 0 run scoreboard players set #li
 execute if score #li_active kitpvp.game matches 0 run scoreboard players set #liapoc kitpvp.game 0
 
 # ===== 地球（kit 68）=====
-# 技能：召唤生灵。蛋在本服只有本职业发，仍然按 used > last 认"真的放出了一枚"。
-# 山羊蛋刷出来的山羊是纯载体，cast 里当场清掉。
+# 技能：召唤生灵。蛋在本服只有本职业发，仍然按 used > last 认"真的放出了一枚"。山羊蛋刷出来的山羊是纯载体，cast 里当场清掉。
 execute as @a[scores={kitpvp.kit=68,kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.earth_used > @s kitpvp.earth_last run function kitpvp:skill/earth/cast
 
 # 召唤物计时器（都挂在实体上）
@@ -132,8 +130,7 @@ execute as @a[scores={kitpvp.chaos_tri_pending=1}] at @s unless entity @e[type=m
 execute as @a[scores={kitpvp.chaos_tri_wait=120..}] run function kitpvp:kit/chaos_tri_settle
 execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:bow"}}] run function kitpvp:kit/chaos_arrow_check
 execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:crossbow"}}] run function kitpvp:kit/chaos_xbow_check
-# 混沌重铸：右键令牌（统计 spyglass 使用）→ 清武器并随机重铸，冷却 30 秒
-# 混沌·金斧：持有时隐身（effect 类被动只能走 tick）
+# 混沌重铸：右键令牌（统计 spyglass 使用）→ 清武器并随机重铸，冷却 30 秒；混沌·金斧：持有时隐身（effect 类被动只能走 tick）
 execute as @a[scores={kitpvp.kit=45}] at @s if data entity @s SelectedItem.tag.ChaosInvisible run effect give @s minecraft:invisibility 1 0 true
 # 陷阱师（kit 77）：两个补货倒计时按每刻走（不要搬进 slow2，否则冷却会变 2 倍长）
 execute as @a[scores={kitpvp.trap_hook_cd=1..}] run scoreboard players remove @s kitpvp.trap_hook_cd 1

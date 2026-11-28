@@ -4,12 +4,9 @@ execute as @a run function kitpvp:util/clear_player
 # iLsacuL 再清一遍：结算到重置这 10 秒里玩家还可能把新蛋放出来（见 04 §十四）
 function kitpvp:game/li_purge
 
-# 非玩家实体：清掉落物 + 我们自己召唤出来的东西，避免误伤画 / 物品展示框 / 地图装饰。
-# ⚠ 这一整段必须排在下面"回大厅"之前：玩家一走，地图区块随时可能卸下、实体随之离开世界实体列表，
-#   这些 kill 会静默什么也清不掉（驯兽师留在旧地图里的狼就是这么活到下一局的，见 04 §五）。
+# 非玩家实体：清掉落物 + 我们自己召唤出来的东西，避免误伤画 / 物品展示框 / 地图装饰。⚠ 这一整段必须排在下面"回大厅"之前：玩家一走，地图区块随时可能卸下、实体随之离开世界实体列表，；这些 kill 会静默什么也清不掉（驯兽师留在旧地图里的狼就是这么活到下一局的，见 04 §五）。
 kill @e[type=item]
-# 按 tag 清：清单由 tools/gen_cleanup.py 从所有 summon 与刷怪蛋的 EntityTag 反推生成。
-# 新增召唤物只需重跑那个工具（check.py 会拦住"忘了重跑"），不再往这里手写逐条 kill。
+# 按 tag 清：清单由 tools/gen_cleanup.py 从所有 summon 与刷怪蛋的 EntityTag 反推生成。新增召唤物只需重跑那个工具（check.py 会拦住"忘了重跑"），不再往这里手写逐条 kill。
 function kitpvp:game/reset_entities
 
 # 下面三类 tag 管不到：载体是按名字召出来的、投掷物是独立实体、动物后代不带 tag
@@ -17,9 +14,7 @@ kill @e[type=minecraft:mooshroom,name="开始一场起义"]
 kill @e[type=minecraft:husk,name="召集农民"]
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilSpit:1b}}}]
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilDemonSpit:1b}}}]
-# 驯兽师（kit 11）放出的动物是本职业的产品，不当场清，改在这里按类型清。
-# 必须按类型而不是按 tag：繁殖出的后代不带 tag，认不出来（见 04 §五）。
-# tag=!kitpvp.displayitem 护住模板里的装饰动物（见 04 §七）。
+# 驯兽师（kit 11）放出的动物是本职业的产品，不当场清，改在这里按类型清。必须按类型而不是按 tag：繁殖出的后代不带 tag，认不出来（见 04 §五）。tag=!kitpvp.displayitem 护住模板里的装饰动物（见 04 §七）。
 kill @e[type=minecraft:wolf,tag=!kitpvp.displayitem]
 kill @e[type=minecraft:horse,tag=!kitpvp.displayitem]
 kill @e[type=minecraft:parrot,tag=!kitpvp.displayitem]

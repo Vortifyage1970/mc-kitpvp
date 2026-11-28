@@ -1,5 +1,4 @@
-# 结算入口：锁状态 → 宣布胜者（或平局/管理员终止）→ 10 秒后 reset。
-# ..0 与 2.. 两个分支只供手动调用 end 时使用；自动路径恒为 matches 1。
+# 结算入口：锁状态 → 宣布胜者（或平局/管理员终止）→ 10 秒后 reset。..0 与 2.. 两个分支只供手动调用 end 时使用；自动路径恒为 matches 1。
 scoreboard players set #state kitpvp.game 2
 # 结算刚开始就清驯兽师狼，避免 10 秒结算期间主人离开后狼随区块卸载而漏过 reset
 kill @e[tag=kitpvp.tamer_wolf]
@@ -7,8 +6,7 @@ kill @e[tag=kitpvp.tamer_wolf]
 # iLsacuL 专用清除：此刻玩家全在图里、区块是加载的，猪抓得到（见 04 §十四）
 function kitpvp:game/li_purge
 
-# 结算音乐与天光：先停掉雨爱（它是一条 schedule 链，不主动停会一直播到下局），
-# 再把昼夜循环交还给原版——各图要定格的话在 game/start_impl 里自己关
+# 结算音乐与天光：先停掉雨爱（它是一条 schedule 链，不主动停会一直播到下局），；再把昼夜循环交还给原版——各图要定格的话在 game/start_impl 里自己关
 function kitpvp:music/yu_ai/stop
 # 顺手清掉上局可能还挂着的 winning 音乐盒（tag/分数），避免叠加
 execute as @a run function kitpvp:music/winning/stop

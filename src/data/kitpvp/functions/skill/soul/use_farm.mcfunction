@@ -1,8 +1,7 @@
 # 首行推进快照，漏写会每刻重复触发
 scoreboard players operation @s kitpvp.soul_farm_last = @s kitpvp.soul_farm_used
 
-# 队伍跟着主人走：他已经在炮台 / 阴兵 / 生灵 / 炸弹兵某套队里就沿用，否则才开一个农民槽
-# （绝不无脑改成 farmer_N —— 那会把他原有的召唤物变成敌人，见 04 §十五）
+# 队伍跟着主人走：他已经在炮台 / 阴兵 / 生灵 / 炸弹兵某套队里就沿用，否则才开一个农民槽（绝不无脑改成 farmer_N —— 那会把他原有的召唤物变成敌人，见 04 §十五）
 function kitpvp:util/team_index
 execute if score #steam kitpvp.game matches 0 run function kitpvp:skill/tainted_farmer/team_slot
 function kitpvp:util/team_index

@@ -1,5 +1,4 @@
-# 重生后处理（doImmediateRespawn=true，原版已放好 spawnpoint）
-# 由 tick 在 Health 归位、即原版重生真正完成后才调用——死亡当刻挂效果会被重生清掉
+# 重生后处理（doImmediateRespawn=true，原版已放好 spawnpoint）；由 tick 在 Health 归位、即原版重生真正完成后才调用——死亡当刻挂效果会被重生清掉
 tag @s remove kitpvp.respawn_pending
 tag @s remove kitpvp.assassin_hidden
 

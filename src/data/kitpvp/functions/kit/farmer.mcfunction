@@ -1,5 +1,4 @@
-# 农夫（kit = 13）：铁锄 + 皮革/铁混甲，靠"耕地 → 麦种 → 小麦 → 面包 → 再生"续航
-# 锄头写了 AttributeModifiers 就整体取代默认修饰符，攻速必须一起写（见 04 §九）：实际 5.5 伤害 / 2.0 攻速
+# 农夫（kit = 13）：铁锄 + 皮革/铁混甲，靠"耕地 → 麦种 → 小麦 → 面包 → 再生"续航；锄头写了 AttributeModifiers 就整体取代默认修饰符，攻速必须一起写（见 04 §九）：实际 5.5 伤害 / 2.0 攻速
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 13

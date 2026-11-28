@@ -1,5 +1,4 @@
-# @s = 里·农夫：领袖生在蛋的落点（载体所在位置）；队伍跟着主人走，绝不改主人的队
-# 主人已经在某套队里（炮台 / 阴兵 / 生灵 / 炸弹兵…）就直接沿用那套，否则才开一个农民槽
+# @s = 里·农夫：领袖生在蛋的落点（载体所在位置）；队伍跟着主人走，绝不改主人的队；主人已经在某套队里（炮台 / 阴兵 / 生灵 / 炸弹兵…）就直接沿用那套，否则才开一个农民槽
 function kitpvp:util/team_index
 execute if score #steam kitpvp.game matches 0 run function kitpvp:skill/tainted_farmer/team_slot
 function kitpvp:util/team_index

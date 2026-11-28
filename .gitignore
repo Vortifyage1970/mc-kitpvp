@@ -25,3 +25,6 @@ balance/
 
 # ai-content 里的原始导出数据：文档入库，以下划线开头的 dump 不入库
 ai-content/_*
+
+# DSH 沙箱 ACL 诊断工具的一次性报告目录（可随时删）
+.acl-recovery/

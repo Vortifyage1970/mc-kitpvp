@@ -479,6 +479,7 @@
 | `kitpvp.soul_farm_token` | 农夫魂石蛋刷出的那只僵尸村民（载体，`NoAI` 静音） | `skill/soul/give` 的 `EntityTag` | skill/soul/use_farm（当场 kill）、game/reset | ❌ 挂实体上 |
 | `kitpvp.soul_farm_leader` | 农夫魂石的 20 血起义领袖（同时带 `tf_leader`，所以兵源计时与 reset 都走同一套） | `summon/soul_farm_leader`（+ `tf_new`） | game/reset（按 `tf_leader` 清） | ❌ 挂实体上 |
 | `kitpvp.displayitem` | 装饰实体（盔甲架 / 物品框 / 画 / 箱子矿车） | load | — | ❌ 挂实体上 |
+| `kitpvp.mvp_count` | 玩家累计拿下多少次 MVP 凯歌（**StatTrak™ 计数器**，2026-11-28 起统计；**任何 reset / clear_player 都不清零**，跨局、跨重启累计） | load | game/end（X__AetherMVP 分支 +1） |
 
 > tag 只用于"有/没有"的二值判断。编号、计数、冷却用计分板。
 > 每刻重建的 tag（`hold_*`）与位置状态 tag（`in_lobby` / `on_pad` / `spawn_assigned`）**不写入** `load` / `clear_player`。

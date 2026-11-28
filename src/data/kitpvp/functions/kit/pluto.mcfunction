@@ -1,5 +1,4 @@
-# 冥王星（kit = 76）：皮革护腿 + 石剑；本体永久隐身 + 抗性提升 V
-# 机制照抄金星的舔狗：一只无 AI 的鹦鹉「冥王星」当分身——它一死，本体跟着强制死亡，重生后再补一只
+# 冥王星（kit = 76）：皮革护腿 + 石剑；本体永久隐身 + 抗性提升 V；机制照抄金星的舔狗：一只无 AI 的鹦鹉「冥王星」当分身——它一死，本体跟着强制死亡，重生后再补一只
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 71
@@ -19,9 +18,7 @@ scoreboard players operation @s kitpvp.ptid = #ptid kitpvp.game
 scoreboard players set @s kitpvp.parrot_miss 0
 
 function kitpvp:skill/pluto/passive
-# 鹦鹉**不在这里召唤**：大厅里没有它。开局由 game/start_impl → skill/pluto/enter_map 生成，
-# 全程只有这一个生成点（2026-11-28 改）。大厅里反复"丢了就补"会制造
-# 实体不存在的空窗，观测者看到的就是"鸟突然没了"。
+# 鹦鹉**不在这里召唤**：大厅里没有它。开局由 game/start_impl → skill/pluto/enter_map 生成，；全程只有这一个生成点（2026-11-28 改）。大厅里反复"丢了就补"会制造；实体不存在的空窗，观测者看到的就是"鸟突然没了"。
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"冥王星","color":"dark_blue","bold":true}]
 playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2

@@ -1,5 +1,4 @@
-# 慢拍 · 每 4 刻：多伦多矿车按钮的判定（按钮按下持续 10 刻，4 刻采样足够）。
-# ⚠ 只搬了判定，`#cart_cdN` 的递减仍留在 tick/world 里按每刻走，否则冷却会变 4 倍长。
+# 慢拍 · 每 4 刻：多伦多矿车按钮的判定（按钮按下持续 10 刻，4 刻采样足够）。⚠ 只搬了判定，`#cart_cdN` 的递减仍留在 tick/world 里按每刻走，否则冷却会变 4 倍长。
 execute if score #cart_cd1 kitpvp.game matches ..0 if block 5963 65 6054 minecraft:stone_button[powered=true] run function kitpvp:map/toronto/cart_1
 execute if score #cart_cd2 kitpvp.game matches ..0 if block 5972 65 6004 minecraft:stone_button[powered=true] run function kitpvp:map/toronto/cart_2
 execute if score #cart_cd3 kitpvp.game matches ..0 if block 5976 65 5966 minecraft:stone_button[powered=true] run function kitpvp:map/toronto/cart_3

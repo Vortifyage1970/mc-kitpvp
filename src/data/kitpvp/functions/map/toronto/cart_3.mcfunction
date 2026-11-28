@@ -1,5 +1,4 @@
-# 多伦多矿车点 3：按钮 5976 65 5966 → 潜影盒 5976 64 5965 里填一辆矿车
-# 坐标全部来自 region 文件扫描（不依赖创世神选中点）
+# 多伦多矿车点 3：按钮 5976 65 5966 → 潜影盒 5976 64 5965 里填一辆矿车；坐标全部来自 region 文件扫描（不依赖创世神选中点）
 advancement revoke @s only kitpvp:player/toronto_cart_3
 scoreboard players set #cart_cd3 kitpvp.game 10
 item replace block 5976 64 5965 container.0 with minecraft:minecart 1

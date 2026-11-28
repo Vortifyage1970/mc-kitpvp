@@ -1,5 +1,4 @@
-# 召一只随机动物（狗以外）：4 次 1in2 拼 0..15 再对 9 取模
-# @s = 驯兽师魂石的 marker，执行位置 = 落点；四波各四次调用 = 共 16 只
+# 召一只随机动物（狗以外）：4 次 1in2 拼 0..15 再对 9 取模；@s = 驯兽师魂石的 marker，执行位置 = 落点；四波各四次调用 = 共 16 只
 scoreboard players set #soul_n kitpvp.game 9
 scoreboard players set @s kitpvp.rng 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 1

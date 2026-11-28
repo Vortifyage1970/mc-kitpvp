@@ -148,9 +148,7 @@ scoreboard objectives add kitpvp.werewolf_hit_cd dummy "狼人命中冷却"
 # 与 werewolf_used 同 criterion：两个职业共用 wolf_spawn_egg，各自按 kit 分闸门（见 04 §五）
 scoreboard objectives add kitpvp.tamer_used minecraft.used:minecraft.wolf_spawn_egg
 scoreboard objectives add kitpvp.tamer_last dummy "驯兽师狼蛋快照"
-# ⚠ 改过 criterion 的统计目标：objectives add 对**已存在**的目标不会更新 criterion，
-#   老世界里它会继续记旧物品 ⇒ 新令牌用了也不涨计数、技能静默不触发。
-#   统计目标是只读的（值由统计实时给出），所以 remove 再 add 不会丢数据，只是重建注册。
+# ⚠ 改过 criterion 的统计目标：objectives add 对**已存在**的目标不会更新 criterion，；老世界里它会继续记旧物品 ⇒ 新令牌用了也不涨计数、技能静默不触发。统计目标是只读的（值由统计实时给出），所以 remove 再 add 不会丢数据，只是重建注册。
 scoreboard objectives remove kitpvp.tainted_core_used
 scoreboard objectives add kitpvp.tainted_core_used minecraft.used:minecraft.blaze_spawn_egg
 scoreboard objectives add kitpvp.tainted_core_last dummy "熔火核心快照"
@@ -445,8 +443,7 @@ scoreboard players set @a kitpvp.coldness 0
 scoreboard players set @a kitpvp.venus_cd3 0
 scoreboard players set @a kitpvp.venus_dog_timer 0
 scoreboard players set @a kitpvp.civil_demon_timer 0
-# vtid 用补零而不是置零：重载后保留已分配的编号，重载前召出的舔狗才认得出主人
-# （编号在 kit/venus 里每次选职重新领取，所以重载不会造成两人同号，见 04 §十四）
+# vtid 用补零而不是置零：重载后保留已分配的编号，重载前召出的舔狗才认得出主人（编号在 kit/venus 里每次选职重新领取，所以重载不会造成两人同号，见 04 §十四）
 scoreboard players add @a kitpvp.vtid 0
 scoreboard players set @a kitpvp.soul_next 0
 scoreboard players set @a kitpvp.soul_zombie_timer 0
@@ -464,8 +461,7 @@ execute as @a run scoreboard players operation @s kitpvp.soul_mars_last = @s kit
 execute as @a run scoreboard players operation @s kitpvp.tf_rise_last = @s kitpvp.tf_rise_used
 execute as @a run scoreboard players operation @s kitpvp.tf_rally_last = @s kitpvp.tf_rally_used
 execute as @a run scoreboard players operation @s kitpvp.soul_farm_last = @s kitpvp.soul_farm_used
-# 传送门状态灯：两条 bossbar，橙/蓝各一条；没有门时是灰色空心方块 + 0 格进度
-# 注意：1.20.1 的 bossbar 没有 `overlay` 这个属性（notched 样式属于 `style`），写了会让整份 load.mcfunction 不加载
+# 传送门状态灯：两条 bossbar，橙/蓝各一条；没有门时是灰色空心方块 + 0 格进度；注意：1.20.1 的 bossbar 没有 `overlay` 这个属性（notched 样式属于 `style`），写了会让整份 load.mcfunction 不加载
 bossbar add kitpvp:tep_hud_orange {"text":"□ 橙门","color":"dark_gray"}
 bossbar add kitpvp:tep_hud_blue {"text":"□ 蓝门","color":"dark_gray"}
 bossbar set kitpvp:tep_hud_orange color white

@@ -1,4 +1,4 @@
-# 混沌弓箭手（kit = 46）：只有一张弓——锋利 IV 当近战、冲击 I 当远程；拿弓时移速 -0.5
+# 混沌弓箭手（kit = 46）：只有一张弓——锋利 IV 当近战、力量 I 当远程；拿弓时移速 -0.5
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 46

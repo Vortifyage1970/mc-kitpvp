@@ -1,4 +1,4 @@
-# 里·炸弹兵（kit = 32）：鲜红皮革胸甲（爆炸保护 X）+ 纯黑皮革护腿（爆炸保护 X）；无头盔 / 靴子 / 主武器
+# 里·炸弹兵（kit = 32）：鲜红皮革胸甲 / 纯黑皮革护腿（各爆炸保护 V）；无头盔 / 靴子 / 主武器
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 32

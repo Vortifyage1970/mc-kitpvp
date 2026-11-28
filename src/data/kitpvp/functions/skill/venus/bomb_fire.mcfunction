@@ -1,5 +1,4 @@
-# 自爆模块：在舔狗脚下引爆一只苦力怕（下一 tick 立即爆炸），随后舔狗死亡
-# 抗性 V 让它免疫爆炸伤害，所以必须显式 kill；venus_cd3 同时是技能冷却与复活计时
+# 自爆模块：在舔狗脚下引爆一只苦力怕（下一 tick 立即爆炸），随后舔狗死亡；抗性 V 让它免疫爆炸伤害，所以必须显式 kill；venus_cd3 同时是技能冷却与复活计时
 scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid
 scoreboard players set #vdog kitpvp.game 0
 execute as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run scoreboard players set #vdog kitpvp.game 1

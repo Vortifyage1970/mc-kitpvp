@@ -1,5 +1,4 @@
-# @s = 使用者：辞令 10 秒（200 刻）
-# 使用侧也写 cd（同纵火狂）：计时中再用不重置，满仓用掉也不会被立刻补回
+# @s = 使用者：辞令 10 秒（200 刻）；使用侧也写 cd（同纵火狂）：计时中再用不重置，满仓用掉也不会被立刻补回
 execute if score @s kitpvp.cd matches ..0 run scoreboard players set @s kitpvp.cd 400
 execute at @s run kill @e[type=minecraft:sniffer,tag=kitpvp.cizhi_token,distance=..8]
 

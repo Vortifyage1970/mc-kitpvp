@@ -1,5 +1,4 @@
-# 由 tools/nbt_tool.py 从 mansion1.nbt.bak 生成（原点 6651.0 60.0 -46.0）：模板只存方块，实体在这里一条条 summon 回来
-# 坐标用模板相对 pos/blockPos + 原点；字段走白名单，不写 UUID/Motion/forge 属性
+# 由 tools/nbt_tool.py 从 mansion1.nbt.bak 生成（原点 6651.0 60.0 -46.0）：模板只存方块，实体在这里一条条 summon 回来；坐标用模板相对 pos/blockPos + 原点；字段走白名单，不写 UUID/Motion/forge 属性
 summon minecraft:armor_stand 6654.5 63 -33.5 {ShowArms:0b,DisabledSlots:0,Pose:{},Invisible:0b,Tags:["kitpvp.displayitem"],Small:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],NoBasePlate:0b,Invulnerable:1b}
 summon minecraft:armor_stand 6654.5 63 -31.5 {ShowArms:0b,DisabledSlots:0,Pose:{},Invisible:0b,Tags:["kitpvp.displayitem"],Small:0b,HandItems:[{},{}],ArmorItems:[{},{},{},{}],NoBasePlate:0b,Invulnerable:1b}
 summon minecraft:painting 6652 89 -19 {facing:2b,variant:"minecraft:bomb",TileY:89,TileX:6652,TileZ:-19,Invulnerable:1b,Tags:["kitpvp.displayitem"]}
