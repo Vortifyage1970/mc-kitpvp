@@ -1,5 +1,5 @@
-title @s title {"text":"🚿 排队第 12 位","color":"aqua","bold":true}
+title @s title {"text":"🤖：姓陈✅今年40岁✅戴眼镜✅住杭州✅喜欢叠甲✅太监音✅办卡抽一万❌警告⚠️","color":"aqua","bold":true}
 title @s subtitle {"text":"水卡余额：1.2 元","color":"light_purple"}
 title @s actionbar {"text":"前面的人在唱","color":"yellow"}
-tellraw @s [{"text":"◇ ","color":"aqua"},{"text":"我脱了衣服进去发现所有格子都满了我在塑料凳上坐下面前是一条长长的队伍我数了一下我排第十二水汽很大看不清脸只能听见水声和有人唱歌的调子我坐了很久久到我开始思考我为什么要洗澡我就坐在那里看着雾里的人影来来去去最后轮到我时热水已经用完了","color":"white"}]
+tellraw @s [{"text":"◇ ","color":"aqua"},{"text":"🥷🌪️风遁·螺旋🌀修理干 🥷💥火遁·匪霸🔥焚拳👊🥷🧊冰遁·咖啡☕️冰美式🥷🌲木遁·树洞🕳️降临🎈🥷💧水遁·翻云☁️覆雨🌧️🥷通灵术·白眼狼🙄🐺","color":"white"}]
 playsound minecraft:block.chest.locked master @s ~ ~ ~ 1.6 1.0

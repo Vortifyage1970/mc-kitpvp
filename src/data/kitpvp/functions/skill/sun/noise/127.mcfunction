@@ -1,5 +1,5 @@
 title @s title {"text":"怀念最好的五个人∶千早爱烟☁️，偷摸Rain🌧️，长期监视🏹，疯穿箱子📦，ro叶睦","color":"gold","bold":true}
 title @s subtitle {"text":"监哥我求你了，我这辈子就求你这一次，你把寒王宫了吧，或者带着寒王把faze宫了吧😭","color":"yellow"}
 title @s actionbar {"text":"＠法国机长shox: 哟 这不是faze吗 要不要顺路带你们一程😂","color":"aqua"}
-tellraw @s [{"text":"◇ ","color":"gold"},{"text":"[地狱归来，战舰起航！]新加坡Major Faze 3-2力克Vitality，寒王拿下首个major MVP 银河战舰在新加坡之巅轰鸣！","color":"white"}]
+tellraw @s [{"text":"◇ ","color":"gold"},{"text":"十日草輔による日本の漫画作品で、2017年からWEBコミックサイト「マンガハック」で連載が始まり、後に紙媒体でも刊行されているファンタジー漫画です。物語の主人公は、巨人の王家に生まれながらも体が小さく、力も弱く、さらに耳が聞こえず言葉も話せない王子のボッジです。周囲からは「王には向かない」と見下されながらも、ボッジは亡き母との約束を胸に、誰よりも優しい心と勇気を持って王になることを目指します。彼の最初の友であり理解者となるのが、影一族の生き残りであるカゲで、二人は互いに支え合いながら様々な試練に立ち向かっていきます。","color":"white"}]
 playsound minecraft:entity.llama.swag master @s ~ ~ ~ 1.6 1.0
