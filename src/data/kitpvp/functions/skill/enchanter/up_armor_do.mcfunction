@@ -7,6 +7,5 @@ execute if score @s kitpvp.ench_armor matches 8 run function kitpvp:skill/enchan
 execute if score @s kitpvp.ench_armor matches 9 run function kitpvp:skill/enchanter/roll_legs_feet
 execute if score @s kitpvp.ench_armor matches 10 run function kitpvp:skill/enchanter/roll_head_legs
 execute if score @s kitpvp.ench_armor matches 11 run function kitpvp:skill/enchanter/roll_chest_feet
-effect give @s minecraft:glowing 5 0 true
 playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.5 1.2
 function kitpvp:skill/enchanter/name_refresh
