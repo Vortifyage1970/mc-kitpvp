@@ -1,0 +1,13 @@
+# 动作栏报当前总攻速与增量（每 20 刻一次）
+execute if score @s kitpvp.ench_aspd matches 1 run title @s actionbar [{"text":"攻速 1.8（+0.2）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 2 run title @s actionbar [{"text":"攻速 2.0（+0.4）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 3 run title @s actionbar [{"text":"攻速 2.2（+0.6）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 4 run title @s actionbar [{"text":"攻速 2.4（+0.8）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 5 run title @s actionbar [{"text":"攻速 2.6（+1.0）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 6 run title @s actionbar [{"text":"攻速 2.8（+1.2）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 7 run title @s actionbar [{"text":"攻速 3.0（+1.4）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 8 run title @s actionbar [{"text":"攻速 3.2（+1.6）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 9 run title @s actionbar [{"text":"攻速 3.4（+1.8）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 10 run title @s actionbar [{"text":"攻速 3.6（+2.0）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 11 run title @s actionbar [{"text":"攻速 3.8（+2.2）","color":"gray"}]
+execute if score @s kitpvp.ench_aspd matches 12 run title @s actionbar [{"text":"攻速 4.0（+2.4）","color":"gray"}]
