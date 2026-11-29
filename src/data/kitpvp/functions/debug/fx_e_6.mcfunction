@@ -1,8 +1,8 @@
-# 老虎机 6/20
-execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.6 0.5 1
-execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.3 0.5 1
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.5 1.0 1
-execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.8 0.8 0.8 0.3 30 force
-execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.5 0.5 0.5 0.25 10 force
-execute as @p at @s run particle minecraft:wax_on ~ ~1 ~ 0.7 0.7 0.7 0.2 24 force
+# 老虎机·密 6/20
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.65 0.5 1
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.5 0.59 1
+execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.32 0.5 1
+execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 1.18 1.18 1.18 0.33 42 force
+execute as @p at @s run particle minecraft:crit ~ ~1 ~ 1.04 1.04 1.04 0.43 26 force
+execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.75 0.75 0.75 0.21 56 force
 schedule function kitpvp:debug/fx_e_7 1t replace
