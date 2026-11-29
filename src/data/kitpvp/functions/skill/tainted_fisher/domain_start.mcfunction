@@ -7,8 +7,7 @@ tag @s add kitpvp.tainted_fisher_domain
 # 清掉刷怪蛋刷出的那只鱿鱼
 execute at @s run kill @e[type=minecraft:squid,tag=kitpvp.tainted_fisher_domain_token,distance=..16]
 
-# 收走另一个技能的令牌（同 blue_start）
-clear @s minecraft:glow_squid_spawn_egg{KitTaintedFisherBlue:1b}
+# 不收走「苍」的令牌：互斥由 cd/cd2 锁住即可（同 blue_start，2026-11-29 修）。
 
 # 转雨：激流在雨里全图可用；doWeatherCycle 已关，雨得自己停（domain_end 与 game/reset）
 weather rain 60
