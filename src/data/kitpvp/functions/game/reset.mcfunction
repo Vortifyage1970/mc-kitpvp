@@ -82,3 +82,5 @@ schedule function kitpvp:game/wolf_sweep 20t replace
 
 tellraw @a [{"text":"[系统] ","color":"gray","bold":true},{"text":"本局已重置，回到主大厅","color":"gray"}]
 execute as @a run function kitpvp:music/winning/stop
+# 随机地图：本局是掷出来的话，把选择归 0，下一局 start_impl 会重新掷（不会一直同一张）
+execute if score #global kitpvp.map_random matches 1 run scoreboard players set #global kitpvp.map 0

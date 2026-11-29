@@ -324,6 +324,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─select_mansion.mcfunction
 │   │   │   │   ├─select_menu.mcfunction
 │   │   │   │   ├─select_ocean.mcfunction
+│   │   │   │   ├─select_random.mcfunction
 │   │   │   │   ├─select_snow.mcfunction
 │   │   │   │   ├─select_toronto.mcfunction
 │   │   │   │   └─select_xian.mcfunction

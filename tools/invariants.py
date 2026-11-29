@@ -318,6 +318,28 @@ LEGACY_ITEMS = {
 }
 
 
+_EXEC_TYPO = re.compile(
+    r"^execute\s+(?:id|iff|ifff|unles|unlesss|ass|attt|positioneddd)\b"
+)
+
+
+def check_execute_syntax() -> tuple[str, list[str], bool]:
+    """抓 `execute` 子命令的手滑拼写（拼错 = 整份函数加载失败、静默不生效）。
+
+    实例：2026-11-29 `tick/kits_a` 里把 `if entity` 写成 `id entity`，
+    整份 kits_a 加载失败 → 箭清理 / 刺客解除隐身 / 海盗装填检测 全部静默停摆。
+    """
+    bad: list[str] = []
+    for p, rel in _iter_mc():
+        for n, line in enumerate(_read(p), 1):
+            s = line.strip()
+            if s.startswith("#"):
+                continue
+            if _EXEC_TYPO.match(s):
+                bad.append(f"{rel}:{n}  execute 子命令拼写可疑: {s[:60]}")
+    return "execute 子命令拼写合法（id/iff/unles 这类会让整份函数失效）", bad, True
+
+
 def check_legacy_items() -> tuple[str, list[str], bool]:
     bad: list[str] = []
     pats = [(old, new, re.compile(re.escape(old) + r"(?!\w)")) for old, new in LEGACY_ITEMS.items()]
@@ -342,6 +364,7 @@ ALL_FATAL = [
     check_objective_refs,
     check_matches_comma,
     check_legacy_items,
+    check_execute_syntax,
 ]
 
 

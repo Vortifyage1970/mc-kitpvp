@@ -39,7 +39,8 @@
 | `kitpvp.lives` | 剩余命数 | load / join / clear_player | 死亡结算 |
 | `kitpvp.kills` | 击杀数 | load / join / clear_player | 结算 |
 | `kitpvp.deaths` | 死亡数 | load / join / clear_player | 结算 |
-| `kitpvp.map` | 当前地图 ID（全局，挂 `#global`）：1 沙漠 / 2 竞技场 / 3 雪原 / 7 地球 / 8 西安 / 9 豪宅 / 10 君士坦丁堡 / 11 多伦多 / 0 = 随机 | load | 地图选择、game/reset |
+| `kitpvp.map` | 当前地图 ID（全局，挂 `#global`）：1 沙漠 / 2 竞技场 / 3 雪原 / 7 地球 / 8 西安 / 9 豪宅 / 10 君士坦丁堡 / 11 多伦多 / 12 海洋 / 0 = 随机（开局由 `map/random` 掷） |
+| `kitpvp.map_random` | 本局地图是否随机（`#global`）：1 = 掷出来的，`game/reset` 会把 `kitpvp.map` 归 0 让下一局重掷；选具体地图时为 0 | | load | 地图选择、game/reset |
 | `kitpvp.timer` | 全局倒计时（秒，挂 `#global`） | load | timer_tick |
 | `kitpvp.inv` | 无敌剩余刻数 | load / join / clear_player | end_invincible 判定 |
 | `kitpvp.death_seen` | 死亡快照 | load / join / clear_player | death_dispatch |

@@ -4,9 +4,9 @@ execute as @a[scores={kitpvp.cd=..300},tag=kitpvp.shield_held,tag=!kitpvp.specta
 execute as @a[scores={kitpvp.kit=3}] at @s run kill @e[type=iron_golem,distance=..16,name="举盾"]
 # 令牌只在"真的用过"（cast 开的窗口）且冷却走完时发回，不拿"背包里没有"当依据（见 04 §四）
 
-# 箭一落地即清，防"射出→换弹→捡回"刷过上箭上限。必须每刻轮询：20 刻一次的话，落地到清理之间有窗口能捡回；只有场上存在用箭职业时才扫描；tag kitpvp.arrow_user 由 kit/archer kit/tainted_archer kit/chaos_archer打上（见 04 §五）
+# 箭一落地即清，防"射出→换弹→捡回"刷过上箭上限。必须每刻轮询：20 刻一次的话，落地到清理之间有窗口能捡回；只有场上存在用箭职业时才扫描；tag kitpvp.arrow_user 由 kit/archer / kit/tainted_archer / kit/chaos_archer 打上（见 04 §五）
 execute if entity @a[tag=kitpvp.arrow_user] run kill @e[type=minecraft:arrow,nbt={inGround:1b}]
-execute id entity @a[tag=kitpvp.arrow_user] run kill @e[type=minecraft:spectral_arrow,nbt={inGround:1b}]
+execute if entity @a[tag=kitpvp.arrow_user] run kill @e[type=minecraft:spectral_arrow,nbt={inGround:1b}]
 
 execute as @a[scores={kitpvp.cd=..500},tag=kitpvp.assassin_hidden,tag=!kitpvp.spectator] run function kitpvp:skill/assassin/unhide
 

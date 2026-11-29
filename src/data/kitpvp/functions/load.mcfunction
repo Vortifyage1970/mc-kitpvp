@@ -22,6 +22,7 @@ scoreboard objectives add kitpvp.lives dummy "命数"
 scoreboard objectives add kitpvp.kills dummy "击杀数"
 scoreboard objectives add kitpvp.deaths dummy "死亡数"
 scoreboard objectives add kitpvp.map dummy "地图"
+scoreboard objectives add kitpvp.map_random dummy "本局地图是否为随机（1 = 下一局重掷）"
 scoreboard objectives add kitpvp.timer dummy "倒计时"
 scoreboard objectives add kitpvp.inv dummy
 scoreboard objectives add kitpvp.death_detect deathCount
@@ -537,6 +538,7 @@ execute as @a run scoreboard players operation @s kitpvp.bomb_last = @s kitpvp.b
 execute as @a run scoreboard players operation @s kitpvp.tainted_core_last = @s kitpvp.tainted_core_used
 
 scoreboard players set #global kitpvp.map 0
+scoreboard players set #global kitpvp.map_random 0
 scoreboard players set #global kitpvp.timer 0
 scoreboard players set #state kitpvp.game 0
 scoreboard players set #survivors kitpvp.game 0

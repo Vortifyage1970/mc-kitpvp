@@ -62,7 +62,11 @@
 | 多伦多 (11) | `time set day`（白天） | 不关 |
 | 海洋 (12) | `time set day`（白天） | **关**（定格白天） |
 
-结算 `game/end` 会把 `doDaylightCycle` 放回 `true`；`load` 也默认 `true`，只有地球/君士坦丁堡在开局时关。
+结算 `game/end` 会把 `doDaylightCycle` 放回 `true`；`load` 也默认 `true`，只有地球/君士坦丁堡/海洋在开局时关。
+
+**随机地图**：菜单选「随机」→ `map/select_random` 把 `kitpvp.map` 置 0、`kitpvp.map_random` 置 1；
+开局 `start_impl` 看到 `map` 不是 1.. 就调 `map/random` 掷一张；`game/reset` 见 `map_random=1` 时把 `map` 归 0，
+所以**每局都会重掷**，不会一直卡在同一张。（选具体地图时 `map_random=0`，下一局仍用那张。）
 
 ---
 
