@@ -1,8 +1,14 @@
-# 高音过载 FX_E 15/20
-execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.85 2.0 1
-execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.85 2.0 1
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 1.0 1
-execute as @p at @s run playsound minecraft:entity.parrot.imitate.parrot master @s ~ ~ ~ 0.9 1.6 1
-execute as @p at @s run playsound minecraft:block.sculk_sensor.clicking master @s ~ ~ ~ 0.8 2.0 1
-execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.15 24 force
+# 狂堆 15/32
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.cow_bell master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.amethyst_block.resonate master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.snare master @s ~ ~ ~ 1.0 0.79 1
+execute as @p at @s run playsound minecraft:block.note_block.cow_bell master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.amethyst_block.resonate master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.beacon.power_select master @s ~ ~ ~ 1.0 2.0 1
+execute as @p at @s run playsound minecraft:entity.bee.loop master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:entity.cat.purr master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.5 1
+execute as @p at @s run particle minecraft:firework ~ ~1 ~ 0.71 0.71 0.71 0.33 26 force
+execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.41 0.41 0.41 0.2 22 force
 schedule function kitpvp:debug/fx_e_16 1t replace

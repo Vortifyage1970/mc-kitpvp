@@ -1,8 +1,15 @@
-# 高音过载 FX_E 5/20
-execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 0.85 1.59 1
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 0.85 1.41 1
-execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.9 2.0 1
-execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.8 2.0 1
-execute as @p at @s run particle minecraft:wax_on ~ ~1 ~ 0.48 0.48 0.48 0.23 24 force
+# 狂堆 5/32
+execute as @p at @s run playsound minecraft:block.amethyst_block.resonate master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.snare master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 1.0 0.89 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1.0 0.7 1
+execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 1.0 0.89 1
+execute as @p at @s run playsound minecraft:block.sculk_sensor.clicking master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.7 1
+execute as @p at @s run particle minecraft:glow ~ ~1 ~ 0.62 0.62 0.62 0.28 38 force
+execute as @p at @s run particle minecraft:enchant ~ ~1 ~ 0.53 0.53 0.53 0.13 22 force
 schedule function kitpvp:debug/fx_e_6 1t replace

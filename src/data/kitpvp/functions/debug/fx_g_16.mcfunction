@@ -1,6 +1,22 @@
-# 高音过载 FX_G 16/24
-execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 0.85 1.0 1
-execute as @p at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 0.85 1.59 1
-execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.9 1.4 1
-execute as @p at @s run particle minecraft:note ~ ~1 ~ 0.73 0.73 0.73 0.25 22 force
+# 狂堆 16/24
+execute as @p at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 1.0 2.0 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1.0 0.7 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 0.89 1
+execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.cow_bell master @s ~ ~ ~ 1.0 0.7 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 0.79 1
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1.0 1.41 1
+execute as @p at @s run playsound minecraft:block.note_block.basedrum master @s ~ ~ ~ 1.0 0.89 1
+execute as @p at @s run playsound minecraft:block.sculk_sensor.clicking master @s ~ ~ ~ 1.0 2.0 1
+execute as @p at @s run playsound minecraft:entity.witch.ambient master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:entity.villager.yes master @s ~ ~ ~ 1.0 0.89 1
+execute as @p at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.41 0.41 0.41 0.13 32 force
+execute as @p at @s run particle minecraft:enchant ~ ~1 ~ 0.45 0.45 0.45 0.14 17 force
 schedule function kitpvp:debug/fx_g_17 1t replace

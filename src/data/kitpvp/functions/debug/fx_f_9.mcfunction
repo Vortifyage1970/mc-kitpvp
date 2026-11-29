@@ -1,7 +1,22 @@
-# 高音过载 FX_F 9/14
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.85 1.78 1
-execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 0.85 1.78 1
-execute as @p at @s run playsound minecraft:entity.arrow.hit_player master @s ~ ~ ~ 0.9 1.4 1
-execute as @p at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.8 2.0 1
-execute as @p at @s run particle minecraft:note ~ ~1 ~ 0.32 0.32 0.32 0.25 23 force
+# 狂堆 9/40
+execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 1.0 1.41 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 1.0 1.26 1
+execute as @p at @s run playsound minecraft:block.amethyst_block.resonate master @s ~ ~ ~ 1.0 1.26 1
+execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.cow_bell master @s ~ ~ ~ 1.0 1.26 1
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 1.0 1.78 1
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 1.0 1.26 1
+execute as @p at @s run playsound minecraft:block.note_block.basedrum master @s ~ ~ ~ 1.0 1.12 1
+execute as @p at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 1.0 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.basedrum master @s ~ ~ ~ 1.0 0.7 1
+execute as @p at @s run playsound minecraft:entity.firework_rocket.twinkle master @s ~ ~ ~ 1.0 1.41 1
+execute as @p at @s run playsound minecraft:block.sculk_sensor.clicking master @s ~ ~ ~ 1.0 1.59 1
+execute as @p at @s run playsound minecraft:entity.bee.loop master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.6 1
+execute as @p at @s run particle minecraft:crit ~ ~1 ~ 0.72 0.72 0.72 0.2 29 force
+execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.58 0.58 0.58 0.28 21 force
 schedule function kitpvp:debug/fx_f_10 1t replace
