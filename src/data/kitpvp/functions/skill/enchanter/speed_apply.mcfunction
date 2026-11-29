@@ -11,7 +11,6 @@ execute unless score @s kitpvp.ench_aspd matches ..-1 run attribute @s minecraft
 execute unless score @s kitpvp.ench_aspd matches ..-1 run attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000ca
 execute unless score @s kitpvp.ench_aspd matches ..-1 run attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cb
 execute unless score @s kitpvp.ench_aspd matches ..-1 run attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cc
-# 留一行空注释，便于 diff
 execute if score @s kitpvp.ench_aspd matches 1.. run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000c1 "kitpvp.swift_1" 0.2 add
 execute if score @s kitpvp.ench_aspd matches 2.. run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000c2 "kitpvp.swift_2" 0.2 add
 execute if score @s kitpvp.ench_aspd matches 3.. run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000c3 "kitpvp.swift_3" 0.2 add
