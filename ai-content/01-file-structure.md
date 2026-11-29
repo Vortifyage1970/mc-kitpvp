@@ -708,6 +708,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─disrupt.mcfunction
 │   │   │   │   │   ├─dominion_firework.mcfunction
 │   │   │   │   │   ├─dominion_smoke.mcfunction
+│   │   │   │   │   ├─explainer_leave.mcfunction
 │   │   │   │   │   ├─give_egg.mcfunction
 │   │   │   │   │   ├─grass_probe.mcfunction
 │   │   │   │   │   ├─hydrator_death.mcfunction
@@ -716,7 +717,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─levitate_end.mcfunction
 │   │   │   │   │   ├─levitate_start.mcfunction
 │   │   │   │   │   ├─link.mcfunction
-│   │   │   │   │   ├─manhole_pop.mcfunction
 │   │   │   │   │   ├─minecart_stop.mcfunction
 │   │   │   │   │   ├─random.mcfunction
 │   │   │   │   │   ├─sheep_aura.mcfunction
@@ -1216,6 +1216,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─burger_beast.mcfunction
 │   │   │   │   ├─earth_ascend.mcfunction
 │   │   │   │   ├─earth_astronaut.mcfunction
+│   │   │   │   ├─earth_atrain.mcfunction
 │   │   │   │   ├─earth_axe.mcfunction
 │   │   │   │   ├─earth_big_bomb.mcfunction
 │   │   │   │   ├─earth_boatman_wet.mcfunction
@@ -1224,6 +1225,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─earth_dispenser.mcfunction
 │   │   │   │   ├─earth_disruptor.mcfunction
 │   │   │   │   ├─earth_dominion.mcfunction
+│   │   │   │   ├─earth_explainer.mcfunction
 │   │   │   │   ├─earth_farmer.mcfunction
 │   │   │   │   ├─earth_fisher1.mcfunction
 │   │   │   │   ├─earth_fisher2.mcfunction
@@ -1237,7 +1239,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─earth_hydrator.mcfunction
 │   │   │   │   ├─earth_ilsacul.mcfunction
 │   │   │   │   ├─earth_leaker.mcfunction
-│   │   │   │   ├─earth_manhole.mcfunction
 │   │   │   │   ├─earth_mercury.mcfunction
 │   │   │   │   ├─earth_minecart.mcfunction
 │   │   │   │   ├─earth_minecart_pick.mcfunction

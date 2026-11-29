@@ -55,10 +55,13 @@ execute as @e[tag=kitpvp.earth_hydrator_guard] at @s unless entity @e[tag=kitpvp
 # 泄密者：15 秒一次的播报（时钟是独立 marker）
 execute as @e[tag=kitpvp.earth_leaker_clock,scores={kitpvp.leaker_cd=1..}] run scoreboard players remove @s kitpvp.leaker_cd 1
 execute as @e[tag=kitpvp.earth_leaker_clock,scores={kitpvp.leaker_cd=..0}] at @s run function kitpvp:skill/earth/leaker_tick
+# 讲解石：掉一滴血就离场（不打折、不免疫，一碰就没）
+execute as @e[tag=kitpvp.earth_explainer] store result score @s kitpvp.nb_hp run data get entity @s Health 100
+execute as @e[tag=kitpvp.earth_explainer] if score @s kitpvp.nb_hp < @s kitpvp.nb_prev run function kitpvp:skill/earth/explainer_leave
+execute as @e[tag=kitpvp.earth_explainer] run scoreboard players operation @s kitpvp.nb_prev = @s kitpvp.nb_hp
+
 # 滑冰者：铺雪 / 滑行音效合成一条每刻扫描（两个计时在函数内部自己判断，省一遍 @e 过滤）
 execute as @e[tag=kitpvp.earth_skater] at @s run function kitpvp:skill/earth/skater_tick
-# 井盖：2.5 格内有人就弹开
-execute as @e[tag=kitpvp.earth_manhole,scores={kitpvp.earth_cd_a=..0}] at @s if entity @a[distance=..2.5,gamemode=!spectator,tag=!kitpvp.spectator,nbt=!{Health:0.0f}] run function kitpvp:skill/earth/manhole_pop
 # 矿车：40 秒寿命，到点连船带蠹虫自毁；蠹虫没了就顺手清掉孤儿船
 execute as @e[tag=kitpvp.earth_minecart,scores={kitpvp.minecart_life=1..}] run scoreboard players remove @s kitpvp.minecart_life 1
 execute as @e[tag=kitpvp.earth_minecart,scores={kitpvp.minecart_life=..0},tag=!kitpvp.earth_minecart_stopped] at @s run function kitpvp:skill/earth/minecart_stop

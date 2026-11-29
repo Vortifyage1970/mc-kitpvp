@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（117 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（118 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.assassin_token  <- give_item
@@ -50,6 +50,8 @@ kill @e[tag=kitpvp.cizhi_token]
 kill @e[tag=kitpvp.cz_target]
 # kitpvp.debug_dummy  <- dummy
 kill @e[tag=kitpvp.debug_dummy]
+# kitpvp.earth_atrain  <- earth_atrain
+kill @e[tag=kitpvp.earth_atrain]
 # kitpvp.earth_boat1  <- earth_boatman_wet
 kill @e[tag=kitpvp.earth_boat1]
 # kitpvp.earth_boatman1  <- earth_boatman_wet
@@ -62,6 +64,8 @@ kill @e[tag=kitpvp.earth_cart_boat]
 kill @e[tag=kitpvp.earth_disruptor]
 # kitpvp.earth_dominion  <- earth_dominion
 kill @e[tag=kitpvp.earth_dominion]
+# kitpvp.earth_explainer  <- earth_explainer
+kill @e[tag=kitpvp.earth_explainer]
 # kitpvp.earth_farmer  <- earth_farmer
 kill @e[tag=kitpvp.earth_farmer]
 # kitpvp.earth_firework  <- dominion_firework
@@ -88,13 +92,11 @@ kill @e[tag=kitpvp.earth_leaker_2]
 kill @e[tag=kitpvp.earth_leaker_3]
 # kitpvp.earth_levitate  <- earth_ascend
 kill @e[tag=kitpvp.earth_levitate]
-# kitpvp.earth_manhole  <- earth_manhole
-kill @e[tag=kitpvp.earth_manhole]
 # kitpvp.earth_minecart  <- earth_minecart, earth_minecart_plain
 kill @e[tag=kitpvp.earth_minecart]
 # kitpvp.earth_minecart_boat  <- earth_minecart, earth_minecart_plain
 kill @e[tag=kitpvp.earth_minecart_boat]
-# kitpvp.earth_minion  <- earth_ascend, earth_astronaut, earth_axe, earth_big_bomb, earth_boatman_wet, earth_brick_fire, earth_brick_knockback, earth_dispenser, earth_disruptor, earth_dominion, earth_farmer, earth_fisher1, earth_fisher2, earth_forester, earth_gatherer, earth_ghost_minion, earth_grass, earth_grass_pop, earth_hacker, earth_hydrator, earth_ilsacul, earth_leaker, earth_manhole, earth_mercury, earth_minecart, earth_minecart_plain, earth_qin, earth_retainer, earth_sheep, earth_skater, earth_stone, earth_target, earth_threshold, earth_tracker_bomb, earth_turret, li_pig_copy
+# kitpvp.earth_minion  <- earth_ascend, earth_astronaut, earth_atrain, earth_axe, earth_big_bomb, earth_boatman_wet, earth_brick_fire, earth_brick_knockback, earth_dispenser, earth_disruptor, earth_dominion, earth_explainer, earth_farmer, earth_fisher1, earth_fisher2, earth_forester, earth_gatherer, earth_ghost_minion, earth_grass, earth_grass_pop, earth_hacker, earth_hydrator, earth_ilsacul, earth_leaker, earth_mercury, earth_minecart, earth_minecart_plain, earth_qin, earth_retainer, earth_sheep, earth_skater, earth_stone, earth_target, earth_threshold, earth_tracker_bomb, earth_turret, li_pig_copy
 kill @e[tag=kitpvp.earth_minion]
 # kitpvp.earth_mount  <- earth_boatman_wet, earth_fisher1, earth_fisher2, earth_minecart, earth_minecart_plain, earth_qin, earth_retainer
 kill @e[tag=kitpvp.earth_mount]
