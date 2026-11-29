@@ -1,0 +1,3 @@
+# 抽卡演出候选 FX_B：第 6 拍
+execute as @p at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 1.0 1.5 1
+schedule function kitpvp:debug/fx_b_7 2t replace
