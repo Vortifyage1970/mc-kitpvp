@@ -1,5 +1,5 @@
-# 缺哪个补哪个（真丢了的也能自愈），随后关窗。窗口只由"真的放过技能"打开，所以拖动物品不会多给（见 04 §四）
-# 起手时不再没收对方的令牌，因此正常流程里只会补回刚用掉的那一枚（2026-11-29）
+# 一次性发回两个令牌（缺哪个补哪个），随后关窗：起手时两枚都被收走（自己那枚用掉、对方那枚 clear），
+# 所以冷却结束两枚一起回来才对。窗口只由"真的放过技能"打开，拖动物品不会多给（见 04 §四）
 execute unless data entity @s Inventory[{tag:{KitTaintedFisherBlue:1b}}] run function kitpvp:skill/tainted_fisher/give_blue
 execute unless data entity @s Inventory[{tag:{KitTaintedFisherDomain:1b}}] run function kitpvp:skill/tainted_fisher/give_domain
 

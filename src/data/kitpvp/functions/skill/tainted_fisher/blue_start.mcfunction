@@ -7,8 +7,9 @@ tag @s add kitpvp.tainted_fisher_cang
 # 清掉刷怪蛋刷出的那只发光鱿鱼
 execute at @s run kill @e[type=minecraft:glow_squid,tag=kitpvp.tainted_fisher_blue_token,distance=..16]
 
-# 不收走「领域展开」的令牌：两技能互斥已由 cd/cd2 分数锁住（见 blue_cast 的闸门）。
-# 收走会让 handout 在冷却结束后把它"补回"，看起来凭空多一个蛋（2026-11-29 修）。
+# 收走另一个技能的令牌：两技能冷却共享，冷却期间背包里不该留着一枚用不了的蛋
+# （clear 清不到掉在地上那份，属已知小缺口）
+clear @s minecraft:squid_spawn_egg{KitTaintedFisherDomain:1b}
 
 tellraw @a [{"text":"◈　","color":"gold"},{"text":"位","color":"gold","bold":true},{"text":"相","color":"yellow","bold":true},{"text":"　◈","color":"gold"}]
 execute as @a at @s run playsound minecraft:block.conduit.activate master @s ~ ~ ~ 0.7 1.3
