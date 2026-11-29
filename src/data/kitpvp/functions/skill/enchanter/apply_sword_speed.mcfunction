@@ -26,3 +26,4 @@ execute unless score #asp_old kitpvp.game matches 12.. run tellraw @s [{"text":"
 execute if score #asp_old kitpvp.game matches 12.. run tellraw @s [{"text":"\n[附魔] ","color":"light_purple"},{"text":"剑 · 攻速已满（12 层）","color":"gray"}]
 playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 0.3 1.6
 particle minecraft:enchant ~ ~1 ~ 0.3 0.6 0.3 0.1 8
+function kitpvp:skill/enchanter/speed_readout
