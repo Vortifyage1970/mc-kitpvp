@@ -1,4 +1,5 @@
-# 主手拿着《神学大全》：减速 30% + 闪烁发光 + 音效与粒子 + 两条进度合计 40 秒涨 1 级（满级就停）
+# 主手拿着《神学大全》：减速 30% + 生命恢复 I + 闪烁发光 + 音效与粒子 + 两条进度合计 40 秒涨 1 级（满级就停）
+effect give @s minecraft:regeneration 2 0 true
 effect give @s minecraft:slowness 1 1 true
 # 读书计时：既当"闪烁相位"，也当"补格节拍"
 scoreboard players add @s kitpvp.ench_book_t 1
