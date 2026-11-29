@@ -6,6 +6,8 @@ effect clear @s
 xp set @s 0 points
 xp set @s 0 levels
 
+execute as @s unless score #global kitpvp.game matches 1 run gamemode adventure @s
+
 ride @s dismount
 
 tag @s remove kitpvp.selected
@@ -175,7 +177,6 @@ attribute @s minecraft:generic.knockback_resistance base set 0
 attribute @s minecraft:generic.armor base set 0
 attribute @s minecraft:generic.armor_toughness base set 0
 
-gamemode adventure @s
 # 1.20.1 无 /heal
 effect give @s minecraft:instant_health 1 5 true
 scoreboard players operation @s kitpvp.soul_mercury_last = @s kitpvp.soul_mercury_used
