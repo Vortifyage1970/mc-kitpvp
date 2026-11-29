@@ -16,17 +16,29 @@ execute if score #asp_old kitpvp.game matches 8 run attribute @s minecraft:gener
 execute if score #asp_old kitpvp.game matches 9 run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000ca "kitpvp.swift_10" 0.2 add
 execute if score #asp_old kitpvp.game matches 10 run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000cb "kitpvp.swift_11" 0.2 add
 execute if score #asp_old kitpvp.game matches 11 run attribute @s minecraft:generic.attack_speed modifier add 00000000-0000-0000-0000-0000000000cc "kitpvp.swift_12" 0.2 add
+execute if score @s kitpvp.ench_aspd matches 1 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 1 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_1
+execute if score @s kitpvp.ench_aspd matches 2 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 2 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_2
+execute if score @s kitpvp.ench_aspd matches 3 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 3 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_3
+execute if score @s kitpvp.ench_aspd matches 4 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 4 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_4
+execute if score @s kitpvp.ench_aspd matches 5 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 5 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_5
+execute if score @s kitpvp.ench_aspd matches 6 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 6 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_6
+execute if score @s kitpvp.ench_aspd matches 7 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 7 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_7
+execute if score @s kitpvp.ench_aspd matches 8 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 8 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_8
+execute if score @s kitpvp.ench_aspd matches 9 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 9 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_9
+execute if score @s kitpvp.ench_aspd matches 10 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 10 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_10
+execute if score @s kitpvp.ench_aspd matches 11 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 11 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_11
+execute if score @s kitpvp.ench_aspd matches 12 run item modify entity @s weapon.mainhand kitpvp:ench_speed/clear
 execute if score @s kitpvp.ench_aspd matches 12 run item modify entity @s weapon.mainhand kitpvp:ench_speed/swift_12
 execute unless score #asp_old kitpvp.game matches 12.. run tellraw @s [{"text":"\n[附魔] ","color":"light_purple"},{"text":"剑 · 攻速 ","color":"gray"},{"text":"+0.2","color":"green"},{"text":" → ","color":"dark_gray"},{"score":{"name":"@s","objective":"kitpvp.ench_aspd"}},{"text":" 层","color":"white"}]
 execute if score #asp_old kitpvp.game matches 12.. run tellraw @s [{"text":"\n[附魔] ","color":"light_purple"},{"text":"剑 · 攻速已满（12 层）","color":"gray"}]
