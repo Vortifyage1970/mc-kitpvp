@@ -1,0 +1,11 @@
+{
+  "function": "minecraft:set_lore",
+  "lore": [
+    {
+      "text": "攻击速度 +1.4",
+      "color": "gray",
+      "italic": false
+    }
+  ],
+  "mode": "replace"
+}
