@@ -430,7 +430,7 @@
 | `kitpvp.soul_ghost_active` | 幽灵魂石激活中 | skill/soul/use_ghost | skill/soul/ghost_expire、clear_player | ✅ |
 | `kitpvp.soul_pirate_held` | 魂石手炮持有中 | skill/soul/use_pirate | skill/soul/pirate_expire、clear_player | ✅ |
 | `kitpvp.soul_fisher_active` | 渔夫魂石生效中（20 秒） | skill/soul/use_fisher | skill/soul/fisher_expire、clear_player | ✅ |
-| `kitpvp.sun_hit` | 被太阳魂石的日蚀锁定中（20 秒；标记在人身上，走出 10 格也继续吃噪音） | skill/soul/sun_mark | skill/soul/sun_hit（倒计时结束）、clear_player、game/reset | ✅ |
+| `kitpvp.sun_hit` | 被太阳魂石的日蚀锁定中（标记 20 秒；失明只前 10 秒，之后仅剩噪音；走出 10 格也继续吃噪音） | skill/soul/sun_mark | skill/soul/sun_hit（倒计时结束）、clear_player、game/reset | ✅ |
 | `kitpvp.burger_beast` | 汉堡小子蓄力满召唤的汉堡兽（50 血、免疫击退、抗性 V、跳跃 VI、敌对所有人） | summon/burger_beast | game/reset（reset_entities 兜底） | ❌ 挂实体上 |
 | `kitpvp.soul_fisher_token` | 渔夫魂石刷出的那条鳕鱼（蛋的 `EntityTag`） | skill/soul/give | skill/soul/use_fisher（当场清）、game/reset | ❌ 挂实体上 |
 | `kitpvp.soul_zombie_active` | 僵尸魂石生效中（20 秒，+20 生命上限） | skill/soul/zombie_apply | skill/soul/zombie_expire、clear_player | ✅ |

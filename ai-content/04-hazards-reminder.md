@@ -1072,6 +1072,21 @@ execute as @a[distance=..8,sort=nearest,limit=1] run tag @s add kitpvp.soul_sun_
 通用结论：凡是"排除施法者/排除自己"，都靠 `@s` 或 UUID，**绝不靠"离某个实体最近"**——
 载体是生物（悦灵/狐狸/鸡）时会跑会飞，判定必然不稳。
 
+### 17.17 位置敏感函数（`summon`/`particle`/`playsound` 带 `~ ~ ~`）必须由 `at @s` 调用（2026-11-30 实机）
+
+`execute as @a[...] run function F` **只换执行者，不换执行位置**。若 F 里写
+`summon minecraft:silverfish ~ ~ ~`，它就召唤在**调用者原本的位置**（从 tick 车道进来时是世界原点
+`0 95 0`），而不是玩家脚下。
+
+实例：陷阱师的 `pick_*` / `scan_fallback` 调用少了 `at @s`，于是「蠹虫陷阱」的虫、
+「炸弹陷阱」的苦力怕都生成在 `0 95 0` —— 玩家踩到陷阱**看不到任何东西**。
+另外三个陷阱只给 `@s` 上药水效果，不依赖坐标，所以看起来是好的，很容易误判成"只有蠹虫坏了"。
+
+- 判据：函数体内出现 `summon ... ~`、`particle ... ~`、`playsound ... ~ ~ ~` 时，**每个调用点都要 `at @s`**（或 `positioned`）。
+- 排查：`execute as @e[tag=标记] run function F` 与 `... at @s run function F` 各跑一次，
+  `data get entity <召唤物> Pos` 一比就知道（0,95,0 vs 正确坐标）。
+- 副作用：`playsound ... ~ ~ ~` 同样会播在世界原点（听不见），`particle` 同理。
+
 ### 17.16 两技能冷却共享时：起手就要占住**共享的那个**分数锁（2026-11-29 实机）
 
 里·渔夫（kit 29）的两个技能各有一枚令牌、冷却共享（`cd` 是主锁）。
