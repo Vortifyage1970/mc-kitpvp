@@ -1,7 +1,7 @@
-# 抽卡演出 4/20（小调五声琶音，低八度）
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 0.75 1
-execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.7 0.5 1
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.55 1.78 1
-execute as @p at @s run playsound minecraft:block.note_block.snare master @s ~ ~ ~ 0.28 0.5 1
-execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.4 0.4 0.4 0.2 8 force
-schedule function kitpvp:debug/fx_e_5 2t replace
+# 老虎机 4/20
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.6 0.75 1
+execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.3 0.5 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.5 1.5 1
+execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.8 0.8 0.8 0.3 30 force
+execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.5 0.5 0.5 0.25 10 force
+schedule function kitpvp:debug/fx_e_5 1t replace

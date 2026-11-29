@@ -1,5 +1,7 @@
-# 抽卡演出 14/20（小调五声琶音，高八度）
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 1.5 1
-execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.7 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.55 1.78 1
+# 老虎机 14/20
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.6 1.5 1
+execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.3 0.5 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.5 1.5 1
+execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.8 0.8 0.8 0.3 30 force
+execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.5 0.5 0.5 0.25 10 force
 schedule function kitpvp:debug/fx_e_15 2t replace
