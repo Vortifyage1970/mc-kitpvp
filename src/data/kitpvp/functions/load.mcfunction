@@ -817,8 +817,6 @@ scoreboard objectives add kitpvp.li_ten_cd dummy "十连冷却刻数（100 = 5 �
 scoreboard objectives add kitpvp.ench_hud_t dummy "HUD 标题自检计时（20 刻一次）"
 scoreboard objectives add kitpvp.ench_pending dummy "排队的剑附魔次数（拿剑时补）"
 scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层 +0.2，12 层封顶）"
-scoreboard objectives add kitpvp.ench_rd dummy "攻速读数刷新计时（20 刻一次）"
-scoreboard objectives add kitpvp.ench_held dummy "手上是否拿着金剑（1 = 攻速加成已挂上）"
 scoreboard objectives add kitpvp.li_pity dummy "距离上次大奖抽了多少次（70 起涨概率，90 必出）"
 scoreboard objectives add kitpvp.li_dom_pull dummy "领域内自动单抽倒计时（40 刻 = 2 秒）"
 scoreboard objectives add kitpvp.ench_domain_t dummy "坐杀博徒剩余刻数（1200 = 60 秒）"
