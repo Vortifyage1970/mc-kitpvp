@@ -2,9 +2,7 @@
 execute if data entity @s SelectedItem{id:"minecraft:golden_sword"} run tag @s remove kitpvp.ench_wait
 execute if data entity @s SelectedItem{id:"minecraft:golden_sword"} run function kitpvp:skill/enchanter/ench_check
 execute if score @s kitpvp.ench_hint matches 1.. run scoreboard players remove @s kitpvp.ench_hint 1
-# 每刻只做两次廉价检查（没有 Lore 了，或者多出一行），只有真出问题才整段重写。
 function kitpvp:skill/enchanter/sw_pending_apply
-
 # 每秒在动作栏报一次当前攻速（只读分数，不碰物品 NBT——剑上的 Lore 那条路在 1.20.1 不可靠）
 execute if score @s kitpvp.ench_rd matches ..0 run scoreboard players set @s kitpvp.ench_rd 20
 scoreboard players remove @s kitpvp.ench_rd 1
