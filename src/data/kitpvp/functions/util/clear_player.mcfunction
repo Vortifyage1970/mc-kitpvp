@@ -178,6 +178,20 @@ attribute @s minecraft:generic.knockback_resistance base set 0
 attribute @s minecraft:generic.armor base set 0
 attribute @s minecraft:generic.armor_toughness base set 0
 function kitpvp:skill/li_ench/cleanup_one
+# 附魔师剑上的攻速是玩家属性修饰符，不摘会带到别的职业（不存在时静默失败）
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c1
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c2
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c3
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c4
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c5
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c6
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c7
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c8
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c9
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000ca
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cb
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cc
+scoreboard players set @s kitpvp.ench_aspd 0
 
 gamemode adventure @s
 # 1.20.1 无 /heal

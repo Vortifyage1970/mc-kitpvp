@@ -20,6 +20,7 @@ item replace entity @s hotbar.2 with minecraft:book{KitBook:1b,Enchantments:[{id
 
 scoreboard players set @s kitpvp.ench_sw 0
 scoreboard players set @s kitpvp.ench_pending 0
+scoreboard players set @s kitpvp.ench_aspd 0
 scoreboard players set @s kitpvp.ench_ap 0
 scoreboard players set @s kitpvp.ench_sword 0
 scoreboard players set @s kitpvp.ench_armor 0
