@@ -4,4 +4,4 @@ execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~
 execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.55 1.78 1
 execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.9 0.9 0.9 0.3 30 force
 execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.6 0.6 0.6 0.25 12 force
-schedule function kitpvp:debug/fx_t_6 2t replace
+schedule function kitpvp:debug/fx_t_6 3t replace
