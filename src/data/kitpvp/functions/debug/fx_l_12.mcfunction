@@ -1,7 +1,0 @@
-# FX_L 12/20
-execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.9 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.9 1.59 1
-execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.8 1.6 1
-execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 0.9 1.7 1
-execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.5 0.5 0.5 0.2 14 force
-schedule function kitpvp:debug/fx_l_13 1t replace
