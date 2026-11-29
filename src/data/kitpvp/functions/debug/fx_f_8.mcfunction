@@ -1,10 +1,6 @@
-# 过载演出 FX_F 第 8/14 拍
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 0.63 1
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.9 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.9 1.59 1
-execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 0.9 1.0 1
-execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 0.9 1.0 1
-execute as @p at @s run particle minecraft:note ~ ~1 ~ 0.8 0.8 0.8 0.22 26 force
-execute as @p at @s run title @s actionbar {"text":"##&#=░@&▓","color":"yellow"}
+# 高音过载 FX_F 8/14
+execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.85 1.0 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 1.78 1
+execute as @p at @s run playsound minecraft:block.beacon.power_select master @s ~ ~ ~ 0.9 1.6 1
+execute as @p at @s run particle minecraft:enchant ~ ~1 ~ 0.89 0.89 0.89 0.11 25 force
 schedule function kitpvp:debug/fx_f_9 1t replace

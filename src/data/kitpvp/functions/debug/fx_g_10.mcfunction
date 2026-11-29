@@ -1,8 +1,6 @@
-# 过载演出 FX_G 第 10/24 拍
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 0.79 1
-execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.9 1.59 1
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 1.26 1
-execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.77 0.77 0.77 0.35 12 force
-execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.6 1
-execute as @p at @s run title @s actionbar {"text":"@@=$@","color":"yellow"}
+# 高音过载 FX_G 10/24
+execute as @p at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 0.85 1.26 1
+execute as @p at @s run playsound minecraft:block.note_block.xylophone master @s ~ ~ ~ 0.85 1.41 1
+execute as @p at @s run playsound minecraft:entity.allay.ambient_with_item master @s ~ ~ ~ 0.9 1.2 1
+execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.38 0.38 0.38 0.35 19 force
 schedule function kitpvp:debug/fx_g_11 1t replace

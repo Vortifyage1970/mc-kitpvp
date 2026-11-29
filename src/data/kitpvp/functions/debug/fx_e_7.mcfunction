@@ -1,10 +1,8 @@
-# 过载演出 FX_E 第 7/20 拍
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.9 1.59 1
-execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.9 0.5 1
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.9 0.79 1
-execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.9 1.26 1
-execute as @p at @s run playsound minecraft:entity.experience_orb.pickup master @s ~ ~ ~ 1.0 2.0 1
-execute as @p at @s run particle minecraft:electric_spark ~ ~1 ~ 0.43 0.43 0.43 0.19 17 force
-execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.6 1
-execute as @p at @s run title @s actionbar {"text":"$▒░$@*%","color":"green"}
+# 高音过载 FX_E 7/20
+execute as @p at @s run playsound minecraft:block.note_block.cow_bell master @s ~ ~ ~ 0.85 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.85 1.41 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.85 1.26 1
+execute as @p at @s run playsound minecraft:entity.arrow.hit_player master @s ~ ~ ~ 0.9 2.0 1
+execute as @p at @s run playsound minecraft:entity.cat.purr master @s ~ ~ ~ 0.8 2.0 1
+execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.87 0.87 0.87 0.39 28 force
 schedule function kitpvp:debug/fx_e_8 1t replace

@@ -1,6 +1,6 @@
-# 过载演出 FX_E 第 8/20 拍
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.9 2.0 1
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 0.79 1
-execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.55 0.55 0.55 0.21 22 force
-execute as @p at @s run title @s actionbar {"text":"▒░░#=","color":"gold"}
+# 高音过载 FX_E 8/20
+execute as @p at @s run playsound minecraft:block.note_block.chime master @s ~ ~ ~ 0.85 2.0 1
+execute as @p at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 0.85 1.26 1
+execute as @p at @s run playsound minecraft:entity.goat.horn_break master @s ~ ~ ~ 0.9 1.8 1
+execute as @p at @s run particle minecraft:enchant ~ ~1 ~ 0.41 0.41 0.41 0.22 28 force
 schedule function kitpvp:debug/fx_e_9 1t replace

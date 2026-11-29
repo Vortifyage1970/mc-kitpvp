@@ -1,8 +1,8 @@
-# 过载演出 FX_F 第 1/14 拍
-execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.9 0.79 1
-execute as @p at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.9 1.26 1
-execute as @p at @s run playsound minecraft:block.note_block.snare master @s ~ ~ ~ 1.0 1.26 1
-execute as @p at @s run particle minecraft:soul_fire_flame ~ ~1 ~ 0.47 0.47 0.47 0.25 25 force
-execute as @p at @s run playsound minecraft:block.note_block.bass master @s ~ ~ ~ 1.0 0.6 1
-execute as @p at @s run title @s actionbar {"text":"*%*#$","color":"aqua"}
+# 高音过载 FX_F 1/14
+execute as @p at @s run playsound minecraft:block.note_block.guitar master @s ~ ~ ~ 0.85 1.26 1
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.85 1.59 1
+execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 0.85 1.59 1
+execute as @p at @s run playsound minecraft:entity.cat.purr master @s ~ ~ ~ 0.9 1.2 1
+execute as @p at @s run playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.8 2.0 1
+execute as @p at @s run particle minecraft:note ~ ~1 ~ 0.58 0.58 0.58 0.33 30 force
 schedule function kitpvp:debug/fx_f_2 1t replace
