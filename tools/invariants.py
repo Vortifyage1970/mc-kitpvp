@@ -340,6 +340,39 @@ def check_execute_syntax() -> tuple[str, list[str], bool]:
     return "execute 子命令拼写合法（id/iff/unles 这类会让整份函数失效）", bad, True
 
 
+SPAWN_AFTER_TP = ("kitpvp:skill/venus/dog_follow", "kitpvp:skill/pluto/enter_map")
+
+
+def check_spawn_after_teleport() -> tuple[str, list[str], bool]:
+    """开局生成宠物/分身必须排在 `map/distribute`（传送）之后。
+
+    这些实体是在玩家落点召唤的（`at @s`）。若排在传送之前，
+    生成出来的分身会留在**大厅**，随后玩家被 tp 走 → 分身落在未加载区块里，
+    表现为"进图就没有分身/鹦鹉"，甚至触发"分身丢失 ⇒ 判死"。
+    """
+    bad: list[str] = []
+    p = FUNCS / "game" / "start_impl.mcfunction"
+    if not p.exists():
+        return "开局生成排在地图传送之后", bad, True
+    lines = p.read_text(encoding="utf-8").splitlines()
+    idx = {}
+    for i, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith("#"):
+            continue
+        for fn in ("kitpvp:map/distribute",) + SPAWN_AFTER_TP:
+            if fn in s and fn not in idx:
+                idx[fn] = i
+    if "kitpvp:map/distribute" not in idx:
+        bad.append("start_impl 里找不到 map/distribute")
+        return "开局生成排在地图传送之后", bad, True
+    tp_at = idx["kitpvp:map/distribute"]
+    for fn in SPAWN_AFTER_TP:
+        if fn in idx and idx[fn] < tp_at:
+            bad.append(f"start_impl 第 {idx[fn]} 行 {fn} 早于第 {tp_at} 行的 map/distribute（会生成在大厅）")
+    return "开局生成（狗/鹦鹉）排在地图传送之后", bad, True
+
+
 def check_legacy_items() -> tuple[str, list[str], bool]:
     bad: list[str] = []
     pats = [(old, new, re.compile(re.escape(old) + r"(?!\w)")) for old, new in LEGACY_ITEMS.items()]
@@ -365,6 +398,7 @@ ALL_FATAL = [
     check_matches_comma,
     check_legacy_items,
     check_execute_syntax,
+    check_spawn_after_teleport,
 ]
 
 
