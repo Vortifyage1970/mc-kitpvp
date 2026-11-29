@@ -48,6 +48,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─dummy.mcfunction
 │   │   │   │   ├─dummy_clear.mcfunction
 │   │   │   │   ├─force_reset.mcfunction
+│   │   │   │   ├─force_start.mcfunction
 │   │   │   │   ├─music.mcfunction
 │   │   │   │   ├─music_rumbling.mcfunction
 │   │   │   │   ├─music_stop.mcfunction
@@ -55,7 +56,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─off.mcfunction
 │   │   │   │   ├─on.mcfunction
 │   │   │   │   ├─play.mcfunction
-│   │   │   │   ├─solo_start.mcfunction
 │   │   │   │   ├─status.mcfunction
 │   │   │   │   └─suicide.mcfunction
 │   │   │   ├─game

@@ -3,7 +3,7 @@ scoreboard players set #debug kitpvp.game 1
 
 say ===== debug 模式 已开启 =====
 tellraw @a [{"text":"[debug] ","color":"light_purple","bold":true},{"text":"已开启：单人开局不会自动判胜；自动结算停用。","color":"white"}]
-tellraw @a [{"text":"▶ solo_start","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/solo_start"},"hoverEvent":{"action":"show_text","contents":"单人开始一局（不传送）"}}]
+tellraw @a [{"text":"▶ force_start","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/force_start"},"hoverEvent":{"action":"show_text","contents":"强制开局：只传送「已准备」的玩家（可单人），debug 关闭前不结算"}}]
 tellraw @a [{"text":"▶ play","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/play"},"hoverEvent":{"action":"show_text","contents":"游玩模式（生存+参与游戏统计）"}}]
 tellraw @a [{"text":"▶ build","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/build"},"hoverEvent":{"action":"show_text","contents":"建造模式（创造+退出游戏统计）"}}]
 tellraw @a [{"text":"▶ status","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/status"},"hoverEvent":{"action":"show_text","contents":"打印自己的分数 / 全局状态"}}]

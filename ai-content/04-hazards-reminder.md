@@ -75,13 +75,16 @@
 入口就一个：`/function kitpvp:debug/on`（菜单里点按钮也行）。2026-11-07 起原来的 `debug/test/` 目录拍平到 `debug/`，
 分数开关从 `#test` 改名为 `#debug`，措辞统一叫"debug 模式"。
 
-菜单内容：`solo_start` / `play` / `build` / `status` / `music` / `notch_mode` / `force_reset` / `sudden_death` / `soul_stone_give` / `suicide` / `off`。
+菜单内容：`force_start` / `play` / `build` / `status` / `music` / `notch_mode` / `force_reset` / `sudden_death` / `soul_stone_give` / `suicide` / `off`。
 旧的 `force_end` 已删（要结算就走 `game/end` 或直接 `force_reset`）；`select_list`、`soul_probe` 都在 2026-11-10 按车主的要求删掉了。
 
-1. **`#debug` 一旦为 1，自动判定胜利永远不触发。** 正式局前先跑一次 `function kitpvp:debug/status`，确认 `#debug` 是 0。
+1. **`#debug` 一旦为 1，自动判定胜利永远不触发（所以 `force_start` 开的局必须 `debug/off` 才会结算）。** 正式局前先跑一次 `function kitpvp:debug/status`，确认 `#debug` 是 0。
 2. **`build` 模式会摘掉 `kitpvp.selected`**，这会让 survivors 统计少一个人。这是刻意设计——建造期间不参与游戏统计。要"边建造边参与统计"，用 `play` 而不是 `build`。
 3. **`force_reset` 里的 `schedule clear kitpvp:game/reset` 只能清掉还没发射的那一次。** 如果 `end` 的 200t 倒计时已经跑完并执行了 `reset`，那 `force_reset` 只是再跑一次 `reset`，是幂等的，不会出错（它现在会顺手播一行提示）。
-4. **`solo_start` 和 `play` 都不做传送。** 大厅坐标已经定了（见 `lobby/spawn` 顶部的坐标注册表：出生点 `0 64 0`），这两个调试入口把玩家留在原位，方便就地试技能；要回大厅跑 `function kitpvp:lobby/enter`。
+4. **`force_start` 只认「已准备」的玩家**（原来是 `solo_start`，只对执行者本人）：先按 `tag=kitpvp.ready` 重算参战名单，
+   然后把 **`selected` 的这批人**传送到地图落点（走 `game/start_impl` → `map/distribute`）。没准备的人即使选过职业也会被踢出本局，
+   重新选职业即可再参战。`play` 仍然不做传送（留在原位试技能）。
+   结算由 `game/check_winner` 的 `#debug` 闸门挡着，**关闭 debug 之前不会判胜**。
 5. **`effect give ... instant_health 1 5 true` 是 `/heal` 的替代写法**（1.20.1 没有 `/heal`，那是 Mod 提供的）。`util/clear_player.mcfunction` 末尾和 `invincible.mcfunction` 都用这个模式。如果实测发现回不满，把 amplifier 调到 9。
 6. **`notch_mode` 是逐人开关**（`#notch` 用 `%2` 翻转）：开启时给饱和 I + 生命恢复 X（amplifier 9，都是 `infinite`）**并挂一条 `generic.attack_damage` +10 的修饰符**（UUID `…0077`），再点一次清掉（`debug/off` 与 `util/clear_player` 也会兜底摘掉）。挂 `kitpvp.notch_mode` tag 是为了 `debug/off` 能一次收干净——**太阳的被动每刻 `effect clear @s`，会把 Notch 模式的增益一起清掉**，这是已知冲突。
 7. **`suicide` 走 `kill @s`**，所以命数扣减、`death_detect`、旁观判定都按正常死亡结算，不是"假死"。
