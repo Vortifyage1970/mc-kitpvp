@@ -1,0 +1,11 @@
+# 升级念诗：1..9 级各一句，10 级以上一句通用。每行只改 tellraw 里的文字即可（占位待填）
+execute if score @s kitpvp.bk_lv matches 1 run tellraw @s [{"text":"〔诗·1级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 2 run tellraw @s [{"text":"〔诗·2级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 3 run tellraw @s [{"text":"〔诗·3级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 4 run tellraw @s [{"text":"〔诗·4级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 5 run tellraw @s [{"text":"〔诗·5级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 6 run tellraw @s [{"text":"〔诗·6级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 7 run tellraw @s [{"text":"〔诗·7级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 8 run tellraw @s [{"text":"〔诗·8级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 9 run tellraw @s [{"text":"〔诗·9级：待填〕","color":"dark_gray"}]
+execute if score @s kitpvp.bk_lv matches 10.. run tellraw @s [{"text":"〔诗·满级后：待填〕","color":"dark_gray"}]
