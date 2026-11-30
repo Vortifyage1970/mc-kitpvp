@@ -695,6 +695,31 @@ D:\Minecraft\.minecraft\versions\1.20.1-Forge_47.4.4\logs\<日期>-N.log.gz / de
 - 水球之外的同类风险：**任何落在出生点或其正上方的固体方块**（玩家垫的方块、掉落的结构）
   同样会把重生打回大厅，兜底对它一样有效。
 
+**反守尸（2026-11-30 加）**：`player/spawn_anchor` 现在**先挑一个「14 格内没有活敌」的出生点**，
+挑不到（全被守）才回自己原来的 `spawn_slot`。实现是顺序扫 `spawn_anchor.1..9` 九个锚点，
+任一锚点满足 `unless entity @a[tag=kitpvp.selected,scores={alive=1},tag=!spectator,tag=!kitpvp.spawn_sel,distance=..14]`
+就 `function player/spawn_take_N`（落过去 + 改 `spawn_slot` + 置 `#sp=1`）。
+
+- `spawn_sel` 这个 tag 只是把「正在重生的自己」从敌人筛选里摘掉，函数末尾摘掉；`load` 也兜底清一次。
+- 只在**重生**时换点，开局分配点（`map/<map>/pass`）不变，所以不会出现"开局所有人挤一处"。
+- 想调松紧只改那一个 `distance=..14`。
+
+> 已知局限：只做"就近无敌区"这一级判定，不做"离敌人最远"的距离排序（1.20.1 没有便捷的距离存取）；
+> 九个点全在敌人 14 格内时仍会回自己的点，此时靠重生的 5 秒无敌脱身。
+
+### 17.18 `@e[marker,...]` 这种「裸词选择器」会让整份函数静默不加载（2026-11-30 自己踩的）
+
+正确写法是 `@e[type=minecraft:marker,...]`。漏写 `type=`、直接写实体 id 时，
+命令解析在加载期就失败 → **整个 function 不进内存**，表现是"调用它毫无反应"，
+而且旧的 check 只查引用与 JSON，查不出来。
+
+实例：`player/spawn_anchor` 一开始被我写成了 `@e[marker,tag=...]`，
+于是重生兜底连同新加的反守尸**一起失灵**，日志里只有一行
+`Failed to load function kitpvp:player/spawn_anchor`。
+
+`check.py` 已加 `check_selector_syntax`：选择器参数里出现"纯小写裸词"就报错
+（含 `{}` `:` `"` 的碎片跳过，避免 NBT 里的逗号误报）。
+
 ---
 
 ## 十二、"免疫一切状态效果"这类被动，会连本包自己的效果一起清掉

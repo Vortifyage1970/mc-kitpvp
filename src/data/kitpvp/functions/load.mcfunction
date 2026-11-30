@@ -337,6 +337,7 @@ team modify trap_6 friendlyFire false
 
 tag @a remove kitpvp.selected
 tag @a remove kitpvp.invincible
+tag @a remove kitpvp.spawn_sel
 tag @a remove kitpvp.sudden_death
 tag @a remove kitpvp.in_lobby
 tag @a remove kitpvp.spectator

@@ -572,7 +572,16 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─invincible.mcfunction
 │   │   │   │   ├─join.mcfunction
 │   │   │   │   ├─on_death.mcfunction
-│   │   │   │   └─spawn_anchor.mcfunction
+│   │   │   │   ├─spawn_anchor.mcfunction
+│   │   │   │   ├─spawn_take_1.mcfunction
+│   │   │   │   ├─spawn_take_2.mcfunction
+│   │   │   │   ├─spawn_take_3.mcfunction
+│   │   │   │   ├─spawn_take_4.mcfunction
+│   │   │   │   ├─spawn_take_5.mcfunction
+│   │   │   │   ├─spawn_take_6.mcfunction
+│   │   │   │   ├─spawn_take_7.mcfunction
+│   │   │   │   ├─spawn_take_8.mcfunction
+│   │   │   │   └─spawn_take_9.mcfunction
 │   │   │   ├─skill
 │   │   │   │   ├─alchemist
 │   │   │   │   │   ├─cast.mcfunction

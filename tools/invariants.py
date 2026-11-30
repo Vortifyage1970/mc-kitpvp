@@ -373,6 +373,41 @@ def check_spawn_after_teleport() -> tuple[str, list[str], bool]:
     return "开局生成（狗/鹦鹉）排在地图传送之后", bad, True
 
 
+_SEL_BARE = re.compile(r"@[aersp]\[([^\]]*)\]")
+
+
+def _fold_braces(s: str) -> str:
+    """把 {...}（NBT / scores）整体折叠成 {}，避免里面的逗号把选择器参数切碎。"""
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(r"\{[^{}]*\}", "{}", s)
+    return s
+
+
+def check_selector_syntax() -> tuple[str, list[str], bool]:
+    """抓「选择器里出现裸词」的错写（如 `@e[marker,tag=x]`，应为 `type=marker`）。
+
+    这类错会让**整份函数静默不加载**（2026-11-30：`player/spawn_anchor` 就是这样废掉的
+    ——重生兜底一起失灵，且 check.py 当时查不出）。
+    """
+    bad: list[str] = []
+    for p, rel in _iter_mc():
+        for n, line in enumerate(_read(p), 1):
+            s = line.strip()
+            if s.startswith("#"):
+                continue
+            for m in _SEL_BARE.finditer(s):
+                inner = _fold_braces(m.group(1))
+                for tok in inner.split(","):
+                    tok = tok.strip()
+                    # 只认「纯小写字母/下划线」的裸词（= 忘写 key=）；含 {} : " 的碎片一律跳过
+                    if tok and re.fullmatch(r"[a-z_]+", tok):
+                        bad.append(f"{rel}:{n}  选择器裸词 `{tok}`（应写 key=value）: {s[:70]}")
+                        break
+    return "选择器参数都是 key=value（裸词会让整份函数不加载）", bad, True
+
+
 def check_legacy_items() -> tuple[str, list[str], bool]:
     bad: list[str] = []
     pats = [(old, new, re.compile(re.escape(old) + r"(?!\w)")) for old, new in LEGACY_ITEMS.items()]
@@ -399,6 +434,7 @@ ALL_FATAL = [
     check_legacy_items,
     check_execute_syntax,
     check_spawn_after_teleport,
+    check_selector_syntax,
 ]
 
 
