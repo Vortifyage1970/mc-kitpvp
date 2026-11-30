@@ -857,44 +857,46 @@ scoreboard objectives add kitpvp.bk_half dummy "表·附魔师：开局半级补
 scoreboard objectives add kitpvp.bk_slot dummy "表·附魔师：bossbar 槽 1..8"
 scoreboard players set #bk_two kitpvp.game 2
 scoreboard players set #bk_800 kitpvp.game 800
+scoreboard players set #bk_100 kitpvp.game 100
+scoreboard players set #bk_1000 kitpvp.game 1000
 scoreboard players set #bk_hundred kitpvp.game 100
 bossbar add kitpvp:bk_s1 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s1 color purple
 bossbar set kitpvp:bk_s1 style progress
-bossbar set kitpvp:bk_s1 max 800
+bossbar set kitpvp:bk_s1 max 100
 bossbar set kitpvp:bk_s1 value 0
 bossbar add kitpvp:bk_s2 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s2 color purple
 bossbar set kitpvp:bk_s2 style progress
-bossbar set kitpvp:bk_s2 max 800
+bossbar set kitpvp:bk_s2 max 100
 bossbar set kitpvp:bk_s2 value 0
 bossbar add kitpvp:bk_s3 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s3 color purple
 bossbar set kitpvp:bk_s3 style progress
-bossbar set kitpvp:bk_s3 max 800
+bossbar set kitpvp:bk_s3 max 100
 bossbar set kitpvp:bk_s3 value 0
 bossbar add kitpvp:bk_s4 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s4 color purple
 bossbar set kitpvp:bk_s4 style progress
-bossbar set kitpvp:bk_s4 max 800
+bossbar set kitpvp:bk_s4 max 100
 bossbar set kitpvp:bk_s4 value 0
 bossbar add kitpvp:bk_s5 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s5 color purple
 bossbar set kitpvp:bk_s5 style progress
-bossbar set kitpvp:bk_s5 max 800
+bossbar set kitpvp:bk_s5 max 100
 bossbar set kitpvp:bk_s5 value 0
 bossbar add kitpvp:bk_s6 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s6 color purple
 bossbar set kitpvp:bk_s6 style progress
-bossbar set kitpvp:bk_s6 max 800
+bossbar set kitpvp:bk_s6 max 100
 bossbar set kitpvp:bk_s6 value 0
 bossbar add kitpvp:bk_s7 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s7 color purple
 bossbar set kitpvp:bk_s7 style progress
-bossbar set kitpvp:bk_s7 max 800
+bossbar set kitpvp:bk_s7 max 100
 bossbar set kitpvp:bk_s7 value 0
 bossbar add kitpvp:bk_s8 {"text":"附魔等级 0 / 9","color":"light_purple"}
 bossbar set kitpvp:bk_s8 color purple
 bossbar set kitpvp:bk_s8 style progress
-bossbar set kitpvp:bk_s8 max 800
+bossbar set kitpvp:bk_s8 max 100
 bossbar set kitpvp:bk_s8 value 0

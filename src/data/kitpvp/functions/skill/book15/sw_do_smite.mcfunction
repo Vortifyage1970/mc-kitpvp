@@ -1,0 +1,23 @@
+# 台面上的金剑：亡灵杀手 +1（上限 12）
+execute unless data entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag set value {}
+execute unless data entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments set value []
+execute unless data entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}] run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments append value {id:"minecraft:smite",lvl:0s}
+execute store result score #ench_lv kitpvp.game run data get entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl
+scoreboard players add #ench_lv kitpvp.game 1
+execute if score #ench_lv kitpvp.game matches 1 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 1s
+execute if score #ench_lv kitpvp.game matches 2 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 2s
+execute if score #ench_lv kitpvp.game matches 3 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 3s
+execute if score #ench_lv kitpvp.game matches 4 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 4s
+execute if score #ench_lv kitpvp.game matches 5 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 5s
+execute if score #ench_lv kitpvp.game matches 6 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 6s
+execute if score #ench_lv kitpvp.game matches 7 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 7s
+execute if score #ench_lv kitpvp.game matches 8 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 8s
+execute if score #ench_lv kitpvp.game matches 9 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 9s
+execute if score #ench_lv kitpvp.game matches 10 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 10s
+execute if score #ench_lv kitpvp.game matches 11 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 11s
+execute if score #ench_lv kitpvp.game matches 12 run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 12s
+execute if score #ench_lv kitpvp.game matches 12.. run data modify entity @e[tag=kitpvp.ench_bench,distance=..2,limit=1,sort=nearest] ArmorItems[3].tag.Enchantments[{id:"minecraft:smite"}].lvl set value 12s
+scoreboard players operation @s kitpvp.ench_lv = #ench_lv kitpvp.game
+tellraw @s [{"text":"[附魔] ","color":"light_purple"},{"text":"剑 · 亡灵杀手 ","color":"gray"},{"text":"+1","color":"green"},{"text":" → ","color":"dark_gray"},{"score":{"name":"@s","objective":"kitpvp.ench_lv"}},{"text":" 级","color":"white"}]
+playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 0.35 1.8
+particle minecraft:enchant ~ ~1 ~ 0.3 0.6 0.3 0.1 10

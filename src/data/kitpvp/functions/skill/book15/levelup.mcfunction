@@ -1,5 +1,5 @@
-# 升 1 级：扣掉本刻周期 → 念诗（16 句随机）+ 发光 2 秒；1..9 级五件同升，10 级起随机 1 件
-scoreboard players operation @s kitpvp.bk_acc -= @s kitpvp.bk_th
+# 升 1 级：进度扣 100%（留零头）→ 念诗（16 句随机）+ 发光 2 秒；1..9 级五件同升，10 级起随机 1 件
+scoreboard players remove @s kitpvp.bk_acc 100000
 execute if score @s kitpvp.bk_acc matches ..-1 run scoreboard players set @s kitpvp.bk_acc 0
 scoreboard players add @s kitpvp.bk_lv 1
 effect give @s minecraft:glowing 2 0 true

@@ -355,7 +355,8 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─spawn_5.mcfunction
 │   │   │   │   │   ├─spawn_6.mcfunction
 │   │   │   │   │   ├─spawn_7.mcfunction
-│   │   │   │   │   └─spawn_8.mcfunction
+│   │   │   │   │   ├─spawn_8.mcfunction
+│   │   │   │   │   └─spawn_next.mcfunction
 │   │   │   │   ├─ocean
 │   │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   │   ├─pass.mcfunction
@@ -781,8 +782,15 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─roll_head.mcfunction
 │   │   │   │   │   ├─roll_legs.mcfunction
 │   │   │   │   │   ├─roll_sword.mcfunction
+│   │   │   │   │   ├─sw_do_fire_aspect.mcfunction
+│   │   │   │   │   ├─sw_do_knockback.mcfunction
+│   │   │   │   │   ├─sw_do_sharpness.mcfunction
+│   │   │   │   │   ├─sw_do_smite.mcfunction
+│   │   │   │   │   ├─sw_do_sweeping.mcfunction
+│   │   │   │   │   ├─sw_find.mcfunction
 │   │   │   │   │   ├─sw_fire_aspect.mcfunction
 │   │   │   │   │   ├─sw_knockback.mcfunction
+│   │   │   │   │   ├─sw_put.mcfunction
 │   │   │   │   │   ├─sw_sharpness.mcfunction
 │   │   │   │   │   ├─sw_smite.mcfunction
 │   │   │   │   │   ├─sw_sweeping.mcfunction
