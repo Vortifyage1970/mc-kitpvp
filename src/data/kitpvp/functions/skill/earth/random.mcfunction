@@ -82,7 +82,7 @@ execute if score @s kitpvp.rng matches 45 run function kitpvp:summon/earth_spark
 execute if score @s kitpvp.rng matches 46 run function kitpvp:summon/earth_dublinn
 execute if score @s kitpvp.rng matches 47 run function kitpvp:summon/earth_spoon
 execute if score @s kitpvp.rng matches 48 run function kitpvp:summon/earth_hydrator
-execute if score @s kitpvp.rng matches 49 run function kitpvp:summon/earth_capitalist
+execute if score @s kitpvp.rng matches 49 run function kitpvp:summon/earth_america
 execute if score @s kitpvp.rng matches 50 run function kitpvp:summon/earth_leaker
 execute if score @s kitpvp.rng matches 51 run function kitpvp:summon/earth_colorchanger
 execute if score @s kitpvp.rng matches 52 run function kitpvp:summon/earth_manhole

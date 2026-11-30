@@ -68,6 +68,10 @@ kill @e[tag=kitpvp.coser_paper]
 kill @e[tag=kitpvp.cz_target]
 # kitpvp.debug_dummy  <- dummy
 kill @e[tag=kitpvp.debug_dummy]
+# kitpvp.earth_america  <- earth_america
+kill @e[tag=kitpvp.earth_america]
+# kitpvp.earth_america_guard  <- earth_america
+kill @e[tag=kitpvp.earth_america_guard]
 # kitpvp.earth_amino  <- earth_polypeptide, earth_polypeptide_betaturn
 kill @e[tag=kitpvp.earth_amino]
 # kitpvp.earth_atrain  <- earth_atrain
@@ -84,12 +88,8 @@ kill @e[tag=kitpvp.earth_bomb]
 kill @e[tag=kitpvp.earth_brewer]
 # kitpvp.earth_campfire  <- earth_campfire
 kill @e[tag=kitpvp.earth_campfire]
-# kitpvp.earth_capital_loot  <- capitalist_drop
+# kitpvp.earth_capital_loot  <- america_drop
 kill @e[tag=kitpvp.earth_capital_loot]
-# kitpvp.earth_capitalist  <- earth_capitalist
-kill @e[tag=kitpvp.earth_capitalist]
-# kitpvp.earth_capitalist_guard  <- earth_capitalist
-kill @e[tag=kitpvp.earth_capitalist_guard]
 # kitpvp.earth_captain  <- earth_captain
 kill @e[tag=kitpvp.earth_captain]
 # kitpvp.earth_cart_boat  <- earth_minecart, earth_minecart_plain
@@ -182,7 +182,7 @@ kill @e[tag=kitpvp.earth_medium]
 kill @e[tag=kitpvp.earth_minecart]
 # kitpvp.earth_minecart_boat  <- earth_minecart, earth_minecart_plain
 kill @e[tag=kitpvp.earth_minecart_boat]
-# kitpvp.earth_minion  <- earth_ascend, earth_ascend2, earth_astronaut, earth_atrain, earth_axe, earth_babywhelp, earth_big_bomb, earth_boatman_wet, earth_brewer, earth_brick_fire, earth_brick_knockback, earth_campfire, earth_capitalist, earth_captain, earth_carto, earth_colorchanger, earth_cop, earth_cop_blink, earth_cop_cleaner, earth_coser, earth_cyclic, earth_dispenser, earth_disruptor, earth_dominion, earth_dragonegg, earth_dublinn, earth_explainer, earth_farmer, earth_fisher1, earth_fisher2, earth_forester, earth_gatherer, earth_gearbox, earth_gentleman, earth_ghost_minion, earth_grass, earth_grass_pop, earth_hacker, earth_hive, earth_hogrider, earth_hydrator, earth_ilsacul, earth_janitor, earth_jar, earth_jar_small, earth_jupiter, earth_leaker, earth_lowflyer_a, earth_lowflyer_b, earth_manhole, earth_medium, earth_mercury, earth_minecart, earth_minecart_plain, earth_mobilizer, earth_mortar, earth_noteblock, earth_ollama, earth_patrolman, earth_phoenix, earth_pluto, earth_polypeptide, earth_polypeptide_betaturn, earth_qin, earth_retainer, earth_saturn, earth_sheep, earth_skater, earth_sparky, earth_spellblade, earth_spoon, earth_stone, earth_supporter_fast, earth_supporter_slow, earth_tandem, earth_target, earth_threshold, earth_tracker_bomb, earth_turret, earth_twinstar_a, earth_twinstar_b, earth_vagrant, earth_venus, earth_winner, li_pig_copy, phoenix_reborn
+# kitpvp.earth_minion  <- earth_america, earth_ascend, earth_ascend2, earth_astronaut, earth_atrain, earth_axe, earth_babywhelp, earth_big_bomb, earth_boatman_wet, earth_brewer, earth_brick_fire, earth_brick_knockback, earth_campfire, earth_captain, earth_carto, earth_colorchanger, earth_cop, earth_cop_blink, earth_cop_cleaner, earth_coser, earth_cyclic, earth_dispenser, earth_disruptor, earth_dominion, earth_dragonegg, earth_dublinn, earth_explainer, earth_farmer, earth_fisher1, earth_fisher2, earth_forester, earth_gatherer, earth_gearbox, earth_gentleman, earth_ghost_minion, earth_grass, earth_grass_pop, earth_hacker, earth_hive, earth_hogrider, earth_hydrator, earth_ilsacul, earth_janitor, earth_jar, earth_jar_small, earth_jupiter, earth_leaker, earth_lowflyer_a, earth_lowflyer_b, earth_manhole, earth_medium, earth_mercury, earth_minecart, earth_minecart_plain, earth_mobilizer, earth_mortar, earth_noteblock, earth_ollama, earth_patrolman, earth_phoenix, earth_pluto, earth_polypeptide, earth_polypeptide_betaturn, earth_qin, earth_retainer, earth_saturn, earth_sheep, earth_skater, earth_sparky, earth_spellblade, earth_spoon, earth_stone, earth_supporter_fast, earth_supporter_slow, earth_tandem, earth_target, earth_threshold, earth_tracker_bomb, earth_turret, earth_twinstar_a, earth_twinstar_b, earth_vagrant, earth_venus, earth_winner, li_pig_copy, phoenix_reborn
 kill @e[tag=kitpvp.earth_minion]
 # kitpvp.earth_mobilizer  <- earth_mobilizer
 kill @e[tag=kitpvp.earth_mobilizer]
