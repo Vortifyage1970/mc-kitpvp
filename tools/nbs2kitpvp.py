@@ -56,10 +56,9 @@ def main():
         name = f"{lo}_{hi}"
         path = os.path.join(tree_dir, name + ".mcfunction")
         if hi - lo <= 96:
-            lines, prev = [], lo - 1
+            lines = []
             for t in subset:
-                lines.append(f"execute as @s[scores={{nbs_{a.song}={prev + 1}..{t}}}] run function kitpvp:music/{a.song}/notes/{t}")
-                prev = t
+                lines.append(f"execute as @s[scores={{nbs_{a.song}={t}}}] run function kitpvp:music/{a.song}/notes/{t}")
             w(path, "\n".join(lines) + "\n")
             return name
         mid = (lo + hi) // 2
@@ -78,7 +77,7 @@ def main():
     obj = f"nbs_{a.song}"
     w(os.path.join(root, "load.mcfunction"),
       f"scoreboard objectives add {obj} dummy\n"
-      f"scoreboard players set speed {obj} {a.speed}\n")
+      f"scoreboard players set speed {obj} {a.scale}\n")
     w(os.path.join(root, "play.mcfunction"),
       f"tag @s add {obj}\nscoreboard players set @s {obj} 0\n")
     w(os.path.join(root, "stop.mcfunction"),
@@ -87,9 +86,10 @@ def main():
     w(os.path.join(root, "uninstall.mcfunction"),
       f"tag @e remove {obj}\nscoreboard objectives remove {obj}\n")
     w(os.path.join(root, "tick.mcfunction"),
-      f"execute as @a[tag={obj}] run scoreboard players operation @s {obj} += speed {obj}\n"
-      f"execute as @a[tag={obj},scores={{{obj}={maxtick + 1}..}}] run function kitpvp:music/{a.song}/stop\n"
-      f"execute as @a[tag={obj}] at @s run function kitpvp:music/{a.song}/tree/{root_name}\n")
+      f"execute as @e[tag={obj}] run scoreboard players operation @s {obj} += speed {obj}\n"
+      f"execute as @e[tag={obj},scores={{{obj}={maxtick + 1}..}}] run function kitpvp:music/{a.song}/stop\n"
+      f"execute as @e[tag={obj}] at @s run function kitpvp:music/{a.song}/tree/{root_name}\n"
+      f"execute as @e[tag={obj}] at @s run function kitpvp:music/{a.song}/lyrics\n")
     print(json.dumps({"units": len(events), "notes": sum(len(v) for v in events.values()),
                       "last_unit": maxtick, "seconds": round(maxtick / 20 / a.scale * a.scale / 20, 2),
                       "root": root_name}, ensure_ascii=False))
