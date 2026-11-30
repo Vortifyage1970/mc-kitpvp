@@ -295,3 +295,4 @@ bossbar set kitpvp:li_p5 value 0
 bossbar set kitpvp:li_p6 value 0
 bossbar set kitpvp:li_p7 value 0
 bossbar set kitpvp:li_p8 value 0
+tag @s remove kitpvp.fx_owner

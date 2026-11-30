@@ -7,4 +7,4 @@ execute if entity @s[tag=kitpvp.ench_domain] run effect give @s minecraft:regene
 execute if entity @s[tag=kitpvp.ench_domain] run title @s title [{"text":"★★★ 续时 60 秒","color":"light_purple","bold":true}]
 execute unless entity @s[tag=kitpvp.ench_domain] run function kitpvp:skill/li_ench/start
 execute unless entity @s[tag=kitpvp.ench_domain] run title @s title [{"text":"★★★ 坐杀博徒","color":"light_purple","bold":true}]
-execute as @a at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.4 1.6
+playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.4 1.6
