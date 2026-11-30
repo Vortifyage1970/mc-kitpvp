@@ -344,6 +344,18 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─spawn_7.mcfunction
 │   │   │   │   │   ├─spawn_8.mcfunction
 │   │   │   │   │   └─spawn_9.mcfunction
+│   │   │   │   ├─mineshaft
+│   │   │   │   │   ├─distribute.mcfunction
+│   │   │   │   │   ├─pass.mcfunction
+│   │   │   │   │   ├─restore.mcfunction
+│   │   │   │   │   ├─spawn_1.mcfunction
+│   │   │   │   │   ├─spawn_2.mcfunction
+│   │   │   │   │   ├─spawn_3.mcfunction
+│   │   │   │   │   ├─spawn_4.mcfunction
+│   │   │   │   │   ├─spawn_5.mcfunction
+│   │   │   │   │   ├─spawn_6.mcfunction
+│   │   │   │   │   ├─spawn_7.mcfunction
+│   │   │   │   │   └─spawn_8.mcfunction
 │   │   │   │   ├─ocean
 │   │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   │   ├─pass.mcfunction
@@ -409,6 +421,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─select_earth.mcfunction
 │   │   │   │   ├─select_mansion.mcfunction
 │   │   │   │   ├─select_menu.mcfunction
+│   │   │   │   ├─select_mineshaft.mcfunction
 │   │   │   │   ├─select_ocean.mcfunction
 │   │   │   │   ├─select_random.mcfunction
 │   │   │   │   ├─select_snow.mcfunction
@@ -746,6 +759,23 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─levelup.mcfunction
 │   │   │   │   │   ├─name_refresh.mcfunction
 │   │   │   │   │   ├─passive.mcfunction
+│   │   │   │   │   ├─poem.mcfunction
+│   │   │   │   │   ├─poem_1.mcfunction
+│   │   │   │   │   ├─poem_10.mcfunction
+│   │   │   │   │   ├─poem_11.mcfunction
+│   │   │   │   │   ├─poem_12.mcfunction
+│   │   │   │   │   ├─poem_13.mcfunction
+│   │   │   │   │   ├─poem_14.mcfunction
+│   │   │   │   │   ├─poem_15.mcfunction
+│   │   │   │   │   ├─poem_16.mcfunction
+│   │   │   │   │   ├─poem_2.mcfunction
+│   │   │   │   │   ├─poem_3.mcfunction
+│   │   │   │   │   ├─poem_4.mcfunction
+│   │   │   │   │   ├─poem_5.mcfunction
+│   │   │   │   │   ├─poem_6.mcfunction
+│   │   │   │   │   ├─poem_7.mcfunction
+│   │   │   │   │   ├─poem_8.mcfunction
+│   │   │   │   │   ├─poem_9.mcfunction
 │   │   │   │   │   ├─roll_chest.mcfunction
 │   │   │   │   │   ├─roll_feet.mcfunction
 │   │   │   │   │   ├─roll_head.mcfunction
@@ -852,6 +882,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─apply_feet_protection.mcfunction
 │   │   │   │   │   ├─apply_feet_soul_speed.mcfunction
 │   │   │   │   │   ├─apply_feet_thorns.mcfunction
+│   │   │   │   │   ├─apply_head_aqua_affinity.mcfunction
 │   │   │   │   │   ├─apply_head_blast_protection.mcfunction
 │   │   │   │   │   ├─apply_head_fire_protection.mcfunction
 │   │   │   │   │   ├─apply_head_projectile_protection.mcfunction
@@ -862,6 +893,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─apply_legs_fire_protection.mcfunction
 │   │   │   │   │   ├─apply_legs_projectile_protection.mcfunction
 │   │   │   │   │   ├─apply_legs_protection.mcfunction
+│   │   │   │   │   ├─apply_legs_swift_sneak.mcfunction
 │   │   │   │   │   ├─apply_legs_thorns.mcfunction
 │   │   │   │   │   ├─apply_sword_fire_aspect.mcfunction
 │   │   │   │   │   ├─apply_sword_knockback.mcfunction
@@ -1553,6 +1585,14 @@ D:\MC-KITPVP\SRC
 │   │   │   ├─mansion1.nbt
 │   │   │   ├─mansion2.nbt
 │   │   │   ├─mansion3.nbt
+│   │   │   ├─mineshaft1.nbt
+│   │   │   ├─mineshaft2.nbt
+│   │   │   ├─mineshaft3.nbt
+│   │   │   ├─mineshaft4.nbt
+│   │   │   ├─mineshaft5.nbt
+│   │   │   ├─mineshaft6.nbt
+│   │   │   ├─mineshaft7.nbt
+│   │   │   ├─mineshaft8.nbt
 │   │   │   ├─ocean1.nbt
 │   │   │   ├─ocean2.nbt
 │   │   │   ├─ocean3.nbt

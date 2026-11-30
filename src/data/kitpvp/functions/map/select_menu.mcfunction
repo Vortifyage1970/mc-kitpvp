@@ -9,6 +9,7 @@ tellraw @s [{"text":"[ 豪宅 ]","color":"dark_purple","bold":true,"clickEvent":
 tellraw @s [{"text":"[ 君士坦丁堡 ]","color":"gray","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_cobblestone"},"hoverEvent":{"action":"show_text","contents":[{"text":"被高大围墙围绕的四方城市","color":"gray"}]}}]
 tellraw @s [{"text":"[ 多伦多 ]","color":"white","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_toronto"},"hoverEvent":{"action":"show_text","contents":[{"text":"带有矿车交通的现代都市","color":"gray"}]}}]
 tellraw @s [{"text":"[ 海洋 ]","color":"blue","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_ocean"},"hoverEvent":{"action":"show_text","contents":[{"text":"充满水与桥的优美岛屿群","color":"gray"}]}}]
+tellraw @s [{"text":"[ 矿井 ]","color":"dark_aqua","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_mineshaft"},"hoverEvent":{"action":"show_text","contents":[{"text":"逐层深入的地底战场","color":"gray"}]}}]
 tellraw @s [{"text":"[ 随机 ]","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_random"},"hoverEvent":{"action":"show_text","contents":[{"text":"随机地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 返回 ]","color":"gray","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"},"hoverEvent":{"action":"show_text","contents":[{"text":"返回主菜单","color":"gray"}]}}]
 tellraw @s [{"text":"═════════════════════","color":"gold","bold":true}]
