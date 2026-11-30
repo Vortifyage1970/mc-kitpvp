@@ -108,4 +108,4 @@ execute if score @s kitpvp.rng matches 71 run function kitpvp:summon/earth_babyw
 execute if score @s kitpvp.rng matches 72 run function kitpvp:summon/earth_captain
 execute if score @s kitpvp.rng matches 73 run function kitpvp:summon/earth_patrolman
 execute if score @s kitpvp.rng matches 74 run function kitpvp:summon/earth_dragonegg
-execute if score @s kitpvp.rng matches 75 run function kitpvp:summon/earth_boarrider
+execute if score @s kitpvp.rng matches 75 run function kitpvp:summon/earth_hogrider

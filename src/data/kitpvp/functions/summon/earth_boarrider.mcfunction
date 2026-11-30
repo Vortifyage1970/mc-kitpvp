@@ -1,6 +1,0 @@
-# 地球·76 野猪骑士：戴 hog-rider 头的僵尸骑着 15 血的小疣猪兽
-# 坐骑是 IsBaby 的 hoglin（小疣猪兽），僵尸是它的 Passengers；打死坐骑只会把人颠下来，不会连人一起杀
-# 头上的玩家头颅同时兼职"白天不自燃"——僵尸的 isSunBurnTick 只要头槽非空就不烧
-# IsImmuneToZombification：主世界 15 秒会变成僵尸疣猪兽，这个字段关掉它；CannotBeHunted：猪灵不来猎它
-# 换头像：只改下面 Properties.textures[0].Value
-summon minecraft:hoglin ~ ~ ~ {IsBaby:1b,Age:-24000,IsImmuneToZombification:1b,CannotBeHunted:1b,Tags:["kitpvp.earth_minion","kitpvp.earth_minion_new","kitpvp.earth_boarrider_mount"],CustomName:'{"text":"小疣猪兽","color":"gray"}',CustomNameVisible:0b,PersistenceRequired:1b,Health:15.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:15.0}],Passengers:[{id:"minecraft:zombie",Tags:["kitpvp.earth_minion","kitpvp.earth_minion_new","kitpvp.earth_boarrider"],CustomName:'{"text":"野猪骑士","color":"gold"}',CustomNameVisible:1b,PersistenceRequired:1b,CanPickUpLoot:0b,Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0}],HandItems:[{},{}],ArmorItems:[{},{id:"minecraft:leather_leggings",Count:1b},{},{id:"minecraft:player_head",Count:1b,tag:{SkullOwner:{Id:[I;117148,1,1,1],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDE3ZDhiODljZDI5NDIyYjc1MWVlMDY4MjAzZjU3M2FiNWRjNWZkMDNlZjFhYTJmZGUxYWE5MTM1YTEyMjYyYSJ9fX0="}]}}}}]}]}
