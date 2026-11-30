@@ -1,2 +1,2 @@
 # 第 9 句：改下面 tellraw 里的文字即可（占位）
-tellraw @s [{"text":"〔诗 9/16：待填〕","color":"dark_gray","italic":true}]
+tellraw @a [{"text":"“天空是我翅膀下的湖 / 我航行着 / 在银河霞光里挣出一条澄澈的路 / 增添动力的是寒素的片帆 / 照临虚空的是仅煴熜的蜡烛......”","color":"dark_gray","italic":true}]
