@@ -17,4 +17,3 @@ execute if data entity @s SelectedItem{id:"minecraft:golden_sword"} if score #en
 execute if data entity @s SelectedItem{id:"minecraft:golden_sword"} if score #ench_r kitpvp.game matches 113..127 run function kitpvp:skill/enchanter/apply_sword_speed
 execute if data entity @s SelectedItem{id:"minecraft:golden_sword"} if score #ench_r kitpvp.game matches 0..44 run scoreboard players set @s kitpvp.ench_pity 0
 execute unless score #ench_r kitpvp.game matches 0..44 run scoreboard players add @s kitpvp.ench_pity 1
-function kitpvp:skill/enchanter/sw_return

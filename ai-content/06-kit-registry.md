@@ -1539,7 +1539,7 @@
 | 88 | 李朱俊泽 | `KitLiPig` | `li_*`（召唤物在 `summon/li_pig_copy`） |
 | 89 | 汉堡小子 | —（无令牌，靠蓄力） | `kit/burger`、`skill/burger/*`、`summon/burger_beast` |
 | 77 | 陷阱师 | `KitTrap` + `KitTrapHook/Float/Worm/Poison/Boom` + `KitTrapOwner`（物品 NBT；无刷怪蛋） | `skill/zhanshishi/`（`assign_slot` / `give_*` / `refill_*`（上限只算背包）/ `drop_*`（丢出即起冷却）/ `pick_*` / `check_*` / `trigger_*` / `scan_fallback` / `team_maintain`）；`summon/trap_worm` |
-| 15 | 附魔师 | `KitEnch`（金套/金剑）、`KitBook`（《神学大全》） | `kit/enchanter`、`skill/enchanter/*`（141 个文件：`book_*` 读书、`roll_*`/`apply_*` 随机附魔、`sw_in/out_*` 临时换剑、`hud*` 8 槽 bossbar） |
+| 15 | 附魔师 | `KitEnch`（金套/金剑）、`KitBook`（《神学大全》） | `kit/enchanter`、`skill/enchanter/*`（64 个文件：`book_*` 读书、`roll_*`/`apply_*` 随机附魔、`up_*`/`sw_queue`/`sw_pending_*` 排队补附魔、`hud*` 8 槽 bossbar） |
 | 99 | 里·附魔师 | `KitEnch` + `KitLiSingle`（骆驼蛋·单抽）/ `KitLiTen`（熊猫蛋·十连）/ 蝙蝠蛋（领域展开）/ 海龟蛋（赌徒之蛋） | `kit/tainted_enchanter`、`skill/li_ench/*`（36 个文件：`single_*`/`ten_*` 抽卡、`pull_*` 奖池、`tick_domain` 坐杀博徒）、`debug/fx_*`（80 个演出文件） |
 | 97 | 烛之武 | `KitCizhi`（sniffer 蛋） | `skill/zhuzhiwu/`（`dispatch` / `cizhi_cast` / `cizhi_apply` / `cizhi_remove` / `buff_tick` / `give_token` / `refill` / `hit` / `hit_roll` / `pull`）；advancement `player/zhuzhiwu_hit` |
 
@@ -1595,7 +1595,8 @@
 | 护甲节奏 | 1–7 级四件全升；8–11 级两两轮转（头胸 / 腿靴 / 头腿 / 胸靴） |
 | 保底 | 连续 3 次没出锋利 → 强制出一次（`ench_pity`） |
 | HUD | 8 槽 bossbar（剑 8 条 + 甲 8 条），`skill/enchanter/hud`；槽位按「找空槽」分配 |
-| 实现注意 | `sw_in/out_1..37` 会**临时把剑换进主手**附魔再换回；`reset_entities` 已覆盖 `kitpvp.ench_bench` |
+| 实现注意 | **不搬玩家的物品**：剑满 3 点若不在主手，就 `sw_queue` 排队（等级照升），等剑回到主手由 `sw_pending_apply → sw_pending_one → roll_sword` 补掷。
+| 死代码清理 | 2026-11-30 删掉了 `sw_find` / `sw_wait` / `sw_in_1..37` / `sw_out_1..37` / `sw_return`（77 个文件）与 `ench_sslot` objective —— 那是早期「把剑寄存到盔甲架再换进主手」的方案，早已被排队方案取代，`sw_find` 无调用者 |
 
 ### 里·附魔师（99）· 经典（里）· 2026-11-30 移植
 

@@ -634,7 +634,6 @@ scoreboard objectives add kitpvp.ench_ap_fill dummy "护甲附魔的小数进度
 scoreboard objectives add kitpvp.ench_pity dummy "附魔师连续没出锋利的次数（3 次后保底）"
 scoreboard objectives add kitpvp.ench_lv dummy "这一次附魔做完后的等级（给聊天栏播报用）"
 scoreboard objectives add kitpvp.ench_slot dummy "附魔师的 bossbar 槽（1..8）"
-scoreboard objectives add kitpvp.ench_sslot dummy "剑找到了第几个格子（0 = 还在主手，1..37 = 已临时换进主手）"
 scoreboard objectives add kitpvp.li_single_used minecraft.used:minecraft.camel_spawn_egg
 scoreboard objectives add kitpvp.li_single_last dummy "上一刻的单抽次数"
 scoreboard objectives add kitpvp.li_ten_used minecraft.used:minecraft.panda_spawn_egg

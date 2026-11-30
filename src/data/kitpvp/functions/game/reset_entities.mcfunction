@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（121 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（120 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.aspd_bench  <- apply_sword_speed
@@ -190,8 +190,6 @@ kill @e[tag=kitpvp.spawn_anchor]
 kill @e[tag=kitpvp.sun_flare_token]
 # kitpvp.sun_spot_token  <- give_spot
 kill @e[tag=kitpvp.sun_spot_token]
-# kitpvp.sw_bench  <- sw_in_1, sw_in_10, sw_in_11, sw_in_12, sw_in_13, sw_in_14, sw_in_15, sw_in_16, sw_in_17, sw_in_18, sw_in_19, sw_in_2, sw_in_20, sw_in_21, sw_in_22, sw_in_23, sw_in_24, sw_in_25, sw_in_26, sw_in_27, sw_in_28, sw_in_29, sw_in_3, sw_in_30, sw_in_31, sw_in_32, sw_in_33, sw_in_34, sw_in_35, sw_in_36, sw_in_37, sw_in_4, sw_in_5, sw_in_6, sw_in_7, sw_in_8, sw_in_9
-kill @e[tag=kitpvp.sw_bench]
 # kitpvp.tainted_fisher_blue_token  <- give_blue
 kill @e[tag=kitpvp.tainted_fisher_blue_token]
 # kitpvp.tainted_fisher_domain_token  <- give_domain
