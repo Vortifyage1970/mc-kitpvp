@@ -24,3 +24,4 @@ execute if score #sw_ok kitpvp.game matches 1 run scoreboard players operation @
 execute if score #sw_ok kitpvp.game matches 1 run tellraw @s [{"text":"[附魔] ","color":"light_purple"},{"text":"剑 · smite ","color":"gray"},{"text":"+1","color":"green"},{"text":" → ","color":"dark_gray"},{"score":{"name":"@s","objective":"kitpvp.ench_lv"}},{"text":" 级","color":"white"}]
 execute if score #sw_ok kitpvp.game matches 1 run playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 0.35 1.8
 execute if score #sw_ok kitpvp.game matches 1 run particle minecraft:enchant ~ ~1 ~ 0.3 0.6 0.3 0.1 10
+execute if score #sw_ok kitpvp.game matches 1 run function kitpvp:skill/book15/sw_sync
