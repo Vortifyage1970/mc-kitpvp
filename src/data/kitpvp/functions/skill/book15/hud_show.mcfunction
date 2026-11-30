@@ -1,8 +1,9 @@
-# 绑定自己的槽，并把进度条按 10% 档写值（bossbar value 不支持分数，只能查表）
+# 统一刻度：进度条永远以 800 刻为满条（主手 40 秒基准），换手只改速度不改刻度
 scoreboard players set #bk_pct kitpvp.game 0
-execute if score #bk_th kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game = @s kitpvp.bk_acc
-execute if score #bk_th kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game *= #bk_hundred kitpvp.game
-execute if score #bk_th kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game /= #bk_th kitpvp.game
+execute if score @s kitpvp.bk_acc matches 1.. run scoreboard players operation #bk_pct kitpvp.game = @s kitpvp.bk_acc
+execute if score #bk_pct kitpvp.game matches 801.. run scoreboard players set #bk_pct kitpvp.game 800
+execute if score #bk_pct kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game *= #bk_hundred kitpvp.game
+execute if score #bk_pct kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game /= #bk_800 kitpvp.game
 execute if score #bk_pct kitpvp.game matches 101.. run scoreboard players set #bk_pct kitpvp.game 100
 execute if score @s kitpvp.bk_slot matches 1 run bossbar set kitpvp:bk_s1 players @s
 execute if score @s kitpvp.bk_slot matches 2 run bossbar set kitpvp:bk_s2 players @s

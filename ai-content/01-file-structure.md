@@ -781,6 +781,11 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─roll_head.mcfunction
 │   │   │   │   │   ├─roll_legs.mcfunction
 │   │   │   │   │   ├─roll_sword.mcfunction
+│   │   │   │   │   ├─sw_fire_aspect.mcfunction
+│   │   │   │   │   ├─sw_knockback.mcfunction
+│   │   │   │   │   ├─sw_sharpness.mcfunction
+│   │   │   │   │   ├─sw_smite.mcfunction
+│   │   │   │   │   ├─sw_sweeping.mcfunction
 │   │   │   │   │   ├─tick.mcfunction
 │   │   │   │   │   ├─up_all.mcfunction
 │   │   │   │   │   └─up_one.mcfunction
