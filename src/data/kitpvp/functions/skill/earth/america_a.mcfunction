@@ -20,4 +20,4 @@ execute if score @s kitpvp.usa_t matches 24 at @s run playsound minecraft:block.
 execute if score @s kitpvp.usa_t matches 28 at @s run playsound minecraft:block.note_block.guitar master @a[distance=..24] ~ ~1.5 ~ 0.35 0.707
 execute if score @s kitpvp.usa_t matches 28 at @s run playsound minecraft:block.note_block.guitar master @a[distance=..24] ~ ~1.5 ~ 0.35 0.891
 execute if score @s kitpvp.usa_t matches 28 at @s run playsound minecraft:block.note_block.guitar master @a[distance=..24] ~ ~1.5 ~ 0.35 1.059
-execute if score @s kitpvp.usa_t matches 0 at @s run title @a[distance=..10] actionbar {"text":"Young man, there's no need to feel down","color":"yellow"}
+execute if score @s kitpvp.usa_t matches 0 at @s run tellraw @a[distance=..10] {"text":"[YMCA] Young man, there's no need to feel down","color":"yellow"}
