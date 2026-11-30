@@ -7,11 +7,14 @@ execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in5 run s
 execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in4 run scoreboard players set #cur kitpvp.tmp 5
 execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in3 run scoreboard players set #cur kitpvp.tmp 6
 execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in2 run scoreboard players set #cur kitpvp.tmp 7
-execute if score #cur kitpvp.tmp matches 0 if predicate kitpvp:random/1in1 run scoreboard players set #cur kitpvp.tmp 8
+execute if score #cur kitpvp.tmp matches 0 run scoreboard players set #cur kitpvp.tmp 8
 
+# 夹值：随机链万一异常，也保证 #cur ∈ 1..8
+execute if score #cur kitpvp.tmp matches ..0 run scoreboard players set #cur kitpvp.tmp 8
+execute if score #cur kitpvp.tmp matches 9.. run scoreboard players set #cur kitpvp.tmp 8
 function kitpvp:map/mineshaft/pass
 function kitpvp:map/mineshaft/pass
 function kitpvp:map/mineshaft/pass
 
-# 兜底：参战人数 > 8（正常不发生）时剩下的堆到出生点 1
-execute as @a[tag=kitpvp.selected,tag=!kitpvp.spawn_assigned,tag=!kitpvp.spectator] run function kitpvp:map/mineshaft/spawn_1
+# 兜底：>8 人时剩下的按游标轮流领槽（原来是全塞 spawn_1 → 所有人同一个出生点）
+execute as @a[tag=kitpvp.selected,tag=!kitpvp.spawn_assigned,tag=!kitpvp.spectator] run function kitpvp:map/mineshaft/spawn_next

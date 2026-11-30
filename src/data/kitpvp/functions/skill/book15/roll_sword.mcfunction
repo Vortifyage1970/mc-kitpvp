@@ -7,7 +7,6 @@ execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.
 execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 16
 execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 32
 execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 64
-execute unless data entity @s Inventory[{Slot:0b,id:"minecraft:golden_sword"}] run title @s actionbar {"text":"剑不在第 1 格：这一发剑附魔作废","color":"red"}
 execute if score #bk_r kitpvp.game matches 0..44 run function kitpvp:skill/book15/sw_sharpness
 execute if score #bk_r kitpvp.game matches 45..63 run function kitpvp:skill/book15/sw_fire_aspect
 execute if score #bk_r kitpvp.game matches 64..93 run function kitpvp:skill/book15/sw_knockback

@@ -422,6 +422,29 @@ def check_legacy_items() -> tuple[str, list[str], bool]:
     return "没有 1.12 旧物品 id（会让整份函数不加载）", bad, True
 
 
+_SCORE_NO_OBJ = re.compile(r"\bif score (\S+) (matches|>=|<=|==|=|>|<)\s")
+
+
+def check_score_objective() -> tuple[str, list[str], bool]:
+    """抓 `if score <目标> matches ...` 漏写 objective 的写法。
+
+    1.20.1 必须是 `if score <目标> <objective> matches <范围>`（或 `= <另一个目标> <objective>`）。
+    漏掉 objective 会让**整份函数静默不加载**。
+    实例：2026-12-01 `skill/book15/sw_*` 写成 `execute if score #sw_ok matches 1` →
+    5 个剑附魔函数全部加载失败，升级时剑附魔完全无效。
+    """
+    bad: list[str] = []
+    for p, rel in _iter_mc():
+        for n, line in enumerate(_read(p), 1):
+            s = line.strip()
+            if s.startswith("#"):
+                continue
+            m = _SCORE_NO_OBJ.search(s)
+            if m:
+                bad.append(f"{rel}:{n}  `if score {m.group(1)} {m.group(2)}` 缺 objective: {s[:70]}")
+    return "if score 都带了 objective（漏写会让整份函数不加载）", bad, True
+
+
 ALL_FATAL = [
     check_snapshot,
     check_kit_gate,
@@ -435,6 +458,7 @@ ALL_FATAL = [
     check_execute_syntax,
     check_spawn_after_teleport,
     check_selector_syntax,
+    check_score_objective,
 ]
 
 
