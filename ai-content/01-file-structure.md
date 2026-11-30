@@ -18,6 +18,8 @@ D:\MC-KITPVP\SRC
 │   │   │   └─player
 │   │   │       ├─archer_pickup.json
 │   │   │       ├─chaos_hit.json
+│   │   │       ├─ench_hit.json
+│   │   │       ├─ench_hurt.json
 │   │   │       ├─ghost_hurt.json
 │   │   │       ├─ghost_soul_attack.json
 │   │   │       ├─lectern_teleport_1.json
@@ -49,6 +51,88 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─dummy_clear.mcfunction
 │   │   │   │   ├─force_reset.mcfunction
 │   │   │   │   ├─force_start.mcfunction
+│   │   │   │   ├─fx_a_1.mcfunction
+│   │   │   │   ├─fx_a_10.mcfunction
+│   │   │   │   ├─fx_a_11.mcfunction
+│   │   │   │   ├─fx_a_12.mcfunction
+│   │   │   │   ├─fx_a_13.mcfunction
+│   │   │   │   ├─fx_a_2.mcfunction
+│   │   │   │   ├─fx_a_3.mcfunction
+│   │   │   │   ├─fx_a_4.mcfunction
+│   │   │   │   ├─fx_a_5.mcfunction
+│   │   │   │   ├─fx_a_6.mcfunction
+│   │   │   │   ├─fx_a_7.mcfunction
+│   │   │   │   ├─fx_a_8.mcfunction
+│   │   │   │   ├─fx_a_9.mcfunction
+│   │   │   │   ├─fx_b_1.mcfunction
+│   │   │   │   ├─fx_b_10.mcfunction
+│   │   │   │   ├─fx_b_2.mcfunction
+│   │   │   │   ├─fx_b_3.mcfunction
+│   │   │   │   ├─fx_b_4.mcfunction
+│   │   │   │   ├─fx_b_5.mcfunction
+│   │   │   │   ├─fx_b_6.mcfunction
+│   │   │   │   ├─fx_b_7.mcfunction
+│   │   │   │   ├─fx_b_8.mcfunction
+│   │   │   │   ├─fx_b_9.mcfunction
+│   │   │   │   ├─fx_c_1.mcfunction
+│   │   │   │   ├─fx_c_10.mcfunction
+│   │   │   │   ├─fx_c_11.mcfunction
+│   │   │   │   ├─fx_c_2.mcfunction
+│   │   │   │   ├─fx_c_3.mcfunction
+│   │   │   │   ├─fx_c_4.mcfunction
+│   │   │   │   ├─fx_c_5.mcfunction
+│   │   │   │   ├─fx_c_6.mcfunction
+│   │   │   │   ├─fx_c_7.mcfunction
+│   │   │   │   ├─fx_c_8.mcfunction
+│   │   │   │   ├─fx_c_9.mcfunction
+│   │   │   │   ├─fx_d_1.mcfunction
+│   │   │   │   ├─fx_d_10.mcfunction
+│   │   │   │   ├─fx_d_11.mcfunction
+│   │   │   │   ├─fx_d_12.mcfunction
+│   │   │   │   ├─fx_d_13.mcfunction
+│   │   │   │   ├─fx_d_14.mcfunction
+│   │   │   │   ├─fx_d_2.mcfunction
+│   │   │   │   ├─fx_d_3.mcfunction
+│   │   │   │   ├─fx_d_4.mcfunction
+│   │   │   │   ├─fx_d_5.mcfunction
+│   │   │   │   ├─fx_d_6.mcfunction
+│   │   │   │   ├─fx_d_7.mcfunction
+│   │   │   │   ├─fx_d_8.mcfunction
+│   │   │   │   ├─fx_d_9.mcfunction
+│   │   │   │   ├─fx_e_1.mcfunction
+│   │   │   │   ├─fx_e_10.mcfunction
+│   │   │   │   ├─fx_e_11.mcfunction
+│   │   │   │   ├─fx_e_12.mcfunction
+│   │   │   │   ├─fx_e_13.mcfunction
+│   │   │   │   ├─fx_e_14.mcfunction
+│   │   │   │   ├─fx_e_15.mcfunction
+│   │   │   │   ├─fx_e_16.mcfunction
+│   │   │   │   ├─fx_e_17.mcfunction
+│   │   │   │   ├─fx_e_18.mcfunction
+│   │   │   │   ├─fx_e_19.mcfunction
+│   │   │   │   ├─fx_e_2.mcfunction
+│   │   │   │   ├─fx_e_20.mcfunction
+│   │   │   │   ├─fx_e_3.mcfunction
+│   │   │   │   ├─fx_e_4.mcfunction
+│   │   │   │   ├─fx_e_5.mcfunction
+│   │   │   │   ├─fx_e_6.mcfunction
+│   │   │   │   ├─fx_e_7.mcfunction
+│   │   │   │   ├─fx_e_8.mcfunction
+│   │   │   │   ├─fx_e_9.mcfunction
+│   │   │   │   ├─fx_ten_a.mcfunction
+│   │   │   │   ├─fx_ten_clunk1.mcfunction
+│   │   │   │   ├─fx_ten_clunk2.mcfunction
+│   │   │   │   ├─fx_ten_clunk3.mcfunction
+│   │   │   │   ├─fx_ten_spin1.mcfunction
+│   │   │   │   ├─fx_ten_spin2.mcfunction
+│   │   │   │   ├─fx_ten_spin3.mcfunction
+│   │   │   │   ├─fx_ten_tension.mcfunction
+│   │   │   │   ├─fx_ten_tick.mcfunction
+│   │   │   │   ├─fx_ten_win.mcfunction
+│   │   │   │   ├─fx_ten_win_a.mcfunction
+│   │   │   │   ├─fx_ten_win_b.mcfunction
+│   │   │   │   ├─li_fx_ten.mcfunction
+│   │   │   │   ├─li_fx_test2.mcfunction
 │   │   │   │   ├─music.mcfunction
 │   │   │   │   ├─music_rumbling.mcfunction
 │   │   │   │   ├─music_stop.mcfunction
@@ -84,6 +168,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─chaos_archer.mcfunction
 │   │   │   │   │   ├─civil.mcfunction
 │   │   │   │   │   ├─earth.mcfunction
+│   │   │   │   │   ├─enchanter.mcfunction
 │   │   │   │   │   ├─enderman.mcfunction
 │   │   │   │   │   ├─farmer.mcfunction
 │   │   │   │   │   ├─fisher.mcfunction
@@ -99,6 +184,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─tainted_archer.mcfunction
 │   │   │   │   │   ├─tainted_arsonist.mcfunction
 │   │   │   │   │   ├─tainted_bomber.mcfunction
+│   │   │   │   │   ├─tainted_enchanter.mcfunction
 │   │   │   │   │   ├─tainted_enderman.mcfunction
 │   │   │   │   │   ├─tainted_farmer.mcfunction
 │   │   │   │   │   ├─tainted_fisher.mcfunction
@@ -133,6 +219,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─chaos_archer.mcfunction
 │   │   │   │   ├─civil.mcfunction
 │   │   │   │   ├─earth.mcfunction
+│   │   │   │   ├─enchanter.mcfunction
 │   │   │   │   ├─enderman.mcfunction
 │   │   │   │   ├─farmer.mcfunction
 │   │   │   │   ├─fisher.mcfunction
@@ -153,6 +240,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─tainted_archer.mcfunction
 │   │   │   │   ├─tainted_arsonist.mcfunction
 │   │   │   │   ├─tainted_bomber.mcfunction
+│   │   │   │   ├─tainted_enchanter.mcfunction
 │   │   │   │   ├─tainted_enderman.mcfunction
 │   │   │   │   ├─tainted_farmer.mcfunction
 │   │   │   │   ├─tainted_fisher.mcfunction
@@ -735,6 +823,148 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─skater_tick.mcfunction
 │   │   │   │   │   ├─summon.mcfunction
 │   │   │   │   │   └─threshold_death.mcfunction
+│   │   │   │   ├─enchanter
+│   │   │   │   │   ├─apply_chest_blast_protection.mcfunction
+│   │   │   │   │   ├─apply_chest_fire_protection.mcfunction
+│   │   │   │   │   ├─apply_chest_projectile_protection.mcfunction
+│   │   │   │   │   ├─apply_chest_protection.mcfunction
+│   │   │   │   │   ├─apply_chest_thorns.mcfunction
+│   │   │   │   │   ├─apply_feet_blast_protection.mcfunction
+│   │   │   │   │   ├─apply_feet_depth_strider.mcfunction
+│   │   │   │   │   ├─apply_feet_feather_falling.mcfunction
+│   │   │   │   │   ├─apply_feet_fire_protection.mcfunction
+│   │   │   │   │   ├─apply_feet_frost_walker.mcfunction
+│   │   │   │   │   ├─apply_feet_projectile_protection.mcfunction
+│   │   │   │   │   ├─apply_feet_protection.mcfunction
+│   │   │   │   │   ├─apply_feet_soul_speed.mcfunction
+│   │   │   │   │   ├─apply_head_blast_protection.mcfunction
+│   │   │   │   │   ├─apply_head_fire_protection.mcfunction
+│   │   │   │   │   ├─apply_head_projectile_protection.mcfunction
+│   │   │   │   │   ├─apply_head_protection.mcfunction
+│   │   │   │   │   ├─apply_head_respiration.mcfunction
+│   │   │   │   │   ├─apply_legs_blast_protection.mcfunction
+│   │   │   │   │   ├─apply_legs_fire_protection.mcfunction
+│   │   │   │   │   ├─apply_legs_projectile_protection.mcfunction
+│   │   │   │   │   ├─apply_legs_protection.mcfunction
+│   │   │   │   │   ├─apply_legs_thorns.mcfunction
+│   │   │   │   │   ├─apply_sword_fire_aspect.mcfunction
+│   │   │   │   │   ├─apply_sword_knockback.mcfunction
+│   │   │   │   │   ├─apply_sword_sharpness.mcfunction
+│   │   │   │   │   ├─apply_sword_smite.mcfunction
+│   │   │   │   │   ├─apply_sword_speed.mcfunction
+│   │   │   │   │   ├─apply_sword_sweeping.mcfunction
+│   │   │   │   │   ├─assign_slot.mcfunction
+│   │   │   │   │   ├─book_fx.mcfunction
+│   │   │   │   │   ├─book_gain.mcfunction
+│   │   │   │   │   ├─book_hold.mcfunction
+│   │   │   │   │   ├─book_page.mcfunction
+│   │   │   │   │   ├─book_passive.mcfunction
+│   │   │   │   │   ├─ench_check.mcfunction
+│   │   │   │   │   ├─ench_hit.mcfunction
+│   │   │   │   │   ├─ench_hurt.mcfunction
+│   │   │   │   │   ├─fill_ap.mcfunction
+│   │   │   │   │   ├─fill_sw.mcfunction
+│   │   │   │   │   ├─hud.mcfunction
+│   │   │   │   │   ├─hud_calc.mcfunction
+│   │   │   │   │   ├─hud_clear.mcfunction
+│   │   │   │   │   ├─hud_show.mcfunction
+│   │   │   │   │   ├─name_refresh.mcfunction
+│   │   │   │   │   ├─roll_all_armor.mcfunction
+│   │   │   │   │   ├─roll_chest.mcfunction
+│   │   │   │   │   ├─roll_chest_feet.mcfunction
+│   │   │   │   │   ├─roll_feet.mcfunction
+│   │   │   │   │   ├─roll_head.mcfunction
+│   │   │   │   │   ├─roll_head_chest.mcfunction
+│   │   │   │   │   ├─roll_head_legs.mcfunction
+│   │   │   │   │   ├─roll_legs.mcfunction
+│   │   │   │   │   ├─roll_legs_feet.mcfunction
+│   │   │   │   │   ├─roll_sword.mcfunction
+│   │   │   │   │   ├─sw_find.mcfunction
+│   │   │   │   │   ├─sw_in_1.mcfunction
+│   │   │   │   │   ├─sw_in_10.mcfunction
+│   │   │   │   │   ├─sw_in_11.mcfunction
+│   │   │   │   │   ├─sw_in_12.mcfunction
+│   │   │   │   │   ├─sw_in_13.mcfunction
+│   │   │   │   │   ├─sw_in_14.mcfunction
+│   │   │   │   │   ├─sw_in_15.mcfunction
+│   │   │   │   │   ├─sw_in_16.mcfunction
+│   │   │   │   │   ├─sw_in_17.mcfunction
+│   │   │   │   │   ├─sw_in_18.mcfunction
+│   │   │   │   │   ├─sw_in_19.mcfunction
+│   │   │   │   │   ├─sw_in_2.mcfunction
+│   │   │   │   │   ├─sw_in_20.mcfunction
+│   │   │   │   │   ├─sw_in_21.mcfunction
+│   │   │   │   │   ├─sw_in_22.mcfunction
+│   │   │   │   │   ├─sw_in_23.mcfunction
+│   │   │   │   │   ├─sw_in_24.mcfunction
+│   │   │   │   │   ├─sw_in_25.mcfunction
+│   │   │   │   │   ├─sw_in_26.mcfunction
+│   │   │   │   │   ├─sw_in_27.mcfunction
+│   │   │   │   │   ├─sw_in_28.mcfunction
+│   │   │   │   │   ├─sw_in_29.mcfunction
+│   │   │   │   │   ├─sw_in_3.mcfunction
+│   │   │   │   │   ├─sw_in_30.mcfunction
+│   │   │   │   │   ├─sw_in_31.mcfunction
+│   │   │   │   │   ├─sw_in_32.mcfunction
+│   │   │   │   │   ├─sw_in_33.mcfunction
+│   │   │   │   │   ├─sw_in_34.mcfunction
+│   │   │   │   │   ├─sw_in_35.mcfunction
+│   │   │   │   │   ├─sw_in_36.mcfunction
+│   │   │   │   │   ├─sw_in_37.mcfunction
+│   │   │   │   │   ├─sw_in_4.mcfunction
+│   │   │   │   │   ├─sw_in_5.mcfunction
+│   │   │   │   │   ├─sw_in_6.mcfunction
+│   │   │   │   │   ├─sw_in_7.mcfunction
+│   │   │   │   │   ├─sw_in_8.mcfunction
+│   │   │   │   │   ├─sw_in_9.mcfunction
+│   │   │   │   │   ├─sw_out_1.mcfunction
+│   │   │   │   │   ├─sw_out_10.mcfunction
+│   │   │   │   │   ├─sw_out_11.mcfunction
+│   │   │   │   │   ├─sw_out_12.mcfunction
+│   │   │   │   │   ├─sw_out_13.mcfunction
+│   │   │   │   │   ├─sw_out_14.mcfunction
+│   │   │   │   │   ├─sw_out_15.mcfunction
+│   │   │   │   │   ├─sw_out_16.mcfunction
+│   │   │   │   │   ├─sw_out_17.mcfunction
+│   │   │   │   │   ├─sw_out_18.mcfunction
+│   │   │   │   │   ├─sw_out_19.mcfunction
+│   │   │   │   │   ├─sw_out_2.mcfunction
+│   │   │   │   │   ├─sw_out_20.mcfunction
+│   │   │   │   │   ├─sw_out_21.mcfunction
+│   │   │   │   │   ├─sw_out_22.mcfunction
+│   │   │   │   │   ├─sw_out_23.mcfunction
+│   │   │   │   │   ├─sw_out_24.mcfunction
+│   │   │   │   │   ├─sw_out_25.mcfunction
+│   │   │   │   │   ├─sw_out_26.mcfunction
+│   │   │   │   │   ├─sw_out_27.mcfunction
+│   │   │   │   │   ├─sw_out_28.mcfunction
+│   │   │   │   │   ├─sw_out_29.mcfunction
+│   │   │   │   │   ├─sw_out_3.mcfunction
+│   │   │   │   │   ├─sw_out_30.mcfunction
+│   │   │   │   │   ├─sw_out_31.mcfunction
+│   │   │   │   │   ├─sw_out_32.mcfunction
+│   │   │   │   │   ├─sw_out_33.mcfunction
+│   │   │   │   │   ├─sw_out_34.mcfunction
+│   │   │   │   │   ├─sw_out_35.mcfunction
+│   │   │   │   │   ├─sw_out_36.mcfunction
+│   │   │   │   │   ├─sw_out_37.mcfunction
+│   │   │   │   │   ├─sw_out_4.mcfunction
+│   │   │   │   │   ├─sw_out_5.mcfunction
+│   │   │   │   │   ├─sw_out_6.mcfunction
+│   │   │   │   │   ├─sw_out_7.mcfunction
+│   │   │   │   │   ├─sw_out_8.mcfunction
+│   │   │   │   │   ├─sw_out_9.mcfunction
+│   │   │   │   │   ├─sw_pending_apply.mcfunction
+│   │   │   │   │   ├─sw_pending_one.mcfunction
+│   │   │   │   │   ├─sw_queue.mcfunction
+│   │   │   │   │   ├─sw_return.mcfunction
+│   │   │   │   │   ├─sw_roll.mcfunction
+│   │   │   │   │   ├─sw_up.mcfunction
+│   │   │   │   │   ├─sw_wait.mcfunction
+│   │   │   │   │   ├─tick.mcfunction
+│   │   │   │   │   ├─up_armor.mcfunction
+│   │   │   │   │   ├─up_armor_do.mcfunction
+│   │   │   │   │   └─up_sword.mcfunction
 │   │   │   │   ├─enderman
 │   │   │   │   │   ├─arrive.mcfunction
 │   │   │   │   │   ├─auto.mcfunction
@@ -785,6 +1015,43 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─heat.mcfunction
 │   │   │   │   │   ├─heat_warn.mcfunction
 │   │   │   │   │   └─near.mcfunction
+│   │   │   │   ├─li_ench
+│   │   │   │   │   ├─assign_slot.mcfunction
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─cleanup_one.mcfunction
+│   │   │   │   │   ├─dom_pull.mcfunction
+│   │   │   │   │   ├─end.mcfunction
+│   │   │   │   │   ├─hud.mcfunction
+│   │   │   │   │   ├─hud_calc.mcfunction
+│   │   │   │   │   ├─hud_show.mcfunction
+│   │   │   │   │   ├─name_refresh.mcfunction
+│   │   │   │   │   ├─pity_name.mcfunction
+│   │   │   │   │   ├─pity_name_1.mcfunction
+│   │   │   │   │   ├─pity_name_2.mcfunction
+│   │   │   │   │   ├─pity_name_3.mcfunction
+│   │   │   │   │   ├─pity_name_4.mcfunction
+│   │   │   │   │   ├─pity_name_5.mcfunction
+│   │   │   │   │   ├─pity_name_6.mcfunction
+│   │   │   │   │   ├─pity_name_7.mcfunction
+│   │   │   │   │   ├─pity_name_8.mcfunction
+│   │   │   │   │   ├─player_tick.mcfunction
+│   │   │   │   │   ├─pull.mcfunction
+│   │   │   │   │   ├─pull_4absorb.mcfunction
+│   │   │   │   │   ├─pull_4astro.mcfunction
+│   │   │   │   │   ├─pull_4forester.mcfunction
+│   │   │   │   │   ├─pull_4ghost.mcfunction
+│   │   │   │   │   ├─pull_4soul.mcfunction
+│   │   │   │   │   ├─pull_charge.mcfunction
+│   │   │   │   │   ├─pull_four.mcfunction
+│   │   │   │   │   ├─pull_jackpot.mcfunction
+│   │   │   │   │   ├─redraw.mcfunction
+│   │   │   │   │   ├─single_draw.mcfunction
+│   │   │   │   │   ├─single_use.mcfunction
+│   │   │   │   │   ├─start.mcfunction
+│   │   │   │   │   ├─ten_draw.mcfunction
+│   │   │   │   │   ├─ten_use.mcfunction
+│   │   │   │   │   ├─tick_domain.mcfunction
+│   │   │   │   │   └─tmp_expire.mcfunction
 │   │   │   │   ├─li_zhujunze
 │   │   │   │   │   ├─apocalypse.mcfunction
 │   │   │   │   │   ├─auto.mcfunction
@@ -1284,6 +1551,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   └─zombie_iron_helmet.mcfunction
 │   │   │   ├─tick
 │   │   │   │   ├─burger.mcfunction
+│   │   │   │   ├─ench.mcfunction
 │   │   │   │   ├─kits_a.mcfunction
 │   │   │   │   ├─kits_b.mcfunction
 │   │   │   │   ├─kits_c.mcfunction

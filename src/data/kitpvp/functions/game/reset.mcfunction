@@ -84,3 +84,85 @@ tellraw @a [{"text":"[系统] ","color":"gray","bold":true},{"text":"本局已�
 execute as @a run function kitpvp:music/winning/stop
 # 随机地图：本局是掷出来的话，把选择归 0，下一局 start_impl 会重新掷（不会一直同一张）
 execute if score #global kitpvp.map_random matches 1 run scoreboard players set #global kitpvp.map 0
+
+# ===== 附魔师 bossbar 解绑（移植）=====
+bossbar set kitpvp:ench_s1 players
+bossbar set kitpvp:ench_a1 players
+bossbar set kitpvp:ench_s2 players
+bossbar set kitpvp:ench_a2 players
+bossbar set kitpvp:ench_s3 players
+bossbar set kitpvp:ench_a3 players
+bossbar set kitpvp:ench_s4 players
+bossbar set kitpvp:ench_a4 players
+bossbar set kitpvp:ench_s5 players
+bossbar set kitpvp:ench_a5 players
+bossbar set kitpvp:ench_s6 players
+bossbar set kitpvp:ench_a6 players
+bossbar set kitpvp:ench_s7 players
+bossbar set kitpvp:ench_a7 players
+bossbar set kitpvp:ench_s8 players
+bossbar set kitpvp:ench_a8 players
+bossbar set kitpvp:ench_s1 value 0
+bossbar set kitpvp:ench_a1 value 0
+bossbar set kitpvp:ench_s2 value 0
+bossbar set kitpvp:ench_a2 value 0
+bossbar set kitpvp:ench_s3 value 0
+bossbar set kitpvp:ench_a3 value 0
+bossbar set kitpvp:ench_s4 value 0
+bossbar set kitpvp:ench_a4 value 0
+bossbar set kitpvp:ench_s5 value 0
+bossbar set kitpvp:ench_a5 value 0
+bossbar set kitpvp:ench_s6 value 0
+bossbar set kitpvp:ench_a6 value 0
+bossbar set kitpvp:ench_s7 value 0
+bossbar set kitpvp:ench_a7 value 0
+bossbar set kitpvp:ench_s8 value 0
+bossbar set kitpvp:ench_a8 value 0
+bossbar set kitpvp:li_s1 players
+bossbar set kitpvp:li_a1 players
+bossbar set kitpvp:li_s1 value 0
+bossbar set kitpvp:li_a1 value 0
+bossbar set kitpvp:li_s2 players
+bossbar set kitpvp:li_a2 players
+bossbar set kitpvp:li_s2 value 0
+bossbar set kitpvp:li_a2 value 0
+bossbar set kitpvp:li_s3 players
+bossbar set kitpvp:li_a3 players
+bossbar set kitpvp:li_s3 value 0
+bossbar set kitpvp:li_a3 value 0
+bossbar set kitpvp:li_s4 players
+bossbar set kitpvp:li_a4 players
+bossbar set kitpvp:li_s4 value 0
+bossbar set kitpvp:li_a4 value 0
+bossbar set kitpvp:li_s5 players
+bossbar set kitpvp:li_a5 players
+bossbar set kitpvp:li_s5 value 0
+bossbar set kitpvp:li_a5 value 0
+bossbar set kitpvp:li_s6 players
+bossbar set kitpvp:li_a6 players
+bossbar set kitpvp:li_s6 value 0
+bossbar set kitpvp:li_a6 value 0
+bossbar set kitpvp:li_s7 players
+bossbar set kitpvp:li_a7 players
+bossbar set kitpvp:li_s7 value 0
+bossbar set kitpvp:li_a7 value 0
+bossbar set kitpvp:li_s8 players
+bossbar set kitpvp:li_a8 players
+bossbar set kitpvp:li_s8 value 0
+bossbar set kitpvp:li_a8 value 0
+bossbar set kitpvp:li_p1 players
+bossbar set kitpvp:li_p2 players
+bossbar set kitpvp:li_p3 players
+bossbar set kitpvp:li_p4 players
+bossbar set kitpvp:li_p5 players
+bossbar set kitpvp:li_p6 players
+bossbar set kitpvp:li_p7 players
+bossbar set kitpvp:li_p8 players
+bossbar set kitpvp:li_p1 value 0
+bossbar set kitpvp:li_p2 value 0
+bossbar set kitpvp:li_p3 value 0
+bossbar set kitpvp:li_p4 value 0
+bossbar set kitpvp:li_p5 value 0
+bossbar set kitpvp:li_p6 value 0
+bossbar set kitpvp:li_p7 value 0
+bossbar set kitpvp:li_p8 value 0

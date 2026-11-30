@@ -9,6 +9,7 @@ function kitpvp:tick/kits_e
 function kitpvp:tick/kits_f
 function kitpvp:tick/player
 function kitpvp:tick/burger
+function kitpvp:tick/ench
 function kitpvp:music/winning/tick
 function kitpvp:tick/world
 

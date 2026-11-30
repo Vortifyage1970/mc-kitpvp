@@ -1,0 +1,3 @@
+# 抽卡演出候选 FX_B：第 4 拍
+execute as @p at @s run particle minecraft:end_rod ~ ~1 ~ 0.4 0.3 0.4 0.1 10 force
+schedule function kitpvp:debug/fx_b_5 2t replace

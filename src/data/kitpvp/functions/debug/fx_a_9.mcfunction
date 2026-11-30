@@ -1,0 +1,3 @@
+# 抽卡演出候选 FX_A：第 9 拍
+execute as @p at @s run playsound minecraft:block.note_block.bell master @s ~ ~ ~ 1.0 1.6 1
+schedule function kitpvp:debug/fx_a_10 2t replace

@@ -1,0 +1,7 @@
+# 老虎机·中密度 10/20
+execute as @p at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.9 0.89 1
+execute as @p at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.5 0.5 1
+execute as @p at @s run playsound minecraft:block.note_block.pling master @s ~ ~ ~ 0.65 1.78 1
+execute as @p at @s run particle minecraft:enchant ~ ~1 ~ 0.69 0.69 0.69 0.2 38 force
+execute as @p at @s run particle minecraft:crit ~ ~1 ~ 1.09 1.09 1.09 0.2 28 force
+schedule function kitpvp:debug/fx_e_11 1t replace

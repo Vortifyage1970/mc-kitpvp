@@ -229,3 +229,68 @@ scoreboard players operation @s kitpvp.trap_worm_pick_last = @s kitpvp.trap_worm
 scoreboard players operation @s kitpvp.trap_poison_pick_last = @s kitpvp.trap_poison_pick_used
 scoreboard players operation @s kitpvp.trap_boom_pick_last = @s kitpvp.trap_boom_pick_used
 scoreboard players operation @s kitpvp.trap_float_last = @s kitpvp.trap_jump_used
+
+# ===== 附魔师 / 里·附魔师 的清理（移植）=====
+function kitpvp:skill/li_ench/cleanup_one
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c1
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c2
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c3
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c4
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c5
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c6
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c7
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c8
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c9
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000ca
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cb
+attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cc
+scoreboard players set @s kitpvp.ench_aspd 0
+execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:ench_s1 players
+execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:ench_s2 players
+execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:ench_s3 players
+execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:ench_s4 players
+execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:ench_s5 players
+execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:ench_s6 players
+execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:ench_s7 players
+execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:ench_s8 players
+execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:ench_a1 players
+execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:ench_a2 players
+execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:ench_a3 players
+execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:ench_a4 players
+execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:ench_a5 players
+execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:ench_a6 players
+execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:ench_a7 players
+execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:ench_a8 players
+scoreboard players set @s kitpvp.ench_slot 0
+execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:li_s1 players
+execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:li_a1 players
+execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:li_s2 players
+execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:li_a2 players
+execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:li_s3 players
+execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:li_a3 players
+execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:li_s4 players
+execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:li_a4 players
+execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:li_s5 players
+execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:li_a5 players
+execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:li_s6 players
+execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:li_a6 players
+execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:li_s7 players
+execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:li_a7 players
+execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:li_s8 players
+execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:li_a8 players
+bossbar set kitpvp:li_p1 players
+bossbar set kitpvp:li_p2 players
+bossbar set kitpvp:li_p3 players
+bossbar set kitpvp:li_p4 players
+bossbar set kitpvp:li_p5 players
+bossbar set kitpvp:li_p6 players
+bossbar set kitpvp:li_p7 players
+bossbar set kitpvp:li_p8 players
+bossbar set kitpvp:li_p1 value 0
+bossbar set kitpvp:li_p2 value 0
+bossbar set kitpvp:li_p3 value 0
+bossbar set kitpvp:li_p4 value 0
+bossbar set kitpvp:li_p5 value 0
+bossbar set kitpvp:li_p6 value 0
+bossbar set kitpvp:li_p7 value 0
+bossbar set kitpvp:li_p8 value 0

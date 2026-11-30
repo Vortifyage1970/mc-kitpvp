@@ -586,3 +586,44 @@
 - [ ] 若该 objective 是 `*_last` 快照，是否在 `load` / `player/join` / `util/clear_player` 三处都初始化？
 - [ ] 新增 tag 是否回答了"`clear_player` 要不要清"？
 - [ ] 本文件是否已补行？（发现遗漏时补即可，不必回溯历史）
+
+### 附魔师 / 里·附魔师（2026-11-30 移植，36 个）
+
+| objective | 类型 | 说明 |
+|---|---|---|
+| `kitpvp.soul_enchanter_used` | used:minecraft.cow_spawn_egg |  |
+| `kitpvp.soul_enchanter_last` | dummy | 附魔师魂石快照 |
+| `kitpvp.ench_sw` | dummy | 剑附魔的蓄力（打中玩家 +1，满 3 升 1 级） |
+| `kitpvp.ench_ap` | dummy | 护甲附魔的蓄力（被玩家打中 +1，满 3 升 1 级） |
+| `kitpvp.ench_sword` | dummy | 剑附魔等级（0..11） |
+| `kitpvp.ench_armor` | dummy | 护甲附魔等级（0..11） |
+| `kitpvp.ench_book_t` | dummy | 手持《神学大全》读了几刻（既是闪烁相位，也是补格节拍；80 刻一个闪烁周期） |
+| `kitpvp.ench_book_cd` | dummy | 翻书声的间隔计时 |
+| `kitpvp.ench_hint` | dummy | 附魔师 剑不在主手 的提示冷却（防止每刻刷屏） |
+| `kitpvp.ench_fx` | dummy | 《神学大全》音效循环的计时 |
+| `kitpvp.ench_sw_fill` | dummy | 剑附魔的小数进度（读书每刻 +1，满 300 换 1 点） |
+| `kitpvp.ench_ap_fill` | dummy | 护甲附魔的小数进度（读书每刻 +1，满 300 换 1 点） |
+| `kitpvp.ench_pity` | dummy | 附魔师连续没出锋利的次数（3 次后保底） |
+| `kitpvp.ench_lv` | dummy | 这一次附魔做完后的等级（给聊天栏播报用） |
+| `kitpvp.ench_slot` | dummy | 附魔师的 bossbar 槽（1..8） |
+| `kitpvp.ench_sslot` | dummy | 剑找到了第几个格子（0 = 还在主手，1..37 = 已临时换进主手） |
+| `kitpvp.li_single_used` | used:minecraft.camel_spawn_egg |  |
+| `kitpvp.li_single_last` | dummy | 上一刻的单抽次数 |
+| `kitpvp.li_ten_used` | used:minecraft.panda_spawn_egg |  |
+| `kitpvp.li_ten_last` | dummy | 上一刻的十连次数 |
+| `kitpvp.li_single_cd` | dummy | 单抽冷却刻数（20 = 1 秒） |
+| `kitpvp.li_ten_cd` | dummy | 十连冷却刻数（100 = 5 秒） |
+| `kitpvp.ench_hud_t` | dummy | HUD 标题自检计时（20 刻一次） |
+| `kitpvp.ench_pending` | dummy | 排队的剑附魔次数（拿剑时补） |
+| `kitpvp.ench_aspd` | dummy | 剑上的攻速层数（每层 +0.2，12 层封顶） |
+| `kitpvp.li_pity` | dummy | 距离上次大奖抽了多少次（70 起涨概率，90 必出） |
+| `kitpvp.li_dom_pull` | dummy | 领域内自动单抽倒计时（40 刻 = 2 秒） |
+| `kitpvp.ench_domain_t` | dummy | 坐杀博徒剩余刻数（1200 = 60 秒） |
+| `kitpvp.ench_domain_cd` | dummy | 坐杀博徒冷却刻数（1200 = 60 秒） |
+| `kitpvp.ench_domain_ready` | dummy | 赌徒之蛋：1 = 下一次领域不吃冷却 |
+| `kitpvp.ench_domain_used` | used:minecraft.bat_spawn_egg |  |
+| `kitpvp.ench_domain_last` | dummy | 上一刻的领域展开：坐杀博徒 使用次数 |
+| `kitpvp.ench_egg_used` | used:minecraft.turtle_spawn_egg |  |
+| `kitpvp.ench_egg_last` | dummy | 上一刻的赌徒之蛋使用次数 |
+| `kitpvp.ench_tmp` | dummy | 临时强化剩余刻数（利刃 240 / 锋锐 400） |
+| `kitpvp.ench_tmp_kind` | dummy | 临时强化类型（3 = 攻击力修饰符） |

@@ -81,9 +81,11 @@
 | 71 | 冥王星 | 星象 | 已实现 |
 | 87 | 文明小子 | 抽象 | 已实现 |
 | 88 | 李朱俊泽 | 抽象 | 已实现 |
+| 15 | 附魔师 | 经典（表） | 已实现（纯被动成长；2026-11-30 自 `测试` 分支移植） |
 | 89 | 汉堡小子 | 抽象 | 已实现 |
 | 77 | 陷阱师 | 职业职业 | 已实现 |
 | 97 | 烛之武 | 历史 | 已实现 |
+| 99 | 里·附魔师 | 经典（里） | 已实现（抽卡；2026-11-30 自 `测试` 分支移植） |
 | + | 后续顺延 | | |
 
 > 分类配额见 `03-project-spec.md` §2.4。本表不重复配额数字。
@@ -1537,6 +1539,8 @@
 | 88 | 李朱俊泽 | `KitLiPig` | `li_*`（召唤物在 `summon/li_pig_copy`） |
 | 89 | 汉堡小子 | —（无令牌，靠蓄力） | `kit/burger`、`skill/burger/*`、`summon/burger_beast` |
 | 77 | 陷阱师 | `KitTrap` + `KitTrapHook/Float/Worm/Poison/Boom` + `KitTrapOwner`（物品 NBT；无刷怪蛋） | `skill/zhanshishi/`（`assign_slot` / `give_*` / `refill_*`（上限只算背包）/ `drop_*`（丢出即起冷却）/ `pick_*` / `check_*` / `trigger_*` / `scan_fallback` / `team_maintain`）；`summon/trap_worm` |
+| 15 | 附魔师 | `KitEnch`（金套/金剑）、`KitBook`（《神学大全》） | `kit/enchanter`、`skill/enchanter/*`（141 个文件：`book_*` 读书、`roll_*`/`apply_*` 随机附魔、`sw_in/out_*` 临时换剑、`hud*` 8 槽 bossbar） |
+| 99 | 里·附魔师 | `KitEnch` + `KitLiSingle`（骆驼蛋·单抽）/ `KitLiTen`（熊猫蛋·十连）/ 蝙蝠蛋（领域展开）/ 海龟蛋（赌徒之蛋） | `kit/tainted_enchanter`、`skill/li_ench/*`（36 个文件：`single_*`/`ten_*` 抽卡、`pull_*` 奖池、`tick_domain` 坐杀博徒）、`debug/fx_*`（80 个演出文件） |
 | 97 | 烛之武 | `KitCizhi`（sniffer 蛋） | `skill/zhuzhiwu/`（`dispatch` / `cizhi_cast` / `cizhi_apply` / `cizhi_remove` / `buff_tick` / `give_token` / `refill` / `hit` / `hit_roll` / `pull`）；advancement `player/zhuzhiwu_hit` |
 
 > 标记的实际字符串与使用位置以 `skill/*` 代码为准。
@@ -1577,3 +1581,32 @@
 > 所以 `play` 之后把分数推到 `277760-400×154 = 216160`（第 2702 个音）、快照推到 `2701` 即可；全曲最后一个音是 3472，正好再放 400 刻（20 秒）就自停。
 > 歌词链是 `schedule` 串联的**绝对时间轴**，中间开播不能从头起：最后 20 秒对应第 18 句（`ev_018` 落在曲内第 1401 刻 ≈ 70.05 秒），
 > 所以直接 `schedule function kitpvp:music/rumbling_lyric/ev_018 1t`，收场时用 `rumbling_lyric/stop` 把整条链清掉。
+
+---
+
+### 附魔师（15）· 经典（表）· 2026-11-30 移植
+
+| 项 | 值 |
+|---|---|
+| 装备 | 金套（总护甲 11，`Trim: emerald/vex`，`Unbreakable`）+ 金剑（4 伤 / 攻速 1.6）+ 熟牛肉 x24 + 《神学大全》 |
+| 命数 | 3 |
+| 被动 | 用剑**打中玩家** → 剑蓄力 +1；**被玩家打中** → 护甲蓄力 +1；各 3 点升 1 级，各 **11 级封顶** |
+| 书 | 《神学大全》拿主手：移速 −30%、发光每 2 秒闪一次、40 秒给两条各 +1 级（补格 300 刻 / 点） |
+| 护甲节奏 | 1–7 级四件全升；8–11 级两两轮转（头胸 / 腿靴 / 头腿 / 胸靴） |
+| 保底 | 连续 3 次没出锋利 → 强制出一次（`ench_pity`） |
+| HUD | 8 槽 bossbar（剑 8 条 + 甲 8 条），`skill/enchanter/hud`；槽位按「找空槽」分配 |
+| 实现注意 | `sw_in/out_1..37` 会**临时把剑换进主手**附魔再换回；`reset_entities` 已覆盖 `kitpvp.ench_bench` |
+
+### 里·附魔师（99）· 经典（里）· 2026-11-30 移植
+
+| 项 | 值 |
+|---|---|
+| 装备 | 金套（总护甲 11，`Trim: redstone/vex`）+ 金剑（4 伤 / 攻速 1.6）+ 熟牛肉 x32 + 「单抽」(骆驼蛋) + 「十连」(熊猫蛋) |
+| 命数 | 3 |
+| 单抽 | 右键受 **3 点**伤害抽一次，冷却 **1 秒**（20 刻） |
+| 十连 | 右键受 **20 点**伤害连抽十次，冷却 **5 秒**（100 刻） |
+| 概率 | 三星 89.4%（蓄力）/ 四星 10% / 大奖 0.6%；连 70 抽没出大奖起涨，第 90 抽必出 |
+| 四星 | 随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 |
+| 大奖 | 「坐杀博徒」60 秒：速度 II + 急迫 II + 生命回复 I，每 2 秒白抽一次 |
+| HUD | 24 槽 bossbar（剑 8 + 甲 8 + 保底 8），`skill/li_ench/hud` |
+| 共享刷怪蛋 | 蝙蝠蛋（领域）与太阳的太阳黑子同物品 → **只按各职业 `kit` 闸门分流**，两职业不会同时持有 |

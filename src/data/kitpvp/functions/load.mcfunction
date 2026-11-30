@@ -616,3 +616,235 @@ execute as @e[tag=kitpvp.displayitem] run data merge entity @s {Invulnerable:1b}
 
 say Kitpvp loaded
 function kitpvp:music/winning/load
+
+# ===== 附魔师 / 里·附魔师（2026-11-30 自 测试 分支移植）=====
+# --- objectives ---
+scoreboard objectives add kitpvp.soul_enchanter_used minecraft.used:minecraft.cow_spawn_egg
+scoreboard objectives add kitpvp.soul_enchanter_last dummy "附魔师魂石快照"
+scoreboard objectives add kitpvp.ench_sw dummy "剑附魔的蓄力（打中玩家 +1，满 3 升 1 级）"
+scoreboard objectives add kitpvp.ench_ap dummy "护甲附魔的蓄力（被玩家打中 +1，满 3 升 1 级）"
+scoreboard objectives add kitpvp.ench_sword dummy "剑附魔等级（0..11）"
+scoreboard objectives add kitpvp.ench_armor dummy "护甲附魔等级（0..11）"
+scoreboard objectives add kitpvp.ench_book_t dummy "手持《神学大全》读了几刻（既是闪烁相位，也是补格节拍；80 刻一个闪烁周期）"
+scoreboard objectives add kitpvp.ench_book_cd dummy "翻书声的间隔计时"
+scoreboard objectives add kitpvp.ench_hint dummy "附魔师 剑不在主手 的提示冷却（防止每刻刷屏）"
+scoreboard objectives add kitpvp.ench_fx dummy "《神学大全》音效循环的计时"
+scoreboard objectives add kitpvp.ench_sw_fill dummy "剑附魔的小数进度（读书每刻 +1，满 300 换 1 点）"
+scoreboard objectives add kitpvp.ench_ap_fill dummy "护甲附魔的小数进度（读书每刻 +1，满 300 换 1 点）"
+scoreboard objectives add kitpvp.ench_pity dummy "附魔师连续没出锋利的次数（3 次后保底）"
+scoreboard objectives add kitpvp.ench_lv dummy "这一次附魔做完后的等级（给聊天栏播报用）"
+scoreboard objectives add kitpvp.ench_slot dummy "附魔师的 bossbar 槽（1..8）"
+scoreboard objectives add kitpvp.ench_sslot dummy "剑找到了第几个格子（0 = 还在主手，1..37 = 已临时换进主手）"
+scoreboard objectives add kitpvp.li_single_used minecraft.used:minecraft.camel_spawn_egg
+scoreboard objectives add kitpvp.li_single_last dummy "上一刻的单抽次数"
+scoreboard objectives add kitpvp.li_ten_used minecraft.used:minecraft.panda_spawn_egg
+scoreboard objectives add kitpvp.li_ten_last dummy "上一刻的十连次数"
+scoreboard objectives add kitpvp.li_single_cd dummy "单抽冷却刻数（20 = 1 秒）"
+scoreboard objectives add kitpvp.li_ten_cd dummy "十连冷却刻数（100 = 5 秒）"
+scoreboard objectives add kitpvp.ench_hud_t dummy "HUD 标题自检计时（20 刻一次）"
+scoreboard objectives add kitpvp.ench_pending dummy "排队的剑附魔次数（拿剑时补）"
+scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层 +0.2，12 层封顶）"
+scoreboard objectives add kitpvp.li_pity dummy "距离上次大奖抽了多少次（70 起涨概率，90 必出）"
+scoreboard objectives add kitpvp.li_dom_pull dummy "领域内自动单抽倒计时（40 刻 = 2 秒）"
+scoreboard objectives add kitpvp.ench_domain_t dummy "坐杀博徒剩余刻数（1200 = 60 秒）"
+scoreboard objectives add kitpvp.ench_domain_cd dummy "坐杀博徒冷却刻数（1200 = 60 秒）"
+scoreboard objectives add kitpvp.ench_domain_ready dummy "赌徒之蛋：1 = 下一次领域不吃冷却"
+scoreboard objectives add kitpvp.ench_domain_used minecraft.used:minecraft.bat_spawn_egg
+scoreboard objectives add kitpvp.ench_domain_last dummy "上一刻的领域展开：坐杀博徒 使用次数"
+scoreboard objectives add kitpvp.ench_egg_used minecraft.used:minecraft.turtle_spawn_egg
+scoreboard objectives add kitpvp.ench_egg_last dummy "上一刻的赌徒之蛋使用次数"
+scoreboard objectives add kitpvp.ench_tmp dummy "临时强化剩余刻数（利刃 240 / 锋锐 400）"
+scoreboard objectives add kitpvp.ench_tmp_kind dummy "临时强化类型（3 = 攻击力修饰符）"
+# --- bossbars（附魔师 8 槽剑+8 槽甲 / 里·附魔师 8 槽剑+8 槽甲+8 槽保底）---
+bossbar add kitpvp:ench_s1 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s1 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s1 color purple
+bossbar set kitpvp:ench_s1 style progress
+bossbar set kitpvp:ench_s1 max 900
+bossbar set kitpvp:ench_s1 value 0
+bossbar add kitpvp:ench_s2 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s2 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s2 color purple
+bossbar set kitpvp:ench_s2 style progress
+bossbar set kitpvp:ench_s2 max 900
+bossbar set kitpvp:ench_s2 value 0
+bossbar add kitpvp:ench_s3 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s3 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s3 color purple
+bossbar set kitpvp:ench_s3 style progress
+bossbar set kitpvp:ench_s3 max 900
+bossbar set kitpvp:ench_s3 value 0
+bossbar add kitpvp:ench_s4 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s4 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s4 color purple
+bossbar set kitpvp:ench_s4 style progress
+bossbar set kitpvp:ench_s4 max 900
+bossbar set kitpvp:ench_s4 value 0
+bossbar add kitpvp:ench_s5 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s5 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s5 color purple
+bossbar set kitpvp:ench_s5 style progress
+bossbar set kitpvp:ench_s5 max 900
+bossbar set kitpvp:ench_s5 value 0
+bossbar add kitpvp:ench_s6 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s6 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s6 color purple
+bossbar set kitpvp:ench_s6 style progress
+bossbar set kitpvp:ench_s6 max 900
+bossbar set kitpvp:ench_s6 value 0
+bossbar add kitpvp:ench_s7 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s7 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s7 color purple
+bossbar set kitpvp:ench_s7 style progress
+bossbar set kitpvp:ench_s7 max 900
+bossbar set kitpvp:ench_s7 value 0
+bossbar add kitpvp:ench_s8 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s8 name {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:ench_s8 color purple
+bossbar set kitpvp:ench_s8 style progress
+bossbar set kitpvp:ench_s8 max 900
+bossbar set kitpvp:ench_s8 value 0
+bossbar add kitpvp:ench_a1 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a1 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a1 color blue
+bossbar set kitpvp:ench_a1 style progress
+bossbar set kitpvp:ench_a1 max 900
+bossbar set kitpvp:ench_a1 value 0
+bossbar add kitpvp:ench_a2 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a2 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a2 color blue
+bossbar set kitpvp:ench_a2 style progress
+bossbar set kitpvp:ench_a2 max 900
+bossbar set kitpvp:ench_a2 value 0
+bossbar add kitpvp:ench_a3 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a3 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a3 color blue
+bossbar set kitpvp:ench_a3 style progress
+bossbar set kitpvp:ench_a3 max 900
+bossbar set kitpvp:ench_a3 value 0
+bossbar add kitpvp:ench_a4 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a4 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a4 color blue
+bossbar set kitpvp:ench_a4 style progress
+bossbar set kitpvp:ench_a4 max 900
+bossbar set kitpvp:ench_a4 value 0
+bossbar add kitpvp:ench_a5 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a5 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a5 color blue
+bossbar set kitpvp:ench_a5 style progress
+bossbar set kitpvp:ench_a5 max 900
+bossbar set kitpvp:ench_a5 value 0
+bossbar add kitpvp:ench_a6 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a6 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a6 color blue
+bossbar set kitpvp:ench_a6 style progress
+bossbar set kitpvp:ench_a6 max 900
+bossbar set kitpvp:ench_a6 value 0
+bossbar add kitpvp:ench_a7 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a7 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a7 color blue
+bossbar set kitpvp:ench_a7 style progress
+bossbar set kitpvp:ench_a7 max 900
+bossbar set kitpvp:ench_a7 value 0
+bossbar add kitpvp:ench_a8 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a8 name {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:ench_a8 color blue
+bossbar set kitpvp:ench_a8 style progress
+bossbar set kitpvp:ench_a8 max 900
+bossbar set kitpvp:ench_a8 value 0
+bossbar add kitpvp:li_s1 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s1 style progress
+bossbar set kitpvp:li_s1 max 900
+bossbar set kitpvp:li_s1 value 0
+bossbar add kitpvp:li_a1 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a1 style progress
+bossbar set kitpvp:li_a1 max 900
+bossbar set kitpvp:li_a1 value 0
+bossbar add kitpvp:li_s2 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s2 style progress
+bossbar set kitpvp:li_s2 max 900
+bossbar set kitpvp:li_s2 value 0
+bossbar add kitpvp:li_a2 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a2 style progress
+bossbar set kitpvp:li_a2 max 900
+bossbar set kitpvp:li_a2 value 0
+bossbar add kitpvp:li_s3 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s3 style progress
+bossbar set kitpvp:li_s3 max 900
+bossbar set kitpvp:li_s3 value 0
+bossbar add kitpvp:li_a3 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a3 style progress
+bossbar set kitpvp:li_a3 max 900
+bossbar set kitpvp:li_a3 value 0
+bossbar add kitpvp:li_s4 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s4 style progress
+bossbar set kitpvp:li_s4 max 900
+bossbar set kitpvp:li_s4 value 0
+bossbar add kitpvp:li_a4 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a4 style progress
+bossbar set kitpvp:li_a4 max 900
+bossbar set kitpvp:li_a4 value 0
+bossbar add kitpvp:li_s5 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s5 style progress
+bossbar set kitpvp:li_s5 max 900
+bossbar set kitpvp:li_s5 value 0
+bossbar add kitpvp:li_a5 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a5 style progress
+bossbar set kitpvp:li_a5 max 900
+bossbar set kitpvp:li_a5 value 0
+bossbar add kitpvp:li_s6 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s6 style progress
+bossbar set kitpvp:li_s6 max 900
+bossbar set kitpvp:li_s6 value 0
+bossbar add kitpvp:li_a6 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a6 style progress
+bossbar set kitpvp:li_a6 max 900
+bossbar set kitpvp:li_a6 value 0
+bossbar add kitpvp:li_s7 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s7 style progress
+bossbar set kitpvp:li_s7 max 900
+bossbar set kitpvp:li_s7 value 0
+bossbar add kitpvp:li_a7 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a7 style progress
+bossbar set kitpvp:li_a7 max 900
+bossbar set kitpvp:li_a7 value 0
+bossbar add kitpvp:li_s8 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar set kitpvp:li_s8 style progress
+bossbar set kitpvp:li_s8 max 900
+bossbar set kitpvp:li_s8 value 0
+bossbar add kitpvp:li_a8 {"text":"护甲 · 附魔等级 0","color":"blue"}
+bossbar set kitpvp:li_a8 style progress
+bossbar set kitpvp:li_a8 max 900
+bossbar set kitpvp:li_a8 value 0
+bossbar add kitpvp:li_p1 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p1 style progress
+bossbar set kitpvp:li_p1 max 90
+bossbar set kitpvp:li_p1 value 0
+bossbar add kitpvp:li_p2 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p2 style progress
+bossbar set kitpvp:li_p2 max 90
+bossbar set kitpvp:li_p2 value 0
+bossbar add kitpvp:li_p3 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p3 style progress
+bossbar set kitpvp:li_p3 max 90
+bossbar set kitpvp:li_p3 value 0
+bossbar add kitpvp:li_p4 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p4 style progress
+bossbar set kitpvp:li_p4 max 90
+bossbar set kitpvp:li_p4 value 0
+bossbar add kitpvp:li_p5 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p5 style progress
+bossbar set kitpvp:li_p5 max 90
+bossbar set kitpvp:li_p5 value 0
+bossbar add kitpvp:li_p6 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p6 style progress
+bossbar set kitpvp:li_p6 max 90
+bossbar set kitpvp:li_p6 value 0
+bossbar add kitpvp:li_p7 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p7 style progress
+bossbar set kitpvp:li_p7 max 90
+bossbar set kitpvp:li_p7 value 0
+bossbar add kitpvp:li_p8 {"text":"已连抽 0 抽","color":"red"}
+bossbar set kitpvp:li_p8 style progress
+bossbar set kitpvp:li_p8 max 90
+bossbar set kitpvp:li_p8 value 0
