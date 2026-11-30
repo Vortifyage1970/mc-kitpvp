@@ -722,6 +722,7 @@ execute as @e[tag=kitpvp.displayitem] run data merge entity @s {Invulnerable:1b}
 
 say Kitpvp loaded · v1.1.0
 function kitpvp:music/winning/load
+function kitpvp:music/ymca/load
 
 # ===== 本分支新增的计分项（生灵 / 附魔师）=====
 scoreboard players set #oracle_five kitpvp.game 5
@@ -928,3 +929,5 @@ bossbar set kitpvp:li_p8 value 0
 scoreboard players set #li_pity_max kitpvp.game 90
 scoreboard players set #li_twenty kitpvp.game 20
 scoreboard objectives add kitpvp.dg_cd dummy "龙蛋闪现冷却（20 刻 = 1 秒）"
+
+scoreboard objectives add nbs_ymca dummy

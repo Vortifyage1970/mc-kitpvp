@@ -1,0 +1,5 @@
+playsound minecraft:block.note_block.banjo master @a[distance=..24] ~ ~1.5 ~ 1.0 0.890899
+playsound minecraft:block.note_block.flute master @a[distance=..24] ~ ~1.5 ~ 1.0 0.890899
+playsound minecraft:block.note_block.harp master @a[distance=..24] ~ ~1.5 ~ 1.0 0.890899
+playsound minecraft:block.note_block.hat master @a[distance=..24] ~ ~1.5 ~ 1.0 0.840896
+playsound minecraft:block.note_block.snare master @a[distance=..24] ~ ~1.5 ~ 1.0 0.943874
