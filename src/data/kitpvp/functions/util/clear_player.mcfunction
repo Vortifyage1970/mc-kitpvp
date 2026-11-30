@@ -232,6 +232,7 @@ scoreboard players operation @s kitpvp.trap_float_last = @s kitpvp.trap_jump_use
 
 # ===== 附魔师 / 里·附魔师 的清理（移植）=====
 function kitpvp:skill/li_ench/cleanup_one
+function kitpvp:skill/book15/clear
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c1
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c2
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c3

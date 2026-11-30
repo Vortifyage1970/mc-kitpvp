@@ -1,9 +1,9 @@
-# 附魔师 / 里·附魔师 的每刻车道（2026-11-30 移植；原来是塞在 tick/earth 里）
-# 只在场上真有这个职业时才跑：hud 那 16/24 条「清空槽位」命令否则每刻白跑
-execute if entity @a[scores={kitpvp.kit=15}] run function kitpvp:skill/enchanter/hud
+# 附魔师（15，book15 体系）/ 里·附魔师（99，原 ench 体系）的每刻车道
+execute if entity @a[scores={kitpvp.kit=15}] run function kitpvp:skill/book15/hud
 execute if entity @a[scores={kitpvp.kit=99}] run function kitpvp:skill/li_ench/hud
 
-execute as @a[tag=kitpvp.selected,scores={kitpvp.kit=15},tag=!kitpvp.spectator] at @s run function kitpvp:skill/enchanter/book_passive
-execute if score #state kitpvp.game matches 1 as @a[tag=kitpvp.selected,scores={kitpvp.kit=15,kitpvp.alive=1},tag=!kitpvp.spectator] at @s run function kitpvp:skill/enchanter/tick
+# 表·附魔师：书被动（含属性/计时/升级）；只有局内生效（passive 内部判 #state）
+execute as @a[tag=kitpvp.selected,scores={kitpvp.kit=15,kitpvp.alive=1},tag=!kitpvp.spectator] at @s run function kitpvp:skill/book15/passive
 
+# 里·附魔师：抽卡与领域（原样）
 execute if score #state kitpvp.game matches 1 as @a[tag=kitpvp.selected,scores={kitpvp.kit=99,kitpvp.alive=1},tag=!kitpvp.spectator] at @s run function kitpvp:skill/li_ench/player_tick

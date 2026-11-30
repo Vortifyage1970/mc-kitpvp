@@ -18,8 +18,6 @@ D:\MC-KITPVP\SRC
 │   │   │   └─player
 │   │   │       ├─archer_pickup.json
 │   │   │       ├─chaos_hit.json
-│   │   │       ├─ench_hit.json
-│   │   │       ├─ench_hurt.json
 │   │   │       ├─ghost_hurt.json
 │   │   │       ├─ghost_soul_attack.json
 │   │   │       ├─lectern_teleport_1.json
@@ -740,6 +738,22 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─refill_track.mcfunction
 │   │   │   │   │   ├─small_cast.mcfunction
 │   │   │   │   │   └─track_cast.mcfunction
+│   │   │   │   ├─book15
+│   │   │   │   │   ├─assign_slot.mcfunction
+│   │   │   │   │   ├─clear.mcfunction
+│   │   │   │   │   ├─hud.mcfunction
+│   │   │   │   │   ├─hud_show.mcfunction
+│   │   │   │   │   ├─levelup.mcfunction
+│   │   │   │   │   ├─name_refresh.mcfunction
+│   │   │   │   │   ├─passive.mcfunction
+│   │   │   │   │   ├─roll_chest.mcfunction
+│   │   │   │   │   ├─roll_feet.mcfunction
+│   │   │   │   │   ├─roll_head.mcfunction
+│   │   │   │   │   ├─roll_legs.mcfunction
+│   │   │   │   │   ├─roll_sword.mcfunction
+│   │   │   │   │   ├─tick.mcfunction
+│   │   │   │   │   ├─up_all.mcfunction
+│   │   │   │   │   └─up_one.mcfunction
 │   │   │   │   ├─burger
 │   │   │   │   │   ├─announce.mcfunction
 │   │   │   │   │   ├─assign_slot.mcfunction
@@ -837,11 +851,13 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─apply_feet_projectile_protection.mcfunction
 │   │   │   │   │   ├─apply_feet_protection.mcfunction
 │   │   │   │   │   ├─apply_feet_soul_speed.mcfunction
+│   │   │   │   │   ├─apply_feet_thorns.mcfunction
 │   │   │   │   │   ├─apply_head_blast_protection.mcfunction
 │   │   │   │   │   ├─apply_head_fire_protection.mcfunction
 │   │   │   │   │   ├─apply_head_projectile_protection.mcfunction
 │   │   │   │   │   ├─apply_head_protection.mcfunction
 │   │   │   │   │   ├─apply_head_respiration.mcfunction
+│   │   │   │   │   ├─apply_head_thorns.mcfunction
 │   │   │   │   │   ├─apply_legs_blast_protection.mcfunction
 │   │   │   │   │   ├─apply_legs_fire_protection.mcfunction
 │   │   │   │   │   ├─apply_legs_projectile_protection.mcfunction
@@ -860,8 +876,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─book_page.mcfunction
 │   │   │   │   │   ├─book_passive.mcfunction
 │   │   │   │   │   ├─ench_check.mcfunction
-│   │   │   │   │   ├─ench_hit.mcfunction
-│   │   │   │   │   ├─ench_hurt.mcfunction
 │   │   │   │   │   ├─fill_ap.mcfunction
 │   │   │   │   │   ├─fill_sw.mcfunction
 │   │   │   │   │   ├─hud.mcfunction

@@ -244,3 +244,18 @@ LI = dict(
 2. 你给一套新数值（可以只给几项），我按 3.5 做：先等值生成器自检 → 再换数值 → 部署。
 3. 现有可复用生成器：`tools/gen_cards.py`（34 张卡）、`tools/gen_chaos.py`、`tools/gen_cleanup.py`、`tools/gen_structure.py`；
    新增 `gen_enchanter.py` 时沿用同样的「spec → 文件 → check」模式。
+
+---
+
+## 6. 2026-11-30 改版记录（表·附魔师）
+
+本次已落地，与上文 1.x 的旧描述冲突处**以本节为准**：
+- 去掉打人/挨打充能（`advancements/player/ench_hit|hurt.json` 与 `skill/enchanter/ench_hit|hurt` 已删）；
+- 书成为唯一成长来源，且**大厅不生效**；开局预置半级（`bk_half`）；
+- 缓慢改为 `movement_speed` 属性修饰符（主手 −35% / 副手 −10%，UUID `…b001`/`…b003`），主手另加 `attack_damage +1`（`…b002`）；
+- 升级走**单一 `bk_lv` + 周期计时**（主手 15/25/40 秒，副手翻倍；半径 6/14 格判定用 `distance=0.5..N` 排除自己）；
+- 1~9 级每级剑+四甲各 +1；9 级后每级随机 1 件（`bk_lv % 5`）；
+- 剑池去「攻速」，其 15 权重平分给击退/火焰附加（击退 30 / 火附 19）；
+- 护甲池统一为 保护/弹射/火焰/爆炸 **各 29** + 荆棘 **12**（部位专属附魔不再产出，`apply_head|feet_thorns` 新增）；
+- HUD 改单条 `bk_s1..8`；标题用 score 组件显示等级与进度（bossbar `value` 不支持分数）；
+- 诗：`skill/book15/levelup.mcfunction` 里一行 `tellraw`，占位「〔诗 · 第 N 级 · 待填〕」，等车主填。

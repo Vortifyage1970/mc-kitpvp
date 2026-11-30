@@ -166,3 +166,13 @@ bossbar set kitpvp:li_p5 value 0
 bossbar set kitpvp:li_p6 value 0
 bossbar set kitpvp:li_p7 value 0
 bossbar set kitpvp:li_p8 value 0
+
+# ===== 表·附魔师 bk bossbar 解绑 =====
+bossbar set kitpvp:bk_s1 players
+bossbar set kitpvp:bk_s2 players
+bossbar set kitpvp:bk_s3 players
+bossbar set kitpvp:bk_s4 players
+bossbar set kitpvp:bk_s5 players
+bossbar set kitpvp:bk_s6 players
+bossbar set kitpvp:bk_s7 players
+bossbar set kitpvp:bk_s8 players
