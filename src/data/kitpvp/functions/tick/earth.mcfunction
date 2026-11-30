@@ -230,3 +230,5 @@ function kitpvp:skill/enchanter/hud
 # 里·附魔师（kit 99）：坐杀博徒与双进度条
 execute if score #state kitpvp.game matches 1 as @a[tag=kitpvp.selected,scores={kitpvp.kit=99,kitpvp.alive=1},tag=!kitpvp.spectator] at @s run function kitpvp:skill/li_ench/player_tick
 function kitpvp:skill/li_ench/hud
+# 龙蛋闪现冷却
+execute as @e[tag=kitpvp.earth_dragonegg,scores={kitpvp.dg_cd=1..}] run scoreboard players remove @s kitpvp.dg_cd 1

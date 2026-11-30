@@ -928,3 +928,4 @@ bossbar set kitpvp:li_p8 max 90
 bossbar set kitpvp:li_p8 value 0
 scoreboard players set #li_pity_max kitpvp.game 90
 scoreboard players set #li_twenty kitpvp.game 20
+scoreboard objectives add kitpvp.dg_cd dummy "龙蛋闪现冷却（20 刻 = 1 秒）"

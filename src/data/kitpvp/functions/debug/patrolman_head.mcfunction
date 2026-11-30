@@ -1,0 +1,4 @@
+# 诊断：先给手上一个 Chase 头颅，再在身前召一只只戴这个头的僵尸
+# 两步分开看：手上那个头要是 Chase 的皮肤，说明 Value 没问题；僵尸头上不对，才是渲染/槽位问题
+give @s minecraft:player_head{SkullOwner:{Id:[I;504860,1,1,1],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhlZjI3ZDQ0NWVjZGFmODZjYzE5ZDFhN2E2Mzc4ZjIxMzI0MTg2OGViYTg2NTRjYTkxNzRjNThmZmE1OTQxIn19fQ=="}]}},display:{Name:'{"text":"Chase","color":"gold"}'}} 1
+execute at @s run summon minecraft:zombie ~ ~ ~6 {NoAI:1b,Silent:1b,Invulnerable:1b,HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:player_head",Count:1b,tag:{SkullOwner:{Id:[I;504860,1,1,1],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhlZjI3ZDQ0NWVjZGFmODZjYzE5ZDFhN2E2Mzc4ZjIxMzI0MTg2OGViYTg2NTRjYTkxNzRjNThmZmE1OTQxIn19fQ=="}]}}}}]}
