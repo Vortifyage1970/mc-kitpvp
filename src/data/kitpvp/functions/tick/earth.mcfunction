@@ -44,12 +44,7 @@ execute as @e[tag=kitpvp.earth_threshold_guard] at @s unless entity @e[tag=kitpv
 execute as @e[tag=kitpvp.earth_hydrator] at @s run tp @e[tag=kitpvp.earth_hydrator_guard,distance=..5,limit=1,sort=nearest] ~ ~ ~
 execute as @e[tag=kitpvp.earth_hydrator_guard] at @s unless entity @e[tag=kitpvp.earth_hydrator,distance=..3] run function kitpvp:skill/earth/hydrator_death
 # 资本家：守卫每刻被拖到本体脚下，本体一消失就在原地掉一张十万大刀乐
-execute as @e[tag=kitpvp.earth_america] at @s run tp @e[tag=kitpvp.earth_america_guard,distance=..5,limit=1,sort=nearest] ~ ~ ~
-execute as @e[tag=kitpvp.earth_america_guard] at @s unless entity @e[tag=kitpvp.earth_america,distance=..3] run function kitpvp:skill/earth/america_death
 # 资本家：血量比上一刻低就是挨了一下 —— 立刻掉一张纸（尸体帧抓不到，所以不用死亡判定）
-execute as @e[tag=kitpvp.earth_america] store result score @s kitpvp.cap_hp run data get entity @s Health 100
-execute as @e[tag=kitpvp.earth_america] at @s if score @s kitpvp.cap_hp < @s kitpvp.cap_prev run function kitpvp:skill/earth/america_drop
-execute as @e[tag=kitpvp.earth_america] run scoreboard players operation @s kitpvp.cap_prev = @s kitpvp.cap_hp
 execute as @e[tag=kitpvp.earth_america] at @s run function kitpvp:skill/earth/america_tick
 # β转角尾巴：每刻摆到底座正后方 0.75 格一节的密集队列（吸附后不会散成稀疏的一挂）
 # 底座没了就整段不跑：尾巴留在原地，不会像竖链那样悬空

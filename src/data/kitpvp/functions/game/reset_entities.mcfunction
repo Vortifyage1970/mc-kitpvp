@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（222 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（220 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.aspd_bench  <- apply_sword_speed
@@ -70,8 +70,6 @@ kill @e[tag=kitpvp.cz_target]
 kill @e[tag=kitpvp.debug_dummy]
 # kitpvp.earth_america  <- earth_america
 kill @e[tag=kitpvp.earth_america]
-# kitpvp.earth_america_guard  <- earth_america
-kill @e[tag=kitpvp.earth_america_guard]
 # kitpvp.earth_amino  <- earth_polypeptide, earth_polypeptide_betaturn
 kill @e[tag=kitpvp.earth_amino]
 # kitpvp.earth_atrain  <- earth_atrain
@@ -88,8 +86,6 @@ kill @e[tag=kitpvp.earth_bomb]
 kill @e[tag=kitpvp.earth_brewer]
 # kitpvp.earth_campfire  <- earth_campfire
 kill @e[tag=kitpvp.earth_campfire]
-# kitpvp.earth_capital_loot  <- america_drop
-kill @e[tag=kitpvp.earth_capital_loot]
 # kitpvp.earth_captain  <- earth_captain
 kill @e[tag=kitpvp.earth_captain]
 # kitpvp.earth_cart_boat  <- earth_minecart, earth_minecart_plain
