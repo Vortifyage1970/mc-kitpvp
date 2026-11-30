@@ -1,4 +1,4 @@
-# 护甲池（128）：保护 29 / 弹射 29 / 火焰 29 / 爆炸 29 / 荆棘 12
+# chest 护甲池（合计 128）：protection 29 / projectile_protection 29 / fire_protection 29 / blast_protection 29 / thorns 12
 scoreboard players set #bk_r kitpvp.game 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 1
 execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 2
