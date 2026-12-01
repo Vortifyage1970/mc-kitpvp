@@ -334,3 +334,11 @@ LI = dict(
   歌词文件 `lyrics/all_my_people.txt` 按 `[mm:ss.mmm] 歌词` 写，跑生成器编译成按刻派发的 `dispatch`。
 - 注意：NBS 导出里的 `playsound minecraft:Tempo Changer` 是非法音效 id（1.20.1 不存在），
   已删掉这一行，否则整份 `notes/0` 加载失败。
+### 2026-12-01 歌词改 tellraw（对齐 rumbling / 雨爱）
+
+- 时间轴不再用「每刻 dispatch + actionbar」，改成 **schedule 链 + tellraw**（与 music/rumbling_lyric、雨爱同一套写法）：
+  lyric/ev_001..ev_NNN 每条一条 	ellraw @a[tag=kitpvp.amp_lyric] 并 schedule 下一句；
+  start = 摘旧 tag → 清旧链 → 认领 → 排第一句；clear = schedule clear 全部；stop = clear + 摘 tag。
+- 用 	ag=kitpvp.amp_lyric 过滤，所以歌词只给施法者看（tellraw @a[tag=...] 在调度里也能正确命中）。
+- 	ools/gen_lyrics.py 输出这套结构；改 lyrics/all_my_people.txt 后重跑即可。
+- debug 菜单新增 [all my people] 一键播放（debug/music_amp），并已加入 debug/music_stop 的全停列表。

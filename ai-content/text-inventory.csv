@@ -20,8 +20,10 @@ debug/music.mcfunction,3,tellraw,调试（正式服无关）,1,[ISOxo - 非人�
 debug/music.mcfunction,4,tellraw,调试（正式服无关）,1,[伊邪那岐]MVP 凯歌（Vortifyage1970 胜利时的那首）
 debug/music.mcfunction,5,tellraw,调试（正式服无关）,1,[Winning]默认 MVP 凯歌（Laura Shigihara - Winning）
 debug/music.mcfunction,6,tellraw,调试（正式服无关）,1,[The Rumbling]地鸣（1:29）
-debug/music.mcfunction,7,tellraw,调试（正式服无关）,1,[ 停止全部 ]停掉所有正在放的曲子
-debug/music.mcfunction,8,tellraw,调试（正式服无关）,1,[ 返回 ]回到 debug 菜单
+debug/music.mcfunction,7,tellraw,调试（正式服无关）,1,[all my people]all my people（NBS 音符盒，约 34 秒，带歌词）
+debug/music.mcfunction,8,tellraw,调试（正式服无关）,1,[ 停止全部 ]停掉所有正在放的曲子
+debug/music.mcfunction,9,tellraw,调试（正式服无关）,1,[ 返回 ]回到 debug 菜单
+debug/music_amp.mcfunction,7,tellraw,调试（正式服无关）,1,[音乐]all my people
 debug/music_rumbling.mcfunction,4,tellraw,调试（正式服无关）,1,[音乐] The Rumbling
 debug/notch_mode.mcfunction,11,tellraw,调试（正式服无关）,1,[debug]Notch 模式：已开启（饱和 I + 生命恢复 X + 攻击伤害 +10，再点一次关闭）。
 debug/notch_mode.mcfunction,17,tellraw,调试（正式服无关）,1,[debug]Notch 模式：已关闭。
@@ -1175,16 +1177,16 @@ map/toronto/cart_6.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_7.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_8.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_9.mcfunction,6,title,地图,0,矿车 +1
-music/all_my_people/lyric/dispatch.mcfunction,3,title,music,1,
-music/all_my_people/lyric/dispatch.mcfunction,4,title,music,1,（第一句）
-music/all_my_people/lyric/dispatch.mcfunction,5,title,music,1,（第二句）
-music/all_my_people/lyric/dispatch.mcfunction,6,title,music,1,（第三句）
-music/all_my_people/lyric/dispatch.mcfunction,7,title,music,1,（第四句）
-music/all_my_people/lyric/dispatch.mcfunction,8,title,music,1,（第五句）
-music/all_my_people/lyric/dispatch.mcfunction,9,title,music,1,（第六句）
-music/all_my_people/lyric/dispatch.mcfunction,10,title,music,1,（第七句）
-music/all_my_people/lyric/dispatch.mcfunction,11,title,music,1,（第八句）
-music/all_my_people/lyric/dispatch.mcfunction,12,title,music,1,
+music/all_my_people/lyric/ev_001.mcfunction,1,tellraw,music,1,
+music/all_my_people/lyric/ev_002.mcfunction,1,tellraw,music,1,♪ （第一句） ♪
+music/all_my_people/lyric/ev_003.mcfunction,1,tellraw,music,1,♪ （第二句） ♪
+music/all_my_people/lyric/ev_004.mcfunction,1,tellraw,music,1,♪ （第三句） ♪
+music/all_my_people/lyric/ev_005.mcfunction,1,tellraw,music,1,♪ （第四句） ♪
+music/all_my_people/lyric/ev_006.mcfunction,1,tellraw,music,1,♪ （第五句） ♪
+music/all_my_people/lyric/ev_007.mcfunction,1,tellraw,music,1,♪ （第六句） ♪
+music/all_my_people/lyric/ev_008.mcfunction,1,tellraw,music,1,♪ （第七句） ♪
+music/all_my_people/lyric/ev_009.mcfunction,1,tellraw,music,1,♪ （第八句） ♪
+music/all_my_people/lyric/ev_010.mcfunction,1,tellraw,music,1,
 music/all_my_people/uninstall.mcfunction,5,tellraw,music,1,[NBS]Data packall my peopleuninstalled successfully. You may now remove it from your data pack folder.
 music/winning/uninstall.mcfunction,5,tellraw,music,1,[NBS]Data packwinninguninstalled successfully. You may now remove it from your data pack folder.
 music/yu_ai/ev_0000.mcfunction,4,tellraw,music,1,♪ 窗外的天气 ♪

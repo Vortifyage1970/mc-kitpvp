@@ -1,26 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""歌词生成器：把带时间戳的歌词文件编译成 dispatch.mcfunction。
+"""歌词生成器（照 rumbling/雨爱的写法：schedule 串联 + tellraw 聊天框）。
 
-歌词文件格式（`lyrics/all_my_people.txt`，UTF-8）：
-    # 以 # 开头的行是注释，空行忽略
+歌词文件格式 `lyrics/all_my_people.txt`（UTF-8）：
+    # 注释行忽略
     [00:12.50] 第一句
-    [00:16.00] 第二句
-    00:20.10|也可以写成这样
-    [00:24] 秒的小数可以省略
-    [00:28.00] 空歌词（只清屏） → 写一个 - 号
+    00:16.00|也可以这样写
+    [00:20] 秒的小数可省
+    [00:24.00] -        ← 只要一条空行/分隔
 
-规则：
-  · 时间是「歌曲开始后的秒数」，按 20 刻/秒 换算成刻；
-  · 每句生成 `title @s actionbar {"text":"...","color":"white"}`，在那一刻清掉上一句；
-  · 同一时刻多句会合并成一行（用 \\n 换行）；
-  · 自动生成 0 刻的清屏，避免残留。
+生成到 src/data/kitpvp/functions/music/all_my_people/lyric/：
+    ev_001…ev_NNN   每句一条 tellraw + schedule 下一句
+    start / clear / stop
+
+只有带 tag `kitpvp.amp_lyric` 的玩家看得到（tellraw @a[tag=...]），所以领域是私人的。
 
 用法：
-    python tools/gen_lyrics.py                       # 用默认 lyrics/all_my_people.txt
-    python tools/gen_lyrics.py my.txt --offset 0.15  # 微调整体偏移（秒）
-    python tools/gen_lyrics.py --color gold
-输出：src/data/kitpvp/functions/music/all_my_people/lyric/dispatch.mcfunction
+    python tools/gen_lyrics.py                        # 默认 lyrics/all_my_people.txt
+    python tools/gen_lyrics.py my.txt --offset 0.15   # 整体延后 0.15 秒
+    python tools/gen_lyrics.py --color gold --prefix "♪ "
 """
 import argparse
 import json
@@ -32,12 +30,17 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "src/data/kitpvp/functions/music/all_my_people/lyric/dispatch.mcfunction"
+OUTDIR = ROOT / "src/data/kitpvp/functions/music/all_my_people/lyric"
+NS = "kitpvp:music/all_my_people/lyric"
 TS = re.compile(r"^\[?(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]?\s*(?:\||\s)\s*(.*)$")
 
 
-def parse(path: Path, offset: float):
-    lines = []
+def wr(p: Path, s: str):
+    open(p, "w", encoding="utf-8", newline="\n").write(s if s.endswith("\n") else s + "\n")
+
+
+def parse(path, offset):
+    items = []
     for raw in path.read_text(encoding="utf-8").splitlines():
         s = raw.strip()
         if not s or s.startswith("#"):
@@ -47,47 +50,65 @@ def parse(path: Path, offset: float):
             print("!! 跳过无法解析的行:", raw)
             continue
         mm, ss, frac, text = m.groups()
-        sec = int(mm) * 60 + int(ss)
-        if frac:
-            sec += int(frac) / (10 ** len(frac))
-        tick = int(round((sec + offset) * 20))
-        lines.append((max(tick, 0), text.strip()))
-    return lines
+        sec = int(mm) * 60 + int(ss) + (int(frac) / (10 ** len(frac)) if frac else 0)
+        items.append((max(0.0, sec + offset), text.strip()))
+    items.sort(key=lambda x: x[0])
+    return items
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lyrics", nargs="?", default="lyrics/all_my_people.txt")
     ap.add_argument("--offset", type=float, default=0.0)
-    ap.add_argument("--color", default="white")
+    ap.add_argument("--color", default="light_purple")
+    ap.add_argument("--prefix", default="♪ ")
     a = ap.parse_args()
 
     p = Path(a.lyrics)
     if not p.is_absolute():
         p = ROOT / p
     if not p.exists():
-        print("找不到歌词文件:", p)
-        print("先建一个，格式见 tools/gen_lyrics.py 顶部说明。")
+        print("找不到歌词文件:", p, "（格式见脚本顶部）")
         raise SystemExit(1)
 
     items = parse(p, a.offset)
-    by_tick = {}
-    for t, text in items:
-        by_tick.setdefault(t, []).append(text)
+    if not items:
+        print("歌词文件里没有可用行")
+        raise SystemExit(1)
 
-    out = ["# 由 tools/gen_lyrics.py 生成，别手改（改 lyrics/*.txt 后重跑）",
-           "# 每刻推进由 lyric/tick.mcfunction 负责，这里只按时间轴派发"]
-    out.append('execute if score @s kitpvp.amp_lyr_t matches 0 run title @s actionbar {"text":"","color":"white"}')
-    for t in sorted(by_tick):
-        if t == 0:
-            continue
-        txt = "\n".join(x for x in by_tick[t]) or ""
-        comp = {"text": txt, "color": a.color}
-        out.append('execute if score @s kitpvp.amp_lyr_t matches %d run title @s actionbar %s'
-                   % (t, json.dumps(comp, ensure_ascii=False, separators=(",", ":"))))
-    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
-    print("歌词行:", len(items), "| 时刻:", len(by_tick), "| 最后一句在第", max(by_tick) if by_tick else 0, "刻")
-    print("已写", OUT.relative_to(ROOT).as_posix())
+    OUTDIR.mkdir(parents=True, exist_ok=True)
+    for old in OUTDIR.glob("ev_*.mcfunction"):
+        old.unlink()
+
+    names = ["ev_%03d" % (i + 1) for i in range(len(items))]
+    for i, (sec, text) in enumerate(items):
+        body = []
+        if text and text != "-":
+            comp = {"text": a.prefix + text + " ♪", "color": a.color, "bold": True}
+            body.append("tellraw @a[tag=kitpvp.amp_lyric] "
+                        + json.dumps(comp, ensure_ascii=False, separators=(",", ":")))
+        else:
+            body.append('tellraw @a[tag=kitpvp.amp_lyric] {"text":" ","color":"white"}')
+        if i + 1 < len(items):
+            delta = max(1, int(round((items[i + 1][0] - sec) * 20)))
+            body.append("schedule function %s/%s %dt replace" % (NS, names[i + 1], delta))
+        wr(OUTDIR / (names[i] + ".mcfunction"), "\n".join(body))
+
+    clears = "\n".join("schedule clear %s/%s" % (NS, n) for n in names)
+    wr(OUTDIR / "clear.mcfunction",
+       "# 清掉链上所有还没发射的 schedule（不动 tag）\n" + clears)
+    wr(OUTDIR / "start.mcfunction",
+       "# 起播歌词：摘掉旧 tag → 清旧链 → 认领自己 → 排第一句\n"
+       "tag @a remove kitpvp.amp_lyric\n"
+       "tag @s add kitpvp.amp_lyric\n"
+       "function %s/clear\n"
+       "schedule function %s/%s 1t replace" % (NS, NS, names[0]))
+    wr(OUTDIR / "stop.mcfunction",
+       "# 停播歌词：清链 + 摘 tag\nfunction %s/clear\ntag @a remove kitpvp.amp_lyric" % NS)
+
+    print("歌词行:", len(items), "| 首句 %.2fs | 末句 %.2fs | ev_ 文件 %d 个"
+          % (items[0][0], items[-1][0], len(items)))
+    print("已写", OUTDIR.relative_to(ROOT).as_posix())
 
 
 if __name__ == "__main__":

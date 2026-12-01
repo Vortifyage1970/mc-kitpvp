@@ -50,6 +50,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─force_reset.mcfunction
 │   │   │   │   ├─force_start.mcfunction
 │   │   │   │   ├─music.mcfunction
+│   │   │   │   ├─music_amp.mcfunction
 │   │   │   │   ├─music_rumbling.mcfunction
 │   │   │   │   ├─music_stop.mcfunction
 │   │   │   │   ├─notch_mode.mcfunction
@@ -349,10 +350,19 @@ D:\MC-KITPVP\SRC
 │   │   │   ├─music
 │   │   │   │   ├─all_my_people
 │   │   │   │   │   ├─lyric
-│   │   │   │   │   │   ├─dispatch.mcfunction
+│   │   │   │   │   │   ├─clear.mcfunction
+│   │   │   │   │   │   ├─ev_001.mcfunction
+│   │   │   │   │   │   ├─ev_002.mcfunction
+│   │   │   │   │   │   ├─ev_003.mcfunction
+│   │   │   │   │   │   ├─ev_004.mcfunction
+│   │   │   │   │   │   ├─ev_005.mcfunction
+│   │   │   │   │   │   ├─ev_006.mcfunction
+│   │   │   │   │   │   ├─ev_007.mcfunction
+│   │   │   │   │   │   ├─ev_008.mcfunction
+│   │   │   │   │   │   ├─ev_009.mcfunction
+│   │   │   │   │   │   ├─ev_010.mcfunction
 │   │   │   │   │   │   ├─start.mcfunction
-│   │   │   │   │   │   ├─stop.mcfunction
-│   │   │   │   │   │   └─tick.mcfunction
+│   │   │   │   │   │   └─stop.mcfunction
 │   │   │   │   │   ├─notes
 │   │   │   │   │   │   ├─0.mcfunction
 │   │   │   │   │   │   ├─1000.mcfunction

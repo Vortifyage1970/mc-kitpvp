@@ -39,8 +39,13 @@
 - L4 `tellraw`（生成） — [伊邪那岐]MVP 凯歌（Vortifyage1970 胜利时的那首）
 - L5 `tellraw`（生成） — [Winning]默认 MVP 凯歌（Laura Shigihara - Winning）
 - L6 `tellraw`（生成） — [The Rumbling]地鸣（1:29）
-- L7 `tellraw`（生成） — [ 停止全部 ]停掉所有正在放的曲子
-- L8 `tellraw`（生成） — [ 返回 ]回到 debug 菜单
+- L7 `tellraw`（生成） — [all my people]all my people（NBS 音符盒，约 34 秒，带歌词）
+- L8 `tellraw`（生成） — [ 停止全部 ]停掉所有正在放的曲子
+- L9 `tellraw`（生成） — [ 返回 ]回到 debug 菜单
+
+## `debug/music_amp.mcfunction`
+
+- L7 `tellraw`（生成） — [音乐]all my people
 
 ## `debug/music_rumbling.mcfunction`
 
@@ -1621,18 +1626,45 @@
 
 - L6 `title` — 矿车 +1
 
-## `music/all_my_people/lyric/dispatch.mcfunction`
+## `music/all_my_people/lyric/ev_001.mcfunction`
 
-- L3 `title`（生成） — 
-- L4 `title`（生成） — （第一句）
-- L5 `title`（生成） — （第二句）
-- L6 `title`（生成） — （第三句）
-- L7 `title`（生成） — （第四句）
-- L8 `title`（生成） — （第五句）
-- L9 `title`（生成） — （第六句）
-- L10 `title`（生成） — （第七句）
-- L11 `title`（生成） — （第八句）
-- L12 `title`（生成） — 
+- L1 `tellraw`（生成） — 
+
+## `music/all_my_people/lyric/ev_002.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第一句） ♪
+
+## `music/all_my_people/lyric/ev_003.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第二句） ♪
+
+## `music/all_my_people/lyric/ev_004.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第三句） ♪
+
+## `music/all_my_people/lyric/ev_005.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第四句） ♪
+
+## `music/all_my_people/lyric/ev_006.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第五句） ♪
+
+## `music/all_my_people/lyric/ev_007.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第六句） ♪
+
+## `music/all_my_people/lyric/ev_008.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第七句） ♪
+
+## `music/all_my_people/lyric/ev_009.mcfunction`
+
+- L1 `tellraw`（生成） — ♪ （第八句） ♪
+
+## `music/all_my_people/lyric/ev_010.mcfunction`
+
+- L1 `tellraw`（生成） — 
 
 ## `music/all_my_people/uninstall.mcfunction`
 

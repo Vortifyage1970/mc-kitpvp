@@ -12,7 +12,6 @@ function kitpvp:tick/burger
 function kitpvp:tick/ench
 function kitpvp:music/winning/tick
 function kitpvp:music/all_my_people/tick
-execute if entity @a[tag=kitpvp.amp_lyric] run function kitpvp:music/all_my_people/lyric/tick
 function kitpvp:tick/world
 
 # 慢拍闸门：slow2 = 每 2 刻、slow4 = 每 4 刻。搬进去的是幂等判定（读 used 快照 / cd 到点补发），；不要往里放每刻重建的 tag、每调用一次 -1 的计时器、投掷类 cast、箭清理与实体跟随。
