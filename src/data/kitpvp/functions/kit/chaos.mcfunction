@@ -4,6 +4,7 @@ function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 45
 tag @s add kitpvp.selected
+tag @s add kitpvp.arrow_user
 scoreboard players set @s kitpvp.alive 1
 
 item replace entity @s armor.head with minecraft:iron_helmet{Unbreakable:1b}
