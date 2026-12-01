@@ -342,3 +342,12 @@ LI = dict(
 - 用 	ag=kitpvp.amp_lyric 过滤，所以歌词只给施法者看（tellraw @a[tag=...] 在调度里也能正确命中）。
 - 	ools/gen_lyrics.py 输出这套结构；改 lyrics/all_my_people.txt 后重跑即可。
 - debug 菜单新增 [all my people] 一键播放（debug/music_amp），并已加入 debug/music_stop 的全停列表。
+
+### 2026-12-01 音乐速度校准
+
+- 曲包共 **164080** 个 position 单位，时长 = `164080 / (speed × 20)` 秒。
+  包默认 `speed=120` → **68.4 秒**（车主反馈偏慢）；现覆盖为 `speed=141` → **58.2 秒**。
+- 想再调：改 `load.mcfunction` 里 `scoreboard players set speed nbs_allmypeopl <N>`，
+  参考：136→60.3s、141→58.2s、150→54.7s、160→51.3s、200→41.0s。
+- 歌词时间戳按「歌开始后第几秒」（真实时间，20 刻/秒）写，所以换速度后
+  **歌词要按新的实际听感重新对时间**（`lyrics/all_my_people.txt` 里改）。
