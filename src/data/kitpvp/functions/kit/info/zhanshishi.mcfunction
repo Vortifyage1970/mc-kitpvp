@@ -1,7 +1,7 @@
 tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"陷阱师","color":"aqua","bold":true}]
 tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"职业职业","color":"white"}]
-tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"满地埋雷，等人来踩","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"用陷阱协助作战的阴险者","color":"white"}]
 tellraw @s [{"text":"│ 武器单次伤害：","color":"gray"},{"text":"4","color":"gold"},{"text":"（木剑，击退 I）","color":"white"}]
 tellraw @s [{"text":"│ 武器攻击速度：","color":"gray"},{"text":"1.6","color":"gold"}]
 tellraw @s [{"text":"│ 总护甲值：","color":"gray"},{"text":"12","color":"gold"}]

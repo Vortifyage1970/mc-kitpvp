@@ -162,14 +162,14 @@
 | [坦克]高护甲低速的肉盾高护甲低速的肉盾 | 1 | kit/list/classic.mcfunction:4 |
 | [太阳]免疫一切状态效果的恒星化身免疫一切状态效果的恒星化身 | 1 | kit/list/astral.mcfunction:2 |
 | [平局]本局无幸存者 | 1 | game/end.mcfunction:40 |
-| [幽灵]只有一次生命，靠速度与隐身周旋的潜行者只有一次生命，靠速度与隐身周旋的潜行者 | 1 | kit/list/classic.mcfunction:7 |
+| [幽灵]以速度与隐身周旋的脆弱潜行者以速度与隐身周旋的脆弱潜行者 | 1 | kit/list/classic.mcfunction:7 |
 | [弓箭手]远程消耗的射手远程消耗的射手 | 1 | kit/list/classic.mcfunction:3 |
 | [战士]铁甲冲锋的正面战士铁甲冲锋的正面战士 | 1 | kit/list/classic.mcfunction:2 |
 | [抽象]梗向、搞笑向梗向、搞笑向 | 1 | kit/list.mcfunction:8 |
 | [文明小子]惩奸除恶的板砖美猴王惩奸除恶的板砖美猴王 | 1 | kit/list/meme.mcfunction:2 |
 | [星象]基于星座/天象设计基于星座/天象设计 | 1 | kit/list.mcfunction:6 |
 | [星象随机]只在星象职业里随机一个并直接确认只在星象职业里随机一个并直接确认 | 1 | kit/list/astral.mcfunction:9 |
-| [末影人]瞬移作战的远程刺客瞬移作战的远程刺客 | 1 | kit/list/classic.mcfunction:10 |
+| [末影人]瞬移作战的突袭刺客瞬移作战的突袭刺客 | 1 | kit/list/classic.mcfunction:10 |
 | [李朱俊泽]围绕李朱俊泽的职业围绕李朱俊泽的职业 | 1 | kit/list/meme.mcfunction:3 |
 | [水星]以极速与水流行动的青色行星化身以极速与水流行动的青色行星化身 | 1 | kit/list/astral.mcfunction:3 |
 | [汉堡小子]制作汉堡兽摧毁一切之人制作汉堡兽摧毁一切之人 | 1 | kit/list/meme.mcfunction:4 |
@@ -181,7 +181,7 @@
 | [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人 | 1 | kit/list/classic_chaos.mcfunction:2 |
 | [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手 | 1 | kit/list/classic.mcfunction:8 |
 | [火星]掌控诅咒与混乱的邪恶行星化身掌控诅咒与混乱的邪恶行星化身 | 1 | kit/list/astral.mcfunction:7 |
-| [炸弹兵]以巧妙爆炸致命打击的破坏者以巧妙爆炸致命打击的破坏者 | 1 | kit/list/classic.mcfunction:17 |
+| [炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者 | 1 | kit/list/classic.mcfunction:17 |
 | [烛之武]以辞令退敌的说客以辞令退敌的说客 | 1 | kit/list/history.mcfunction:2 |
 | [狼人]永不满足的嗜血追猎者永不满足的嗜血追猎者 | 1 | kit/list/classic.mcfunction:16 |
 | [系统]本局已重置，回到主大厅 | 1 | game/reset.mcfunction:83 |
@@ -192,7 +192,7 @@
 | [结束]本局被管理员终止 | 1 | game/end.mcfunction:41 |
 | [职业职业]参考明日方舟，机制较复杂参考明日方舟，机制较复杂 | 1 | kit/list.mcfunction:7 |
 | [胜利]赢了！ | 1 | game/end.mcfunction:18 |
-| [药剂师]用多种药水强化肉体的调配家用多种药水强化肉体的调配家 | 1 | kit/list/classic.mcfunction:13 |
+| [药剂师]用多种药水强化自身的酿造者用多种药水强化自身的酿造者 | 1 | kit/list/classic.mcfunction:13 |
 | [表职业随机]只在经典（表）职业里随机一个并直接确认只在经典（表）职业里随机一个并直接确认 | 1 | kit/list/classic.mcfunction:19 |
 | [警告]iLsacuL / 狼 未能完全清除，请检查未加载区块 | 1 | game/li_purge_verify.mcfunction:8 |
 | [返回]回到大厅菜单 | 1 | kit/list.mcfunction:11 |
@@ -206,7 +206,7 @@
 | [里·渔夫]用术式和领域掌控全场的水中猎手用术式和领域掌控全场的水中猎手 | 1 | kit/list/classic_tainted.mcfunction:7 |
 | [里·炸弹兵]狂轰滥炸敌人的疯狂者狂轰滥炸敌人的疯狂者 | 1 | kit/list/classic_tainted.mcfunction:10 |
 | [里·纵火狂]将敌人无情点燃的消耗狂徒将敌人无情点燃的消耗狂徒 | 1 | kit/list/classic_tainted.mcfunction:5 |
-| [里·附魔师]开局赌场、抽卡变强的赌徒开局赌场、抽卡变强的赌徒 | 1 | kit/list/classic_tainted.mcfunction:13 |
+| [里·附魔师]用抽卡变强的癫狂赌徒用抽卡变强的癫狂赌徒 | 1 | kit/list/classic_tainted.mcfunction:13 |
 | [里·驯兽师]驱使亡灵与魔物作战的召唤者驱使亡灵与魔物作战的召唤者 | 1 | kit/list/classic_tainted.mcfunction:8 |
 | [里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认 | 1 | kit/list/classic_tainted.mcfunction:14 |
 | [金星]带着舔狗作战的灼热行星化身带着舔狗作战的灼热行星化身 | 1 | kit/list/astral.mcfunction:4 |
@@ -227,8 +227,8 @@
 | [附魔]护甲 · 爆炸保护级 | 1 | skill/enchanter/en_blast_protection.mcfunction:33 |
 | [附魔]护甲 · 荆棘级 | 1 | skill/enchanter/en_thorns.mcfunction:33 |
 | [附魔]护甲 · 迅捷潜行级 | 1 | skill/enchanter/en_swift_sneak.mcfunction:24 |
-| [附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士 | 1 | kit/list/classic.mcfunction:18 |
-| [陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩 | 1 | kit/list/operator.mcfunction:2 |
+| [附魔师]以知识不断成长的求道者以知识不断成长的求道者 | 1 | kit/list/classic.mcfunction:18 |
+| [陷阱师]用陷阱协助作战的阴险者用陷阱协助作战的阴险者 | 1 | kit/list/operator.mcfunction:2 |
 | [驯兽师]围绕动物的角色围绕动物的角色 | 1 | kit/list/classic.mcfunction:12 |
 | iLsacuL 已出现 | 1 | skill/li_zhujunze/cast.mcfunction:7 |
 | iLsacuLiLsacuL | 1 | skill/li_zhujunze/give_egg.mcfunction:2 |
@@ -767,18 +767,18 @@
 - L4 `tellraw` — [坦克]高护甲低速的肉盾高护甲低速的肉盾
 - L5 `tellraw` — [刺客]高速突进的暗杀者高速突进的暗杀者
 - L6 `tellraw` — [纵火狂]把战场烧成灰烬的纵火者把战场烧成灰烬的纵火者
-- L7 `tellraw` — [幽灵]只有一次生命，靠速度与隐身周旋的潜行者只有一次生命，靠速度与隐身周旋的潜行者
+- L7 `tellraw` — [幽灵]以速度与隐身周旋的脆弱潜行者以速度与隐身周旋的脆弱潜行者
 - L8 `tellraw` — [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手
 - L9 `tellraw` — [海盗]依托斧头与手炮的强夺者依托斧头与手炮的强夺者
-- L10 `tellraw` — [末影人]瞬移作战的远程刺客瞬移作战的远程刺客
+- L10 `tellraw` — [末影人]瞬移作战的突袭刺客瞬移作战的突袭刺客
 - L11 `tellraw` — [史莱姆]灵活跳跃的杂耍者灵活跳跃的杂耍者
 - L12 `tellraw` — [驯兽师]围绕动物的角色围绕动物的角色
-- L13 `tellraw` — [药剂师]用多种药水强化肉体的调配家用多种药水强化肉体的调配家
+- L13 `tellraw` — [药剂师]用多种药水强化自身的酿造者用多种药水强化自身的酿造者
 - L14 `tellraw` — [农夫]收获耕种果实的劳作者收获耕种果实的劳作者
 - L15 `tellraw` — [僵尸]多一条血条的血牛多一条血条的血牛
 - L16 `tellraw` — [狼人]永不满足的嗜血追猎者永不满足的嗜血追猎者
-- L17 `tellraw` — [炸弹兵]以巧妙爆炸致命打击的破坏者以巧妙爆炸致命打击的破坏者
-- L18 `tellraw` — [附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士
+- L17 `tellraw` — [炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者
+- L18 `tellraw` — [附魔师]以知识不断成长的求道者以知识不断成长的求道者
 - L19 `tellraw` — [表职业随机]只在经典（表）职业里随机一个并直接确认只在经典（表）职业里随机一个并直接确认
 - L20 `tellraw` — [返回]回到分类列表
 
@@ -803,7 +803,7 @@
 - L10 `tellraw` — [里·炸弹兵]狂轰滥炸敌人的疯狂者狂轰滥炸敌人的疯狂者
 - L11 `tellraw` — [里·末影人]在墙与墙之间开洞的传送者在墙与墙之间开洞的传送者
 - L12 `tellraw` — [里·农夫]让耕作化作暴动的起义者让耕作化作暴动的起义者
-- L13 `tellraw` — [里·附魔师]开局赌场、抽卡变强的赌徒开局赌场、抽卡变强的赌徒
+- L13 `tellraw` — [里·附魔师]用抽卡变强的癫狂赌徒用抽卡变强的癫狂赌徒
 - L14 `tellraw` — [里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认
 - L15 `tellraw` — [返回]回到分类列表
 
@@ -824,7 +824,7 @@
 ### `kit/list/operator.mcfunction`（职业列表菜单）
 
 - L1 `tellraw` — ═══ 职业职业 ═══
-- L2 `tellraw` — [陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩
+- L2 `tellraw` — [陷阱师]用陷阱协助作战的阴险者用陷阱协助作战的阴险者
 - L3 `tellraw` — [返回]回到分类列表
 
 ### `kit/list.mcfunction`（kit）

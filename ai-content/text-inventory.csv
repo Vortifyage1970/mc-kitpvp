@@ -114,7 +114,7 @@ kit/halley.mcfunction,30,tellraw,kit,0,已选择哈雷彗星
 kit/info/alchemist.mcfunction,1,tellraw,职业卡片,1,
 kit/info/alchemist.mcfunction,2,tellraw,职业卡片,1,│ 职业名：药剂师
 kit/info/alchemist.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/alchemist.mcfunction,4,tellraw,职业卡片,1,│ 简介：用多种药水强化肉体的调配家
+kit/info/alchemist.mcfunction,4,tellraw,职业卡片,1,│ 简介：用多种药水强化自身的酿造者
 kit/info/alchemist.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：石剑
 单次伤害：攻击速度：附魔：—"
 kit/info/alchemist.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -192,7 +192,7 @@ kit/info/assassin.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以刺客
 kit/info/bomber.mcfunction,1,tellraw,职业卡片,1,
 kit/info/bomber.mcfunction,2,tellraw,职业卡片,1,│ 职业名：炸弹兵
 kit/info/bomber.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/bomber.mcfunction,4,tellraw,职业卡片,1,│ 简介：以巧妙爆炸致命打击的破坏者
+kit/info/bomber.mcfunction,4,tellraw,职业卡片,1,│ 简介：掌握巧妙爆炸的破坏者
 kit/info/bomber.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：木剑
 单次伤害：攻击速度：附魔：—"
 kit/info/bomber.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -315,7 +315,7 @@ kit/info/earth.mcfunction,19,tellraw,职业卡片,1,[ 确认选择 ]以地球参
 kit/info/enchanter.mcfunction,1,tellraw,职业卡片,1,
 kit/info/enchanter.mcfunction,2,tellraw,职业卡片,1,│ 职业名：附魔师
 kit/info/enchanter.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/enchanter.mcfunction,4,tellraw,职业卡片,1,│ 简介：打人涨剑、挨打涨甲，靠附魔追平战士
+kit/info/enchanter.mcfunction,4,tellraw,职业卡片,1,│ 简介：以知识不断成长的求道者
 kit/info/enchanter.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（开局，之后靠锋利成长）
 kit/info/enchanter.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/enchanter.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
@@ -335,7 +335,7 @@ kit/info/enchanter.mcfunction,20,tellraw,职业卡片,1,[ 确认选择 ]以附�
 kit/info/enderman.mcfunction,1,tellraw,职业卡片,1,
 kit/info/enderman.mcfunction,2,tellraw,职业卡片,1,│ 职业名：末影人
 kit/info/enderman.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/enderman.mcfunction,4,tellraw,职业卡片,1,│ 简介：瞬移作战的远程刺客
+kit/info/enderman.mcfunction,4,tellraw,职业卡片,1,│ 简介：瞬移作战的突袭刺客
 kit/info/enderman.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：铁剑
 单次伤害：攻击速度：附魔：—"
 kit/info/enderman.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -391,7 +391,7 @@ kit/info/fisher.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以渔夫�
 kit/info/ghost.mcfunction,1,tellraw,职业卡片,1,
 kit/info/ghost.mcfunction,2,tellraw,职业卡片,1,│ 职业名：幽灵
 kit/info/ghost.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/ghost.mcfunction,4,tellraw,职业卡片,1,│ 简介：只有一次生命，靠速度与隐身周旋的潜行者
+kit/info/ghost.mcfunction,4,tellraw,职业卡片,1,│ 简介：以速度与隐身周旋的脆弱潜行者
 kit/info/ghost.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：金斧
 单次伤害：攻击速度：附魔：—"
 kit/info/ghost.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -622,7 +622,7 @@ kit/info/tainted_bomber.mcfunction,22,tellraw,职业卡片,1,[ 确认选择 ]以
 kit/info/tainted_enchanter.mcfunction,1,tellraw,职业卡片,1,
 kit/info/tainted_enchanter.mcfunction,2,tellraw,职业卡片,1,│ 职业名：里·附魔师
 kit/info/tainted_enchanter.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（里）
-kit/info/tainted_enchanter.mcfunction,4,tellraw,职业卡片,1,┃ 简介：抽卡师：一次抽卡要么涨附魔、要么白嫖护盾、要么开赌场
+kit/info/tainted_enchanter.mcfunction,4,tellraw,职业卡片,1,┃ 简介：用抽卡变强的癫狂赌徒
 kit/info/tainted_enchanter.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（开局，之后靠锋利成长）
 kit/info/tainted_enchanter.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/tainted_enchanter.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
@@ -894,7 +894,7 @@ kit/info/werewolf.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以狼人
 kit/info/zhanshishi.mcfunction,1,tellraw,职业卡片,1,
 kit/info/zhanshishi.mcfunction,2,tellraw,职业卡片,1,│ 职业名：陷阱师
 kit/info/zhanshishi.mcfunction,3,tellraw,职业卡片,1,│ 分类：职业职业
-kit/info/zhanshishi.mcfunction,4,tellraw,职业卡片,1,│ 简介：满地埋雷，等人来踩
+kit/info/zhanshishi.mcfunction,4,tellraw,职业卡片,1,│ 简介：用陷阱协助作战的阴险者
 kit/info/zhanshishi.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（木剑，击退 I）
 kit/info/zhanshishi.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/zhanshishi.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
@@ -966,18 +966,18 @@ kit/list/classic.mcfunction,3,tellraw,职业列表菜单,0,[弓箭手]远程消�
 kit/list/classic.mcfunction,4,tellraw,职业列表菜单,0,[坦克]高护甲低速的肉盾高护甲低速的肉盾
 kit/list/classic.mcfunction,5,tellraw,职业列表菜单,0,[刺客]高速突进的暗杀者高速突进的暗杀者
 kit/list/classic.mcfunction,6,tellraw,职业列表菜单,0,[纵火狂]把战场烧成灰烬的纵火者把战场烧成灰烬的纵火者
-kit/list/classic.mcfunction,7,tellraw,职业列表菜单,0,[幽灵]只有一次生命，靠速度与隐身周旋的潜行者只有一次生命，靠速度与隐身周旋的潜行者
+kit/list/classic.mcfunction,7,tellraw,职业列表菜单,0,[幽灵]以速度与隐身周旋的脆弱潜行者以速度与隐身周旋的脆弱潜行者
 kit/list/classic.mcfunction,8,tellraw,职业列表菜单,0,[渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手
 kit/list/classic.mcfunction,9,tellraw,职业列表菜单,0,[海盗]依托斧头与手炮的强夺者依托斧头与手炮的强夺者
-kit/list/classic.mcfunction,10,tellraw,职业列表菜单,0,[末影人]瞬移作战的远程刺客瞬移作战的远程刺客
+kit/list/classic.mcfunction,10,tellraw,职业列表菜单,0,[末影人]瞬移作战的突袭刺客瞬移作战的突袭刺客
 kit/list/classic.mcfunction,11,tellraw,职业列表菜单,0,[史莱姆]灵活跳跃的杂耍者灵活跳跃的杂耍者
 kit/list/classic.mcfunction,12,tellraw,职业列表菜单,0,[驯兽师]围绕动物的角色围绕动物的角色
-kit/list/classic.mcfunction,13,tellraw,职业列表菜单,0,[药剂师]用多种药水强化肉体的调配家用多种药水强化肉体的调配家
+kit/list/classic.mcfunction,13,tellraw,职业列表菜单,0,[药剂师]用多种药水强化自身的酿造者用多种药水强化自身的酿造者
 kit/list/classic.mcfunction,14,tellraw,职业列表菜单,0,[农夫]收获耕种果实的劳作者收获耕种果实的劳作者
 kit/list/classic.mcfunction,15,tellraw,职业列表菜单,0,[僵尸]多一条血条的血牛多一条血条的血牛
 kit/list/classic.mcfunction,16,tellraw,职业列表菜单,0,[狼人]永不满足的嗜血追猎者永不满足的嗜血追猎者
-kit/list/classic.mcfunction,17,tellraw,职业列表菜单,0,[炸弹兵]以巧妙爆炸致命打击的破坏者以巧妙爆炸致命打击的破坏者
-kit/list/classic.mcfunction,18,tellraw,职业列表菜单,0,[附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士
+kit/list/classic.mcfunction,17,tellraw,职业列表菜单,0,[炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者
+kit/list/classic.mcfunction,18,tellraw,职业列表菜单,0,[附魔师]以知识不断成长的求道者以知识不断成长的求道者
 kit/list/classic.mcfunction,19,tellraw,职业列表菜单,0,[表职业随机]只在经典（表）职业里随机一个并直接确认只在经典（表）职业里随机一个并直接确认
 kit/list/classic.mcfunction,20,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/classic_chaos.mcfunction,1,tellraw,职业列表菜单,0,═══ 经典（混沌） ═══
@@ -996,7 +996,7 @@ kit/list/classic_tainted.mcfunction,9,tellraw,职业列表菜单,0,[里·史莱�
 kit/list/classic_tainted.mcfunction,10,tellraw,职业列表菜单,0,[里·炸弹兵]狂轰滥炸敌人的疯狂者狂轰滥炸敌人的疯狂者
 kit/list/classic_tainted.mcfunction,11,tellraw,职业列表菜单,0,[里·末影人]在墙与墙之间开洞的传送者在墙与墙之间开洞的传送者
 kit/list/classic_tainted.mcfunction,12,tellraw,职业列表菜单,0,[里·农夫]让耕作化作暴动的起义者让耕作化作暴动的起义者
-kit/list/classic_tainted.mcfunction,13,tellraw,职业列表菜单,0,[里·附魔师]开局赌场、抽卡变强的赌徒开局赌场、抽卡变强的赌徒
+kit/list/classic_tainted.mcfunction,13,tellraw,职业列表菜单,0,[里·附魔师]用抽卡变强的癫狂赌徒用抽卡变强的癫狂赌徒
 kit/list/classic_tainted.mcfunction,14,tellraw,职业列表菜单,0,[里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认
 kit/list/classic_tainted.mcfunction,15,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/history.mcfunction,1,tellraw,职业列表菜单,0,═══ 历史 ═══
@@ -1008,7 +1008,7 @@ kit/list/meme.mcfunction,3,tellraw,职业列表菜单,0,[李朱俊泽]围绕李�
 kit/list/meme.mcfunction,4,tellraw,职业列表菜单,0,[汉堡小子]制作汉堡兽摧毁一切之人制作汉堡兽摧毁一切之人
 kit/list/meme.mcfunction,5,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/operator.mcfunction,1,tellraw,职业列表菜单,0,═══ 职业职业 ═══
-kit/list/operator.mcfunction,2,tellraw,职业列表菜单,0,[陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩
+kit/list/operator.mcfunction,2,tellraw,职业列表菜单,0,[陷阱师]用陷阱协助作战的阴险者用陷阱协助作战的阴险者
 kit/list/operator.mcfunction,3,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list.mcfunction,1,tellraw,kit,0,═══════ 选择职业 ═══════
 kit/list.mcfunction,2,tellraw,kit,0,── 分类 ──

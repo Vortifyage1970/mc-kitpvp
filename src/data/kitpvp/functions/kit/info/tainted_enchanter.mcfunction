@@ -1,7 +1,7 @@
 tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"里·附魔师","color":"dark_red","bold":true}]
 tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"经典（里）","color":"white"}]
-tellraw @s [{"text":"┃ 简介：","color":"gray"},{"text":"抽卡师：一次抽卡要么涨附魔、要么白嫖护盾、要么开赌场","color":"white"}]
+tellraw @s [{"text":"┃ 简介：","color":"gray"},{"text":"用抽卡变强的癫狂赌徒","color":"white"}]
 tellraw @s [{"text":"│ 武器单次伤害：","color":"gray"},{"text":"4","color":"gold","hoverEvent":{"action":"show_item","contents":{"id":"minecraft:golden_sword","Count":1}}},{"text":"（开局，之后靠锋利成长）","color":"dark_gray"}]
 tellraw @s [{"text":"│ 武器攻击速度：","color":"gray"},{"text":"1.6","color":"gold"}]
 tellraw @s [{"text":"│ 总护甲值：","color":"gray"},{"text":"11","color":"gold"}]

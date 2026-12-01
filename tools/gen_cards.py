@@ -201,7 +201,7 @@ KITS = [
          skill=("燃烧瓶", "投掷喷溅药水，落地生成 4x4 火焰，5 秒内无法手动熄灭"),
          cd="45 秒补 1（上限 2）", lives="3", livesCol="white", livesBold=False),
 
-    dict(id="ghost", name="幽灵", color="dark_aqua", brief="只有一次生命，靠速度与隐身周旋的潜行者",
+    dict(id="ghost", name="幽灵", color="dark_aqua", brief="以速度与隐身周旋的脆弱潜行者",
          dmg="8", spd="1.1", armor="5", tough="0", wname="金斧",
          wenc=None,
          weapon=W("minecraft:golden_axe", attrs=G_AXE_ATTRS),
@@ -229,7 +229,7 @@ KITS = [
          skill=("寻回三叉戟", "右键「寻戟」：找回三叉戟（离手 8 秒后）"),
          cd="30 秒", lives="3", livesCol="white", livesBold=False),
 
-    dict(id="enderman", name="末影人", color="aqua", brief="瞬移作战的远程刺客",
+    dict(id="enderman", name="末影人", color="aqua", brief="瞬移作战的突袭刺客",
          dmg="6", spd="1.6", armor="11", tough="0", wname="铁剑", wenc=None,
          weapon=W("minecraft:iron_sword"),
          slots=[("头盔", "皮革头盔（紫罗兰）", hover("minecraft:leather_helmet", color=8991416)),
@@ -294,7 +294,7 @@ KITS = [
          skill=("唤狼", "每 30 秒获得 1 个狼蛋，右键放狼、用骨头驯服"),
          cd="30 秒补 1（上限 3）", lives="3", livesCol="white", livesBold=False),
 
-    dict(id="alchemist", name="药剂师", color="dark_green", brief="用多种药水强化肉体的调配家",
+    dict(id="alchemist", name="药剂师", color="dark_green", brief="用多种药水强化自身的酿造者",
          dmg="5", spd="1.6", armor="10", tough="0", wname="石剑", wenc=None,
          weapon=W("minecraft:stone_sword"),
          slots=[("头盔", "绿色皮革头盔", hover("minecraft:leather_helmet", color=3046706)),
@@ -365,7 +365,7 @@ KITS = [
          skill=("嗅闻", "右键「嗅闻」：自身 5 秒速度 I；其他玩家发光 5 秒"),
          cd="40 秒补 1（上限 2）", lives="3", livesCol="white", livesBold=False),
 
-    dict(id="bomber", name="炸弹兵", color="red", brief="以巧妙爆炸致命打击的破坏者",
+    dict(id="bomber", name="炸弹兵", color="red", brief="掌握巧妙爆炸的破坏者",
          dmg="4", spd="1.6", armor="9", tough="0", wname="木剑", wenc=None,
          weapon=W("minecraft:wooden_sword"),
          slots=[("头盔", "铁头盔", hover("minecraft:iron_helmet")),
