@@ -754,102 +754,38 @@ bossbar set kitpvp:ench_a8 color blue
 bossbar set kitpvp:ench_a8 style progress
 bossbar set kitpvp:ench_a8 max 900
 bossbar set kitpvp:ench_a8 value 0
-bossbar add kitpvp:li_s1 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s1 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s1 style progress
 bossbar set kitpvp:li_s1 max 100
 bossbar set kitpvp:li_s1 value 0
-bossbar add kitpvp:li_a1 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a1 style progress
-bossbar set kitpvp:li_a1 max 900
-bossbar set kitpvp:li_a1 value 0
-bossbar add kitpvp:li_s2 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s2 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s2 style progress
 bossbar set kitpvp:li_s2 max 100
 bossbar set kitpvp:li_s2 value 0
-bossbar add kitpvp:li_a2 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a2 style progress
-bossbar set kitpvp:li_a2 max 900
-bossbar set kitpvp:li_a2 value 0
-bossbar add kitpvp:li_s3 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s3 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s3 style progress
 bossbar set kitpvp:li_s3 max 100
 bossbar set kitpvp:li_s3 value 0
-bossbar add kitpvp:li_a3 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a3 style progress
-bossbar set kitpvp:li_a3 max 900
-bossbar set kitpvp:li_a3 value 0
-bossbar add kitpvp:li_s4 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s4 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s4 style progress
 bossbar set kitpvp:li_s4 max 100
 bossbar set kitpvp:li_s4 value 0
-bossbar add kitpvp:li_a4 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a4 style progress
-bossbar set kitpvp:li_a4 max 900
-bossbar set kitpvp:li_a4 value 0
-bossbar add kitpvp:li_s5 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s5 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s5 style progress
 bossbar set kitpvp:li_s5 max 100
 bossbar set kitpvp:li_s5 value 0
-bossbar add kitpvp:li_a5 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a5 style progress
-bossbar set kitpvp:li_a5 max 900
-bossbar set kitpvp:li_a5 value 0
-bossbar add kitpvp:li_s6 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s6 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s6 style progress
 bossbar set kitpvp:li_s6 max 100
 bossbar set kitpvp:li_s6 value 0
-bossbar add kitpvp:li_a6 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a6 style progress
-bossbar set kitpvp:li_a6 max 900
-bossbar set kitpvp:li_a6 value 0
-bossbar add kitpvp:li_s7 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s7 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s7 style progress
 bossbar set kitpvp:li_s7 max 100
 bossbar set kitpvp:li_s7 value 0
-bossbar add kitpvp:li_a7 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a7 style progress
-bossbar set kitpvp:li_a7 max 900
-bossbar set kitpvp:li_a7 value 0
-bossbar add kitpvp:li_s8 {"text":"剑 · 附魔等级 0","color":"purple"}
+bossbar add kitpvp:li_s8 {"text":"抽卡保底 0 / 90","color":"light_purple"}
 bossbar set kitpvp:li_s8 style progress
 bossbar set kitpvp:li_s8 max 100
 bossbar set kitpvp:li_s8 value 0
-bossbar add kitpvp:li_a8 {"text":"护甲 · 附魔等级 0","color":"blue"}
-bossbar set kitpvp:li_a8 style progress
-bossbar set kitpvp:li_a8 max 900
-bossbar set kitpvp:li_a8 value 0
-bossbar add kitpvp:li_p1 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p1 style progress
-bossbar set kitpvp:li_p1 max 90
-bossbar set kitpvp:li_p1 value 0
-bossbar add kitpvp:li_p2 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p2 style progress
-bossbar set kitpvp:li_p2 max 90
-bossbar set kitpvp:li_p2 value 0
-bossbar add kitpvp:li_p3 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p3 style progress
-bossbar set kitpvp:li_p3 max 90
-bossbar set kitpvp:li_p3 value 0
-bossbar add kitpvp:li_p4 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p4 style progress
-bossbar set kitpvp:li_p4 max 90
-bossbar set kitpvp:li_p4 value 0
-bossbar add kitpvp:li_p5 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p5 style progress
-bossbar set kitpvp:li_p5 max 90
-bossbar set kitpvp:li_p5 value 0
-bossbar add kitpvp:li_p6 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p6 style progress
-bossbar set kitpvp:li_p6 max 90
-bossbar set kitpvp:li_p6 value 0
-bossbar add kitpvp:li_p7 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p7 style progress
-bossbar set kitpvp:li_p7 max 90
-bossbar set kitpvp:li_p7 value 0
-bossbar add kitpvp:li_p8 {"text":"已连抽 0 抽","color":"red"}
-bossbar set kitpvp:li_p8 style progress
-bossbar set kitpvp:li_p8 max 90
-bossbar set kitpvp:li_p8 value 0
 
 # ===== 表·附魔师（book15，2026-11-30 改版）=====
 scoreboard objectives add kitpvp.bk_lv dummy "表·附魔师：当前等级（9 满，之后每级随机一件）"
