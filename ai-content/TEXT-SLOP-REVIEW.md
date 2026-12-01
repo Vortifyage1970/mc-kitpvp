@@ -1,0 +1,642 @@
+# 清 AI slop：玩家可见文案总表
+
+自动生成，覆盖全部 `.mcfunction` 的 `tellraw` / `title`·`subtitle`·`actionbar` / `bossbar name` / 物品 `display.Name`·`Lore` / 实体 `CustomName`。
+
+
+> **怎么用**：第 1 节是「手写文案」（slop 都在这里），按子系统列出并去重，直接照行号改；
+> 第 3 节说明**生成文案**要改哪里（改 `.mcfunction` 会被下次生成覆盖）。
+
+
+## 0. 总量
+
+| 项 | 数量 |
+|---|---|
+| 有文案的行（手写） | 681 |
+| 去重后不同文案（手写） | 560 |
+| 生成文案行（卡片/HUD 表） | 2418 |
+
+## 1. 手写文案 · 按子系统
+
+| 子系统 | 文案条数 |
+|---|---|
+| 职业列表菜单 | 159 |
+| kit | 139 |
+| 技能·enchanter | 103 |
+| 地图 | 69 |
+| summon | 68 |
+| 技能·soul | 61 |
+| 对局流程 | 40 |
+| 技能·chaos | 40 |
+| 技能·zhanshishi | 39 |
+| 技能·tainted_enchanter | 38 |
+| 技能·tainted_fisher | 29 |
+| 大厅 | 18 |
+| 技能·alchemist | 18 |
+| 技能·book15 | 17 |
+| 技能·chaos_archer | 17 |
+| 技能·sun | 17 |
+| load.mcfunction | 16 |
+| 技能·venus | 16 |
+| 技能·enderman | 13 |
+| 技能·tainted_archer | 11 |
+| 技能·bomber | 9 |
+| 技能·civil | 8 |
+| 技能·pirate | 8 |
+| 技能·earth | 6 |
+| 技能·fisher | 6 |
+| 技能·li_zhujunze | 6 |
+| 技能·mars | 6 |
+| 技能·tank | 6 |
+| 技能·assassin | 5 |
+| 技能·burger | 5 |
+| 技能·halley | 5 |
+| 技能·archer | 4 |
+| 技能·tainted_farmer | 4 |
+| 技能·tainted_tamer | 4 |
+| 技能·werewolf | 4 |
+| 技能·zhuzhiwu | 4 |
+| player | 3 |
+| 技能·arsonist | 3 |
+| 技能·tainted_bomber | 3 |
+| 技能·tamer | 1 |
+| tick | 1 |
+
+## 2. 手写文案 · 去重明细（按出现次数）
+
+| 文案 | 次数 | 位置（前 3 处） |
+|---|---|---|
+| 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:659<br>load.mcfunction:665<br>load.mcfunction:671 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:707<br>load.mcfunction:713<br>load.mcfunction:719 |
+| 抽卡保底 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
+| [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:4 |
+| 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
+| 爆炸陷阱 | 6 | skill/zhanshishi/give_boom.mcfunction:2<br>skill/zhanshishi/give_boom.mcfunction:3<br>skill/zhanshishi/give_boom.mcfunction:4 |
+| 猛毒陷阱 | 6 | skill/zhanshishi/give_poison.mcfunction:2<br>skill/zhanshishi/give_poison.mcfunction:3<br>skill/zhanshishi/give_poison.mcfunction:4 |
+| 蠹虫陷阱 | 6 | skill/zhanshishi/give_worm.mcfunction:2<br>skill/zhanshishi/give_worm.mcfunction:3<br>skill/zhanshishi/give_worm.mcfunction:4 |
+| 这是个陷阱！ | 6 | skill/zhanshishi/give_hook.mcfunction:2<br>skill/zhanshishi/give_hook.mcfunction:3<br>skill/zhanshishi/give_hook.mcfunction:4 |
+| iLsacuL | 4 | skill/soul/li_apply.mcfunction:12<br>summon/earth_ilsacul.mcfunction:2<br>summon/li_pig_copy.mcfunction:2 |
+| 领域展开 | 4 | skill/mars/domain_cast.mcfunction:4<br>skill/soul/use_fisher.mcfunction:15<br>skill/tainted_fisher/domain_start.mcfunction:18 |
+| □ 紫门 | 3 | game/reset.mcfunction:62<br>skill/enderman/portal_close.mcfunction:12<br>skill/soul/soul_ep_expire.mcfunction:10 |
+| □ 红门 | 3 | game/reset.mcfunction:59<br>skill/enderman/portal_close.mcfunction:9<br>skill/soul/soul_ep_expire.mcfunction:7 |
+| 农民 | 3 | summon/earth_farmer.mcfunction:2<br>summon/tainted_farmer_stone.mcfunction:2<br>summon/tainted_farmer_wood.mcfunction:2 |
+| 召集农民 | 3 | kit/tainted_farmer.mcfunction:21<br>skill/tainted_farmer/rally_do.mcfunction:5<br>skill/tainted_farmer/rally_refill.mcfunction:4 |
+| 核弹 | 3 | skill/bomber/give_nuke.mcfunction:1<br>summon/bomber_fake.mcfunction:2<br>summon/bomber_nuke.mcfunction:2 |
+| 炮台 | 3 | skill/tainted_archer/give_token_turret.mcfunction:1<br>summon/earth_turret.mcfunction:2<br>summon/turret.mcfunction:1 |
+| 舔狗不在身边 | 3 | skill/venus/arm_fire.mcfunction:12<br>skill/venus/bomb_fire.mcfunction:15<br>skill/venus/chill_fire.mcfunction:12 |
+| 跟踪炸弹 | 3 | skill/bomber/give_track.mcfunction:1<br>summon/bomber_track.mcfunction:2<br>summon/earth_tracker_bomb.mcfunction:5 |
+| 这把弓不属于你，已没收 | 3 | skill/archer/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4<br>skill/tainted_archer/steal_bow.mcfunction:4 |
+| GIANT | 2 | skill/mars/giant_spawn.mcfunction:2<br>skill/soul/mars_spawn.mcfunction:2 |
+| [附魔]头盔 · 荆棘级 | 2 | skill/enchanter/apply_head_aqua_affinity.mcfunction:12<br>skill/enchanter/apply_head_thorns.mcfunction:24 |
+| [附魔]护腿 · 荆棘级 | 2 | skill/enchanter/apply_legs_swift_sneak.mcfunction:14<br>skill/enchanter/apply_legs_thorns.mcfunction:24 |
+| □ 橙门 | 2 | game/reset.mcfunction:53<br>skill/enderman/portal_close.mcfunction:3 |
+| □ 蓝门 | 2 | game/reset.mcfunction:56<br>skill/enderman/portal_close.mcfunction:6 |
+| 农民起义领袖 | 2 | summon/soul_farm_leader.mcfunction:2<br>summon/tainted_farmer_leader.mcfunction:2 |
+| 十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却 | 2 | kit/tainted_enchanter.mcfunction:16<br>skill/tainted_enchanter/give_eggs.mcfunction:3 |
+| 单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却 | 2 | kit/tainted_enchanter.mcfunction:15<br>skill/tainted_enchanter/give_eggs.mcfunction:2 |
+| 地鸣停止了 | 2 | skill/mars/giant_end.mcfunction:8<br>skill/soul/mars_expire.mcfunction:10 |
+| 大炸弹 | 2 | skill/bomber/give_big.mcfunction:1<br>summon/bomber_big.mcfunction:2 |
+| 天堂制造 | 2 | skill/halley/cast.mcfunction:5<br>skill/halley/give_egg.mcfunction:2 |
+| 太阳黑子 | 2 | skill/sun/give_spot.mcfunction:2<br>skill/sun/spot_fire.mcfunction:9 |
+| 小僵尸 | 2 | summon/earth_grass_pop.mcfunction:4<br>summon/earth_grass_pop.mcfunction:5 |
+| 小炸弹 | 2 | skill/bomber/give_small.mcfunction:2<br>summon/bomber_small.mcfunction:2 |
+| 已准备 | 2 | lobby/give_items.mcfunction:4<br>lobby/ready_on.mcfunction:7 |
+| 开始一场起义 | 2 | kit/tainted_farmer.mcfunction:20<br>skill/tainted_farmer/rise_summon.mcfunction:18 |
+| 恶魔形态 | 2 | skill/civil/demon_start.mcfunction:20<br>skill/civil/give_demon_token.mcfunction:1 |
+| 手炮 | 2 | kit/pirate.mcfunction:18<br>skill/pirate/give_crossbow.mcfunction:2 |
+| 换弹冷却中 | 2 | skill/pirate/reload.mcfunction:2<br>skill/sun/pickup.mcfunction:5 |
+| 无量空渔 | 2 | skill/soul/fisher_open.mcfunction:2<br>skill/tainted_fisher/domain_open.mcfunction:2 |
+| 术式顺转·「苍」冷却中 | 2 | skill/tainted_fisher/blue_cast.mcfunction:12<br>skill/tainted_fisher/domain_cast.mcfunction:11 |
+| 李朱俊泽 | 2 | skill/li_zhujunze/boom5.mcfunction:1<br>skill/li_zhujunze/boom8.mcfunction:1 |
+| 板砖哥 | 2 | summon/earth_brick_fire.mcfunction:2<br>summon/earth_brick_knockback.mcfunction:2 |
+| 混沌重铸右键：清掉手上的武器，随机重铸一把（冷却 30 秒） | 2 | kit/chaos.mcfunction:17<br>skill/chaos/cast_do.mcfunction:8 |
+| 渔夫 | 2 | summon/earth_fisher1.mcfunction:2<br>summon/earth_fisher2.mcfunction:2 |
+| 燃烧瓶 | 2 | kit/arsonist.mcfunction:19<br>skill/arsonist/give.mcfunction:2 |
+| 矿车 | 2 | summon/earth_minecart.mcfunction:9<br>summon/earth_minecart_plain.mcfunction:6 |
+| 舔狗 | 2 | skill/soul/venus_apply.mcfunction:2<br>summon/venus_dog.mcfunction:2 |
+| 补给：大炸弹 +1 | 2 | skill/bomber/refill_big.mcfunction:6<br>skill/tainted_bomber/refill_big.mcfunction:6 |
+| 补给：跟踪炸弹 +1 | 2 | skill/bomber/refill_track.mcfunction:6<br>skill/tainted_bomber/refill_track.mcfunction:6 |
+| 讲解石 | 2 | skill/earth/explainer_leave.mcfunction:7<br>summon/earth_explainer.mcfunction:5 |
+| 阴兵 | 2 | summon/earth_ghost_minion.mcfunction:2<br>summon/ghost_minion.mcfunction:2 |
+| 陷阱虫 | 2 | skill/zhanshishi/trigger_worm.mcfunction:8<br>summon/trap_worm.mcfunction:2 |
+| 领域展开冷却中 | 2 | skill/tainted_fisher/blue_cast.mcfunction:11<br>skill/tainted_fisher/domain_cast.mcfunction:10 |
+| 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。 | 2 | skill/chaos/give_1.mcfunction:1<br>skill/chaos/start.mcfunction:3 |
+| 1~9 级每级五件一起升；满 9 级后每级随机一件 +1 | 1 | kit/enchanter.mcfunction:43 |
+| 60 秒 | 1 | skill/civil/demon_start.mcfunction:21 |
+| 8 分钟已到，进入突然死亡！ | 1 | game/sudden_death_start.mcfunction:2 |
+| MC石头 | 1 | summon/earth_stone.mcfunction:2 |
+| Sheepass | 1 | summon/earth_sheep.mcfunction:2 |
+| [ 初始化我 ]清空背包并重置自身状态 | 1 | lobby/menu.mcfunction:4 |
+| [ 君士坦丁堡 ]被高大围墙围绕的四方城市 | 1 | map/select_menu.mcfunction:9 |
+| [ 地球 ]围绕地球的地图 | 1 | map/select_menu.mcfunction:6 |
+| [ 多伦多 ]带有矿车交通的现代都市 | 1 | map/select_menu.mcfunction:10 |
+| [ 沙漠 ]经典沙漠地图 | 1 | map/select_menu.mcfunction:3 |
+| [ 海洋 ]充满水与桥的优美岛屿群 | 1 | map/select_menu.mcfunction:11 |
+| [ 矿井 ]逐层深入的地底战场 | 1 | map/select_menu.mcfunction:12 |
+| [ 竞技场 ]对称竞技场地图 | 1 | map/select_menu.mcfunction:4 |
+| [ 西安 ]围绕西安的地图 | 1 | map/select_menu.mcfunction:7 |
+| [ 豪宅 ]四层高的豪宅地图 | 1 | map/select_menu.mcfunction:8 |
+| [ 返回 ]返回主菜单 | 1 | map/select_menu.mcfunction:14 |
+| [ 选择地图 ]选择本局对战地图 | 1 | lobby/menu.mcfunction:3 |
+| [ 选择职业 ]查看职业介绍并选择 | 1 | lobby/menu.mcfunction:2 |
+| [ 随机 ]随机地图 | 1 | map/select_menu.mcfunction:13 |
+| [ 雪原 ]积雪覆盖的雪原地图 | 1 | map/select_menu.mcfunction:5 |
+| [僵尸]多一条血条的血牛多一条血条的血牛 | 1 | kit/list/classic.mcfunction:15 |
+| [全职业随机]在全部已实装职业里随机一个并直接确认全部已实装职业里随机一个并直接确认 | 1 | kit/list.mcfunction:10 |
+| [农夫]收获耕种果实的劳作者收获耕种果实的劳作者 | 1 | kit/list/classic.mcfunction:14 |
+| [冥王星]体积微小的遗弃行星化身体积微小的遗弃行星化身 | 1 | kit/list/astral.mcfunction:8 |
+| [刺客]高速突进的暗杀者高速突进的暗杀者 | 1 | kit/list/classic.mcfunction:5 |
+| [历史]基于历史人物/事件基于历史人物/事件 | 1 | kit/list.mcfunction:9 |
+| [史莱姆]灵活跳跃的杂耍者灵活跳跃的杂耍者 | 1 | kit/list/classic.mcfunction:11 |
+| [哈雷彗星]号令极速掌控全场的高温彗星化身号令极速掌控全场的高温彗星化身 | 1 | kit/list/astral.mcfunction:6 |
+| [地图]已选择：君士坦丁堡 | 1 | map/select_cobblestone.mcfunction:4 |
+| [地图]已选择：地球 | 1 | map/select_earth.mcfunction:4 |
+| [地图]已选择：多伦多 | 1 | map/select_toronto.mcfunction:4 |
+| [地图]已选择：沙漠 | 1 | map/select_desert.mcfunction:4 |
+| [地图]已选择：海洋 | 1 | map/select_ocean.mcfunction:4 |
+| [地图]已选择：矿井 | 1 | map/select_mineshaft.mcfunction:4 |
+| [地图]已选择：竞技场 | 1 | map/select_arena.mcfunction:4 |
+| [地图]已选择：西安 | 1 | map/select_xian.mcfunction:4 |
+| [地图]已选择：豪宅 | 1 | map/select_mansion.mcfunction:4 |
+| [地图]已选择：随机 | 1 | map/select_random.mcfunction:5 |
+| [地图]已选择：雪原 | 1 | map/select_snow.mcfunction:4 |
+| [地球]围绕地球的职业围绕地球的职业 | 1 | kit/list/astral.mcfunction:5 |
+| [坦克]高护甲低速的肉盾高护甲低速的肉盾 | 1 | kit/list/classic.mcfunction:4 |
+| [太阳]免疫一切状态效果的恒星化身免疫一切状态效果的恒星化身 | 1 | kit/list/astral.mcfunction:2 |
+| [平局]本局无幸存者 | 1 | game/end.mcfunction:40 |
+| [幽灵]只有一次生命，靠速度与隐身周旋的潜行者只有一次生命，靠速度与隐身周旋的潜行者 | 1 | kit/list/classic.mcfunction:7 |
+| [弓箭手]远程消耗的射手远程消耗的射手 | 1 | kit/list/classic.mcfunction:3 |
+| [战士]铁甲冲锋的正面战士铁甲冲锋的正面战士 | 1 | kit/list/classic.mcfunction:2 |
+| [抽象]梗向、搞笑向梗向、搞笑向 | 1 | kit/list.mcfunction:8 |
+| [文明小子]惩奸除恶的板砖美猴王惩奸除恶的板砖美猴王 | 1 | kit/list/meme.mcfunction:2 |
+| [星象]基于星座/天象设计基于星座/天象设计 | 1 | kit/list.mcfunction:6 |
+| [星象随机]只在星象职业里随机一个并直接确认只在星象职业里随机一个并直接确认 | 1 | kit/list/astral.mcfunction:9 |
+| [末影人]瞬移作战的远程刺客瞬移作战的远程刺客 | 1 | kit/list/classic.mcfunction:10 |
+| [李朱俊泽]围绕李朱俊泽的职业围绕李朱俊泽的职业 | 1 | kit/list/meme.mcfunction:3 |
+| [水星]以极速与水流行动的青色行星化身以极速与水流行动的青色行星化身 | 1 | kit/list/astral.mcfunction:3 |
+| [汉堡小子]制作汉堡兽摧毁一切之人制作汉堡兽摧毁一切之人 | 1 | kit/list/meme.mcfunction:4 |
+| [汉堡小子]有人蓄力已达秒，汉堡兽即将诞生…… | 1 | skill/burger/announce.mcfunction:3 |
+| [汉堡小子]汉堡兽降临！ | 1 | skill/burger/summon.mcfunction:2 |
+| [海盗]依托斧头与手炮的强夺者依托斧头与手炮的强夺者 | 1 | kit/list/classic.mcfunction:9 |
+| [淘汰]已死完 | 1 | player/eliminate.mcfunction:25 |
+| [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手 | 1 | kit/list/classic_chaos.mcfunction:3 |
+| [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人 | 1 | kit/list/classic_chaos.mcfunction:2 |
+| [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手 | 1 | kit/list/classic.mcfunction:8 |
+| [火星]掌控诅咒与混乱的邪恶行星化身掌控诅咒与混乱的邪恶行星化身 | 1 | kit/list/astral.mcfunction:7 |
+| [炸弹兵]以巧妙爆炸致命打击的破坏者以巧妙爆炸致命打击的破坏者 | 1 | kit/list/classic.mcfunction:17 |
+| [烛之武]以辞令退敌的说客以辞令退敌的说客 | 1 | kit/list/history.mcfunction:2 |
+| [狼人]永不满足的嗜血追猎者永不满足的嗜血追猎者 | 1 | kit/list/classic.mcfunction:16 |
+| [系统]本局已重置，回到主大厅 | 1 | game/reset.mcfunction:83 |
+| [纵火狂]把战场烧成灰烬的纵火者把战场烧成灰烬的纵火者 | 1 | kit/list/classic.mcfunction:6 |
+| [经典（混沌）]多职业杂糅，机制复杂多职业杂糅，机制复杂 | 1 | kit/list.mcfunction:5 |
+| [经典（表）]标准职业，平衡标准职业，平衡 | 1 | kit/list.mcfunction:3 |
+| [经典（里）]经典职业的黑暗强化版经典职业的黑暗强化版 | 1 | kit/list.mcfunction:4 |
+| [结束]本局被管理员终止 | 1 | game/end.mcfunction:41 |
+| [职业职业]参考明日方舟，机制较复杂参考明日方舟，机制较复杂 | 1 | kit/list.mcfunction:7 |
+| [胜利]赢了！ | 1 | game/end.mcfunction:18 |
+| [药剂师]用多种药水强化肉体的调配家用多种药水强化肉体的调配家 | 1 | kit/list/classic.mcfunction:13 |
+| [表职业随机]只在经典（表）职业里随机一个并直接确认只在经典（表）职业里随机一个并直接确认 | 1 | kit/list/classic.mcfunction:19 |
+| [警告]iLsacuL / 狼 未能完全清除，请检查未加载区块 | 1 | game/li_purge_verify.mcfunction:8 |
+| [返回]回到大厅菜单 | 1 | kit/list.mcfunction:11 |
+| [里·农夫]让耕作化作暴动的起义者让耕作化作暴动的起义者 | 1 | kit/list/classic_tainted.mcfunction:12 |
+| [里·史莱姆]把跳跃蓄成一发火箭的弹跳者把跳跃蓄成一发火箭的弹跳者 | 1 | kit/list/classic_tainted.mcfunction:9 |
+| [里·坦克]用荆棘反弹伤害的致命肉盾用荆棘反弹伤害的致命肉盾 | 1 | kit/list/classic_tainted.mcfunction:4 |
+| [里·幽灵]失明但强大的怨念化身失明但强大的怨念化身 | 1 | kit/list/classic_tainted.mcfunction:6 |
+| [里·弓箭手]建立炮台摧毁敌人的射手工程师建立炮台摧毁敌人的射手工程师 | 1 | kit/list/classic_tainted.mcfunction:3 |
+| [里·战士]签订恶魔契约的狂暴战士签订恶魔契约的狂暴战士 | 1 | kit/list/classic_tainted.mcfunction:2 |
+| [里·末影人]在墙与墙之间开洞的传送者在墙与墙之间开洞的传送者 | 1 | kit/list/classic_tainted.mcfunction:11 |
+| [里·渔夫]用术式和领域掌控全场的水中猎手用术式和领域掌控全场的水中猎手 | 1 | kit/list/classic_tainted.mcfunction:7 |
+| [里·炸弹兵]狂轰滥炸敌人的疯狂者狂轰滥炸敌人的疯狂者 | 1 | kit/list/classic_tainted.mcfunction:10 |
+| [里·纵火狂]将敌人无情点燃的消耗狂徒将敌人无情点燃的消耗狂徒 | 1 | kit/list/classic_tainted.mcfunction:5 |
+| [里·附魔师]开局赌场、抽卡变强的赌徒开局赌场、抽卡变强的赌徒 | 1 | kit/list/classic_tainted.mcfunction:13 |
+| [里·驯兽师]驱使亡灵与魔物作战的召唤者驱使亡灵与魔物作战的召唤者 | 1 | kit/list/classic_tainted.mcfunction:8 |
+| [里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认 | 1 | kit/list/classic_tainted.mcfunction:14 |
+| [金星]带着舔狗作战的灼热行星化身带着舔狗作战的灼热行星化身 | 1 | kit/list/astral.mcfunction:4 |
+| [附魔]剑 · 亡灵杀手级 | 1 | skill/enchanter/apply_sword_smite.mcfunction:24 |
+| [附魔]剑 · 击退级 | 1 | skill/enchanter/apply_sword_knockback.mcfunction:24 |
+| [附魔]剑 · 攻速层 | 1 | skill/enchanter/apply_sword_speed.mcfunction:25 |
+| [附魔]剑 · 攻速已满（12 层） | 1 | skill/enchanter/apply_sword_speed.mcfunction:26 |
+| [附魔]剑 · 横扫之刃级 | 1 | skill/enchanter/apply_sword_sweeping.mcfunction:24 |
+| [附魔]剑 · 火焰附加级 | 1 | skill/enchanter/apply_sword_fire_aspect.mcfunction:24 |
+| [附魔]剑 · 锋利级 | 1 | skill/enchanter/apply_sword_sharpness.mcfunction:24 |
+| [附魔]头盔 · 保护级 | 1 | skill/enchanter/apply_head_protection.mcfunction:24 |
+| [附魔]头盔 · 弹射物保护级 | 1 | skill/enchanter/apply_head_projectile_protection.mcfunction:24 |
+| [附魔]头盔 · 水下呼吸级 | 1 | skill/enchanter/apply_head_respiration.mcfunction:24 |
+| [附魔]头盔 · 火焰保护级 | 1 | skill/enchanter/apply_head_fire_protection.mcfunction:24 |
+| [附魔]头盔 · 爆炸保护级 | 1 | skill/enchanter/apply_head_blast_protection.mcfunction:24 |
+| [附魔]护腿 · 保护级 | 1 | skill/enchanter/apply_legs_protection.mcfunction:24 |
+| [附魔]护腿 · 弹射物保护级 | 1 | skill/enchanter/apply_legs_projectile_protection.mcfunction:24 |
+| [附魔]护腿 · 火焰保护级 | 1 | skill/enchanter/apply_legs_fire_protection.mcfunction:24 |
+| [附魔]护腿 · 爆炸保护级 | 1 | skill/enchanter/apply_legs_blast_protection.mcfunction:24 |
+| [附魔]胸甲 · 保护级 | 1 | skill/enchanter/apply_chest_protection.mcfunction:24 |
+| [附魔]胸甲 · 弹射物保护级 | 1 | skill/enchanter/apply_chest_projectile_protection.mcfunction:24 |
+| [附魔]胸甲 · 火焰保护级 | 1 | skill/enchanter/apply_chest_fire_protection.mcfunction:24 |
+| [附魔]胸甲 · 爆炸保护级 | 1 | skill/enchanter/apply_chest_blast_protection.mcfunction:24 |
+| [附魔]胸甲 · 荆棘级 | 1 | skill/enchanter/apply_chest_thorns.mcfunction:24 |
+| [附魔]靴子 · 保护级 | 1 | skill/enchanter/apply_feet_protection.mcfunction:24 |
+| [附魔]靴子 · 冰霜行者级 | 1 | skill/enchanter/apply_feet_frost_walker.mcfunction:24 |
+| [附魔]靴子 · 弹射物保护级 | 1 | skill/enchanter/apply_feet_projectile_protection.mcfunction:24 |
+| [附魔]靴子 · 摔落缓冲级 | 1 | skill/enchanter/apply_feet_feather_falling.mcfunction:24 |
+| [附魔]靴子 · 深海探索者级 | 1 | skill/enchanter/apply_feet_depth_strider.mcfunction:24 |
+| [附魔]靴子 · 火焰保护级 | 1 | skill/enchanter/apply_feet_fire_protection.mcfunction:24 |
+| [附魔]靴子 · 灵魂疾行级 | 1 | skill/enchanter/apply_feet_soul_speed.mcfunction:24 |
+| [附魔]靴子 · 爆炸保护级 | 1 | skill/enchanter/apply_feet_blast_protection.mcfunction:24 |
+| [附魔]靴子 · 荆棘级 | 1 | skill/enchanter/apply_feet_thorns.mcfunction:24 |
+| [附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士 | 1 | kit/list/classic.mcfunction:18 |
+| [陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩 | 1 | kit/list/operator.mcfunction:2 |
+| [驯兽师]围绕动物的角色围绕动物的角色 | 1 | kit/list/classic.mcfunction:12 |
+| iLsacuL 已出现 | 1 | skill/li_zhujunze/cast.mcfunction:7 |
+| iLsacuLiLsacuL | 1 | skill/li_zhujunze/give_egg.mcfunction:2 |
+| “......我们的情人 / 不过是随便借个名字 / 用幻想吹出的肥皂泡！” | 1 | skill/book15/poem_10.mcfunction:2 |
+| “......语倾三峡水，目视十行书。” | 1 | skill/book15/poem_3.mcfunction:2 |
+| “Build them up, break them down.” | 1 | skill/chaos/give_12.mcfunction:1 |
+| “万古到头归一死，醉乡葬地有高原......” | 1 | skill/book15/poem_5.mcfunction:2 |
+| “从一颗沙粒中见世界 / 于一朵鲜花上见天堂 / 你的掌心握住无限 / 永恒不过刹那之间...。” | 1 | skill/book15/poem_12.mcfunction:2 |
+| “在苦涩悲伤中 / 我诅咒我的星辰 / 是它使我的爱恋如此崇高......而我却如此低贱。” | 1 | skill/book15/poem_13.mcfunction:2 |
+| “天空是我翅膀下的湖 / 我航行着 / 在银河霞光里挣出一条澄澈的路 / 增添动力的是寒素的片帆 / 照临虚空的是仅煴熜的蜡烛......” | 1 | skill/book15/poem_9.mcfunction:2 |
+| “寻浊酒，试吟篇。避人鸥鹭更翩翩......五更犹作钱塘梦，睡觉方知过眼前。‌‌” | 1 | skill/book15/poem_8.mcfunction:2 |
+| “岐王宅里寻常见，崔九堂前几度闻......正是江南好风景，落花时节又逢君。” | 1 | skill/book15/poem_7.mcfunction:2 |
+| “我们无法理解 / 我们无法交流 / 我们是两道波频完全相异的电波......” | 1 | skill/book15/poem_16.mcfunction:2 |
+| “我没有名字 / 我不过才两天大......” | 1 | skill/book15/poem_11.mcfunction:2 |
+| “我的学生们还在看着我呢，再让我耍会帅吧” | 1 | skill/chaos/give_15.mcfunction:1 |
+| “日高犹掩水窗眠，枕簟清凉八月天。泊处或依沽酒店......宿时多伴钓鱼船。” | 1 | skill/book15/poem_1.mcfunction:2 |
+| “昨夜月明天似水，今晨月落水如天......天长水远人何处，芦苇萧萧一抹烟。” | 1 | skill/book15/poem_4.mcfunction:2 |
+| “生年何时始？怀愁即俟死！念此自感伤......泣下不能已。” | 1 | skill/book15/poem_15.mcfunction:2 |
+| “莫对月明思往事，也知消减年年。无端鹤唳一声传......西风吹只影，刚是早秋天。” | 1 | skill/book15/poem_6.mcfunction:2 |
+| “让火焰烬化一切！” | 1 | skill/chaos/give_11.mcfunction:1 |
+| “退身江海应无用，忧国朝廷自有贤......且向钱唐湖上去，冷吟闲醉二三年。” | 1 | skill/book15/poem_2.mcfunction:2 |
+| ── 分类 ── | 1 | kit/list.mcfunction:2 |
+| ═══ 历史 ═══ | 1 | kit/list/history.mcfunction:1 |
+| ═══ 抽象 ═══ | 1 | kit/list/meme.mcfunction:1 |
+| ═══ 星象 ═══ | 1 | kit/list/astral.mcfunction:1 |
+| ═══ 经典（混沌） ═══ | 1 | kit/list/classic_chaos.mcfunction:1 |
+| ═══ 经典（表） ═══ | 1 | kit/list/classic.mcfunction:1 |
+| ═══ 经典（里） ═══ | 1 | kit/list/classic_tainted.mcfunction:1 |
+| ═══ 职业职业 ═══ | 1 | kit/list/operator.mcfunction:1 |
+| ═══════ 职业战争 ═══════ | 1 | lobby/menu.mcfunction:1 |
+| ═══════ 选择地图 ═══════ | 1 | map/select_menu.mcfunction:2 |
+| ═══════ 选择职业 ═══════ | 1 | kit/list.mcfunction:1 |
+| ■ 橙门 | 1 | skill/enderman/portal_place.mcfunction:44 |
+| ■ 紫门 | 1 | skill/enderman/portal_place.mcfunction:53 |
+| ■ 红门 | 1 | skill/enderman/portal_place.mcfunction:50 |
+| ■ 蓝门 | 1 | skill/enderman/portal_place.mcfunction:47 |
+| ◆ 蓄力 +0.05 点（剑与甲） | 1 | skill/tainted_enchanter/pull_charge.mcfunction:9 |
+| ◆ 蓄力 +0.1 点（剑与甲） | 1 | skill/tainted_enchanter/pull_charge.mcfunction:12 |
+| ◆ 蓄力 +0.15 点（剑与甲） | 1 | skill/tainted_enchanter/pull_charge.mcfunction:15 |
+| ◆ 蓄力 +0.2 点（剑与甲） | 1 | skill/tainted_enchanter/pull_charge.mcfunction:18 |
+| ★★ 伤害吸收 20 点（20 秒） | 1 | skill/tainted_enchanter/pull_4absorb.mcfunction:3 |
+| ★★ 召唤宇航员 | 1 | skill/tainted_enchanter/pull_4astro.mcfunction:4 |
+| ★★ 召唤护林员 | 1 | skill/tainted_enchanter/pull_4forester.mcfunction:4 |
+| ★★ 召唤阴兵 | 1 | skill/tainted_enchanter/pull_4ghost.mcfunction:4 |
+| ★★ 随机魂石（看背包） | 1 | skill/tainted_enchanter/pull_4soul.mcfunction:3 |
+| ★★★ 坐杀博徒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:6 |
+| ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:4 |
+| 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）拿着它才会成长：附近越多人升得越快 | 1 | kit/enchanter.mcfunction:17 |
+| 三叉戟尚未离场 | 1 | skill/fisher/fire.mcfunction:4 |
+| 不想成为那个身份的他令人失望。他的扮演者们是跳梁小丑，从来不懂真正的尊严。 | 1 | skill/chaos/give_20.mcfunction:1 |
+| 两个技能已就绪 | 1 | skill/tainted_fisher/handout.mcfunction:8 |
+| 中毒箭 | 1 | skill/chaos_archer/arrow.mcfunction:28 |
+| 临时强化已结束 | 1 | skill/tainted_enchanter/tmp_expire.mcfunction:5 |
+| 举盾举盾 | 1 | skill/tank/give_egg.mcfunction:2 |
+| 举盾冷却中 | 1 | skill/tank/cast.mcfunction:5 |
+| 举盾已就绪 | 1 | skill/tank/handout.mcfunction:6 |
+| 举盾：获得 15 秒护盾 | 1 | skill/tank/fire.mcfunction:10 |
+| 人们总是幻想电信号的集合可以轻易地改变世界。诅咒，破坏，恶咒。真正落到自己头上的，却是真切有形的战斧。 | 1 | skill/chaos/give_19.mcfunction:1 |
+| 他们最先习惯了世界的变革。毕竟予取予求者不用思考来处，只须打开来路。 | 1 | skill/chaos/give_7.mcfunction:1 |
+| 他早已死过一次，所以现在只是重复动作。 | 1 | skill/chaos/give_17.mcfunction:1 |
+| 以为速度可以逃离一切的它没有注意到插入心脏的熟悉利刃。 | 1 | skill/chaos/give_4.mcfunction:1 |
+| 伊戈尔·谢尔盖耶维奇·波波夫伊戈尔·谢尔盖耶维奇·波波夫 | 1 | summon/earth_leaker.mcfunction:7 |
+| 传送枪 | 1 | kit/tainted_enderman.mcfunction:15 |
+| 传送枪装填中… | 1 | skill/enderman/kit_use.mcfunction:3 |
+| 伤害箭 | 1 | skill/chaos_archer/arrow.mcfunction:26 |
+| 位相 | 1 | skill/tainted_fisher/blue_start.mcfunction:14 |
+| 低调的黑客有多可怕 | 1 | summon/earth_hacker_death.mcfunction:3 |
+| 你已持有三叉戟 | 1 | skill/fisher/fire.mcfunction:2 |
+| 你死完了！ | 1 | player/eliminate.mcfunction:22 |
+| 你还没有选择职业，无法准备。 | 1 | lobby/ready_toggle.mcfunction:8 |
+| 佩佩 | 1 | summon/earth_hydrator.mcfunction:5 |
+| 信号恢复 | 1 | skill/sun/flare_end.mcfunction:4 |
+| 假核弹 | 1 | skill/bomber/give_fake.mcfunction:1 |
+| 僵尸魂石 | 1 | skill/soul/give.mcfunction:25 |
+| 光灵箭 | 1 | skill/chaos_archer/arrow.mcfunction:23 |
+| 内卫内卫 | 1 | summon/earth_dominion.mcfunction:5 |
+| 再生药剂 | 1 | skill/alchemist/give_regen.mcfunction:1 |
+| 再生药剂：生命恢复 II（15 秒） | 1 | skill/alchemist/fire_regen.mcfunction:3 |
+| 农夫魂石 | 1 | skill/soul/give.mcfunction:35 |
+| 农夫魂石·起义 | 1 | skill/soul/use_farm.mcfunction:20 |
+| 冥王星 | 1 | summon/pluto_parrot.mcfunction:2 |
+| 准备 | 1 | lobby/give_items.mcfunction:5 |
+| 凋零箭 | 1 | skill/chaos_archer/arrow.mcfunction:19 |
+| 制冷模块 | 1 | skill/venus/give_chill.mcfunction:1 |
+| 制冷模块冷却中 | 1 | skill/venus/chill_cast.mcfunction:8 |
+| 制冷模块已就绪 | 1 | skill/venus/give_chill.mcfunction:2 |
+| 制冷模块：冷气 10 秒 | 1 | skill/venus/chill_fire.mcfunction:10 |
+| 刺客魂石 | 1 | skill/soul/give.mcfunction:21 |
+| 剑升到级（拿剑时补附魔） | 1 | skill/enchanter/sw_queue.mcfunction:8 |
+| 剑附魔已排队：把金剑拿在手上会自动附上 | 1 | skill/book15/roll_sword.mcfunction:3 |
+| 力量箭 | 1 | skill/chaos_archer/arrow.mcfunction:27 |
+| 力量药水 | 1 | skill/alchemist/give_elixir_strength.mcfunction:1 |
+| 力量药水：力量 I（40 秒） | 1 | skill/alchemist/elixir_strength.mcfunction:3 |
+| 反胃箭 | 1 | skill/chaos_archer/arrow.mcfunction:21 |
+| 发射器 | 1 | summon/earth_dispenser.mcfunction:2 |
+| 口水 | 1 | skill/civil/give_spit.mcfunction:1 |
+| 只差未准备 | 1 | lobby/ready_check.mcfunction:6 |
+| 召唤完成（35 秒后补充整组） | 1 | skill/tainted_tamer/start_cd1.mcfunction:7 |
+| 召唤完成（60 秒后补充整组） | 1 | skill/tainted_tamer/start_cd2.mcfunction:8 |
+| 召唤生灵 | 1 | skill/earth/give_egg.mcfunction:2 |
+| 召唤蛋已补充 | 1 | skill/tainted_tamer/restock1.mcfunction:3 |
+| 召集农民已就绪 | 1 | skill/tainted_farmer/rally_refill.mcfunction:5 |
+| 可疑草丛 | 1 | summon/earth_grass.mcfunction:2 |
+| 史莱姆魂石 | 1 | skill/soul/give.mcfunction:33 |
+| 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次 | 1 | kit/tainted_enchanter.mcfunction:56 |
+| 右键钓竿准备 | 1 | lobby/enter.mcfunction:16 |
+| 叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃 | 1 | summon/earth_leaker.mcfunction:6 |
+| 咏唱中…（1.5 秒） | 1 | skill/tainted_fisher/blue_start.mcfunction:16 |
+| 嗅闻 | 1 | skill/werewolf/give_egg.mcfunction:2 |
+| 嗅闻：5 秒速度 I，猎物全体发光 | 1 | skill/werewolf/fire.mcfunction:8 |
+| 地 鸣 | 1 | skill/mars/domain_cast.mcfunction:5 |
+| 地球魂石 | 1 | skill/soul/give.mcfunction:26 |
+| 地鸣一次性：召唤巨人。地鸣 | 1 | kit/mars.mcfunction:18 |
+| 坐杀博徒 · 收束 | 1 | skill/tainted_enchanter/end.mcfunction:1 |
+| 坐杀博徒冷却中：刻 | 1 | skill/tainted_enchanter/cast.mcfunction:7 |
+| 坦克魂石坦克魂石 | 1 | skill/soul/give.mcfunction:20 |
+| 夜视箭 | 1 | skill/chaos_archer/arrow.mcfunction:14 |
+| 大厅剑 | 1 | lobby/give_items.mcfunction:7 |
+| 大型手炮 | 1 | skill/soul/use_pirate.mcfunction:9 |
+| 大型手炮“人人为我......后半句怎么说来着？” | 1 | skill/chaos/give_10.mcfunction:1 |
+| 太远了——20 格内没有可开门的墙面 | 1 | skill/enderman/portal_ray.mcfunction:47 |
+| 太阳的弓已归还 | 1 | skill/sun/return.mcfunction:6 |
+| 太阳耀斑 | 1 | skill/sun/give_flare.mcfunction:2 |
+| 太阳耀斑冷却中 | 1 | skill/sun/flare_cast.mcfunction:6 |
+| 太阳耀斑已就绪 | 1 | skill/sun/refill_give_flare.mcfunction:3 |
+| 太阳耀斑：15 秒冷却 | 1 | skill/sun/flare_fire.mcfunction:13 |
+| 太阳魂石 | 1 | skill/soul/give.mcfunction:29 |
+| 太阳黑子冷却中 | 1 | skill/sun/spot_cast.mcfunction:6 |
+| 太阳黑子已就绪 | 1 | skill/sun/refill_give_spot.mcfunction:3 |
+| 太阳黑子：40 秒冷却 | 1 | skill/sun/spot_fire.mcfunction:12 |
+| 太阳黑子：失明 10 秒 | 1 | skill/sun/spot_hit.mcfunction:4 |
+| 它们一致认为它会使仪式变得无趣。沥沥流出的鲜血是它最后无力的辩驳。 | 1 | skill/chaos/give_16.mcfunction:1 |
+| 它每天都在升起，没有人问过它是否愿意。 | 1 | skill/chaos/give_8.mcfunction:1 |
+| 宇航员 | 1 | summon/earth_astronaut.mcfunction:2 |
+| 安德烈·尼古拉耶维奇·索科洛夫安德烈·尼古拉耶维奇·索科洛夫 | 1 | summon/earth_leaker.mcfunction:5 |
+| 寻回三叉戟已就绪 | 1 | skill/fisher/handout.mcfunction:6 |
+| 寻回三叉戟（冷却 30 秒） | 1 | skill/fisher/refill.mcfunction:6 |
+| 寻戟 | 1 | skill/fisher/give_egg.mcfunction:2 |
+| 寻戟冷却中 | 1 | skill/fisher/cast.mcfunction:5 |
+| 已取消准备 | 1 | lobby/ready_off.mcfunction:7 |
+| 已选择僵尸 | 1 | kit/zombie.mcfunction:20 |
+| 已选择农夫 | 1 | kit/farmer.mcfunction:18 |
+| 已选择冥王星 | 1 | kit/pluto.mcfunction:23 |
+| 已选择刺客 | 1 | kit/assassin.mcfunction:21 |
+| 已选择史莱姆 | 1 | kit/slime.mcfunction:19 |
+| 已选择哈雷彗星 | 1 | kit/halley.mcfunction:30 |
+| 已选择地球 | 1 | kit/earth.mcfunction:24 |
+| 已选择坦克 | 1 | kit/tank.mcfunction:24 |
+| 已选择太阳 | 1 | kit/sun.mcfunction:26 |
+| 已选择幽灵 | 1 | kit/ghost.mcfunction:16 |
+| 已选择弓箭手 | 1 | kit/archer.mcfunction:19 |
+| 已选择战士 | 1 | kit/warrior.mcfunction:19 |
+| 已选择文明小子 | 1 | kit/civil.mcfunction:32 |
+| 已选择末影人 | 1 | kit/enderman.mcfunction:19 |
+| 已选择李朱俊泽 | 1 | kit/li_zhujunze.mcfunction:20 |
+| 已选择水星 | 1 | kit/mercury.mcfunction:26 |
+| 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
+| 已选择海盗 | 1 | kit/pirate.mcfunction:26 |
+| 已选择混沌弓箭手 | 1 | kit/chaos_archer.mcfunction:21 |
+| 已选择混沌战士 | 1 | kit/chaos.mcfunction:18 |
+| 已选择渔夫 | 1 | kit/fisher.mcfunction:21 |
+| 已选择火星 | 1 | kit/mars.mcfunction:21 |
+| 已选择炸弹兵 | 1 | kit/bomber.mcfunction:32 |
+| 已选择烛之武 | 1 | kit/zhuzhiwu.mcfunction:27 |
+| 已选择狼人 | 1 | kit/werewolf.mcfunction:24 |
+| 已选择纵火狂 | 1 | kit/arsonist.mcfunction:20 |
+| 已选择药剂师 | 1 | kit/alchemist.mcfunction:21 |
+| 已选择里·农夫 | 1 | kit/tainted_farmer.mcfunction:25 |
+| 已选择里·史莱姆 | 1 | kit/tainted_slime.mcfunction:19 |
+| 已选择里·坦克 | 1 | kit/tainted_tank.mcfunction:21 |
+| 已选择里·幽灵 | 1 | kit/tainted_ghost.mcfunction:19 |
+| 已选择里·弓箭手 | 1 | kit/tainted_archer.mcfunction:33 |
+| 已选择里·战士 | 1 | kit/tainted_warrior.mcfunction:19 |
+| 已选择里·末影人 | 1 | kit/tainted_enderman.mcfunction:21 |
+| 已选择里·渔夫 | 1 | kit/tainted_fisher.mcfunction:24 |
+| 已选择里·炸弹兵 | 1 | kit/tainted_bomber.mcfunction:27 |
+| 已选择里·纵火狂 | 1 | kit/tainted_arsonist.mcfunction:20 |
+| 已选择里·附魔师 | 1 | kit/tainted_enchanter.mcfunction:55 |
+| 已选择里·驯兽师 | 1 | kit/tainted_tamer.mcfunction:23 |
+| 已选择金星 | 1 | kit/venus.mcfunction:38 |
+| 已选择附魔师 | 1 | kit/enchanter.mcfunction:41 |
+| 已选择陷阱师 | 1 | kit/zhanshishi.mcfunction:38 |
+| 已选择驯兽师 | 1 | kit/tamer.mcfunction:37 |
+| 已重置 | 1 | lobby/reset_self.mcfunction:4 |
+| 幽灵魂石 | 1 | skill/soul/give.mcfunction:22 |
+| 弓箭手的弓已归还 | 1 | skill/archer/return.mcfunction:6 |
+| 弓箭手魂石 | 1 | skill/soul/give.mcfunction:19 |
+| 恢复箭 | 1 | skill/chaos_archer/arrow.mcfunction:29 |
+| 恶魔口水 | 1 | skill/civil/give_demon_spit.mcfunction:1 |
+| 恶魔形态冷却中 | 1 | skill/civil/demon_cast.mcfunction:7 |
+| 恶魔形态结束 | 1 | skill/civil/demon_end.mcfunction:17 |
+| 战士魂石 | 1 | skill/soul/give.mcfunction:18 |
+| 手炮已射击，换弹冷却 30 秒 | 1 | skill/pirate/fire.mcfunction:6 |
+| 手炮已装填，无需换弹 | 1 | skill/pirate/reload.mcfunction:7 |
+| 手炮换弹已就绪 | 1 | tick/life.mcfunction:7 |
+| 扰动者 | 1 | summon/earth_disruptor.mcfunction:2 |
+| 抗性箭 | 1 | skill/chaos_archer/arrow.mcfunction:17 |
+| 抗火药水 | 1 | skill/alchemist/give_elixir_fire_res.mcfunction:1 |
+| 抗火药水：3 分钟 | 1 | skill/alchemist/elixir_fire_res.mcfunction:3 |
+| 护林员 | 1 | summon/earth_forester.mcfunction:2 |
+| 护盾已消失 | 1 | skill/tank/expire.mcfunction:5 |
+| 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒 | 1 | kit/tainted_enchanter.mcfunction:57 |
+| 拿《神学大全》才会成长：6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒升 1 级（副手翻倍） | 1 | kit/enchanter.mcfunction:42 |
+| 捡走了太阳的弓，30 秒后归还 | 1 | skill/sun/steal.mcfunction:7 |
+| 捡走了弓箭手的弓，30 秒后归还 | 1 | skill/archer/steal.mcfunction:7 |
+| 捡走了海盗的手炮，30 秒后归还 | 1 | skill/pirate/steal.mcfunction:7 |
+| 捡走了里·弓箭手的弓，30 秒后归还 | 1 | skill/tainted_archer/steal_bow.mcfunction:7 |
+| 换弹完成：14 支箭 | 1 | skill/archer/refill.mcfunction:8 |
+| 换弹完成：4 支箭 | 1 | skill/tainted_archer/refill_bow.mcfunction:8 |
+| 换弹完成：手炮炮弹 ×1 | 1 | skill/pirate/reload.mcfunction:11 |
+| 斧头哥 | 1 | summon/earth_axe.mcfunction:2 |
+| 无数悲叹的灵魂徘徊在其掌心。无法带来乐趣之人会被回收。 | 1 | skill/chaos/give_18.mcfunction:1 |
+| 无量空渔已收束 | 1 | skill/tainted_fisher/domain_end.mcfunction:4 |
+| 无量空渔已收束：虚弱 I + 缓慢 II 60 秒 | 1 | skill/tainted_fisher/domain_end.mcfunction:11 |
+| 日冕物质抛射：换弹完成 3 支箭 | 1 | skill/sun/refill.mcfunction:8 |
+| 智慧之瞳 | 1 | skill/tainted_fisher/cang_tick.mcfunction:4 |
+| 末影之珠 +1 | 1 | skill/enderman/give.mcfunction:6 |
+| 末影之珠已投出 | 1 | skill/enderman/fire.mcfunction:3 |
+| 末影人魂石 | 1 | skill/soul/give.mcfunction:32 |
+| 本命秘药已用尽（死亡后恢复） | 1 | skill/alchemist/elixir_deny.mcfunction:3 |
+| 本次事故责任人是 | 1 | skill/earth/leaker_report.mcfunction:2 |
+| 术式顺转·「苍」 | 1 | skill/tainted_fisher/give_blue.mcfunction:2 |
+| 术式顺转·「苍」：冷却 45 秒 | 1 | skill/tainted_fisher/cang_release.mcfunction:16 |
+| 术式顺转「苍」 | 1 | skill/tainted_fisher/cang_release.mcfunction:3 |
+| 权柄。别无所需。 | 1 | skill/chaos/give_9.mcfunction:1 |
+| 李朱俊泽魂石 | 1 | skill/soul/give.mcfunction:27 |
+| 核弹将在5秒后爆炸 | 1 | summon/bomber_nuke_warn.mcfunction:2 |
+| 正在高奏Queen的MVP凯歌：ISOxo - 非人类 | 1 | game/end.mcfunction:22 |
+| 正在高奏Vortifyage1970的MVP凯歌：上海アリス幻楽団 - 伊弉諾物質 | 1 | game/end.mcfunction:26 |
+| 正在高奏X__Aether的MVP凯歌：ISOxo - 非人类（StatTrak™） | 1 | game/end.mcfunction:30 |
+| 正在高奏的MVP凯歌：Laura Shigihara - Winning | 1 | game/end.mcfunction:37 |
+| 武装模块 | 1 | skill/venus/give_arm.mcfunction:1 |
+| 武装模块冷却中 | 1 | skill/venus/arm_cast.mcfunction:7 |
+| 武装模块已就绪 | 1 | skill/venus/give_arm.mcfunction:2 |
+| 武装模块：20 秒 | 1 | skill/venus/arm_fire.mcfunction:10 |
+| 水星水星 | 1 | summon/earth_mercury.mcfunction:2 |
+| 水星魂石 | 1 | skill/soul/give.mcfunction:30 |
+| 汉堡兽 | 1 | summon/burger_beast.mcfunction:6 |
+| 治疗箭 | 1 | skill/chaos_archer/arrow.mcfunction:25 |
+| 海盗的手炮已归还 | 1 | skill/pirate/return.mcfunction:6 |
+| 海盗魂石 | 1 | skill/soul/give.mcfunction:23 |
+| 淳朴的他们大多不理解现状。但当那长度与他们不相称的兵器飞回时，他们都熟习地接在手中。 | 1 | skill/chaos/give_14.mcfunction:1 |
+| 混乱与癫狂支配着他们，意味着他们绝对无法想象真正的混沌。 | 1 | skill/chaos/give_5.mcfunction:1 |
+| 混沌重铸 | 1 | skill/chaos/cast_do.mcfunction:5 |
+| 混沌重铸冷却中 | 1 | skill/chaos/cast.mcfunction:5 |
+| 渔夫魂石 | 1 | skill/soul/give.mcfunction:24 |
+| 温度升高...... | 1 | skill/halley/heat_warn.mcfunction:5 |
+| 游戏开始 | 1 | game/start_impl.mcfunction:63 |
+| 游戏结束 | 1 | game/end.mcfunction:16 |
+| 滑冰者滑冰者 | 1 | summon/earth_skater.mcfunction:6 |
+| 漂浮箭 | 1 | skill/chaos_archer/arrow.mcfunction:15 |
+| 火星魂石 | 1 | skill/soul/give.mcfunction:34 |
+| 火星魂石·地鸣 | 1 | skill/soul/use_mars.mcfunction:10 |
+| 火车头 | 1 | summon/earth_atrain.mcfunction:5 |
+| 炮台令牌 +1 | 1 | skill/tainted_archer/refill_turret.mcfunction:6 |
+| 炮台已部署（存在上限 3） | 1 | skill/tainted_archer/turret_fire.mcfunction:31 |
+| 熔火核心 | 1 | skill/tainted_archer/give_token_core.mcfunction:1 |
+| 熔火核心已就绪 | 1 | skill/tainted_archer/refill_core.mcfunction:6 |
+| 熔火核心：个炮台进入熔火形态（30 秒） | 1 | skill/tainted_archer/core_fire.mcfunction:12 |
+| 熟练，锐利。他们是佼佼者，身后是无名的尸体。耗材一般的他们这么想着，永远刺不穿那虚无的隔层。 | 1 | skill/chaos/give_2.mcfunction:1 |
+| 燃烧瓶已投出 | 1 | skill/arsonist/fire.mcfunction:3 |
+| 狂战士药水 | 1 | kit/tainted_warrior.mcfunction:17 |
+| 猎杀：+5 饱食 +10 饱和，10 秒力量 I | 1 | skill/werewolf/feed.mcfunction:5 |
+| 生灵已降临 | 1 | skill/earth/summon.mcfunction:9 |
+| 瞬息万变的世界不会容许片刻犹豫。拉弓搭箭的那刻，他们曾想过真正属于他们的战场会是这样的吗？ | 1 | skill/chaos/give_3.mcfunction:1 |
+| 神龟药水 | 1 | skill/alchemist/give_elixir_turtle.mcfunction:1 |
+| 神龟药水：缓慢 IV + 抗性 III（40 秒） | 1 | skill/alchemist/elixir_turtle.mcfunction:3 |
+| 离群者而不是害群之马。这是他们回归的唯一机会。 | 1 | skill/chaos/give_13.mcfunction:1 |
+| 种瓜得瓜，种豆得豆。劳作真正化为成果那一刻，他们立即断绝了对原来世界的念想。 | 1 | skill/chaos/give_21.mcfunction:1 |
+| 秦始皇 | 1 | summon/earth_qin.mcfunction:2 |
+| 缓慢箭 | 1 | skill/chaos_archer/arrow.mcfunction:22 |
+| 缓降箭 | 1 | skill/chaos_archer/arrow.mcfunction:30 |
+| 缓降药水 | 1 | skill/alchemist/give_elixir_slow_fall.mcfunction:1 |
+| 缓降药水：90 秒 | 1 | skill/alchemist/elixir_slow_fall.mcfunction:3 |
+| 职业战争MVP次数： | 1 | game/end.mcfunction:34 |
+| 胜者： | 1 | game/end.mcfunction:17 |
+| 自爆模块 | 1 | skill/venus/give_bomb.mcfunction:1 |
+| 自爆模块冷却中 | 1 | skill/venus/bomb_cast.mcfunction:7 |
+| 自爆模块已就绪 | 1 | skill/venus/give_bomb.mcfunction:2 |
+| 自爆模块：舔狗 30 秒后复活 | 1 | skill/venus/bomb_fire.mcfunction:13 |
+| 舔狗已复活 | 1 | skill/venus/dog_respawn.mcfunction:6 |
+| 船夫 | 1 | summon/earth_boatman_wet.mcfunction:2 |
+| 药剂已补满 | 1 | skill/alchemist/refill_full.mcfunction:4 |
+| 虚弱箭 | 1 | skill/chaos_archer/arrow.mcfunction:24 |
+| 补水啦 | 1 | skill/earth/hydrator_death.mcfunction:5 |
+| 补给：+1 口水 | 1 | skill/civil/auto.mcfunction:9 |
+| 补给：+1 嗅闻令牌 | 1 | skill/werewolf/auto.mcfunction:9 |
+| 补给：+1 燃烧瓶 | 1 | skill/arsonist/give.mcfunction:5 |
+| 补给：+1 狼蛋 | 1 | skill/tamer/auto.mcfunction:9 |
+| 补给：iLsacuL +1 | 1 | skill/li_zhujunze/auto.mcfunction:7 |
+| 补给：假核弹 +1 | 1 | skill/bomber/refill_fake.mcfunction:6 |
+| 补给：召唤生灵 +1 | 1 | skill/earth/auto.mcfunction:7 |
+| 补给：天堂制造 | 1 | skill/halley/auto.mcfunction:6 |
+| 补给：小炸弹 +1 | 1 | skill/bomber/refill_small.mcfunction:6 |
+| 补给：核弹 +1 | 1 | skill/tainted_bomber/refill_nuke.mcfunction:6 |
+| 补给：漂浮陷阱 | 1 | skill/zhanshishi/refill_float.mcfunction:6 |
+| 补给：蠹虫陷阱 | 1 | skill/zhanshishi/refill_worm.mcfunction:14 |
+| 补给：辞令 | 1 | skill/zhuzhiwu/refill.mcfunction:6 |
+| 补给：这是个陷阱！ | 1 | skill/zhanshishi/refill_hook.mcfunction:14 |
+| 诅咒 | 1 | skill/mars/wild_hit.mcfunction:4 |
+| 诅咒降临 | 1 | skill/mars/curse.mcfunction:12 |
+| 请先选择职业 | 1 | lobby/ready_toggle.mcfunction:7 |
+| 赌场已经开着了 | 1 | skill/tainted_enchanter/cast.mcfunction:4 |
+| 赌徒之蛋已使用：下一次领域不消耗冷却 | 1 | skill/tainted_enchanter/redraw.mcfunction:5 |
+| 超凡升天 | 1 | summon/earth_ascend.mcfunction:2 |
+| 距突然死亡还有 1 分钟 | 1 | game/timer_tick.mcfunction:12 |
+| 距突然死亡还有 2 分钟 | 1 | game/timer_tick.mcfunction:11 |
+| 距突然死亡还有 3 分钟 | 1 | game/timer_tick.mcfunction:10 |
+| 距突然死亡还有 4 分钟 | 1 | game/timer_tick.mcfunction:9 |
+| 跳跃箭 | 1 | skill/chaos_archer/arrow.mcfunction:18 |
+| 跳跃药剂 | 1 | skill/alchemist/give_jump.mcfunction:1 |
+| 跳跃药剂：跳跃提升 X（10 秒） | 1 | skill/alchemist/fire_jump.mcfunction:3 |
+| 踩中了漂浮陷阱！ | 1 | skill/zhanshishi/trigger_float.mcfunction:9 |
+| 踩中了猛毒陷阱！ | 1 | skill/zhanshishi/trigger_poison.mcfunction:11 |
+| 踩中了绊索陷阱！ | 1 | skill/zhanshishi/trigger_hook.mcfunction:10 |
+| 踩中了蠹虫陷阱！ | 1 | skill/zhanshishi/trigger_worm.mcfunction:18 |
+| 轰！ | 1 | skill/zhanshishi/trigger_boom.mcfunction:9 |
+| 辞令右键使用：10 秒 辞令状态 | 1 | skill/zhuzhiwu/give_token.mcfunction:2 |
+| 辞令：攻击 -4 / 攻速 x10 / 护甲 +10 / 韧性 +10（10 秒） | 1 | skill/zhuzhiwu/cizhi_cast.mcfunction:9 |
+| 迅捷药剂 | 1 | skill/alchemist/give_speed.mcfunction:1 |
+| 迅捷药剂：速度 III（15 秒） | 1 | skill/alchemist/fire_speed.mcfunction:3 |
+| 这不过是一场游戏而已。如此认为的他们并未如预想中陷入劣势。 | 1 | skill/chaos/give_6.mcfunction:1 |
+| 这把弩不属于你，已没收 | 1 | skill/pirate/steal.mcfunction:4 |
+| 速度箭 | 1 | skill/chaos_archer/arrow.mcfunction:20 |
+| 里·弓箭手的弓已归还 | 1 | skill/tainted_archer/return_bow.mcfunction:6 |
+| 金星魂石 | 1 | skill/soul/give.mcfunction:31 |
+| 铁头盔僵尸 | 1 | summon/zombie_iron_helmet.mcfunction:4 |
+| 铁套僵尸 | 1 | summon/zombie_iron_armor.mcfunction:2 |
+| 门槛哥 | 1 | summon/earth_threshold.mcfunction:4 |
+| 阴兵已现（20 秒） | 1 | summon/ghost_minion_pair.mcfunction:29 |
+| 随从 | 1 | summon/earth_retainer.mcfunction:2 |
+| 隐匿 | 1 | skill/assassin/give_item.mcfunction:4 |
+| 隐匿冷却中 | 1 | skill/assassin/cast.mcfunction:5 |
+| 隐匿已就绪 | 1 | skill/assassin/handout.mcfunction:6 |
+| 隐匿结束 | 1 | skill/assassin/unhide.mcfunction:4 |
+| 隐匿药剂 | 1 | skill/alchemist/give_invis.mcfunction:1 |
+| 隐匿药剂：隐身 I（20 秒） | 1 | skill/alchemist/fire_invis.mcfunction:3 |
+| 隐匿：5 秒隐身 + 速度 III | 1 | skill/assassin/fire.mcfunction:8 |
+| 隐身箭 | 1 | skill/chaos_archer/arrow.mcfunction:16 |
+| 集合者 | 1 | summon/earth_gatherer.mcfunction:7 |
+| 需要至少 2 名已选职业的玩家才能开始 | 1 | game/start.mcfunction:5 |
+| 靶子 | 1 | summon/earth_target.mcfunction:2 |
+| 领域展开 ・ 坐杀博徒 | 1 | skill/tainted_enchanter/start.mcfunction:6 |
+| 领域展开中…（1 秒） | 1 | skill/tainted_fisher/domain_start.mcfunction:20 |
+| 领域展开：太阳耀斑 | 1 | skill/sun/flare_fire.mcfunction:10 |
+| 领域展开：无量空渔 60 秒 | 1 | skill/tainted_fisher/domain_open.mcfunction:12 |
+| 驯兽师魂石 | 1 | skill/soul/give.mcfunction:28 |
+| 高温灼烧 | 1 | skill/halley/burn.mcfunction:4 |
+| 魂石·iLsacuL：获得一只抗性提升 V 的 iLsacuL（常驻） | 1 | skill/soul/li_apply.mcfunction:14 |
+| 魂石·万物：4 只生灵将在此集结（2 秒） | 1 | skill/soul/earth_apply.mcfunction:11 |
+| 魂石·传送已消散 | 1 | skill/soul/soul_ep_expire.mcfunction:13 |
+| 魂石·传送枪 | 1 | skill/soul/use_ep.mcfunction:3 |
+| 魂石·传送：红门 / 紫门（20 秒） | 1 | skill/soul/use_ep.mcfunction:9 |
+| 魂石·兽群：20 秒内每 5 秒一波（4 狗 + 16 兽） | 1 | skill/soul/tamer_apply.mcfunction:7 |
+| 魂石·地鸣已消失 | 1 | skill/soul/mars_expire.mcfunction:11 |
+| 魂石·地鸣：巨人 20 秒 | 1 | skill/soul/use_mars.mcfunction:30 |
+| 魂石·大型手炮：1 把多重射击手炮 + 3 发炮弹（20 秒） | 1 | skill/soul/use_pirate.mcfunction:16 |
+| 魂石·幽影：隐身（20 秒），攻击玩家可召阴兵 | 1 | skill/soul/ghost_apply.mcfunction:7 |
+| 魂石·战意：力量 I（20 秒） | 1 | skill/soul/use_warrior.mcfunction:8 |
+| 魂石·日蚀：10 格内其他人失明 20 秒，噪音会一直跟着他们 | 1 | skill/soul/sun_apply.mcfunction:12 |
+| 魂石·暗袭：速度 II + 隐身 I（20 秒） | 1 | skill/soul/use_assassin.mcfunction:11 |
+| 魂石·极速：20 秒移动速度 +200% | 1 | skill/soul/use_mercury.mcfunction:6 |
+| 魂石·激流已消失 | 1 | skill/soul/fisher_expire.mcfunction:11 |
+| 魂石·激流：激流 I 三叉戟（20 秒） | 1 | skill/soul/use_fisher.mcfunction:24 |
+| 魂石·疾射：无限 I 冲击 I（20 秒） | 1 | skill/soul/archer_apply.mcfunction:8 |
+| 魂石·磐石：缓慢 III + 抗性 III（20 秒） | 1 | skill/soul/use_tank.mcfunction:7 |
+| 魂石·舔狗：20 秒后自爆 | 1 | skill/soul/venus_apply.mcfunction:9 |
+| 魂石·蓄力已消散 | 1 | skill/soul/slime_expire.mcfunction:9 |
+| 魂石·蓄力：跳跃提升 III + 速度 I + 蓄力火箭跳（20 秒） | 1 | skill/soul/slime_apply.mcfunction:11 |
+| 魂石·血怒已消散 | 1 | skill/soul/zombie_expire.mcfunction:7 |
+| 魂石·血怒：生命上限 +20、瞬间治疗 I、生命恢复 I（20 秒） | 1 | skill/soul/zombie_apply.mcfunction:9 |
+| 魂石·起义：起义领袖已就位 | 1 | skill/soul/use_farm.mcfunction:22 |
+| 魂石之弓 | 1 | skill/soul/archer_apply.mcfunction:3 |
+| 魂石之弓已消失 | 1 | skill/soul/bow_expire.mcfunction:8 |
+| 魂石之箭 | 1 | skill/soul/archer_apply.mcfunction:2 |
+| 魂石大型手炮已消失 | 1 | skill/soul/pirate_expire.mcfunction:8 |
+| 魂石门装填中… | 1 | skill/enderman/soul_use.mcfunction:3 |
+| 魔物召唤蛋已补充 | 1 | skill/tainted_tamer/restock2.mcfunction:2 |
+| 黄昏 | 1 | skill/tainted_fisher/cang_tick.mcfunction:2 |
+| 黄色的树林里分出两条路 / 可惜我不能同时去涉足...... | 1 | skill/book15/poem_14.mcfunction:2 |
+| 黑客黑客 | 1 | summon/earth_hacker.mcfunction:2 |
+
+## 3. 生成文案 / HUD 表（改这里，别直接改生成结果）
+
+| 位置 | 是什么 | 怎么改 |
+|---|---|---|
+| `tools/gen_cards.py` 第 **141** 行 `KITS = [` 起 | 43 张职业卡的「简介 / 技能 / 概率 / 保底 / 大奖」等全部文案 | 改这个表再跑 `python tools/gen_cards.py` |
+| 手维护的卡片（**不**由 gen_cards 生成） | `kit/info/chaos`、`kit/info/enchanter`、`kit/info/tainted_enchanter` | 直接改文件 |
+| `skill/enchanter/name_refresh`、`skill/tainted_enchanter/name_refresh` | bossbar 标题（槽位 × 等级，192 行） | 直接改文件，或改成 score 组件（只需 8 行） |
+| `skill/tainted_enchanter/pity_name_1..8` | 「已连抽 N 抽」标题（各 91 行） | 同上，建议改 score 组件 |
+| `load.mcfunction` | bossbar `add` 的初始文字 | 直接改 |
+
+## 4. 完整原始清单
+
+- `ai-content/TEXT-INVENTORY.md`：逐文件、逐行全量（含生成文件与纯结构串）
+- `ai-content/text-inventory.csv`：字段 `file,line,kind,subsystem,generated,text`，方便你自己筛
