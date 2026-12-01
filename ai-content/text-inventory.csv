@@ -1078,22 +1078,22 @@ kit/zhuzhiwu.mcfunction,13,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,14,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,27,tellraw,kit,0,已选择烛之武
 kit/zombie.mcfunction,20,tellraw,kit,0,已选择僵尸
-load.mcfunction,659,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,665,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,671,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,677,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,683,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,689,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,695,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,701,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,707,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,713,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,719,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,725,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,731,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,737,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,743,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,749,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,660,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,666,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,672,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,678,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,684,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,690,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,696,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,702,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,708,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,714,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,720,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,726,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,732,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,738,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,744,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,750,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
 lobby/build_stands.mcfunction,15,item-name,大厅,0,
 lobby/build_stands.mcfunction,17,item-name,大厅,0,
 lobby/build_stands.mcfunction,19,item-name,大厅,0,
@@ -1175,6 +1175,17 @@ map/toronto/cart_6.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_7.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_8.mcfunction,6,title,地图,0,矿车 +1
 map/toronto/cart_9.mcfunction,6,title,地图,0,矿车 +1
+music/all_my_people/lyric/dispatch.mcfunction,3,title,music,1,
+music/all_my_people/lyric/dispatch.mcfunction,4,title,music,1,（第一句）
+music/all_my_people/lyric/dispatch.mcfunction,5,title,music,1,（第二句）
+music/all_my_people/lyric/dispatch.mcfunction,6,title,music,1,（第三句）
+music/all_my_people/lyric/dispatch.mcfunction,7,title,music,1,（第四句）
+music/all_my_people/lyric/dispatch.mcfunction,8,title,music,1,（第五句）
+music/all_my_people/lyric/dispatch.mcfunction,9,title,music,1,（第六句）
+music/all_my_people/lyric/dispatch.mcfunction,10,title,music,1,（第七句）
+music/all_my_people/lyric/dispatch.mcfunction,11,title,music,1,（第八句）
+music/all_my_people/lyric/dispatch.mcfunction,12,title,music,1,
+music/all_my_people/uninstall.mcfunction,5,tellraw,music,1,[NBS]Data packall my peopleuninstalled successfully. You may now remove it from your data pack folder.
 music/winning/uninstall.mcfunction,5,tellraw,music,1,[NBS]Data packwinninguninstalled successfully. You may now remove it from your data pack folder.
 music/yu_ai/ev_0000.mcfunction,4,tellraw,music,1,♪ 窗外的天气 ♪
 music/yu_ai/ev_0005.mcfunction,4,tellraw,music,1,♪ 就像是 ♪
@@ -1317,54 +1328,23 @@ skill/earth/give_egg.mcfunction,2,item-name,技能·earth,0,召唤生灵
 skill/earth/hydrator_death.mcfunction,5,tellraw,技能·earth,0,补水啦
 skill/earth/leaker_report.mcfunction,2,tellraw,技能·earth,0,本次事故责任人是
 skill/earth/summon.mcfunction,9,title,技能·earth,0,生灵已降临
-skill/enchanter/apply_chest_blast_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]胸甲 · 爆炸保护级
-skill/enchanter/apply_chest_fire_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]胸甲 · 火焰保护级
-skill/enchanter/apply_chest_projectile_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]胸甲 · 弹射物保护级
-skill/enchanter/apply_chest_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]胸甲 · 保护级
-skill/enchanter/apply_chest_thorns.mcfunction,24,tellraw,技能·enchanter,0,[附魔]胸甲 · 荆棘级
-skill/enchanter/apply_feet_blast_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 爆炸保护级
-skill/enchanter/apply_feet_depth_strider.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 深海探索者级
-skill/enchanter/apply_feet_feather_falling.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 摔落缓冲级
-skill/enchanter/apply_feet_fire_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 火焰保护级
-skill/enchanter/apply_feet_frost_walker.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 冰霜行者级
-skill/enchanter/apply_feet_projectile_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 弹射物保护级
-skill/enchanter/apply_feet_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 保护级
-skill/enchanter/apply_feet_soul_speed.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 灵魂疾行级
-skill/enchanter/apply_feet_thorns.mcfunction,24,tellraw,技能·enchanter,0,[附魔]靴子 · 荆棘级
-skill/enchanter/apply_head_aqua_affinity.mcfunction,12,tellraw,技能·enchanter,0,[附魔]头盔 · 荆棘级
-skill/enchanter/apply_head_blast_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 爆炸保护级
-skill/enchanter/apply_head_fire_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 火焰保护级
-skill/enchanter/apply_head_projectile_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 弹射物保护级
-skill/enchanter/apply_head_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 保护级
-skill/enchanter/apply_head_respiration.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 水下呼吸级
-skill/enchanter/apply_head_thorns.mcfunction,24,tellraw,技能·enchanter,0,[附魔]头盔 · 荆棘级
-skill/enchanter/apply_legs_blast_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护腿 · 爆炸保护级
-skill/enchanter/apply_legs_fire_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护腿 · 火焰保护级
-skill/enchanter/apply_legs_projectile_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护腿 · 弹射物保护级
-skill/enchanter/apply_legs_protection.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护腿 · 保护级
-skill/enchanter/apply_legs_swift_sneak.mcfunction,14,tellraw,技能·enchanter,0,[附魔]护腿 · 荆棘级
-skill/enchanter/apply_legs_thorns.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护腿 · 荆棘级
 skill/enchanter/apply_sword_fire_aspect.mcfunction,24,tellraw,技能·enchanter,0,[附魔]剑 · 火焰附加级
 skill/enchanter/apply_sword_knockback.mcfunction,24,tellraw,技能·enchanter,0,[附魔]剑 · 击退级
 skill/enchanter/apply_sword_sharpness.mcfunction,24,tellraw,技能·enchanter,0,[附魔]剑 · 锋利级
 skill/enchanter/apply_sword_smite.mcfunction,24,tellraw,技能·enchanter,0,[附魔]剑 · 亡灵杀手级
-skill/enchanter/apply_sword_speed.mcfunction,9,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,10,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,11,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,12,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,13,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,14,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,15,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,16,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,17,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,18,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,19,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,20,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,21,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,22,item-name,技能·enchanter,0,
-skill/enchanter/apply_sword_speed.mcfunction,25,tellraw,技能·enchanter,0,[附魔]剑 · 攻速层
-skill/enchanter/apply_sword_speed.mcfunction,26,tellraw,技能·enchanter,0,[附魔]剑 · 攻速已满（12 层）
 skill/enchanter/apply_sword_sweeping.mcfunction,24,tellraw,技能·enchanter,0,[附魔]剑 · 横扫之刃级
+skill/enchanter/en_aqua_affinity.mcfunction,22,tellraw,技能·enchanter,0,[附魔]护甲 · 水下速掘级
+skill/enchanter/en_blast_protection.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 爆炸保护级
+skill/enchanter/en_depth_strider.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 深海探索者级
+skill/enchanter/en_feather_falling.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 摔落保护级
+skill/enchanter/en_fire_protection.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 火焰保护级
+skill/enchanter/en_frost_walker.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 冰霜行者级
+skill/enchanter/en_projectile_protection.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 弹射保护级
+skill/enchanter/en_protection.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 保护级
+skill/enchanter/en_respiration.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 水下呼吸级
+skill/enchanter/en_soul_speed.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 灵魂疾行级
+skill/enchanter/en_swift_sneak.mcfunction,24,tellraw,技能·enchanter,0,[附魔]护甲 · 迅捷潜行级
+skill/enchanter/en_thorns.mcfunction,33,tellraw,技能·enchanter,0,[附魔]护甲 · 荆棘级
 skill/enchanter/name_refresh.mcfunction,2,bossbar,技能·enchanter,1,剑 · 附魔等级 0
 skill/enchanter/name_refresh.mcfunction,3,bossbar,技能·enchanter,1,护甲 · 附魔等级 0
 skill/enchanter/name_refresh.mcfunction,4,bossbar,技能·enchanter,1,剑 · 附魔等级 1
@@ -3167,10 +3147,10 @@ skill/tainted_enchanter/pull_charge.mcfunction,9,title,技能·tainted_enchanter
 skill/tainted_enchanter/pull_charge.mcfunction,12,title,技能·tainted_enchanter,0,◆ 蓄力 +0.1 点（剑与甲）
 skill/tainted_enchanter/pull_charge.mcfunction,15,title,技能·tainted_enchanter,0,◆ 蓄力 +0.15 点（剑与甲）
 skill/tainted_enchanter/pull_charge.mcfunction,18,title,技能·tainted_enchanter,0,◆ 蓄力 +0.2 点（剑与甲）
-skill/tainted_enchanter/pull_jackpot.mcfunction,4,title,技能·tainted_enchanter,0,★★★ 续时 60 秒
-skill/tainted_enchanter/pull_jackpot.mcfunction,6,title,技能·tainted_enchanter,0,★★★ 坐杀博徒
+skill/tainted_enchanter/pull_jackpot.mcfunction,7,title,技能·tainted_enchanter,0,★★★ 续时 60 秒
+skill/tainted_enchanter/pull_jackpot.mcfunction,9,title,技能·tainted_enchanter,0,★★★ 坐杀博徒
 skill/tainted_enchanter/redraw.mcfunction,5,title,技能·tainted_enchanter,0,赌徒之蛋已使用：下一次领域不消耗冷却
-skill/tainted_enchanter/start.mcfunction,6,tellraw,技能·tainted_enchanter,0,领域展开 ・ 坐杀博徒
+skill/tainted_enchanter/start.mcfunction,10,tellraw,技能·tainted_enchanter,0,领域展开 ・ 坐杀博徒
 skill/tainted_enchanter/tmp_expire.mcfunction,5,title,技能·tainted_enchanter,0,临时强化已结束
 skill/tainted_farmer/rally_do.mcfunction,5,title,技能·tainted_farmer,0,召集农民
 skill/tainted_farmer/rally_refill.mcfunction,4,item-name,技能·tainted_farmer,0,召集农民

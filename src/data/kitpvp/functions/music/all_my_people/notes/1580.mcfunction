@@ -1,0 +1,3 @@
+playsound minecraft:block.note_block.snare master @s ^0 ^ ^ 0.09 1.781797 1
+playsound minecraft:block.note_block.snare master @s ^0 ^ ^ 0.11 0.793701 1
+scoreboard players set @s nbs_allmypeopl_t 1580

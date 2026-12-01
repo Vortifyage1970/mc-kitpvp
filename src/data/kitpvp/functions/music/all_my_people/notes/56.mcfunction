@@ -1,0 +1,7 @@
+playsound minecraft:block.note_block.didgeridoo master @s ^0 ^ ^ 0.09 1.189207 1
+playsound minecraft:block.note_block.didgeridoo master @s ^0 ^ ^ 0.09 1.781797 1
+playsound minecraft:block.note_block.didgeridoo master @s ^0 ^ ^ 0.09 1.189207 1
+playsound minecraft:block.note_block.bass master @s ^0 ^ ^ 0.19 0.594604 1
+playsound minecraft:block.note_block.snare master @s ^0 ^ ^ 0.13 1.414214 1
+playsound minecraft:block.note_block.basedrum master @s ^0 ^ ^ 0.19 0.707107 1
+scoreboard players set @s nbs_allmypeopl_t 56

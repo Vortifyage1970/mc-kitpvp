@@ -7,9 +7,9 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 696 |
-| 去重文案 | 570 |
-| 生成文案行（卡片/HUD 表/歌词） | 2411 |
+| 手写文案行 | 679 |
+| 去重文案 | 555 |
+| 生成文案行（卡片/HUD 表/歌词） | 2420 |
 
 ## 1. 按子系统
 
@@ -21,13 +21,13 @@
 | 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
-| 技能·enchanter | 35 |
 | 技能·tainted_enchanter | 34 |
 | 技能·chaos | 25 |
 | 对局流程 | 23 |
 | 大厅 | 19 |
 | 技能·tainted_fisher | 19 |
 | 技能·alchemist | 18 |
+| 技能·enchanter | 18 |
 | 技能·book15 | 17 |
 | 技能·chaos_archer | 17 |
 | 技能·sun | 17 |
@@ -62,8 +62,8 @@
 | 文案 | 次数 | 位置（前 3 处） |
 |---|---|---|
 | 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
-| 剑 · 附魔等级 0 | 8 | load.mcfunction:659<br>load.mcfunction:665<br>load.mcfunction:671 |
-| 护甲 · 附魔等级 0 | 8 | load.mcfunction:707<br>load.mcfunction:713<br>load.mcfunction:719 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:660<br>load.mcfunction:666<br>load.mcfunction:672 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:708<br>load.mcfunction:714<br>load.mcfunction:720 |
 | 抽卡保底 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
 | [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:4 |
 | 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
@@ -84,8 +84,6 @@
 | 舔狗不在身边 | 3 | skill/venus/arm_fire.mcfunction:12<br>skill/venus/bomb_fire.mcfunction:15<br>skill/venus/chill_fire.mcfunction:12 |
 | 这把弓不属于你，已没收 | 3 | skill/archer/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4<br>skill/tainted_archer/steal_bow.mcfunction:4 |
 | GIANTcontroller | 2 | skill/mars/giant_spawn.mcfunction:2<br>skill/soul/mars_spawn.mcfunction:2 |
-| [附魔]头盔 · 荆棘级 | 2 | skill/enchanter/apply_head_aqua_affinity.mcfunction:12<br>skill/enchanter/apply_head_thorns.mcfunction:24 |
-| [附魔]护腿 · 荆棘级 | 2 | skill/enchanter/apply_legs_swift_sneak.mcfunction:14<br>skill/enchanter/apply_legs_thorns.mcfunction:24 |
 | □ 橙门 | 2 | game/reset.mcfunction:53<br>skill/enderman/portal_close.mcfunction:3 |
 | □ 蓝门 | 2 | game/reset.mcfunction:56<br>skill/enderman/portal_close.mcfunction:6 |
 | 农民起义领袖 | 2 | summon/soul_farm_leader.mcfunction:2<br>summon/tainted_farmer_leader.mcfunction:2 |
@@ -214,34 +212,21 @@
 | [金星]带着舔狗作战的灼热行星化身带着舔狗作战的灼热行星化身 | 1 | kit/list/astral.mcfunction:4 |
 | [附魔]剑 · 亡灵杀手级 | 1 | skill/enchanter/apply_sword_smite.mcfunction:24 |
 | [附魔]剑 · 击退级 | 1 | skill/enchanter/apply_sword_knockback.mcfunction:24 |
-| [附魔]剑 · 攻速层 | 1 | skill/enchanter/apply_sword_speed.mcfunction:25 |
-| [附魔]剑 · 攻速已满（12 层） | 1 | skill/enchanter/apply_sword_speed.mcfunction:26 |
 | [附魔]剑 · 横扫之刃级 | 1 | skill/enchanter/apply_sword_sweeping.mcfunction:24 |
 | [附魔]剑 · 火焰附加级 | 1 | skill/enchanter/apply_sword_fire_aspect.mcfunction:24 |
 | [附魔]剑 · 锋利级 | 1 | skill/enchanter/apply_sword_sharpness.mcfunction:24 |
-| [附魔]头盔 · 保护级 | 1 | skill/enchanter/apply_head_protection.mcfunction:24 |
-| [附魔]头盔 · 弹射物保护级 | 1 | skill/enchanter/apply_head_projectile_protection.mcfunction:24 |
-| [附魔]头盔 · 水下呼吸级 | 1 | skill/enchanter/apply_head_respiration.mcfunction:24 |
-| [附魔]头盔 · 火焰保护级 | 1 | skill/enchanter/apply_head_fire_protection.mcfunction:24 |
-| [附魔]头盔 · 爆炸保护级 | 1 | skill/enchanter/apply_head_blast_protection.mcfunction:24 |
-| [附魔]护腿 · 保护级 | 1 | skill/enchanter/apply_legs_protection.mcfunction:24 |
-| [附魔]护腿 · 弹射物保护级 | 1 | skill/enchanter/apply_legs_projectile_protection.mcfunction:24 |
-| [附魔]护腿 · 火焰保护级 | 1 | skill/enchanter/apply_legs_fire_protection.mcfunction:24 |
-| [附魔]护腿 · 爆炸保护级 | 1 | skill/enchanter/apply_legs_blast_protection.mcfunction:24 |
-| [附魔]胸甲 · 保护级 | 1 | skill/enchanter/apply_chest_protection.mcfunction:24 |
-| [附魔]胸甲 · 弹射物保护级 | 1 | skill/enchanter/apply_chest_projectile_protection.mcfunction:24 |
-| [附魔]胸甲 · 火焰保护级 | 1 | skill/enchanter/apply_chest_fire_protection.mcfunction:24 |
-| [附魔]胸甲 · 爆炸保护级 | 1 | skill/enchanter/apply_chest_blast_protection.mcfunction:24 |
-| [附魔]胸甲 · 荆棘级 | 1 | skill/enchanter/apply_chest_thorns.mcfunction:24 |
-| [附魔]靴子 · 保护级 | 1 | skill/enchanter/apply_feet_protection.mcfunction:24 |
-| [附魔]靴子 · 冰霜行者级 | 1 | skill/enchanter/apply_feet_frost_walker.mcfunction:24 |
-| [附魔]靴子 · 弹射物保护级 | 1 | skill/enchanter/apply_feet_projectile_protection.mcfunction:24 |
-| [附魔]靴子 · 摔落缓冲级 | 1 | skill/enchanter/apply_feet_feather_falling.mcfunction:24 |
-| [附魔]靴子 · 深海探索者级 | 1 | skill/enchanter/apply_feet_depth_strider.mcfunction:24 |
-| [附魔]靴子 · 火焰保护级 | 1 | skill/enchanter/apply_feet_fire_protection.mcfunction:24 |
-| [附魔]靴子 · 灵魂疾行级 | 1 | skill/enchanter/apply_feet_soul_speed.mcfunction:24 |
-| [附魔]靴子 · 爆炸保护级 | 1 | skill/enchanter/apply_feet_blast_protection.mcfunction:24 |
-| [附魔]靴子 · 荆棘级 | 1 | skill/enchanter/apply_feet_thorns.mcfunction:24 |
+| [附魔]护甲 · 保护级 | 1 | skill/enchanter/en_protection.mcfunction:33 |
+| [附魔]护甲 · 冰霜行者级 | 1 | skill/enchanter/en_frost_walker.mcfunction:33 |
+| [附魔]护甲 · 弹射保护级 | 1 | skill/enchanter/en_projectile_protection.mcfunction:33 |
+| [附魔]护甲 · 摔落保护级 | 1 | skill/enchanter/en_feather_falling.mcfunction:33 |
+| [附魔]护甲 · 水下呼吸级 | 1 | skill/enchanter/en_respiration.mcfunction:33 |
+| [附魔]护甲 · 水下速掘级 | 1 | skill/enchanter/en_aqua_affinity.mcfunction:22 |
+| [附魔]护甲 · 深海探索者级 | 1 | skill/enchanter/en_depth_strider.mcfunction:33 |
+| [附魔]护甲 · 火焰保护级 | 1 | skill/enchanter/en_fire_protection.mcfunction:33 |
+| [附魔]护甲 · 灵魂疾行级 | 1 | skill/enchanter/en_soul_speed.mcfunction:33 |
+| [附魔]护甲 · 爆炸保护级 | 1 | skill/enchanter/en_blast_protection.mcfunction:33 |
+| [附魔]护甲 · 荆棘级 | 1 | skill/enchanter/en_thorns.mcfunction:33 |
+| [附魔]护甲 · 迅捷潜行级 | 1 | skill/enchanter/en_swift_sneak.mcfunction:24 |
 | [附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士 | 1 | kit/list/classic.mcfunction:18 |
 | [陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩 | 1 | kit/list/operator.mcfunction:2 |
 | [驯兽师]围绕动物的角色围绕动物的角色 | 1 | kit/list/classic.mcfunction:12 |
@@ -288,9 +273,9 @@
 | ★★ 召唤护林员 | 1 | skill/tainted_enchanter/pull_4forester.mcfunction:4 |
 | ★★ 召唤阴兵 | 1 | skill/tainted_enchanter/pull_4ghost.mcfunction:4 |
 | ★★ 随机魂石（看背包） | 1 | skill/tainted_enchanter/pull_4soul.mcfunction:3 |
-| ★★★ 坐杀博徒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:6 |
+| ★★★ 坐杀博徒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:9 |
 | ★★★ 开 奖 ★★★ | 1 | skill/tainted_enchanter/fx/fx_a_13.mcfunction:2 |
-| ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:4 |
+| ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:7 |
 | 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）拿着它才会成长：附近越多人升得越快 | 1 | kit/enchanter.mcfunction:17 |
 | 三叉戟尚未离场 | 1 | skill/fisher/fire.mcfunction:4 |
 | 下 注… | 1 | skill/tainted_enchanter/fx/fx_d_6.mcfunction:2 |
@@ -592,7 +577,7 @@
 | 集合者 | 1 | summon/earth_gatherer.mcfunction:7 |
 | 需要至少 2 名已选职业的玩家才能开始 | 1 | game/start.mcfunction:5 |
 | 靶子 | 1 | summon/earth_target.mcfunction:2 |
-| 领域展开 ・ 坐杀博徒 | 1 | skill/tainted_enchanter/start.mcfunction:6 |
+| 领域展开 ・ 坐杀博徒 | 1 | skill/tainted_enchanter/start.mcfunction:10 |
 | 领域展开中…（1 秒） | 1 | skill/tainted_fisher/domain_start.mcfunction:20 |
 | 领域展开：太阳耀斑 | 1 | skill/sun/flare_fire.mcfunction:10 |
 | 领域展开：无量空渔 60 秒 | 1 | skill/tainted_fisher/domain_open.mcfunction:12 |
@@ -975,22 +960,22 @@
 
 ### `load.mcfunction`（load.mcfunction）
 
-- L659 `bossbar` — 剑 · 附魔等级 0
-- L665 `bossbar` — 剑 · 附魔等级 0
-- L671 `bossbar` — 剑 · 附魔等级 0
-- L677 `bossbar` — 剑 · 附魔等级 0
-- L683 `bossbar` — 剑 · 附魔等级 0
-- L689 `bossbar` — 剑 · 附魔等级 0
-- L695 `bossbar` — 剑 · 附魔等级 0
-- L701 `bossbar` — 剑 · 附魔等级 0
-- L707 `bossbar` — 护甲 · 附魔等级 0
-- L713 `bossbar` — 护甲 · 附魔等级 0
-- L719 `bossbar` — 护甲 · 附魔等级 0
-- L725 `bossbar` — 护甲 · 附魔等级 0
-- L731 `bossbar` — 护甲 · 附魔等级 0
-- L737 `bossbar` — 护甲 · 附魔等级 0
-- L743 `bossbar` — 护甲 · 附魔等级 0
-- L749 `bossbar` — 护甲 · 附魔等级 0
+- L660 `bossbar` — 剑 · 附魔等级 0
+- L666 `bossbar` — 剑 · 附魔等级 0
+- L672 `bossbar` — 剑 · 附魔等级 0
+- L678 `bossbar` — 剑 · 附魔等级 0
+- L684 `bossbar` — 剑 · 附魔等级 0
+- L690 `bossbar` — 剑 · 附魔等级 0
+- L696 `bossbar` — 剑 · 附魔等级 0
+- L702 `bossbar` — 剑 · 附魔等级 0
+- L708 `bossbar` — 护甲 · 附魔等级 0
+- L714 `bossbar` — 护甲 · 附魔等级 0
+- L720 `bossbar` — 护甲 · 附魔等级 0
+- L726 `bossbar` — 护甲 · 附魔等级 0
+- L732 `bossbar` — 护甲 · 附魔等级 0
+- L738 `bossbar` — 护甲 · 附魔等级 0
+- L744 `bossbar` — 护甲 · 附魔等级 0
+- L750 `bossbar` — 护甲 · 附魔等级 0
 
 ### `lobby/build_stands.mcfunction`（大厅）
 
@@ -1543,114 +1528,6 @@
 
 - L9 `title` — 生灵已降临
 
-### `skill/enchanter/apply_chest_blast_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]胸甲 · 爆炸保护级
-
-### `skill/enchanter/apply_chest_fire_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]胸甲 · 火焰保护级
-
-### `skill/enchanter/apply_chest_projectile_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]胸甲 · 弹射物保护级
-
-### `skill/enchanter/apply_chest_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]胸甲 · 保护级
-
-### `skill/enchanter/apply_chest_thorns.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]胸甲 · 荆棘级
-
-### `skill/enchanter/apply_feet_blast_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 爆炸保护级
-
-### `skill/enchanter/apply_feet_depth_strider.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 深海探索者级
-
-### `skill/enchanter/apply_feet_feather_falling.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 摔落缓冲级
-
-### `skill/enchanter/apply_feet_fire_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 火焰保护级
-
-### `skill/enchanter/apply_feet_frost_walker.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 冰霜行者级
-
-### `skill/enchanter/apply_feet_projectile_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 弹射物保护级
-
-### `skill/enchanter/apply_feet_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 保护级
-
-### `skill/enchanter/apply_feet_soul_speed.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 灵魂疾行级
-
-### `skill/enchanter/apply_feet_thorns.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]靴子 · 荆棘级
-
-### `skill/enchanter/apply_head_aqua_affinity.mcfunction`（技能·enchanter）
-
-- L12 `tellraw` — [附魔]头盔 · 荆棘级
-
-### `skill/enchanter/apply_head_blast_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 爆炸保护级
-
-### `skill/enchanter/apply_head_fire_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 火焰保护级
-
-### `skill/enchanter/apply_head_projectile_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 弹射物保护级
-
-### `skill/enchanter/apply_head_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 保护级
-
-### `skill/enchanter/apply_head_respiration.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 水下呼吸级
-
-### `skill/enchanter/apply_head_thorns.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]头盔 · 荆棘级
-
-### `skill/enchanter/apply_legs_blast_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]护腿 · 爆炸保护级
-
-### `skill/enchanter/apply_legs_fire_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]护腿 · 火焰保护级
-
-### `skill/enchanter/apply_legs_projectile_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]护腿 · 弹射物保护级
-
-### `skill/enchanter/apply_legs_protection.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]护腿 · 保护级
-
-### `skill/enchanter/apply_legs_swift_sneak.mcfunction`（技能·enchanter）
-
-- L14 `tellraw` — [附魔]护腿 · 荆棘级
-
-### `skill/enchanter/apply_legs_thorns.mcfunction`（技能·enchanter）
-
-- L24 `tellraw` — [附魔]护腿 · 荆棘级
-
 ### `skill/enchanter/apply_sword_fire_aspect.mcfunction`（技能·enchanter）
 
 - L24 `tellraw` — [附魔]剑 · 火焰附加级
@@ -1667,14 +1544,57 @@
 
 - L24 `tellraw` — [附魔]剑 · 亡灵杀手级
 
-### `skill/enchanter/apply_sword_speed.mcfunction`（技能·enchanter）
-
-- L25 `tellraw` — [附魔]剑 · 攻速层
-- L26 `tellraw` — [附魔]剑 · 攻速已满（12 层）
-
 ### `skill/enchanter/apply_sword_sweeping.mcfunction`（技能·enchanter）
 
 - L24 `tellraw` — [附魔]剑 · 横扫之刃级
+
+### `skill/enchanter/en_aqua_affinity.mcfunction`（技能·enchanter）
+
+- L22 `tellraw` — [附魔]护甲 · 水下速掘级
+
+### `skill/enchanter/en_blast_protection.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 爆炸保护级
+
+### `skill/enchanter/en_depth_strider.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 深海探索者级
+
+### `skill/enchanter/en_feather_falling.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 摔落保护级
+
+### `skill/enchanter/en_fire_protection.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 火焰保护级
+
+### `skill/enchanter/en_frost_walker.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 冰霜行者级
+
+### `skill/enchanter/en_projectile_protection.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 弹射保护级
+
+### `skill/enchanter/en_protection.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 保护级
+
+### `skill/enchanter/en_respiration.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 水下呼吸级
+
+### `skill/enchanter/en_soul_speed.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 灵魂疾行级
+
+### `skill/enchanter/en_swift_sneak.mcfunction`（技能·enchanter）
+
+- L24 `tellraw` — [附魔]护甲 · 迅捷潜行级
+
+### `skill/enchanter/en_thorns.mcfunction`（技能·enchanter）
+
+- L33 `tellraw` — [附魔]护甲 · 荆棘级
 
 ### `skill/enchanter/sw_queue.mcfunction`（技能·enchanter）
 
@@ -2150,8 +2070,8 @@
 
 ### `skill/tainted_enchanter/pull_jackpot.mcfunction`（技能·tainted_enchanter）
 
-- L4 `title` — ★★★ 续时 60 秒
-- L6 `title` — ★★★ 坐杀博徒
+- L7 `title` — ★★★ 续时 60 秒
+- L9 `title` — ★★★ 坐杀博徒
 
 ### `skill/tainted_enchanter/redraw.mcfunction`（技能·tainted_enchanter）
 
@@ -2159,7 +2079,7 @@
 
 ### `skill/tainted_enchanter/start.mcfunction`（技能·tainted_enchanter）
 
-- L6 `tellraw` — 领域展开 ・ 坐杀博徒
+- L10 `tellraw` — 领域展开 ・ 坐杀博徒
 
 ### `skill/tainted_enchanter/tmp_expire.mcfunction`（技能·tainted_enchanter）
 

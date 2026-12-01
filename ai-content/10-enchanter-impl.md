@@ -311,3 +311,26 @@ LI = dict(
 - **表·附魔师剑附魔改成排队制**（和里·附魔师一致）：`roll_sword` 只 `bk_sw_pending += 1`，
   每刻 `sw_pending_apply` 检查主手是不是金剑，是才 `sw_pending_one` → `sw_roll_one`（原剑池权重）→
   `skill/enchanter/apply_sword_*`（主手版）。原「背包格子扫描」那套 `sw_find/sw_put/sw_do_*` 已删除。
+
+### 2026-12-01 护甲附魔合并 + 里·附魔师共用表池
+
+- 原来的 `apply_<部位>_<附魔>`（27 个）合并成 **`skill/enchanter/en_<附魔>`（12 个）**：
+  部位不再各写一份，而是由 `#ench_part`（1 头 / 2 胸 / 3 腿 / 4 靴）在文件里 4 分支选**拷贝来源与放回目标**，
+  台面永远是「临时盔甲架头上」那一件 → 等级表每附魔只写一次。
+- `skill/book15/roll_{head,chest,legs,feet}` 现在承担**两职业共用**的护甲池（表的权重），
+  里的 `roll_chest/head/legs/feet` 已删除，`roll_all_armor` / `roll_head_chest` / … 直接调表池。
+- 净减少 31 个文件、新增 12 个（净 −19）；`skill/enchanter` 46 个文件，`skill/book15` 35 个。
+- 上限按附魔区分：水下速掘 1、迅捷潜行 3，其余 12（超出不再滚）。
+
+### 2026-12-01 里·附魔师领域音乐 + 歌词
+
+- 音乐来自 NBS 导出的数据包 `all my people`（323 个 `notes/*` + 1150 个 `tree/*`），
+  已拷进 `skill/../music/all_my_people`（即 `kitpvp:music/all_my_people`），
+  `load` 建 objective/速度，`tick` 每刻推进；播放按玩家私有（`play` 只给施法者上 tag），
+  音符用 `playsound ... @s ^0 ^ ^`，因此**只有施法者能听到**。
+- 领域展开：`stop → play → 歌词 start`（先 stop 是为了把 `nbs_allmypeopl` 归零，保证每次从头）；
+  领域结束：`stop`；**领域内抽到大奖（续时）也会 stop→play，音乐和歌词从头播**。
+- 歌词：`lyric/{start,stop,tick,dispatch}.mcfunction` + `tools/gen_lyrics.py`。
+  歌词文件 `lyrics/all_my_people.txt` 按 `[mm:ss.mmm] 歌词` 写，跑生成器编译成按刻派发的 `dispatch`。
+- 注意：NBS 导出里的 `playsound minecraft:Tempo Changer` 是非法音效 id（1.20.1 不存在），
+  已删掉这一行，否则整份 `notes/0` 加载失败。

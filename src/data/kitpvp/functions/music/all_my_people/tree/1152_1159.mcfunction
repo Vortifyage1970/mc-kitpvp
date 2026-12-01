@@ -1,0 +1,1 @@
+execute as @s[scores={nbs_allmypeopl=92160..92640}] run function kitpvp:music/all_my_people/tree/1152_1155

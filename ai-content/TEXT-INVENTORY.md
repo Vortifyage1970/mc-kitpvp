@@ -1424,22 +1424,22 @@
 
 ## `load.mcfunction`
 
-- L659 `bossbar` — 剑 · 附魔等级 0
-- L665 `bossbar` — 剑 · 附魔等级 0
-- L671 `bossbar` — 剑 · 附魔等级 0
-- L677 `bossbar` — 剑 · 附魔等级 0
-- L683 `bossbar` — 剑 · 附魔等级 0
-- L689 `bossbar` — 剑 · 附魔等级 0
-- L695 `bossbar` — 剑 · 附魔等级 0
-- L701 `bossbar` — 剑 · 附魔等级 0
-- L707 `bossbar` — 护甲 · 附魔等级 0
-- L713 `bossbar` — 护甲 · 附魔等级 0
-- L719 `bossbar` — 护甲 · 附魔等级 0
-- L725 `bossbar` — 护甲 · 附魔等级 0
-- L731 `bossbar` — 护甲 · 附魔等级 0
-- L737 `bossbar` — 护甲 · 附魔等级 0
-- L743 `bossbar` — 护甲 · 附魔等级 0
-- L749 `bossbar` — 护甲 · 附魔等级 0
+- L660 `bossbar` — 剑 · 附魔等级 0
+- L666 `bossbar` — 剑 · 附魔等级 0
+- L672 `bossbar` — 剑 · 附魔等级 0
+- L678 `bossbar` — 剑 · 附魔等级 0
+- L684 `bossbar` — 剑 · 附魔等级 0
+- L690 `bossbar` — 剑 · 附魔等级 0
+- L696 `bossbar` — 剑 · 附魔等级 0
+- L702 `bossbar` — 剑 · 附魔等级 0
+- L708 `bossbar` — 护甲 · 附魔等级 0
+- L714 `bossbar` — 护甲 · 附魔等级 0
+- L720 `bossbar` — 护甲 · 附魔等级 0
+- L726 `bossbar` — 护甲 · 附魔等级 0
+- L732 `bossbar` — 护甲 · 附魔等级 0
+- L738 `bossbar` — 护甲 · 附魔等级 0
+- L744 `bossbar` — 护甲 · 附魔等级 0
+- L750 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -1620,6 +1620,23 @@
 ## `map/toronto/cart_9.mcfunction`
 
 - L6 `title` — 矿车 +1
+
+## `music/all_my_people/lyric/dispatch.mcfunction`
+
+- L3 `title`（生成） — 
+- L4 `title`（生成） — （第一句）
+- L5 `title`（生成） — （第二句）
+- L6 `title`（生成） — （第三句）
+- L7 `title`（生成） — （第四句）
+- L8 `title`（生成） — （第五句）
+- L9 `title`（生成） — （第六句）
+- L10 `title`（生成） — （第七句）
+- L11 `title`（生成） — （第八句）
+- L12 `title`（生成） — 
+
+## `music/all_my_people/uninstall.mcfunction`
+
+- L5 `tellraw`（生成） — [NBS]Data packall my peopleuninstalled successfully. You may now remove it from your data pack folder.
 
 ## `music/winning/uninstall.mcfunction`
 
@@ -2102,114 +2119,6 @@
 
 - L9 `title` — 生灵已降临
 
-## `skill/enchanter/apply_chest_blast_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]胸甲 · 爆炸保护级
-
-## `skill/enchanter/apply_chest_fire_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]胸甲 · 火焰保护级
-
-## `skill/enchanter/apply_chest_projectile_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]胸甲 · 弹射物保护级
-
-## `skill/enchanter/apply_chest_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]胸甲 · 保护级
-
-## `skill/enchanter/apply_chest_thorns.mcfunction`
-
-- L24 `tellraw` — [附魔]胸甲 · 荆棘级
-
-## `skill/enchanter/apply_feet_blast_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 爆炸保护级
-
-## `skill/enchanter/apply_feet_depth_strider.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 深海探索者级
-
-## `skill/enchanter/apply_feet_feather_falling.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 摔落缓冲级
-
-## `skill/enchanter/apply_feet_fire_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 火焰保护级
-
-## `skill/enchanter/apply_feet_frost_walker.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 冰霜行者级
-
-## `skill/enchanter/apply_feet_projectile_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 弹射物保护级
-
-## `skill/enchanter/apply_feet_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 保护级
-
-## `skill/enchanter/apply_feet_soul_speed.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 灵魂疾行级
-
-## `skill/enchanter/apply_feet_thorns.mcfunction`
-
-- L24 `tellraw` — [附魔]靴子 · 荆棘级
-
-## `skill/enchanter/apply_head_aqua_affinity.mcfunction`
-
-- L12 `tellraw` — [附魔]头盔 · 荆棘级
-
-## `skill/enchanter/apply_head_blast_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 爆炸保护级
-
-## `skill/enchanter/apply_head_fire_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 火焰保护级
-
-## `skill/enchanter/apply_head_projectile_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 弹射物保护级
-
-## `skill/enchanter/apply_head_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 保护级
-
-## `skill/enchanter/apply_head_respiration.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 水下呼吸级
-
-## `skill/enchanter/apply_head_thorns.mcfunction`
-
-- L24 `tellraw` — [附魔]头盔 · 荆棘级
-
-## `skill/enchanter/apply_legs_blast_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]护腿 · 爆炸保护级
-
-## `skill/enchanter/apply_legs_fire_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]护腿 · 火焰保护级
-
-## `skill/enchanter/apply_legs_projectile_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]护腿 · 弹射物保护级
-
-## `skill/enchanter/apply_legs_protection.mcfunction`
-
-- L24 `tellraw` — [附魔]护腿 · 保护级
-
-## `skill/enchanter/apply_legs_swift_sneak.mcfunction`
-
-- L14 `tellraw` — [附魔]护腿 · 荆棘级
-
-## `skill/enchanter/apply_legs_thorns.mcfunction`
-
-- L24 `tellraw` — [附魔]护腿 · 荆棘级
-
 ## `skill/enchanter/apply_sword_fire_aspect.mcfunction`
 
 - L24 `tellraw` — [附魔]剑 · 火焰附加级
@@ -2226,28 +2135,57 @@
 
 - L24 `tellraw` — [附魔]剑 · 亡灵杀手级
 
-## `skill/enchanter/apply_sword_speed.mcfunction`
-
-- L9 `item-name` — 
-- L10 `item-name` — 
-- L11 `item-name` — 
-- L12 `item-name` — 
-- L13 `item-name` — 
-- L14 `item-name` — 
-- L15 `item-name` — 
-- L16 `item-name` — 
-- L17 `item-name` — 
-- L18 `item-name` — 
-- L19 `item-name` — 
-- L20 `item-name` — 
-- L21 `item-name` — 
-- L22 `item-name` — 
-- L25 `tellraw` — [附魔]剑 · 攻速层
-- L26 `tellraw` — [附魔]剑 · 攻速已满（12 层）
-
 ## `skill/enchanter/apply_sword_sweeping.mcfunction`
 
 - L24 `tellraw` — [附魔]剑 · 横扫之刃级
+
+## `skill/enchanter/en_aqua_affinity.mcfunction`
+
+- L22 `tellraw` — [附魔]护甲 · 水下速掘级
+
+## `skill/enchanter/en_blast_protection.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 爆炸保护级
+
+## `skill/enchanter/en_depth_strider.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 深海探索者级
+
+## `skill/enchanter/en_feather_falling.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 摔落保护级
+
+## `skill/enchanter/en_fire_protection.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 火焰保护级
+
+## `skill/enchanter/en_frost_walker.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 冰霜行者级
+
+## `skill/enchanter/en_projectile_protection.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 弹射保护级
+
+## `skill/enchanter/en_protection.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 保护级
+
+## `skill/enchanter/en_respiration.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 水下呼吸级
+
+## `skill/enchanter/en_soul_speed.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 灵魂疾行级
+
+## `skill/enchanter/en_swift_sneak.mcfunction`
+
+- L24 `tellraw` — [附魔]护甲 · 迅捷潜行级
+
+## `skill/enchanter/en_thorns.mcfunction`
+
+- L33 `tellraw` — [附魔]护甲 · 荆棘级
 
 ## `skill/enchanter/name_refresh.mcfunction`
 
@@ -4785,8 +4723,8 @@
 
 ## `skill/tainted_enchanter/pull_jackpot.mcfunction`
 
-- L4 `title` — ★★★ 续时 60 秒
-- L6 `title` — ★★★ 坐杀博徒
+- L7 `title` — ★★★ 续时 60 秒
+- L9 `title` — ★★★ 坐杀博徒
 
 ## `skill/tainted_enchanter/redraw.mcfunction`
 
@@ -4794,7 +4732,7 @@
 
 ## `skill/tainted_enchanter/start.mcfunction`
 
-- L6 `tellraw` — 领域展开 ・ 坐杀博徒
+- L10 `tellraw` — 领域展开 ・ 坐杀博徒
 
 ## `skill/tainted_enchanter/tmp_expire.mcfunction`
 

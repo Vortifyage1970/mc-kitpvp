@@ -616,6 +616,7 @@ execute as @e[tag=kitpvp.displayitem] run data merge entity @s {Invulnerable:1b}
 
 say Kitpvp loaded
 function kitpvp:music/winning/load
+function kitpvp:music/all_my_people/load
 
 # ===== 附魔师 / 里·附魔师（2026-11-30 自 测试 分支移植）=====
 # --- objectives ---
@@ -854,6 +855,7 @@ scoreboard objectives add kitpvp.bk_acc dummy "表·附魔师：当前周期已�
 scoreboard objectives add kitpvp.bk_th dummy "表·附魔师：本刻的升级周期（刻）"
 scoreboard objectives add kitpvp.bk_sfx dummy "表·附魔师：每 2 秒音画计时"
 scoreboard objectives add kitpvp.bk_half dummy "表·附魔师：开局半级补偿是否已领"
+scoreboard objectives add kitpvp.amp_lyr_t dummy "all my people 歌词时间轴（刻）"
 scoreboard objectives add kitpvp.bk_sw_pending dummy "表·附魔师：待补的剑附魔次数"
 scoreboard objectives add kitpvp.bk_slot dummy "表·附魔师：bossbar 槽 1..8"
 scoreboard players set #bk_two kitpvp.game 2
