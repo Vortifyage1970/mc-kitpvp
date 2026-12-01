@@ -3,5 +3,5 @@ scoreboard players set @s kitpvp.li_cd 200
 scoreboard players set @s kitpvp.li_ten_left 10
 scoreboard players set @s kitpvp.li_ten_tick 16
 tag @s add kitpvp.li_tenning
-function kitpvp:skill/li_ench/clear_eggs
-function kitpvp:skill/li_ench/hud_refresh
+function kitpvp:skill/tainted_enchanter/clear_eggs
+function kitpvp:skill/tainted_enchanter/hud_refresh

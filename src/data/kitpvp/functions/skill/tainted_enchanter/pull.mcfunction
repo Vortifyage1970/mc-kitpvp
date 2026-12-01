@@ -57,9 +57,9 @@ execute if score #li_b kitpvp.game matches 1 run scoreboard players add #li_r4 k
 execute store success score #li_b kitpvp.game if predicate kitpvp:random/1in2
 execute if score #li_b kitpvp.game matches 1 run scoreboard players add #li_r4 kitpvp.game 512
 execute if score #li_r kitpvp.game < #li_t kitpvp.game run scoreboard players set @s kitpvp.li_pity 0
-execute if score #li_r kitpvp.game < #li_t kitpvp.game run function kitpvp:skill/li_ench/pull_jackpot
+execute if score #li_r kitpvp.game < #li_t kitpvp.game run function kitpvp:skill/tainted_enchanter/pull_jackpot
 execute unless score #li_r kitpvp.game < #li_t kitpvp.game run scoreboard players add @s kitpvp.li_pity 1
-execute unless score #li_r kitpvp.game < #li_t kitpvp.game if score #li_r4 kitpvp.game matches 0..99 run function kitpvp:skill/li_ench/pull_four
-execute unless score #li_r kitpvp.game < #li_t kitpvp.game if score #li_r4 kitpvp.game matches 102.. run function kitpvp:skill/li_ench/pull_charge
+execute unless score #li_r kitpvp.game < #li_t kitpvp.game if score #li_r4 kitpvp.game matches 0..99 run function kitpvp:skill/tainted_enchanter/pull_four
+execute unless score #li_r kitpvp.game < #li_t kitpvp.game if score #li_r4 kitpvp.game matches 102.. run function kitpvp:skill/tainted_enchanter/pull_charge
 # 抽完刷新保底显示
-function kitpvp:skill/li_ench/hud_refresh
+function kitpvp:skill/tainted_enchanter/hud_refresh

@@ -2,6 +2,6 @@
 scoreboard players set @s kitpvp.li_cd 20
 damage @s 3 minecraft:magic
 execute at @s run function kitpvp:debug/li_fx_test2
-function kitpvp:skill/li_ench/pull
-function kitpvp:skill/li_ench/clear_eggs
-function kitpvp:skill/li_ench/hud_refresh
+function kitpvp:skill/tainted_enchanter/pull
+function kitpvp:skill/tainted_enchanter/clear_eggs
+function kitpvp:skill/tainted_enchanter/hud_refresh

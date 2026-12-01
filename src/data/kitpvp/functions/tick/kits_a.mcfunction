@@ -1,7 +1,6 @@
 # 坦克：令牌与魂石共用 iron_golem_spawn_egg，靠 CustomName 分流（skill/tank_dispatch）；到期用 ..300 而非 =300：跳刻时不漏触发
 execute as @a[scores={kitpvp.cd=..300},tag=kitpvp.shield_held,tag=!kitpvp.spectator] run function kitpvp:skill/tank/expire
-# distance 16 覆盖刷怪蛋右键射程；会误杀该范围内同名的装饰性生物
-execute as @a[scores={kitpvp.kit=3}] at @s run kill @e[type=iron_golem,distance=..16,name="举盾"]
+# 举盾令牌体改由 skill/tank/dispatch 在施放后自行清除（这里每刻清会和 slow2 的 dispatch 抢跑，导致令牌刚生成就被清掉 → 放技能不给盾）
 # 令牌只在"真的用过"（cast 开的窗口）且冷却走完时发回，不拿"背包里没有"当依据（见 04 §四）
 
 # 箭一落地即清，防"射出→换弹→捡回"刷过上箭上限。必须每刻轮询：20 刻一次的话，落地到清理之间有窗口能捡回；只有场上存在用箭职业时才扫描；tag kitpvp.arrow_user 由 kit/archer / kit/tainted_archer / kit/chaos_archer 打上（见 04 §五）

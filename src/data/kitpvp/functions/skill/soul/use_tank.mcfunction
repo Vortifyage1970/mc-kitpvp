@@ -1,5 +1,5 @@
 # 由 tank_dispatch 调用（快照已在 dispatch 首行推进，此处不重复）
-execute at @s run kill @e[type=minecraft:iron_golem,name="坦克魂石"]
+execute at @s run kill @e[type=minecraft:iron_golem,tag=kitpvp.soul_tank_token,distance=..8]
 
 effect give @s minecraft:slowness 20 2 true
 effect give @s minecraft:resistance 20 2 true

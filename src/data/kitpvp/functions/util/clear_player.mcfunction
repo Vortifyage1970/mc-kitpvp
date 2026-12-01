@@ -231,7 +231,7 @@ scoreboard players operation @s kitpvp.trap_boom_pick_last = @s kitpvp.trap_boom
 scoreboard players operation @s kitpvp.trap_float_last = @s kitpvp.trap_jump_used
 
 # ===== 附魔师 / 里·附魔师 的清理（移植）=====
-function kitpvp:skill/li_ench/cleanup_one
+function kitpvp:skill/tainted_enchanter/cleanup_one
 function kitpvp:skill/book15/clear
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c1
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000c2
@@ -296,3 +296,4 @@ bossbar set kitpvp:li_p6 value 0
 bossbar set kitpvp:li_p7 value 0
 bossbar set kitpvp:li_p8 value 0
 tag @s remove kitpvp.fx_owner
+tag @s remove kitpvp.tank_tok

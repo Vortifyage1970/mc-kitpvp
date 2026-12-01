@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（120 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（122 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.aspd_bench  <- apply_sword_speed
@@ -178,6 +178,8 @@ kill @e[tag=kitpvp.soul_tamer_marker]
 kill @e[tag=kitpvp.soul_tamer_token]
 # kitpvp.soul_tamer_wolf  <- tamer_wave
 kill @e[tag=kitpvp.soul_tamer_wolf]
+# kitpvp.soul_tank_token  <- give
+kill @e[tag=kitpvp.soul_tank_token]
 # kitpvp.soul_venus_bomb  <- venus_end
 kill @e[tag=kitpvp.soul_venus_bomb]
 # kitpvp.soul_venus_dog  <- venus_apply
@@ -196,6 +198,8 @@ kill @e[tag=kitpvp.tainted_fisher_blue_token]
 kill @e[tag=kitpvp.tainted_fisher_domain_token]
 # kitpvp.tamer_wolf  <- give_egg
 kill @e[tag=kitpvp.tamer_wolf]
+# kitpvp.tank_token  <- give_egg
+kill @e[tag=kitpvp.tank_token]
 # kitpvp.tep_a  <- portal_place
 kill @e[tag=kitpvp.tep_a]
 # kitpvp.tep_b  <- portal_place

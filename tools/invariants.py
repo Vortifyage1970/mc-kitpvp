@@ -452,7 +452,7 @@ _EMPTY_RUN = re.compile(r"\brun\s*$")
 def check_empty_run() -> tuple[str, list[str], bool]:
     """抓 `execute ... run` 后面没内容的行（整份函数静默不加载）。
 
-    实例：2026-12-01 `li_ench/pull_jackpot` 改 effect 组合时留下 `... run `，
+    实例：2026-12-01 `tainted_enchanter/pull_jackpot` 改 effect 组合时留下 `... run `，
     pull 中奖时整条链失效。
     """
     bad: list[str] = []

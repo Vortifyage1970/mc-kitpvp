@@ -24,4 +24,4 @@ bossbar set kitpvp:li_p7 players
 execute unless entity @a[scores={kitpvp.kit=99,kitpvp.ench_slot=8},tag=!kitpvp.spectator] run bossbar set kitpvp:li_s8 players
 bossbar set kitpvp:li_a8 players
 bossbar set kitpvp:li_p8 players
-execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=99},tag=!kitpvp.spectator] at @s run function kitpvp:skill/li_ench/hud_show
+execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=99},tag=!kitpvp.spectator] at @s run function kitpvp:skill/tainted_enchanter/hud_show

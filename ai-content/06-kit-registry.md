@@ -1540,7 +1540,7 @@
 | 89 | 汉堡小子 | —（无令牌，靠蓄力） | `kit/burger`、`skill/burger/*`、`summon/burger_beast` |
 | 77 | 陷阱师 | `KitTrap` + `KitTrapHook/Float/Worm/Poison/Boom` + `KitTrapOwner`（物品 NBT；无刷怪蛋） | `skill/zhanshishi/`（`assign_slot` / `give_*` / `refill_*`（上限只算背包）/ `drop_*`（丢出即起冷却）/ `pick_*` / `check_*` / `trigger_*` / `scan_fallback` / `team_maintain`）；`summon/trap_worm` |
 | 15 | 附魔师 | `KitEnch`（金套/金剑）、`KitBook`（《神学大全》） | `kit/enchanter`、`skill/enchanter/*`（64 个文件：`book_*` 读书、`roll_*`/`apply_*` 随机附魔、`up_*`/`sw_queue`/`sw_pending_*` 排队补附魔、`hud*` 8 槽 bossbar） |
-| 99 | 里·附魔师 | `KitEnch` + `KitLiSingle`（骆驼蛋·单抽）/ `KitLiTen`（熊猫蛋·十连）/ 蝙蝠蛋（领域展开）/ 海龟蛋（赌徒之蛋） | `kit/tainted_enchanter`、`skill/li_ench/*`（36 个文件：`single_*`/`ten_*` 抽卡、`pull_*` 奖池、`tick_domain` 坐杀博徒）、`debug/fx_*`（80 个演出文件） |
+| 99 | 里·附魔师 | `KitEnch` + `KitLiSingle`（骆驼蛋·单抽）/ `KitLiTen`（熊猫蛋·十连）/ 蝙蝠蛋（领域展开）/ 海龟蛋（赌徒之蛋） | `kit/tainted_enchanter`、`skill/tainted_enchanter/*`（36 个文件：`single_*`/`ten_*` 抽卡、`pull_*` 奖池、`tick_domain` 坐杀博徒）、`debug/fx_*`（80 个演出文件） |
 | 97 | 烛之武 | `KitCizhi`（sniffer 蛋） | `skill/zhuzhiwu/`（`dispatch` / `cizhi_cast` / `cizhi_apply` / `cizhi_remove` / `buff_tick` / `give_token` / `refill` / `hit` / `hit_roll` / `pull`）；advancement `player/zhuzhiwu_hit` |
 
 > 标记的实际字符串与使用位置以 `skill/*` 代码为准。
@@ -1613,5 +1613,5 @@
 | 概率 | 三星 89.4%（蓄力）/ 四星 10% / 大奖 0.6%；连 70 抽没出大奖起涨，第 90 抽必出 |
 | 四星 | 随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 |
 | 大奖 | 「坐杀博徒」60 秒：速度 II + 急迫 II + 生命回复 I，每 2 秒白抽一次 |
-| HUD | 24 槽 bossbar（剑 8 + 甲 8 + 保底 8），`skill/li_ench/hud` |
+| HUD | 24 槽 bossbar（剑 8 + 甲 8 + 保底 8），`skill/tainted_enchanter/hud` |
 | 共享刷怪蛋 | 蝙蝠蛋（领域）与太阳的太阳黑子同物品 → **只按各职业 `kit` 闸门分流**，两职业不会同时持有 |
