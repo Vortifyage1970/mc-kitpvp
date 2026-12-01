@@ -13,7 +13,7 @@
 | 核心 | 两条被动充能线（打人→剑 / 挨打→甲），**纯成长** | 用血换抽卡（单抽 3 血 / 十连 20 血），抽到蓄力或奖品 |
 | 成长单位 | 3 点 → 1 级，**11 级封顶**（剑、甲各自） | 同左（复用同一套 `ench_sw/ap/sword/armor` 分数） |
 | 长线补偿 | 手拿《神学大全》40 秒 = 两条各 +1 级 | 大奖「坐杀博徒」60 秒内每 2 秒白抽 |
-| 文件量 | 64 个函数（`skill/enchanter/`） | 36 个函数（`skill/tainted_enchanter/`）+ 80 个 `debug/fx_*` 演出 |
+| 文件量 | 64 个函数（`skill/enchanter/`） | 36 个函数（`skill/tainted_enchanter/`）+ 82 个 `skill/tainted_enchanter/fx/*` 演出 |
 | HUD | 8 槽 × 2 条 bossbar | 8 槽 × 3 条（多一条保底计数） |
 
 两者**共用** `kitpvp.ench_sw / ench_ap / ench_sword / ench_armor / ench_sw_fill / ench_ap_fill / ench_pity / ench_slot / ench_lv` 这套分数，靠 `kitpvp.kit` 闸门区分。

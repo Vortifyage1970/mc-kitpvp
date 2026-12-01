@@ -9,11 +9,9 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（122 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（121 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
-# kitpvp.aspd_bench  <- apply_sword_speed
-kill @e[tag=kitpvp.aspd_bench]
 # kitpvp.assassin_token  <- give_item
 kill @e[tag=kitpvp.assassin_token]
 # kitpvp.bomb  <- bomber_big, bomber_fake, bomber_nuke, bomber_small, bomber_track

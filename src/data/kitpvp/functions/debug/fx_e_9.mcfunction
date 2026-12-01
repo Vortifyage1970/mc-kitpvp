@@ -1,6 +1,0 @@
-# 老虎机·中密度 9/20
-execute as @a[tag=kitpvp.fx_owner,limit=1] at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.9 0.75 1
-execute as @a[tag=kitpvp.fx_owner,limit=1] at @s run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.5 0.5 1
-execute as @a[tag=kitpvp.fx_owner,limit=1] at @s run particle minecraft:crit ~ ~1 ~ 0.65 0.65 0.65 0.33 12 force
-execute as @a[tag=kitpvp.fx_owner,limit=1] at @s run particle minecraft:cherry_leaves ~ ~1 ~ 1.04 1.04 1.04 0.25 10 force
-schedule function kitpvp:debug/fx_e_10 1t replace

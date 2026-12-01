@@ -14,14 +14,6 @@ debug/force_start.mcfunction,15,tellraw,调试（正式服无关）,1,[debug]强
 debug/force_start.mcfunction,27,title,调试（正式服无关）,1,
 debug/force_start.mcfunction,28,title,调试（正式服无关）,1,[debug] 开局
 debug/force_start.mcfunction,29,title,调试（正式服无关）,1,只传送已准备的玩家
-debug/fx_a_13.mcfunction,2,title,调试（正式服无关）,1,★★★ 开 奖 ★★★
-debug/fx_a_5.mcfunction,2,title,调试（正式服无关）,1,抽卡中
-debug/fx_b_10.mcfunction,2,title,调试（正式服无关）,1,水 晶 共 鸣
-debug/fx_b_5.mcfunction,2,title,调试（正式服无关）,1,
-debug/fx_c_11.mcfunction,2,title,调试（正式服无关）,1,锁 定
-debug/fx_c_5.mcfunction,2,title,调试（正式服无关）,1,SCANNING
-debug/fx_d_14.mcfunction,2,title,调试（正式服无关）,1,大 当 ？！
-debug/fx_d_6.mcfunction,2,title,调试（正式服无关）,1,下 注…
 debug/music.mcfunction,1,tellraw,调试（正式服无关）,1,═══ 点歌（debug） ═══
 debug/music.mcfunction,2,tellraw,调试（正式服无关）,1,[雨爱]播内置的《雨爱》（音符盒，114 个事件）
 debug/music.mcfunction,3,tellraw,调试（正式服无关）,1,[ISOxo - 非人类]MVP 凯歌（Queen 胜利时的那首）
@@ -2228,6 +2220,14 @@ skill/tainted_bomber/refill_track.mcfunction,6,title,技能·tainted_bomber,0,�
 skill/tainted_enchanter/cast.mcfunction,4,title,技能·tainted_enchanter,0,赌场已经开着了
 skill/tainted_enchanter/cast.mcfunction,7,title,技能·tainted_enchanter,0,坐杀博徒冷却中：刻
 skill/tainted_enchanter/end.mcfunction,1,tellraw,技能·tainted_enchanter,0,坐杀博徒 · 收束
+skill/tainted_enchanter/fx/fx_a_13.mcfunction,2,title,技能·tainted_enchanter,0,★★★ 开 奖 ★★★
+skill/tainted_enchanter/fx/fx_a_5.mcfunction,2,title,技能·tainted_enchanter,0,抽卡中
+skill/tainted_enchanter/fx/fx_b_10.mcfunction,2,title,技能·tainted_enchanter,0,水 晶 共 鸣
+skill/tainted_enchanter/fx/fx_b_5.mcfunction,2,title,技能·tainted_enchanter,0,
+skill/tainted_enchanter/fx/fx_c_11.mcfunction,2,title,技能·tainted_enchanter,0,锁 定
+skill/tainted_enchanter/fx/fx_c_5.mcfunction,2,title,技能·tainted_enchanter,0,SCANNING
+skill/tainted_enchanter/fx/fx_d_14.mcfunction,2,title,技能·tainted_enchanter,0,大 当 ？！
+skill/tainted_enchanter/fx/fx_d_6.mcfunction,2,title,技能·tainted_enchanter,0,下 注…
 skill/tainted_enchanter/give_eggs.mcfunction,2,item-lore/item-name,技能·tainted_enchanter,0,单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 skill/tainted_enchanter/give_eggs.mcfunction,3,item-lore/item-name,技能·tainted_enchanter,0,十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
 skill/tainted_enchanter/hud_show.mcfunction,183,bossbar,技能·tainted_enchanter,0,抽卡保底

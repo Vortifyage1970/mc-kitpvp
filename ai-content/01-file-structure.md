@@ -49,88 +49,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─dummy_clear.mcfunction
 │   │   │   │   ├─force_reset.mcfunction
 │   │   │   │   ├─force_start.mcfunction
-│   │   │   │   ├─fx_a_1.mcfunction
-│   │   │   │   ├─fx_a_10.mcfunction
-│   │   │   │   ├─fx_a_11.mcfunction
-│   │   │   │   ├─fx_a_12.mcfunction
-│   │   │   │   ├─fx_a_13.mcfunction
-│   │   │   │   ├─fx_a_2.mcfunction
-│   │   │   │   ├─fx_a_3.mcfunction
-│   │   │   │   ├─fx_a_4.mcfunction
-│   │   │   │   ├─fx_a_5.mcfunction
-│   │   │   │   ├─fx_a_6.mcfunction
-│   │   │   │   ├─fx_a_7.mcfunction
-│   │   │   │   ├─fx_a_8.mcfunction
-│   │   │   │   ├─fx_a_9.mcfunction
-│   │   │   │   ├─fx_b_1.mcfunction
-│   │   │   │   ├─fx_b_10.mcfunction
-│   │   │   │   ├─fx_b_2.mcfunction
-│   │   │   │   ├─fx_b_3.mcfunction
-│   │   │   │   ├─fx_b_4.mcfunction
-│   │   │   │   ├─fx_b_5.mcfunction
-│   │   │   │   ├─fx_b_6.mcfunction
-│   │   │   │   ├─fx_b_7.mcfunction
-│   │   │   │   ├─fx_b_8.mcfunction
-│   │   │   │   ├─fx_b_9.mcfunction
-│   │   │   │   ├─fx_c_1.mcfunction
-│   │   │   │   ├─fx_c_10.mcfunction
-│   │   │   │   ├─fx_c_11.mcfunction
-│   │   │   │   ├─fx_c_2.mcfunction
-│   │   │   │   ├─fx_c_3.mcfunction
-│   │   │   │   ├─fx_c_4.mcfunction
-│   │   │   │   ├─fx_c_5.mcfunction
-│   │   │   │   ├─fx_c_6.mcfunction
-│   │   │   │   ├─fx_c_7.mcfunction
-│   │   │   │   ├─fx_c_8.mcfunction
-│   │   │   │   ├─fx_c_9.mcfunction
-│   │   │   │   ├─fx_d_1.mcfunction
-│   │   │   │   ├─fx_d_10.mcfunction
-│   │   │   │   ├─fx_d_11.mcfunction
-│   │   │   │   ├─fx_d_12.mcfunction
-│   │   │   │   ├─fx_d_13.mcfunction
-│   │   │   │   ├─fx_d_14.mcfunction
-│   │   │   │   ├─fx_d_2.mcfunction
-│   │   │   │   ├─fx_d_3.mcfunction
-│   │   │   │   ├─fx_d_4.mcfunction
-│   │   │   │   ├─fx_d_5.mcfunction
-│   │   │   │   ├─fx_d_6.mcfunction
-│   │   │   │   ├─fx_d_7.mcfunction
-│   │   │   │   ├─fx_d_8.mcfunction
-│   │   │   │   ├─fx_d_9.mcfunction
-│   │   │   │   ├─fx_e_1.mcfunction
-│   │   │   │   ├─fx_e_10.mcfunction
-│   │   │   │   ├─fx_e_11.mcfunction
-│   │   │   │   ├─fx_e_12.mcfunction
-│   │   │   │   ├─fx_e_13.mcfunction
-│   │   │   │   ├─fx_e_14.mcfunction
-│   │   │   │   ├─fx_e_15.mcfunction
-│   │   │   │   ├─fx_e_16.mcfunction
-│   │   │   │   ├─fx_e_17.mcfunction
-│   │   │   │   ├─fx_e_18.mcfunction
-│   │   │   │   ├─fx_e_19.mcfunction
-│   │   │   │   ├─fx_e_2.mcfunction
-│   │   │   │   ├─fx_e_20.mcfunction
-│   │   │   │   ├─fx_e_3.mcfunction
-│   │   │   │   ├─fx_e_4.mcfunction
-│   │   │   │   ├─fx_e_5.mcfunction
-│   │   │   │   ├─fx_e_6.mcfunction
-│   │   │   │   ├─fx_e_7.mcfunction
-│   │   │   │   ├─fx_e_8.mcfunction
-│   │   │   │   ├─fx_e_9.mcfunction
-│   │   │   │   ├─fx_ten_a.mcfunction
-│   │   │   │   ├─fx_ten_clunk1.mcfunction
-│   │   │   │   ├─fx_ten_clunk2.mcfunction
-│   │   │   │   ├─fx_ten_clunk3.mcfunction
-│   │   │   │   ├─fx_ten_spin1.mcfunction
-│   │   │   │   ├─fx_ten_spin2.mcfunction
-│   │   │   │   ├─fx_ten_spin3.mcfunction
-│   │   │   │   ├─fx_ten_tension.mcfunction
-│   │   │   │   ├─fx_ten_tick.mcfunction
-│   │   │   │   ├─fx_ten_win.mcfunction
-│   │   │   │   ├─fx_ten_win_a.mcfunction
-│   │   │   │   ├─fx_ten_win_b.mcfunction
-│   │   │   │   ├─li_fx_ten.mcfunction
-│   │   │   │   ├─li_fx_test2.mcfunction
 │   │   │   │   ├─music.mcfunction
 │   │   │   │   ├─music_rumbling.mcfunction
 │   │   │   │   ├─music_stop.mcfunction
@@ -1279,6 +1197,89 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─small_cast.mcfunction
 │   │   │   │   │   └─track_cast.mcfunction
 │   │   │   │   ├─tainted_enchanter
+│   │   │   │   │   ├─fx
+│   │   │   │   │   │   ├─fx_a_1.mcfunction
+│   │   │   │   │   │   ├─fx_a_10.mcfunction
+│   │   │   │   │   │   ├─fx_a_11.mcfunction
+│   │   │   │   │   │   ├─fx_a_12.mcfunction
+│   │   │   │   │   │   ├─fx_a_13.mcfunction
+│   │   │   │   │   │   ├─fx_a_2.mcfunction
+│   │   │   │   │   │   ├─fx_a_3.mcfunction
+│   │   │   │   │   │   ├─fx_a_4.mcfunction
+│   │   │   │   │   │   ├─fx_a_5.mcfunction
+│   │   │   │   │   │   ├─fx_a_6.mcfunction
+│   │   │   │   │   │   ├─fx_a_7.mcfunction
+│   │   │   │   │   │   ├─fx_a_8.mcfunction
+│   │   │   │   │   │   ├─fx_a_9.mcfunction
+│   │   │   │   │   │   ├─fx_b_1.mcfunction
+│   │   │   │   │   │   ├─fx_b_10.mcfunction
+│   │   │   │   │   │   ├─fx_b_2.mcfunction
+│   │   │   │   │   │   ├─fx_b_3.mcfunction
+│   │   │   │   │   │   ├─fx_b_4.mcfunction
+│   │   │   │   │   │   ├─fx_b_5.mcfunction
+│   │   │   │   │   │   ├─fx_b_6.mcfunction
+│   │   │   │   │   │   ├─fx_b_7.mcfunction
+│   │   │   │   │   │   ├─fx_b_8.mcfunction
+│   │   │   │   │   │   ├─fx_b_9.mcfunction
+│   │   │   │   │   │   ├─fx_c_1.mcfunction
+│   │   │   │   │   │   ├─fx_c_10.mcfunction
+│   │   │   │   │   │   ├─fx_c_11.mcfunction
+│   │   │   │   │   │   ├─fx_c_2.mcfunction
+│   │   │   │   │   │   ├─fx_c_3.mcfunction
+│   │   │   │   │   │   ├─fx_c_4.mcfunction
+│   │   │   │   │   │   ├─fx_c_5.mcfunction
+│   │   │   │   │   │   ├─fx_c_6.mcfunction
+│   │   │   │   │   │   ├─fx_c_7.mcfunction
+│   │   │   │   │   │   ├─fx_c_8.mcfunction
+│   │   │   │   │   │   ├─fx_c_9.mcfunction
+│   │   │   │   │   │   ├─fx_d_1.mcfunction
+│   │   │   │   │   │   ├─fx_d_10.mcfunction
+│   │   │   │   │   │   ├─fx_d_11.mcfunction
+│   │   │   │   │   │   ├─fx_d_12.mcfunction
+│   │   │   │   │   │   ├─fx_d_13.mcfunction
+│   │   │   │   │   │   ├─fx_d_14.mcfunction
+│   │   │   │   │   │   ├─fx_d_2.mcfunction
+│   │   │   │   │   │   ├─fx_d_3.mcfunction
+│   │   │   │   │   │   ├─fx_d_4.mcfunction
+│   │   │   │   │   │   ├─fx_d_5.mcfunction
+│   │   │   │   │   │   ├─fx_d_6.mcfunction
+│   │   │   │   │   │   ├─fx_d_7.mcfunction
+│   │   │   │   │   │   ├─fx_d_8.mcfunction
+│   │   │   │   │   │   ├─fx_d_9.mcfunction
+│   │   │   │   │   │   ├─fx_e_1.mcfunction
+│   │   │   │   │   │   ├─fx_e_10.mcfunction
+│   │   │   │   │   │   ├─fx_e_11.mcfunction
+│   │   │   │   │   │   ├─fx_e_12.mcfunction
+│   │   │   │   │   │   ├─fx_e_13.mcfunction
+│   │   │   │   │   │   ├─fx_e_14.mcfunction
+│   │   │   │   │   │   ├─fx_e_15.mcfunction
+│   │   │   │   │   │   ├─fx_e_16.mcfunction
+│   │   │   │   │   │   ├─fx_e_17.mcfunction
+│   │   │   │   │   │   ├─fx_e_18.mcfunction
+│   │   │   │   │   │   ├─fx_e_19.mcfunction
+│   │   │   │   │   │   ├─fx_e_2.mcfunction
+│   │   │   │   │   │   ├─fx_e_20.mcfunction
+│   │   │   │   │   │   ├─fx_e_3.mcfunction
+│   │   │   │   │   │   ├─fx_e_4.mcfunction
+│   │   │   │   │   │   ├─fx_e_5.mcfunction
+│   │   │   │   │   │   ├─fx_e_6.mcfunction
+│   │   │   │   │   │   ├─fx_e_7.mcfunction
+│   │   │   │   │   │   ├─fx_e_8.mcfunction
+│   │   │   │   │   │   ├─fx_e_9.mcfunction
+│   │   │   │   │   │   ├─fx_ten_a.mcfunction
+│   │   │   │   │   │   ├─fx_ten_clunk1.mcfunction
+│   │   │   │   │   │   ├─fx_ten_clunk2.mcfunction
+│   │   │   │   │   │   ├─fx_ten_clunk3.mcfunction
+│   │   │   │   │   │   ├─fx_ten_spin1.mcfunction
+│   │   │   │   │   │   ├─fx_ten_spin2.mcfunction
+│   │   │   │   │   │   ├─fx_ten_spin3.mcfunction
+│   │   │   │   │   │   ├─fx_ten_tension.mcfunction
+│   │   │   │   │   │   ├─fx_ten_tick.mcfunction
+│   │   │   │   │   │   ├─fx_ten_win.mcfunction
+│   │   │   │   │   │   ├─fx_ten_win_a.mcfunction
+│   │   │   │   │   │   ├─fx_ten_win_b.mcfunction
+│   │   │   │   │   │   ├─li_fx_ten.mcfunction
+│   │   │   │   │   │   └─li_fx_test2.mcfunction
 │   │   │   │   │   ├─assign_slot.mcfunction
 │   │   │   │   │   ├─cast.mcfunction
 │   │   │   │   │   ├─cleanup_one.mcfunction

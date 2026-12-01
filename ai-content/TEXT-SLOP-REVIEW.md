@@ -7,9 +7,9 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 689 |
-| 去重文案 | 563 |
-| 生成文案行（卡片/HUD 表/歌词） | 2418 |
+| 手写文案行 | 696 |
+| 去重文案 | 570 |
+| 生成文案行（卡片/HUD 表/歌词） | 2411 |
 
 ## 1. 按子系统
 
@@ -22,7 +22,7 @@
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
 | 技能·enchanter | 35 |
-| 技能·tainted_enchanter | 27 |
+| 技能·tainted_enchanter | 34 |
 | 技能·chaos | 25 |
 | 对局流程 | 23 |
 | 大厅 | 19 |
@@ -124,6 +124,7 @@
 | 60 秒 | 1 | skill/civil/demon_start.mcfunction:21 |
 | 8 分钟已到，进入突然死亡！ | 1 | game/sudden_death_start.mcfunction:2 |
 | MC石头 | 1 | summon/earth_stone.mcfunction:2 |
+| SCANNING | 1 | skill/tainted_enchanter/fx/fx_c_5.mcfunction:2 |
 | Sheepass | 1 | summon/earth_sheep.mcfunction:2 |
 | [ 初始化我 ]清空背包并重置自身状态 | 1 | lobby/menu.mcfunction:4 |
 | [ 君士坦丁堡 ]被高大围墙围绕的四方城市 | 1 | map/select_menu.mcfunction:9 |
@@ -288,9 +289,11 @@
 | ★★ 召唤阴兵 | 1 | skill/tainted_enchanter/pull_4ghost.mcfunction:4 |
 | ★★ 随机魂石（看背包） | 1 | skill/tainted_enchanter/pull_4soul.mcfunction:3 |
 | ★★★ 坐杀博徒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:6 |
+| ★★★ 开 奖 ★★★ | 1 | skill/tainted_enchanter/fx/fx_a_13.mcfunction:2 |
 | ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:4 |
 | 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）拿着它才会成长：附近越多人升得越快 | 1 | kit/enchanter.mcfunction:17 |
 | 三叉戟尚未离场 | 1 | skill/fisher/fire.mcfunction:4 |
+| 下 注… | 1 | skill/tainted_enchanter/fx/fx_d_6.mcfunction:2 |
 | 两个技能已就绪 | 1 | skill/tainted_fisher/handout.mcfunction:8 |
 | 中毒箭 | 1 | skill/chaos_archer/arrow.mcfunction:28 |
 | 临时强化已结束 | 1 | skill/tainted_enchanter/tmp_expire.mcfunction:5 |
@@ -356,6 +359,7 @@
 | 坐杀博徒冷却中：刻 | 1 | skill/tainted_enchanter/cast.mcfunction:7 |
 | 坦克魂石坦克魂石 | 1 | skill/soul/give.mcfunction:20 |
 | 夜视箭 | 1 | skill/chaos_archer/arrow.mcfunction:14 |
+| 大 当 ？！ | 1 | skill/tainted_enchanter/fx/fx_d_14.mcfunction:2 |
 | 大厅剑 | 1 | lobby/give_items.mcfunction:7 |
 | 大型手炮 | 1 | skill/soul/use_pirate.mcfunction:9 |
 | 大型手炮“人人为我......后半句怎么说来着？” | 1 | skill/chaos/give_10.mcfunction:1 |
@@ -442,6 +446,7 @@
 | 抗火药水：3 分钟 | 1 | skill/alchemist/elixir_fire_res.mcfunction:3 |
 | 护林员 | 1 | summon/earth_forester.mcfunction:2 |
 | 护盾已消失 | 1 | skill/tank/expire.mcfunction:5 |
+| 抽卡中 | 1 | skill/tainted_enchanter/fx/fx_a_5.mcfunction:2 |
 | 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒 | 1 | kit/tainted_enchanter.mcfunction:57 |
 | 拿《神学大全》才会成长：6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒升 1 级（副手翻倍） | 1 | kit/enchanter.mcfunction:42 |
 | 捡走了太阳的弓，30 秒后归还 | 1 | skill/sun/steal.mcfunction:7 |
@@ -476,6 +481,7 @@
 | 武装模块冷却中 | 1 | skill/venus/arm_cast.mcfunction:7 |
 | 武装模块已就绪 | 1 | skill/venus/give_arm.mcfunction:2 |
 | 武装模块：20 秒 | 1 | skill/venus/arm_fire.mcfunction:10 |
+| 水 晶 共 鸣 | 1 | skill/tainted_enchanter/fx/fx_b_10.mcfunction:2 |
 | 水星 | 1 | summon/earth_mercury.mcfunction:2 |
 | 水星剑以为速度可以逃离一切的它没有注意到插入心脏的熟悉利刃。 | 1 | skill/chaos/give_4.mcfunction:1 |
 | 水星魂石 | 1 | skill/soul/give.mcfunction:30 |
@@ -571,6 +577,7 @@
 | 金星魂石 | 1 | skill/soul/give.mcfunction:31 |
 | 铁头盔僵尸 | 1 | summon/zombie_iron_helmet.mcfunction:4 |
 | 铁套僵尸 | 1 | summon/zombie_iron_armor.mcfunction:2 |
+| 锁 定 | 1 | skill/tainted_enchanter/fx/fx_c_11.mcfunction:2 |
 | 门槛哥 | 1 | summon/earth_threshold.mcfunction:4 |
 | 阴兵已现（20 秒） | 1 | summon/ghost_minion_pair.mcfunction:29 |
 | 随从 | 1 | summon/earth_retainer.mcfunction:2 |
@@ -2069,6 +2076,34 @@
 ### `skill/tainted_enchanter/end.mcfunction`（技能·tainted_enchanter）
 
 - L1 `tellraw` — 坐杀博徒 · 收束
+
+### `skill/tainted_enchanter/fx/fx_a_13.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — ★★★ 开 奖 ★★★
+
+### `skill/tainted_enchanter/fx/fx_a_5.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — 抽卡中
+
+### `skill/tainted_enchanter/fx/fx_b_10.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — 水 晶 共 鸣
+
+### `skill/tainted_enchanter/fx/fx_c_11.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — 锁 定
+
+### `skill/tainted_enchanter/fx/fx_c_5.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — SCANNING
+
+### `skill/tainted_enchanter/fx/fx_d_14.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — 大 当 ？！
+
+### `skill/tainted_enchanter/fx/fx_d_6.mcfunction`（技能·tainted_enchanter）
+
+- L2 `title` — 下 注…
 
 ### `skill/tainted_enchanter/give_eggs.mcfunction`（技能·tainted_enchanter）
 

@@ -31,38 +31,6 @@
 - L28 `title`（生成） — [debug] 开局
 - L29 `title`（生成） — 只传送已准备的玩家
 
-## `debug/fx_a_13.mcfunction`
-
-- L2 `title`（生成） — ★★★ 开 奖 ★★★
-
-## `debug/fx_a_5.mcfunction`
-
-- L2 `title`（生成） — 抽卡中
-
-## `debug/fx_b_10.mcfunction`
-
-- L2 `title`（生成） — 水 晶 共 鸣
-
-## `debug/fx_b_5.mcfunction`
-
-- L2 `title`（生成） — 
-
-## `debug/fx_c_11.mcfunction`
-
-- L2 `title`（生成） — 锁 定
-
-## `debug/fx_c_5.mcfunction`
-
-- L2 `title`（生成） — SCANNING
-
-## `debug/fx_d_14.mcfunction`
-
-- L2 `title`（生成） — 大 当 ？！
-
-## `debug/fx_d_6.mcfunction`
-
-- L2 `title`（生成） — 下 注…
-
 ## `debug/music.mcfunction`
 
 - L1 `tellraw`（生成） — ═══ 点歌（debug） ═══
@@ -3792,6 +3760,38 @@
 ## `skill/tainted_enchanter/end.mcfunction`
 
 - L1 `tellraw` — 坐杀博徒 · 收束
+
+## `skill/tainted_enchanter/fx/fx_a_13.mcfunction`
+
+- L2 `title` — ★★★ 开 奖 ★★★
+
+## `skill/tainted_enchanter/fx/fx_a_5.mcfunction`
+
+- L2 `title` — 抽卡中
+
+## `skill/tainted_enchanter/fx/fx_b_10.mcfunction`
+
+- L2 `title` — 水 晶 共 鸣
+
+## `skill/tainted_enchanter/fx/fx_b_5.mcfunction`
+
+- L2 `title` — 
+
+## `skill/tainted_enchanter/fx/fx_c_11.mcfunction`
+
+- L2 `title` — 锁 定
+
+## `skill/tainted_enchanter/fx/fx_c_5.mcfunction`
+
+- L2 `title` — SCANNING
+
+## `skill/tainted_enchanter/fx/fx_d_14.mcfunction`
+
+- L2 `title` — 大 当 ？！
+
+## `skill/tainted_enchanter/fx/fx_d_6.mcfunction`
+
+- L2 `title` — 下 注…
 
 ## `skill/tainted_enchanter/give_eggs.mcfunction`
 
