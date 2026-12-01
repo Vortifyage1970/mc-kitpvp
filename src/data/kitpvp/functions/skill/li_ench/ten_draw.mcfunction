@@ -1,15 +1,15 @@
-# 十连：冷却 10 秒；20 点瞬间伤害换十次抽卡
-execute if score @s kitpvp.li_ten_cd matches 1.. run title @s actionbar [{"text":"十连冷却：","color":"gray"},{"score":{"name":"@s","objective":"kitpvp.li_ten_cd"}},{"text":" 刻","color":"gray"}]
-execute if score @s kitpvp.li_ten_cd matches ..0 run scoreboard players set @s kitpvp.li_ten_cd 200
-execute if score @s kitpvp.li_ten_cd matches 200 run damage @s 20 minecraft:magic
-execute if score @s kitpvp.li_ten_cd matches 200 at @s run function kitpvp:debug/li_fx_ten
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
-execute if score @s kitpvp.li_ten_cd matches 200 run function kitpvp:skill/li_ench/pull
+# 十连结算（只在冷却结束时由 ten_use 调用）：先写冷却，再扣血、演出、连抽 10 次
+scoreboard players set @s kitpvp.li_ten_cd 200
+damage @s 20 minecraft:magic
+execute at @s run function kitpvp:debug/li_fx_ten
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/pull
+function kitpvp:skill/li_ench/hud_refresh

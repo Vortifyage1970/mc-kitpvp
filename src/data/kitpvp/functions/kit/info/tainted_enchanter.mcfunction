@@ -16,5 +16,5 @@ tellraw @s [{"text":"┃ 保底：","color":"gray"},{"text":"前 73 抽 0.6%；�
 tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
 tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/tainted_enchanter"},"hoverEvent":{"action":"show_text","contents":[{"text":"以里·附魔师参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到主大厅菜单","color":"gray"}]}}]
-tellraw @s [{"text":"┃ 四星：","color":"gray"},{"text":"随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 点","color":"white"}]
-tellraw @s [{"text":"┃ 大奖：","color":"gray"},{"text":"坐杀博徒 60 秒（生命恢复 IV + 20 点伤害吸收，每秒自动抽卡并 -3 血）","color":"light_purple"}]
+tellraw @s [{"text":"┃ 四星：","color":"gray"},{"text":"随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 点（20 秒）","color":"white"}]
+tellraw @s [{"text":"┃ 大奖：","color":"gray"},{"text":"坐杀博徒 60 秒（生命恢复 IV，抽卡照常手动）","color":"light_purple"}]

@@ -40,7 +40,6 @@ execute as @e[tag=kitpvp.ench_bench] run kill @s
 scoreboard players set @s kitpvp.li_single_cd 0
 scoreboard players set @s kitpvp.li_pity 0
 scoreboard players set @s kitpvp.li_ten_cd 0
-scoreboard players set @s kitpvp.li_dom_pull 0
 scoreboard players add @s kitpvp.li_single_used 0
 scoreboard players operation @s kitpvp.li_single_last = @s kitpvp.li_single_used
 scoreboard players add @s kitpvp.li_ten_used 0
