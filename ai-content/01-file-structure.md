@@ -236,6 +236,18 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─spawn_7.mcfunction
 │   │   │   │   │   ├─spawn_8.mcfunction
 │   │   │   │   │   └─spawn_9.mcfunction
+│   │   │   │   ├─duality
+│   │   │   │   │   ├─distribute.mcfunction
+│   │   │   │   │   ├─pass.mcfunction
+│   │   │   │   │   ├─restore.mcfunction
+│   │   │   │   │   ├─spawn_1.mcfunction
+│   │   │   │   │   ├─spawn_2.mcfunction
+│   │   │   │   │   ├─spawn_3.mcfunction
+│   │   │   │   │   ├─spawn_4.mcfunction
+│   │   │   │   │   ├─spawn_5.mcfunction
+│   │   │   │   │   ├─spawn_6.mcfunction
+│   │   │   │   │   ├─spawn_7.mcfunction
+│   │   │   │   │   └─spawn_next.mcfunction
 │   │   │   │   ├─earth
 │   │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   │   ├─pass.mcfunction
@@ -338,6 +350,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─select_arena.mcfunction
 │   │   │   │   ├─select_cobblestone.mcfunction
 │   │   │   │   ├─select_desert.mcfunction
+│   │   │   │   ├─select_duality.mcfunction
 │   │   │   │   ├─select_earth.mcfunction
 │   │   │   │   ├─select_mansion.mcfunction
 │   │   │   │   ├─select_menu.mcfunction
@@ -3053,6 +3066,14 @@ D:\MC-KITPVP\SRC
 │   │   │   ├─desert2.nbt
 │   │   │   ├─desert3.nbt
 │   │   │   ├─desert4.nbt
+│   │   │   ├─duality1.nbt
+│   │   │   ├─duality2.nbt
+│   │   │   ├─duality3.nbt
+│   │   │   ├─duality4.nbt
+│   │   │   ├─duality5.nbt
+│   │   │   ├─duality6.nbt
+│   │   │   ├─duality7.nbt
+│   │   │   ├─duality8.nbt
 │   │   │   ├─earth1.nbt
 │   │   │   ├─earth2.nbt
 │   │   │   ├─earth3.nbt

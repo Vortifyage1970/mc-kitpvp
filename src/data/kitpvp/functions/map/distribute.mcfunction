@@ -14,3 +14,4 @@ execute if score #global kitpvp.map matches 10 run function kitpvp:map/cobblesto
 execute if score #global kitpvp.map matches 11 run function kitpvp:map/toronto/distribute
 execute if score #global kitpvp.map matches 12 run function kitpvp:map/ocean/distribute
 execute if score #global kitpvp.map matches 13 run function kitpvp:map/mineshaft/distribute
+execute if score #global kitpvp.map matches 14 run function kitpvp:map/duality/distribute
