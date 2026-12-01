@@ -13,4 +13,3 @@ clear @s minecraft:squid_spawn_egg{KitTaintedFisherDomain:1b}
 
 tellraw @a [{"text":"◈　","color":"gold"},{"text":"位","color":"gold","bold":true},{"text":"相","color":"yellow","bold":true},{"text":"　◈","color":"gold"}]
 execute as @a at @s run playsound minecraft:block.conduit.activate master @s ~ ~ ~ 0.7 1.3
-title @s actionbar {"text":"咏唱中…（1.5 秒）","color":"aqua"}

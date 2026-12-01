@@ -14,4 +14,4 @@ gamemode creative @s
 
 title @s times 5 30 10
 title @s title {"text":"建造模式","color":"light_purple","bold":true}
-title @s subtitle {"text":"创造 / 已退出游戏统计","color":"gray"}
+title @s subtitle {"text":"创造模式+退出游戏统计","color":"gray"}

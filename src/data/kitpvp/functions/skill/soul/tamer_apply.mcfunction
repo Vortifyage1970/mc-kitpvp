@@ -4,5 +4,5 @@ scoreboard players set @e[tag=kitpvp.soul_tamer_new] kitpvp.soul_timer 400
 scoreboard players set @e[tag=kitpvp.soul_tamer_new] kitpvp.soul_next 0
 tag @e[tag=kitpvp.soul_tamer_new] remove kitpvp.soul_tamer_new
 
-title @s actionbar {"text":"魂石·兽群：20 秒内每 5 秒一波（4 狗 + 16 兽）","color":"green"}
+title @s actionbar {"text":"魂石·兽群：20 秒内每 5 秒一波（狗 + 其他动物）","color":"green"}
 playsound minecraft:entity.wolf.howl master @s ~ ~ ~ 1.0 1.0

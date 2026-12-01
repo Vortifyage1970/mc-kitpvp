@@ -9,5 +9,5 @@ execute if entity @s[type=minecraft:player] run tag @s add kitpvp.soul_sun_owner
 execute at @s as @a[distance=..10,scores={kitpvp.alive=1},tag=!kitpvp.spectator,tag=!kitpvp.soul_sun_owner] run function kitpvp:skill/soul/sun_mark
 execute if entity @s[type=minecraft:player] run tag @s remove kitpvp.soul_sun_owner
 
-title @s actionbar {"text":"魂石·日蚀：10 格内其他人失明 20 秒，噪音会一直跟着他们","color":"gold"}
+title @s actionbar {"text":"魂石·日蚀：10 格内其他人失明 10 秒，并被噪音持续干扰 20 秒","color":"gold"}
 playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 1.0 0.6

@@ -8,4 +8,4 @@ weather clear
 tag @s remove kitpvp.soul_fisher_active
 scoreboard players set @s kitpvp.soul_fisher_timer 0
 
-title @s actionbar {"text":"魂石·激流已消失","color":"gray"}
+title @s actionbar {"text":"魂石·激流已结束","color":"gray"}

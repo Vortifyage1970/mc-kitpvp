@@ -7,5 +7,5 @@ function kitpvp:music/rumbling_lyric/stop
 tag @s remove kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 0
 
-tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"地鸣停止了","color":"gray","italic":true}]
-title @s actionbar {"text":"魂石·地鸣已消失","color":"gray"}
+tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"地鸣已停止","color":"gray","italic":true}]
+title @s actionbar {"text":"魂石·地鸣已结束","color":"gray"}

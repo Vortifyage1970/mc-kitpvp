@@ -3,5 +3,5 @@ give @s minecraft:trident{KitFisherTrident:1b,Unbreakable:1b,Enchantments:[{id:"
 
 scoreboard players set @s kitpvp.cd 600
 
-title @s actionbar {"text":"寻回三叉戟（冷却 30 秒）","color":"blue"}
+title @s actionbar {"text":"寻戟（冷却 30 秒）","color":"blue"}
 playsound minecraft:item.trident.return master @s ~ ~ ~ 0.8 1.0

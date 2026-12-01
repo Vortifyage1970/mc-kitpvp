@@ -19,4 +19,4 @@ scoreboard players set #tf_wave2 kitpvp.game 120
 
 tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"农夫魂石·起义","color":"dark_green","bold":true},{"text":" ❖","color":"gold","bold":true}]
 execute as @a at @s run playsound minecraft:entity.evoker.prepare_summon master @s ~ ~ ~ 0.8 0.9
-title @s actionbar {"text":"魂石·起义：起义领袖已就位","color":"green"}
+title @s actionbar {"text":"魂石·起义：召唤 20 血起义领袖","color":"green"}

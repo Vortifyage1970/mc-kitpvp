@@ -5,4 +5,4 @@ kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:crossbow",tag:{KitSoulPirat
 tag @s remove kitpvp.soul_pirate_held
 scoreboard players set @s kitpvp.soul_pirate_timer 0
 
-title @s actionbar {"text":"魂石大型手炮已消失","color":"gray"}
+title @s actionbar {"text":"大型手炮已消失","color":"gray"}
