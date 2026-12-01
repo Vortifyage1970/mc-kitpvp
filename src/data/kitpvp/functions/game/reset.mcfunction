@@ -119,53 +119,21 @@ bossbar set kitpvp:ench_a7 value 0
 bossbar set kitpvp:ench_s8 value 0
 bossbar set kitpvp:ench_a8 value 0
 bossbar set kitpvp:li_s1 players
-bossbar set kitpvp:li_a1 players
 bossbar set kitpvp:li_s1 value 0
-bossbar set kitpvp:li_a1 value 0
 bossbar set kitpvp:li_s2 players
-bossbar set kitpvp:li_a2 players
 bossbar set kitpvp:li_s2 value 0
-bossbar set kitpvp:li_a2 value 0
 bossbar set kitpvp:li_s3 players
-bossbar set kitpvp:li_a3 players
 bossbar set kitpvp:li_s3 value 0
-bossbar set kitpvp:li_a3 value 0
 bossbar set kitpvp:li_s4 players
-bossbar set kitpvp:li_a4 players
 bossbar set kitpvp:li_s4 value 0
-bossbar set kitpvp:li_a4 value 0
 bossbar set kitpvp:li_s5 players
-bossbar set kitpvp:li_a5 players
 bossbar set kitpvp:li_s5 value 0
-bossbar set kitpvp:li_a5 value 0
 bossbar set kitpvp:li_s6 players
-bossbar set kitpvp:li_a6 players
 bossbar set kitpvp:li_s6 value 0
-bossbar set kitpvp:li_a6 value 0
 bossbar set kitpvp:li_s7 players
-bossbar set kitpvp:li_a7 players
 bossbar set kitpvp:li_s7 value 0
-bossbar set kitpvp:li_a7 value 0
 bossbar set kitpvp:li_s8 players
-bossbar set kitpvp:li_a8 players
 bossbar set kitpvp:li_s8 value 0
-bossbar set kitpvp:li_a8 value 0
-bossbar set kitpvp:li_p1 players
-bossbar set kitpvp:li_p2 players
-bossbar set kitpvp:li_p3 players
-bossbar set kitpvp:li_p4 players
-bossbar set kitpvp:li_p5 players
-bossbar set kitpvp:li_p6 players
-bossbar set kitpvp:li_p7 players
-bossbar set kitpvp:li_p8 players
-bossbar set kitpvp:li_p1 value 0
-bossbar set kitpvp:li_p2 value 0
-bossbar set kitpvp:li_p3 value 0
-bossbar set kitpvp:li_p4 value 0
-bossbar set kitpvp:li_p5 value 0
-bossbar set kitpvp:li_p6 value 0
-bossbar set kitpvp:li_p7 value 0
-bossbar set kitpvp:li_p8 value 0
 
 # ===== 表·附魔师 bk bossbar 解绑 =====
 bossbar set kitpvp:bk_s1 players
