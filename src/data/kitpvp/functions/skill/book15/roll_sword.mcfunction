@@ -1,14 +1,3 @@
-# 剑池（128）：锋利 45 / 火焰附加 19 / 击退 30 / 横扫 12 / 亡灵杀手 22（攻速 15 已平分给击退与火附）
-scoreboard players set #bk_r kitpvp.game 0
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 1
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 2
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 4
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 8
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 16
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 32
-execute if predicate kitpvp:random/1in2 run scoreboard players add #bk_r kitpvp.game 64
-execute if score #bk_r kitpvp.game matches 0..44 run function kitpvp:skill/book15/sw_sharpness
-execute if score #bk_r kitpvp.game matches 45..63 run function kitpvp:skill/book15/sw_fire_aspect
-execute if score #bk_r kitpvp.game matches 64..93 run function kitpvp:skill/book15/sw_knockback
-execute if score #bk_r kitpvp.game matches 94..105 run function kitpvp:skill/book15/sw_sweeping
-execute if score #bk_r kitpvp.game matches 106..127 run function kitpvp:skill/book15/sw_smite
+# 剑附魔不立刻生效：排队 1 次，等玩家把金剑拿到主手再补（与里·附魔师同一套体验）
+scoreboard players add @s kitpvp.bk_sw_pending 1
+title @s actionbar {"text":"剑附魔已排队：把金剑拿在手上会自动附上","color":"green"}

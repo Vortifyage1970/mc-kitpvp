@@ -22,6 +22,7 @@ scoreboard players set @s kitpvp.bk_acc 0
 scoreboard players set @s kitpvp.bk_sfx 0
 scoreboard players set @s kitpvp.bk_half 1
 scoreboard players set @s kitpvp.bk_th 800
+scoreboard players set @s kitpvp.bk_sw_pending 0
 # 旧的两条充能线已废：分数归零，避免残留影响（里·附魔师仍在用这套 ench_* 分数）
 scoreboard players set @s kitpvp.ench_sw 0
 scoreboard players set @s kitpvp.ench_ap 0

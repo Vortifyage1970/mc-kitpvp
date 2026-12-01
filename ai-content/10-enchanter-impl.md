@@ -300,3 +300,14 @@ LI = dict(
 - **HUD**：从「双条等级 + 保底条」改成**一条「抽卡保底 N / 90」**（`li_s1..8`，value = pity/90×100，5% 步进），
   `li_a*` / `li_p*` 全部解绑。
 - 表·附魔师：主手生命恢复时长 2 秒 → **1 秒**。
+
+### 2026-12-01 三次修复
+
+- **里·附魔师抽卡冷却改共享**（参考渔夫的令牌模式）：单一 `kitpvp.li_cd`（单抽写 20 刻、十连写 200 刻），
+  冷却中 `clear_eggs` 把**两个蛋一起清掉**，冷却结束 `give_eggs` 幂等补回两个蛋。
+  旧的 `li_single_cd` / `li_ten_cd` 已删除。
+- **去掉冷却「多少刻」的 actionbar**：它其实是在 `single_use` 里、**排在抽卡之后**打印的，
+  会把 `pull_charge/four` 的结果 actionbar 顶掉 → 看着"抽中什么都不显示"。现在冷却静默。
+- **表·附魔师剑附魔改成排队制**（和里·附魔师一致）：`roll_sword` 只 `bk_sw_pending += 1`，
+  每刻 `sw_pending_apply` 检查主手是不是金剑，是才 `sw_pending_one` → `sw_roll_one`（原剑池权重）→
+  `skill/enchanter/apply_sword_*`（主手版）。原「背包格子扫描」那套 `sw_find/sw_put/sw_do_*` 已删除。

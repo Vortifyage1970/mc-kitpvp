@@ -14,7 +14,7 @@ tellraw @s [{"text":"│ 被动：","color":"gray"},{"text":"只有拿《神学�
 tellraw @s [{"text":"│ 书·主手：","color":"gray"},{"text":"移速 -35%、攻击力 +1、每 2 秒生命恢复 I","color":"gold"}]
 tellraw @s [{"text":"│ 书·副手：","color":"gray"},{"text":"移速 -10%；升级所需时间翻倍","color":"gold"}]
 tellraw @s [{"text":"│ 升级速度：","color":"gray"},{"text":"附近 6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒 升 1 级","color":"gold"}]
-tellraw @s [{"text":"│ 等级：","color":"gray"},{"text":"1~9 级每级剑+四甲一起升；满 9 级后每级随机一件 +1；升级时念诗+发光 2 秒","color":"gold"}]
+tellraw @s [{"text":"│ 等级：","color":"gray"},{"text":"1~9 级每级剑+四甲一起升；满 9 级后每级随机一件 +1；剑附魔排队，金剑拿在手上才附上","color":"gold"}]
 tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
 tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/enchanter"},"hoverEvent":{"action":"show_text","contents":[{"text":"以附魔师参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到主大厅菜单","color":"gray"}]}}]

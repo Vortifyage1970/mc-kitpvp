@@ -38,3 +38,5 @@ execute if score @s kitpvp.bk_sfx matches 40.. run playsound minecraft:item.book
 execute if score @s kitpvp.bk_sfx matches 40.. run particle minecraft:enchant ~ ~1 ~ 0.4 0.6 0.4 0.2 8
 execute if score @s kitpvp.bk_sfx matches 40.. if data entity @s SelectedItem{id:"minecraft:book"} run effect give @s minecraft:regeneration 1 0 true
 execute if score @s kitpvp.bk_sfx matches 40.. run scoreboard players set @s kitpvp.bk_sfx 0
+# 排队的剑附魔：主手拿着金剑就补
+function kitpvp:skill/book15/sw_pending_apply

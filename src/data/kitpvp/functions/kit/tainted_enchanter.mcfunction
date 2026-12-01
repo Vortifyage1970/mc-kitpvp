@@ -12,8 +12,8 @@ item replace entity @s armor.legs with minecraft:golden_leggings{Unbreakable:1b,
 item replace entity @s armor.feet with minecraft:golden_boots{Unbreakable:1b,KitEnch:1b,Trim:{material:"minecraft:redstone",pattern:"minecraft:vex"}}
 item replace entity @s hotbar.0 with minecraft:golden_sword{Unbreakable:1b,KitEnch:1b}
 item replace entity @s hotbar.1 with minecraft:golden_carrot 24
-item replace entity @s hotbar.2 with minecraft:camel_spawn_egg{EntityTag:{Silent:1b,NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b},KitLiSingle:1b,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}],display:{Name:'{"text":"单抽","color":"light_purple","italic":false}',Lore:['{"text":"右键：受 3 点伤害抽一次（冷却 1 秒）","color":"gray","italic":false}']}}
-item replace entity @s hotbar.3 with minecraft:panda_spawn_egg{KitLiTen:1b,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}],display:{Name:'{"text":"十连","color":"gold","italic":false}',Lore:['{"text":"右键：受 20 点伤害连抽十次（冷却 5 秒）","color":"gray","italic":false}']}}
+item replace entity @s hotbar.2 with minecraft:camel_spawn_egg{EntityTag:{Silent:1b,NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b},KitLiSingle:1b,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}],display:{Name:'{"text":"单抽","color":"light_purple","italic":false}',Lore:['{"text":"右键：受 3 点伤害抽一次","color":"gray","italic":false}','{"text":"与十连共享 1 秒冷却","color":"dark_gray","italic":false}']}}
+item replace entity @s hotbar.3 with minecraft:panda_spawn_egg{EntityTag:{Silent:1b,NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b},KitLiTen:1b,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}],display:{Name:'{"text":"十连","color":"gold","italic":false}',Lore:['{"text":"右键：受 20 点伤害连抽十次","color":"gray","italic":false}','{"text":"与单抽共享 10 秒冷却","color":"dark_gray","italic":false}']}}
 
 scoreboard players set @s kitpvp.ench_sw 0
 scoreboard players set @s kitpvp.ench_pending 0
@@ -37,9 +37,8 @@ scoreboard players set @s kitpvp.ench_tmp_kind 0
 tag @s remove kitpvp.ench_domain
 tag @s remove kitpvp.ench_wait
 execute as @e[tag=kitpvp.ench_bench] run kill @s
-scoreboard players set @s kitpvp.li_single_cd 0
 scoreboard players set @s kitpvp.li_pity 0
-scoreboard players set @s kitpvp.li_ten_cd 0
+scoreboard players set @s kitpvp.li_cd 0
 scoreboard players add @s kitpvp.li_single_used 0
 scoreboard players operation @s kitpvp.li_single_last = @s kitpvp.li_single_used
 scoreboard players add @s kitpvp.li_ten_used 0

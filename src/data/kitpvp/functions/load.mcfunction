@@ -638,11 +638,10 @@ scoreboard objectives add kitpvp.li_single_used minecraft.used:minecraft.camel_s
 scoreboard objectives add kitpvp.li_single_last dummy "上一刻的单抽次数"
 scoreboard objectives add kitpvp.li_ten_used minecraft.used:minecraft.panda_spawn_egg
 scoreboard objectives add kitpvp.li_ten_last dummy "上一刻的十连次数"
-scoreboard objectives add kitpvp.li_single_cd dummy "单抽冷却刻数（20 = 1 秒）"
-scoreboard objectives add kitpvp.li_ten_cd dummy "十连冷却刻数（200 = 10 秒）"
 scoreboard objectives add kitpvp.ench_hud_t dummy "HUD 标题自检计时（20 刻一次）"
 scoreboard objectives add kitpvp.ench_pending dummy "排队的剑附魔次数（拿剑时补）"
 scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层 +0.2，12 层封顶）"
+scoreboard objectives add kitpvp.li_cd dummy "里·附魔师：抽卡共享冷却（20/200 刻）"
 scoreboard objectives add kitpvp.li_pity dummy "距离上次大奖抽了多少次（70 起涨概率，90 必出）"
 scoreboard objectives add kitpvp.ench_domain_t dummy "坐杀博徒剩余刻数（1200 = 60 秒）"
 scoreboard objectives add kitpvp.ench_domain_cd dummy "坐杀博徒冷却刻数（1200 = 60 秒）"
@@ -853,6 +852,7 @@ scoreboard objectives add kitpvp.bk_acc dummy "表·附魔师：当前周期已�
 scoreboard objectives add kitpvp.bk_th dummy "表·附魔师：本刻的升级周期（刻）"
 scoreboard objectives add kitpvp.bk_sfx dummy "表·附魔师：每 2 秒音画计时"
 scoreboard objectives add kitpvp.bk_half dummy "表·附魔师：开局半级补偿是否已领"
+scoreboard objectives add kitpvp.bk_sw_pending dummy "表·附魔师：待补的剑附魔次数"
 scoreboard objectives add kitpvp.bk_slot dummy "表·附魔师：bossbar 槽 1..8"
 scoreboard players set #bk_two kitpvp.game 2
 scoreboard players set #bk_800 kitpvp.game 800
