@@ -1,10 +1,8 @@
 # 新增地图时按 [ 沙漠 ] 行的格式追加；地图是全局设置，写 #global kitpvp.map
 tellraw @s [{"text":"═══════ 选择地图 ═══════","color":"gold","bold":true}]
 tellraw @s [{"text":"[ 沙漠 ]","color":"yellow","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_desert"},"hoverEvent":{"action":"show_text","contents":[{"text":"经典沙漠地图","color":"gray"}]}}]
-tellraw @s [{"text":"[ 竞技场 ]","color":"red","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_arena"},"hoverEvent":{"action":"show_text","contents":[{"text":"对称竞技场地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 雪原 ]","color":"white","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_snow"},"hoverEvent":{"action":"show_text","contents":[{"text":"积雪覆盖的雪原地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 地球 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_earth"},"hoverEvent":{"action":"show_text","contents":[{"text":"围绕地球的地图","color":"gray"}]}}]
-tellraw @s [{"text":"[ 西安 ]","color":"gold","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_xian"},"hoverEvent":{"action":"show_text","contents":[{"text":"围绕西安的地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 豪宅 ]","color":"dark_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_mansion"},"hoverEvent":{"action":"show_text","contents":[{"text":"四层高的豪宅地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 君士坦丁堡 ]","color":"gray","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_cobblestone"},"hoverEvent":{"action":"show_text","contents":[{"text":"被高大围墙围绕的四方城市","color":"gray"}]}}]
 tellraw @s [{"text":"[ 多伦多 ]","color":"white","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_toronto"},"hoverEvent":{"action":"show_text","contents":[{"text":"带有矿车交通的现代都市","color":"gray"}]}}]
