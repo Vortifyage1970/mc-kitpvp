@@ -1,8 +1,8 @@
 # 大奖：坐杀博徒领域（已在领域里就续时）
 execute if entity @s[tag=kitpvp.ench_domain] run scoreboard players set @s kitpvp.ench_domain_t 1200
 execute if entity @s[tag=kitpvp.ench_domain] run scoreboard players set @s kitpvp.li_dom_pull 20
-execute if entity @s[tag=kitpvp.ench_domain] run effect give @s minecraft:regeneration 1200 2 true
-execute if entity @s[tag=kitpvp.ench_domain] run effect give @s minecraft:resistance 1200 0 true
+execute if entity @s[tag=kitpvp.ench_domain] run effect give @s minecraft:regeneration 1200 3 true
+execute if entity @s[tag=kitpvp.ench_domain] run effect give @s minecraft:absorption 1200 4 true
 execute if entity @s[tag=kitpvp.ench_domain] run title @s title [{"text":"★★★ 续时 60 秒","color":"light_purple","bold":true}]
 execute unless entity @s[tag=kitpvp.ench_domain] run function kitpvp:skill/li_ench/start
 execute unless entity @s[tag=kitpvp.ench_domain] run title @s title [{"text":"★★★ 坐杀博徒","color":"light_purple","bold":true}]
