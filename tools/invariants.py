@@ -445,6 +445,26 @@ def check_score_objective() -> tuple[str, list[str], bool]:
     return "if score 都带了 objective（漏写会让整份函数不加载）", bad, True
 
 
+
+_EMPTY_RUN = re.compile(r"\brun\s*$")
+
+
+def check_empty_run() -> tuple[str, list[str], bool]:
+    """抓 `execute ... run` 后面没内容的行（整份函数静默不加载）。
+
+    实例：2026-12-01 `li_ench/pull_jackpot` 改 effect 组合时留下 `... run `，
+    pull 中奖时整条链失效。
+    """
+    bad: list[str] = []
+    for p, rel in _iter_mc():
+        for n, line in enumerate(_read(p), 1):
+            s = line.strip()
+            if s.startswith("#"):
+                continue
+            if _EMPTY_RUN.search(s):
+                bad.append(f"{rel}:{n}  `run` 后面为空: {s[:60]}")
+    return "没有空的 run（空 run 会让整份函数不加载）", bad, True
+
 ALL_FATAL = [
     check_snapshot,
     check_kit_gate,
@@ -459,6 +479,7 @@ ALL_FATAL = [
     check_spawn_after_teleport,
     check_selector_syntax,
     check_score_objective,
+    check_empty_run,
 ]
 
 

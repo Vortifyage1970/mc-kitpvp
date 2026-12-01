@@ -36,5 +36,5 @@ execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @
 execute unless data entity @s SelectedItem{id:"minecraft:book"} unless data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] run scoreboard players set @s kitpvp.bk_sfx 0
 execute if score @s kitpvp.bk_sfx matches 40.. run playsound minecraft:item.book.page_turn master @s ~ ~ ~ 0.7 1.2
 execute if score @s kitpvp.bk_sfx matches 40.. run particle minecraft:enchant ~ ~1 ~ 0.4 0.6 0.4 0.2 8
-execute if score @s kitpvp.bk_sfx matches 40.. if data entity @s SelectedItem{id:"minecraft:book"} run effect give @s minecraft:regeneration 2 0 true
+execute if score @s kitpvp.bk_sfx matches 40.. if data entity @s SelectedItem{id:"minecraft:book"} run effect give @s minecraft:regeneration 1 0 true
 execute if score @s kitpvp.bk_sfx matches 40.. run scoreboard players set @s kitpvp.bk_sfx 0

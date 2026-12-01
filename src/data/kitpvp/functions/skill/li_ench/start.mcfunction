@@ -1,12 +1,11 @@
-# 坐杀博徒：60 秒（1200 刻）；速度 II / 急迫 II / 生命回复 I；每 2 秒白抽一次
+# 坐杀博徒：60 秒（1200 刻）；生命恢复 III / 抗性提升 I；每 1 秒抽一次并 -3 血
 scoreboard players set @s kitpvp.ench_domain_t 1200
 scoreboard players set @s kitpvp.ench_domain_cd 1200
-scoreboard players set @s kitpvp.li_dom_pull 40
+scoreboard players set @s kitpvp.li_dom_pull 20
 tag @s add kitpvp.ench_domain
-effect give @s minecraft:speed 1200 1 true
-effect give @s minecraft:haste 1200 1 true
-effect give @s minecraft:regeneration 1200 0 true
+effect give @s minecraft:regeneration 1200 2 true
+effect give @s minecraft:resistance 1200 0 true
 tellraw @a [{"text":"◤　","color":"light_purple"},{"text":"领域展开 ・ 坐杀博徒","color":"white","bold":true},{"text":"　◢","color":"light_purple"}]
 playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.7 1.0
 particle minecraft:end_rod ~ ~1 ~ 1.4 1.4 1.4 0.05 28
-title @s actionbar {"text":"坐杀博徒：60 秒，每 2 秒白抽一次","color":"light_purple"}
+title @s actionbar {"text":"坐杀博徒：60 秒，每秒抽一次并 -3 血","color":"light_purple"}

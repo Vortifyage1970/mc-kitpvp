@@ -639,7 +639,7 @@ scoreboard objectives add kitpvp.li_single_last dummy "上一刻的单抽次数"
 scoreboard objectives add kitpvp.li_ten_used minecraft.used:minecraft.panda_spawn_egg
 scoreboard objectives add kitpvp.li_ten_last dummy "上一刻的十连次数"
 scoreboard objectives add kitpvp.li_single_cd dummy "单抽冷却刻数（20 = 1 秒）"
-scoreboard objectives add kitpvp.li_ten_cd dummy "十连冷却刻数（100 = 5 秒）"
+scoreboard objectives add kitpvp.li_ten_cd dummy "十连冷却刻数（200 = 10 秒）"
 scoreboard objectives add kitpvp.ench_hud_t dummy "HUD 标题自检计时（20 刻一次）"
 scoreboard objectives add kitpvp.ench_pending dummy "排队的剑附魔次数（拿剑时补）"
 scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层 +0.2，12 层封顶）"
@@ -753,7 +753,7 @@ bossbar set kitpvp:ench_a8 max 900
 bossbar set kitpvp:ench_a8 value 0
 bossbar add kitpvp:li_s1 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s1 style progress
-bossbar set kitpvp:li_s1 max 900
+bossbar set kitpvp:li_s1 max 100
 bossbar set kitpvp:li_s1 value 0
 bossbar add kitpvp:li_a1 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a1 style progress
@@ -761,7 +761,7 @@ bossbar set kitpvp:li_a1 max 900
 bossbar set kitpvp:li_a1 value 0
 bossbar add kitpvp:li_s2 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s2 style progress
-bossbar set kitpvp:li_s2 max 900
+bossbar set kitpvp:li_s2 max 100
 bossbar set kitpvp:li_s2 value 0
 bossbar add kitpvp:li_a2 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a2 style progress
@@ -769,7 +769,7 @@ bossbar set kitpvp:li_a2 max 900
 bossbar set kitpvp:li_a2 value 0
 bossbar add kitpvp:li_s3 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s3 style progress
-bossbar set kitpvp:li_s3 max 900
+bossbar set kitpvp:li_s3 max 100
 bossbar set kitpvp:li_s3 value 0
 bossbar add kitpvp:li_a3 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a3 style progress
@@ -777,7 +777,7 @@ bossbar set kitpvp:li_a3 max 900
 bossbar set kitpvp:li_a3 value 0
 bossbar add kitpvp:li_s4 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s4 style progress
-bossbar set kitpvp:li_s4 max 900
+bossbar set kitpvp:li_s4 max 100
 bossbar set kitpvp:li_s4 value 0
 bossbar add kitpvp:li_a4 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a4 style progress
@@ -785,7 +785,7 @@ bossbar set kitpvp:li_a4 max 900
 bossbar set kitpvp:li_a4 value 0
 bossbar add kitpvp:li_s5 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s5 style progress
-bossbar set kitpvp:li_s5 max 900
+bossbar set kitpvp:li_s5 max 100
 bossbar set kitpvp:li_s5 value 0
 bossbar add kitpvp:li_a5 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a5 style progress
@@ -793,7 +793,7 @@ bossbar set kitpvp:li_a5 max 900
 bossbar set kitpvp:li_a5 value 0
 bossbar add kitpvp:li_s6 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s6 style progress
-bossbar set kitpvp:li_s6 max 900
+bossbar set kitpvp:li_s6 max 100
 bossbar set kitpvp:li_s6 value 0
 bossbar add kitpvp:li_a6 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a6 style progress
@@ -801,7 +801,7 @@ bossbar set kitpvp:li_a6 max 900
 bossbar set kitpvp:li_a6 value 0
 bossbar add kitpvp:li_s7 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s7 style progress
-bossbar set kitpvp:li_s7 max 900
+bossbar set kitpvp:li_s7 max 100
 bossbar set kitpvp:li_s7 value 0
 bossbar add kitpvp:li_a7 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a7 style progress
@@ -809,7 +809,7 @@ bossbar set kitpvp:li_a7 max 900
 bossbar set kitpvp:li_a7 value 0
 bossbar add kitpvp:li_s8 {"text":"剑 · 附魔等级 0","color":"purple"}
 bossbar set kitpvp:li_s8 style progress
-bossbar set kitpvp:li_s8 max 900
+bossbar set kitpvp:li_s8 max 100
 bossbar set kitpvp:li_s8 value 0
 bossbar add kitpvp:li_a8 {"text":"护甲 · 附魔等级 0","color":"blue"}
 bossbar set kitpvp:li_a8 style progress
@@ -900,3 +900,5 @@ bossbar set kitpvp:bk_s8 color purple
 bossbar set kitpvp:bk_s8 style progress
 bossbar set kitpvp:bk_s8 max 100
 bossbar set kitpvp:bk_s8 value 0
+scoreboard players set #li_ninety kitpvp.game 90
+scoreboard players set #li_hundred kitpvp.game 100
