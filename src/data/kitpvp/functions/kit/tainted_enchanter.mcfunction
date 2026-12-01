@@ -48,8 +48,6 @@ scoreboard players add @s kitpvp.li_ten_used 0
 scoreboard players operation @s kitpvp.li_ten_last = @s kitpvp.li_ten_used
 scoreboard players set @s kitpvp.ench_slot 0
 function kitpvp:skill/tainted_enchanter/assign_slot
-function kitpvp:skill/tainted_enchanter/pity_name
-function kitpvp:skill/tainted_enchanter/name_refresh
 function kitpvp:skill/tainted_enchanter/hud_show
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·附魔师","color":"dark_red","bold":true}]
