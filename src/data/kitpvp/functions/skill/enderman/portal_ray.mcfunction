@@ -44,5 +44,5 @@ execute at @s anchored eyes positioned ^ ^ ^19 if score #tep_hit kitpvp.game mat
 execute at @s anchored eyes positioned ^ ^ ^19.5 if score #tep_hit kitpvp.game matches 0 unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air unless block ~ ~ ~ minecraft:void_air unless block ~ ~ ~ minecraft:water unless block ~ ~ ~ minecraft:lava run function kitpvp:skill/enderman/portal_place
 execute at @s anchored eyes positioned ^ ^ ^20 if score #tep_hit kitpvp.game matches 0 unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air unless block ~ ~ ~ minecraft:void_air unless block ~ ~ ~ minecraft:water unless block ~ ~ ~ minecraft:lava run function kitpvp:skill/enderman/portal_place
 
-execute if score #tep_hit kitpvp.game matches 0 run title @s actionbar {"text":"太远了——20 格内没有可开门的墙面","color":"gray"}
+execute if score #tep_hit kitpvp.game matches 0 run title @s actionbar {"text":"太远了，20 格内无可开门墙面","color":"gray"}
 tag @s remove kitpvp.tep_col2

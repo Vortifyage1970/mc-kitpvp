@@ -2758,7 +2758,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   │   ├─li_fx_ten.mcfunction
 │   │   │   │   │   │   └─li_fx_test2.mcfunction
 │   │   │   │   │   ├─assign_slot.mcfunction
-│   │   │   │   │   ├─cast.mcfunction
 │   │   │   │   │   ├─cleanup_one.mcfunction
 │   │   │   │   │   ├─clear_eggs.mcfunction
 │   │   │   │   │   ├─end.mcfunction
@@ -2767,16 +2766,6 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─hud_calc.mcfunction
 │   │   │   │   │   ├─hud_refresh.mcfunction
 │   │   │   │   │   ├─hud_show.mcfunction
-│   │   │   │   │   ├─name_refresh.mcfunction
-│   │   │   │   │   ├─pity_name.mcfunction
-│   │   │   │   │   ├─pity_name_1.mcfunction
-│   │   │   │   │   ├─pity_name_2.mcfunction
-│   │   │   │   │   ├─pity_name_3.mcfunction
-│   │   │   │   │   ├─pity_name_4.mcfunction
-│   │   │   │   │   ├─pity_name_5.mcfunction
-│   │   │   │   │   ├─pity_name_6.mcfunction
-│   │   │   │   │   ├─pity_name_7.mcfunction
-│   │   │   │   │   ├─pity_name_8.mcfunction
 │   │   │   │   │   ├─player_tick.mcfunction
 │   │   │   │   │   ├─pull.mcfunction
 │   │   │   │   │   ├─pull_4absorb.mcfunction

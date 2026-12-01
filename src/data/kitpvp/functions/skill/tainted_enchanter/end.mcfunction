@@ -1,4 +1,4 @@
-tellraw @a [{"text":"◆　","color":"light_purple"},{"text":"坐杀博徒 · 收束","color":"gray","bold":true},{"text":"　◆","color":"light_purple"}]
+tellraw @a [{"text":"◆　","color":"light_purple"},{"text":"坐杀博徒 已收束","color":"gray","bold":true},{"text":"　◆","color":"light_purple"}]
 playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.6 1.2
 execute as @s run function kitpvp:music/all_my_people/stop
 execute as @s run function kitpvp:music/all_my_people/lyric/stop

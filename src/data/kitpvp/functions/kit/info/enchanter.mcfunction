@@ -1,7 +1,7 @@
 tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"附魔师","color":"light_purple","bold":true}]
 tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"经典（表）","color":"white"}]
-tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"打人涨剑、挨打涨甲，靠附魔追平战士","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"以知识不断成长的求道者","color":"white"}]
 tellraw @s [{"text":"│ 武器单次伤害：","color":"gray"},{"text":"4","color":"gold","hoverEvent":{"action":"show_item","contents":{"id":"minecraft:golden_sword","Count":1}}},{"text":"（开局，之后靠锋利成长）","color":"dark_gray"}]
 tellraw @s [{"text":"│ 武器攻击速度：","color":"gray"},{"text":"1.6","color":"gold"}]
 tellraw @s [{"text":"│ 总护甲值：","color":"gray"},{"text":"11","color":"gold"}]

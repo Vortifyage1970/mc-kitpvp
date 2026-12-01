@@ -8,5 +8,5 @@ scoreboard players set @s kitpvp.rocket_charge 0
 effect give @s minecraft:jump_boost 20 2 true
 effect give @s minecraft:speed 20 0 true
 
-title @s actionbar {"text":"魂石·蓄力：跳跃提升 III + 速度 I + 蓄力火箭跳（20 秒）","color":"green"}
+title @s actionbar {"text":"魂石·弹跳：跳跃提升 III + 速度 I + 火箭跳（20 秒）","color":"green"}
 playsound minecraft:item.totem.use master @s ~ ~ ~ 0.6 1.0

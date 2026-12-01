@@ -1,7 +1,7 @@
 tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"末影人","color":"aqua","bold":true}]
 tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"经典（表）","color":"white"}]
-tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"瞬移作战的远程刺客","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"瞬移作战的突袭刺客","color":"white"}]
 tellraw @s [{"text":"│ 武器单次伤害：","color":"gray"},{"text":"6","color":"gold","hoverEvent":{"action":"show_item","contents":{"id":"minecraft:iron_sword","Count":1}}},{"text":"（悬停查看详情）","color":"dark_gray","hoverEvent":{"action":"show_text","contents":[{"text":"武器：铁剑\n单次伤害：","color":"white"},{"text":"6","color":"gold"},{"text":"    攻击速度：","color":"white"},{"text":"1.6","color":"gold"},{"text":"\n附魔：—","color":"white"}]}}]
 tellraw @s [{"text":"│ 武器攻击速度：","color":"gray"},{"text":"1.6","color":"gold"}]
 tellraw @s [{"text":"│ 总护甲值：","color":"gray"},{"text":"11","color":"gold"}]

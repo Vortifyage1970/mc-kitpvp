@@ -6,4 +6,4 @@ scoreboard players set @s kitpvp.rocket_charge 0
 # 里·史莱姆（kit 31）自己的蓄力不随魂石到期而失效
 execute unless score @s kitpvp.kit matches 31 run tag @s remove kitpvp.rocket_jump
 
-title @s actionbar {"text":"魂石·蓄力已消散","color":"gray"}
+title @s actionbar {"text":"魂石·弹跳已结束","color":"gray"}

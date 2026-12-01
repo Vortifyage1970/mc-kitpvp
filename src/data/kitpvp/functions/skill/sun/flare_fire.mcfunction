@@ -7,7 +7,6 @@ tag @s remove kitpvp.sun_self
 execute at @s run kill @e[type=minecraft:bee,tag=kitpvp.sun_flare_token,distance=..16]
 
 scoreboard players set @s kitpvp.cd 300
-tellraw @a [{"text":"☀　","color":"gold"},{"text":"领域展开：太阳耀斑","color":"yellow","bold":true},{"text":"　☀","color":"gold"}]
+tellraw @a [{"text":"☀　","color":"gold"},{"text":"太阳耀斑","color":"yellow","bold":true},{"text":"　☀","color":"gold"}]
 execute as @a at @s run playsound minecraft:entity.blaze.shoot master @s ~ ~ ~ 0.9 1.2
 particle minecraft:flame ~ ~1 ~ 3 1.5 3 0.05 200
-title @s actionbar {"text":"太阳耀斑：15 秒冷却","color":"gold"}

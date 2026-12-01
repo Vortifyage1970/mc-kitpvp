@@ -5,7 +5,7 @@ kill @e[tag=kitpvp.mars_giant]
 kill @e[tag=kitpvp.mars_controller]
 execute as @a at @s run function kitpvp:music/rumbling/stop
 function kitpvp:music/rumbling_lyric/stop
-tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"地鸣停止了","color":"gray","italic":true}]
+tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"地鸣已停止","color":"gray","italic":true}]
 # 结束音效（参考里渔夫的 domain_end）
 execute as @a at @s run playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.6 1.2
 execute as @a at @s run playsound minecraft:entity.wither.death master @s ~ ~ ~ 0.7 0.7

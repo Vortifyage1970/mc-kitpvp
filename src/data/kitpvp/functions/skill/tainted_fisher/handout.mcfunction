@@ -5,5 +5,5 @@ execute unless data entity @s Inventory[{tag:{KitTaintedFisherDomain:1b}}] run f
 
 tag @s remove kitpvp.tainted_fisher_handout
 
-title @s actionbar {"text":"两个技能已就绪","color":"dark_aqua"}
+title @s actionbar {"text":"技能已就绪","color":"dark_aqua"}
 playsound minecraft:entity.item.pickup master @s ~ ~ ~ 0.6 1.3

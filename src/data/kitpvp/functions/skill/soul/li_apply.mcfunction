@@ -11,5 +11,5 @@ scoreboard players set #litimer kitpvp.game 0
 # 生成位置 = 调用方的位置（由 use_li 的 `at @e[魂石载体]` 给到，即蛋落点）
 summon minecraft:pig ~ ~ ~ {Tags:["kitpvp.li_pig","kitpvp.soul_li_pig"],CustomName:'{"text":"iLsacuL","color":"light_purple"}',CustomNameVisible:1b,PersistenceRequired:1b,Health:20.0f,Attributes:[{Name:"minecraft:generic.max_health",Base:20.0}],ActiveEffects:[{Id:11b,Amplifier:4b,Duration:-1,ShowParticles:0b}]}
 
-title @s actionbar {"text":"魂石·iLsacuL：获得一只抗性提升 V 的 iLsacuL（常驻）","color":"light_purple"}
+title @s actionbar {"text":"魂石·iLsacuL：召唤一只抗性提升 V 的 iLsacuL","color":"light_purple"}
 playsound minecraft:entity.pig.ambient master @s ~ ~ ~ 1 0.8

@@ -9,4 +9,4 @@ effect give @s minecraft:levitation 5 0 true
 particle minecraft:soul_fire_flame ~ ~1 ~ 0.6 0.6 0.6 0.15 40 normal
 particle minecraft:large_smoke ~ ~1 ~ 0.6 0.6 0.6 0.1 30 normal
 playsound minecraft:entity.wither.spawn master @a ~ ~ ~ 0.7 1.6
-title @s actionbar {"text":"诅咒降临","color":"dark_red"}
+title @s actionbar {"text":"！被诅咒了！","color":"dark_red"}

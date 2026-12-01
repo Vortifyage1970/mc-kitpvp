@@ -1,7 +1,7 @@
 file,line,kind,subsystem,generated,text
 debug/build.mcfunction,15,title,调试（正式服无关）,1,
 debug/build.mcfunction,16,title,调试（正式服无关）,1,建造模式
-debug/build.mcfunction,17,title,调试（正式服无关）,1,创造 / 已退出游戏统计
+debug/build.mcfunction,17,title,调试（正式服无关）,1,创造模式+退出游戏统计
 debug/dummy.mcfunction,2,item-name,调试（正式服无关）,1,训练假人
 debug/dummy.mcfunction,5,tellraw,调试（正式服无关）,1,[debug]已在身旁生成训练假人（30 血铁套僵尸）
 debug/dummy_clear.mcfunction,3,tellraw,调试（正式服无关）,1,[debug]训练假人已清理
@@ -15,26 +15,26 @@ debug/force_start.mcfunction,27,title,调试（正式服无关）,1,
 debug/force_start.mcfunction,28,title,调试（正式服无关）,1,[debug] 开局
 debug/force_start.mcfunction,29,title,调试（正式服无关）,1,只传送已准备的玩家
 debug/music.mcfunction,1,tellraw,调试（正式服无关）,1,═══ 点歌（debug） ═══
-debug/music.mcfunction,2,tellraw,调试（正式服无关）,1,[雨爱]播内置的《雨爱》（音符盒，114 个事件）
-debug/music.mcfunction,3,tellraw,调试（正式服无关）,1,[ISOxo - 非人类]MVP 凯歌（Queen 胜利时的那首）
-debug/music.mcfunction,4,tellraw,调试（正式服无关）,1,[伊邪那岐]MVP 凯歌（Vortifyage1970 胜利时的那首）
-debug/music.mcfunction,5,tellraw,调试（正式服无关）,1,[Winning]默认 MVP 凯歌（Laura Shigihara - Winning）
-debug/music.mcfunction,6,tellraw,调试（正式服无关）,1,[The Rumbling]地鸣（1:29）
-debug/music.mcfunction,7,tellraw,调试（正式服无关）,1,[all my people]all my people（NBS 音符盒，约 34 秒，带歌词）
-debug/music.mcfunction,8,tellraw,调试（正式服无关）,1,[ 停止全部 ]停掉所有正在放的曲子
+debug/music.mcfunction,2,tellraw,调试（正式服无关）,1,[雨爱]《雨爱》
+debug/music.mcfunction,3,tellraw,调试（正式服无关）,1,[ISOxo - 非人类]MVP 凯歌
+debug/music.mcfunction,4,tellraw,调试（正式服无关）,1,[伊奘诺物质]MVP 凯歌
+debug/music.mcfunction,5,tellraw,调试（正式服无关）,1,[Winning]默认 MVP 凯歌
+debug/music.mcfunction,6,tellraw,调试（正式服无关）,1,[The Rumbling]地鸣
+debug/music.mcfunction,7,tellraw,调试（正式服无关）,1,[all my people]all my people
+debug/music.mcfunction,8,tellraw,调试（正式服无关）,1,[ 停止全部 ]停止播放
 debug/music.mcfunction,9,tellraw,调试（正式服无关）,1,[ 返回 ]回到 debug 菜单
 debug/music_amp.mcfunction,7,tellraw,调试（正式服无关）,1,[音乐]all my people
 debug/music_rumbling.mcfunction,4,tellraw,调试（正式服无关）,1,[音乐] The Rumbling
 debug/notch_mode.mcfunction,11,tellraw,调试（正式服无关）,1,[debug]Notch 模式：已开启（饱和 I + 生命恢复 X + 攻击伤害 +10，再点一次关闭）。
 debug/notch_mode.mcfunction,17,tellraw,调试（正式服无关）,1,[debug]Notch 模式：已关闭。
 debug/off.mcfunction,11,tellraw,调试（正式服无关）,1,[debug]已关闭，自动结算恢复。
-debug/on.mcfunction,5,tellraw,调试（正式服无关）,1,[debug]已开启：单人开局不会自动判胜；自动结算停用。
+debug/on.mcfunction,5,tellraw,调试（正式服无关）,1,[debug]已开启，自动结算停用。
 debug/on.mcfunction,6,tellraw,调试（正式服无关）,1,▶ force_start
 debug/on.mcfunction,7,tellraw,调试（正式服无关）,1,▶ play
 debug/on.mcfunction,8,tellraw,调试（正式服无关）,1,▶ build
 debug/on.mcfunction,9,tellraw,调试（正式服无关）,1,▶ status
 debug/on.mcfunction,10,tellraw,调试（正式服无关）,1,▶ music
-debug/on.mcfunction,11,tellraw,调试（正式服无关）,1,▶ dummy正前方 3 格生成 200 血铁套僵尸（训练假人）
+debug/on.mcfunction,11,tellraw,调试（正式服无关）,1,▶ dummy附近 3 格生成铁套僵尸（训练假人）
 debug/on.mcfunction,12,tellraw,调试（正式服无关）,1,▶ dummy_clear清掉所有训练假人
 debug/on.mcfunction,13,tellraw,调试（正式服无关）,1,▶ notch_mode
 debug/on.mcfunction,14,tellraw,调试（正式服无关）,1,▶ force_reset
@@ -71,14 +71,14 @@ game/reset.mcfunction,56,bossbar,对局流程,0,□ 蓝门
 game/reset.mcfunction,59,bossbar,对局流程,0,□ 红门
 game/reset.mcfunction,62,bossbar,对局流程,0,□ 紫门
 game/reset.mcfunction,83,tellraw,对局流程,0,[系统]本局已重置，回到主大厅
-game/start.mcfunction,5,tellraw,对局流程,0,需要至少 2 名已选职业的玩家才能开始
+game/start.mcfunction,5,tellraw,对局流程,0,至少需要2名已选职业的玩家才能开始
 game/start_impl.mcfunction,62,title,对局流程,0,
 game/start_impl.mcfunction,63,title,对局流程,0,游戏开始
-game/sudden_death_start.mcfunction,2,tellraw,对局流程,0,8 分钟已到，进入突然死亡！
-game/timer_tick.mcfunction,9,title,对局流程,0,距突然死亡还有 4 分钟
-game/timer_tick.mcfunction,10,title,对局流程,0,距突然死亡还有 3 分钟
-game/timer_tick.mcfunction,11,title,对局流程,0,距突然死亡还有 2 分钟
-game/timer_tick.mcfunction,12,title,对局流程,0,距突然死亡还有 1 分钟
+game/sudden_death_start.mcfunction,2,tellraw,对局流程,0,进入突然死亡模式！
+game/timer_tick.mcfunction,9,title,对局流程,0,离突然死亡还有 4 分钟
+game/timer_tick.mcfunction,10,title,对局流程,0,离突然死亡还有 3 分钟
+game/timer_tick.mcfunction,11,title,对局流程,0,离突然死亡还有 2 分钟
+game/timer_tick.mcfunction,12,title,对局流程,0,离突然死亡还有 1 分钟
 kit/alchemist.mcfunction,21,tellraw,kit,0,已选择药剂师
 kit/archer.mcfunction,19,tellraw,kit,0,已选择弓箭手
 kit/arsonist.mcfunction,10,item-name,kit,0,
@@ -87,7 +87,7 @@ kit/arsonist.mcfunction,20,tellraw,kit,0,已选择纵火狂
 kit/assassin.mcfunction,21,tellraw,kit,0,已选择刺客
 kit/bomber.mcfunction,32,tellraw,kit,0,已选择炸弹兵
 kit/burger.mcfunction,22,tellraw,kit,0,已选择汉堡小子
-kit/chaos.mcfunction,17,item-lore/item-name,kit,0,混沌重铸右键：清掉手上的武器，随机重铸一把（冷却 30 秒）
+kit/chaos.mcfunction,17,item-name,kit,0,混沌重铸
 kit/chaos.mcfunction,18,tellraw,kit,0,已选择混沌战士
 kit/chaos_archer.mcfunction,11,item-name,kit,0,
 kit/chaos_archer.mcfunction,14,item-name,kit,0,
@@ -95,10 +95,8 @@ kit/chaos_archer.mcfunction,21,tellraw,kit,0,已选择混沌弓箭手
 kit/civil.mcfunction,13,item-name,kit,0,
 kit/civil.mcfunction,32,tellraw,kit,0,已选择文明小子
 kit/earth.mcfunction,24,tellraw,kit,0,已选择地球
-kit/enchanter.mcfunction,17,item-lore/item-name,kit,0,《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）拿着它才会成长：附近越多人升得越快
+kit/enchanter.mcfunction,17,item-lore/item-name,kit,0,《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）持有以成长，靠近其他人以增加升级速度
 kit/enchanter.mcfunction,41,tellraw,kit,0,已选择附魔师
-kit/enchanter.mcfunction,42,tellraw,kit,0,拿《神学大全》才会成长：6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒升 1 级（副手翻倍）
-kit/enchanter.mcfunction,43,tellraw,kit,0,1~9 级每级五件一起升；满 9 级后每级随机一件 +1
 kit/enderman.mcfunction,19,tellraw,kit,0,已选择末影人
 kit/farmer.mcfunction,14,item-name,kit,0,
 kit/farmer.mcfunction,18,tellraw,kit,0,已选择农夫
@@ -114,7 +112,7 @@ kit/halley.mcfunction,30,tellraw,kit,0,已选择哈雷彗星
 kit/info/alchemist.mcfunction,1,tellraw,职业卡片,1,
 kit/info/alchemist.mcfunction,2,tellraw,职业卡片,1,│ 职业名：药剂师
 kit/info/alchemist.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/alchemist.mcfunction,4,tellraw,职业卡片,1,│ 简介：用多种药水强化肉体的调配家
+kit/info/alchemist.mcfunction,4,tellraw,职业卡片,1,│ 简介：用多种药水强化自身的酿造者
 kit/info/alchemist.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：石剑
 单次伤害：攻击速度：附魔：—"
 kit/info/alchemist.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -192,7 +190,7 @@ kit/info/assassin.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以刺客
 kit/info/bomber.mcfunction,1,tellraw,职业卡片,1,
 kit/info/bomber.mcfunction,2,tellraw,职业卡片,1,│ 职业名：炸弹兵
 kit/info/bomber.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/bomber.mcfunction,4,tellraw,职业卡片,1,│ 简介：以巧妙爆炸致命打击的破坏者
+kit/info/bomber.mcfunction,4,tellraw,职业卡片,1,│ 简介：掌握巧妙爆炸的破坏者
 kit/info/bomber.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：木剑
 单次伤害：攻击速度：附魔：—"
 kit/info/bomber.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -228,7 +226,7 @@ kit/info/burger.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：金胸甲
 kit/info/burger.mcfunction,10,tellraw,职业卡片,1,│ 护腿：（空）
 kit/info/burger.mcfunction,11,tellraw,职业卡片,1,│ 靴子：金靴子
 kit/info/burger.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟鸡肉 x
-kit/info/burger.mcfunction,13,tellraw,职业卡片,1,│ 技能：汉堡兽—— 按住 Shift 蓄力，进度显示在上方进度条；每满秒一声提示音，蓄到秒全场提示，蓄满秒在随机存活玩家处召唤汉堡兽（血、免疫击退、抗性 V、跳跃提升 VI、超高攻击，敌对所有玩家）
+kit/info/burger.mcfunction,13,tellraw,职业卡片,1,│ 技能：汉堡兽—— 按住 Shift 蓄力，进度显示在上方进度条；每满秒一声提示音，蓄到秒全场提示，蓄满秒在随机存活玩家处召唤汉堡兽（血、免疫击退、抗性V、跳跃提升VI、超高攻击，敌对所有玩家）
 kit/info/burger.mcfunction,14,tellraw,职业卡片,1,│ 命数：
 kit/info/burger.mcfunction,15,tellraw,职业卡片,1,
 kit/info/burger.mcfunction,16,tellraw,职业卡片,1,[ 确认选择 ]以汉堡小子参战[ 返回 ]回到抽象列表
@@ -246,13 +244,12 @@ kit/info/chaos.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔
 kit/info/chaos.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：锁链胸甲
 kit/info/chaos.mcfunction,10,tellraw,职业卡片,1,│ 护腿：锁链护腿（护甲值
 kit/info/chaos.mcfunction,11,tellraw,职业卡片,1,│ 靴子：锁链靴子
-kit/info/chaos.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x一把会碎的武器（19 种之一）「混沌重铸」望远镜
-kit/info/chaos.mcfunction,13,tellraw,职业卡片,1,│ 被动：手里永远只有一把。它用得很快，用尽的一瞬就换成下一把——不会空手，也不会重复。
-kit/info/chaos.mcfunction,14,tellraw,职业卡片,1,│ 技能：碎刃重铸—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
-kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,│ 命数：
-kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,
-kit/info/chaos.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+kit/info/chaos.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x一把易碎的武器（19 种之一）「混沌重铸」望远镜
+kit/info/chaos.mcfunction,13,tellraw,职业卡片,1,│ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
+kit/info/chaos.mcfunction,14,tellraw,职业卡片,1,│ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
+kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 命数：
+kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,
+kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
 kit/info/chaos_archer.mcfunction,1,tellraw,职业卡片,1,
 kit/info/chaos_archer.mcfunction,2,tellraw,职业卡片,1,│ 职业名：混沌弓箭手
 kit/info/chaos_archer.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（混沌）
@@ -315,7 +312,7 @@ kit/info/earth.mcfunction,19,tellraw,职业卡片,1,[ 确认选择 ]以地球参
 kit/info/enchanter.mcfunction,1,tellraw,职业卡片,1,
 kit/info/enchanter.mcfunction,2,tellraw,职业卡片,1,│ 职业名：附魔师
 kit/info/enchanter.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/enchanter.mcfunction,4,tellraw,职业卡片,1,│ 简介：打人涨剑、挨打涨甲，靠附魔追平战士
+kit/info/enchanter.mcfunction,4,tellraw,职业卡片,1,│ 简介：以知识不断成长的求道者
 kit/info/enchanter.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（开局，之后靠锋利成长）
 kit/info/enchanter.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/enchanter.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
@@ -335,7 +332,7 @@ kit/info/enchanter.mcfunction,20,tellraw,职业卡片,1,[ 确认选择 ]以附�
 kit/info/enderman.mcfunction,1,tellraw,职业卡片,1,
 kit/info/enderman.mcfunction,2,tellraw,职业卡片,1,│ 职业名：末影人
 kit/info/enderman.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/enderman.mcfunction,4,tellraw,职业卡片,1,│ 简介：瞬移作战的远程刺客
+kit/info/enderman.mcfunction,4,tellraw,职业卡片,1,│ 简介：瞬移作战的突袭刺客
 kit/info/enderman.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：铁剑
 单次伤害：攻击速度：附魔：—"
 kit/info/enderman.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -364,7 +361,7 @@ kit/info/farmer.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：铁胸甲
 kit/info/farmer.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿
 kit/info/farmer.mcfunction,11,tellraw,职业卡片,1,│ 靴子：铁靴子
 kit/info/farmer.mcfunction,12,tellraw,职业卡片,1,│ 物品：工作台 x熟牛排 x
-kit/info/farmer.mcfunction,13,tellraw,职业卡片,1,│ 被动：耕地或锄头命中：速度 II + 急迫 I秒，并得个麦种；种下麦种：得个小麦；吃下面包：生命恢复 II + 抗性提升 II 各秒
+kit/info/farmer.mcfunction,13,tellraw,职业卡片,1,│ 被动：耕地或锄头命中：速度 II + 急迫 I秒，并得个麦种；种下麦种：得个小麦；吃下面包：生命恢复 II秒 + 抗性提升 II秒
 kit/info/farmer.mcfunction,14,tellraw,职业卡片,1,│ 技能：无
 kit/info/farmer.mcfunction,15,tellraw,职业卡片,1,│ 命数：
 kit/info/farmer.mcfunction,16,tellraw,职业卡片,1,
@@ -391,7 +388,7 @@ kit/info/fisher.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以渔夫�
 kit/info/ghost.mcfunction,1,tellraw,职业卡片,1,
 kit/info/ghost.mcfunction,2,tellraw,职业卡片,1,│ 职业名：幽灵
 kit/info/ghost.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（表）
-kit/info/ghost.mcfunction,4,tellraw,职业卡片,1,│ 简介：只有一次生命，靠速度与隐身周旋的潜行者
+kit/info/ghost.mcfunction,4,tellraw,职业卡片,1,│ 简介：以速度与隐身周旋的脆弱潜行者
 kit/info/ghost.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次伤害：（悬停查看详情）武器：金斧
 单次伤害：攻击速度：附魔：—"
 kit/info/ghost.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
@@ -416,7 +413,7 @@ kit/info/halley.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
 kit/info/halley.mcfunction,8,tellraw,职业卡片,1,│ 头盔：钻石头盔
 kit/info/halley.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：金胸甲
 kit/info/halley.mcfunction,10,tellraw,职业卡片,1,│ 护腿：金护腿
-kit/info/halley.mcfunction,11,tellraw,职业卡片,1,│ 靴子：钻石靴子（护甲 +1，韧性 +2）
+kit/info/halley.mcfunction,11,tellraw,职业卡片,1,│ 靴子：钻石靴子（护甲 +，韧性 +
 kit/info/halley.mcfunction,12,item-name/tellraw,职业卡片,1,│ 物品：金胡萝卜 x「天堂制造」令牌
 kit/info/halley.mcfunction,13,tellraw,职业卡片,1,│ 技能：天堂制造—— 右键令牌：所有参战玩家获得速度，持续秒；上限枚，每秒补枚
 kit/info/halley.mcfunction,14,tellraw,职业卡片,1,│ 被动：温度升高—— 每秒在聊天栏提示「温度升高......」，秒后受到瞬间伤害II
@@ -458,7 +455,7 @@ kit/info/mars.mcfunction,10,tellraw,职业卡片,1,│ 护腿：金护腿（保�
 kit/info/mars.mcfunction,11,tellraw,职业卡片,1,│ 靴子：皮革靴子（保护III
 kit/info/mars.mcfunction,12,tellraw,职业卡片,1,│ 物品：诅咒剑熟鸡肉 x地鸣（一次性）
 kit/info/mars.mcfunction,13,tellraw,职业卡片,1,│ 被动：诅咒累积—— 用诅咒剑对同一目标累计次命中，目标立刻吃下缓慢III/ 虚弱 / 凋零I/ 失明 / 瞬间伤害 / 漂浮秒
-kit/info/mars.mcfunction,14,tellraw,职业卡片,1,│ 技能：地鸣—— 一次性：聊天栏「领域展开·地鸣」，在施法者脚下 +8 召唤血巨人（乘客为血会追人的驾驶员）；巨人存活时每秒（24 刻）在周围刷出一只生灵，巨人死亡时驾驶员一起死、音乐停止
+kit/info/mars.mcfunction,14,tellraw,职业卡片,1,│ 技能：地鸣—— 一次性：聊天栏「领域展开·地鸣」，在施法者脚下 +召唤血巨人（乘客为血会追人的驾驶员）；巨人存活时每秒（刻）在周围刷出一只生灵，巨人死亡时驾驶员一起死、音乐停止
 kit/info/mars.mcfunction,15,tellraw,职业卡片,1,│ 命数：
 kit/info/mars.mcfunction,16,tellraw,职业卡片,1,
 kit/info/mars.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以火星参战[ 返回 ]回到主大厅菜单
@@ -622,7 +619,7 @@ kit/info/tainted_bomber.mcfunction,22,tellraw,职业卡片,1,[ 确认选择 ]以
 kit/info/tainted_enchanter.mcfunction,1,tellraw,职业卡片,1,
 kit/info/tainted_enchanter.mcfunction,2,tellraw,职业卡片,1,│ 职业名：里·附魔师
 kit/info/tainted_enchanter.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（里）
-kit/info/tainted_enchanter.mcfunction,4,tellraw,职业卡片,1,┃ 简介：抽卡师：一次抽卡要么涨附魔、要么白嫖护盾、要么开赌场
+kit/info/tainted_enchanter.mcfunction,4,tellraw,职业卡片,1,┃ 简介：用抽卡变强的癫狂赌徒
 kit/info/tainted_enchanter.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（开局，之后靠锋利成长）
 kit/info/tainted_enchanter.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/tainted_enchanter.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
@@ -631,13 +628,13 @@ kit/info/tainted_enchanter.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：金�
 kit/info/tainted_enchanter.mcfunction,10,tellraw,职业卡片,1,│ 护腿：金护腿
 kit/info/tainted_enchanter.mcfunction,11,tellraw,职业卡片,1,│ 靴子：金靴子
 kit/info/tainted_enchanter.mcfunction,12,tellraw,职业卡片,1,┃ 物品：金胡萝卜、「单抽」、「十连」
-kit/info/tainted_enchanter.mcfunction,13,tellraw,职业卡片,1,┃ 技能：单抽：右键受 3 点伤害抽一次（与十连共享 1 秒冷却）；十连：每 0.8 秒抽一次、共 10 次，每次 -2.5 血（与单抽共享 10 秒冷却）
-kit/info/tainted_enchanter.mcfunction,14,tellraw,职业卡片,1,┃ 概率：三星 89.4% 蓄力四星 10%大奖 0.6%
-kit/info/tainted_enchanter.mcfunction,15,tellraw,职业卡片,1,┃ 保底：前 73 抽 0.6%；第 74 抽起每抽 +6%，第 90 抽必出
+kit/info/tainted_enchanter.mcfunction,13,tellraw,职业卡片,1,┃ 技能：单抽：右键受点伤害抽一次（与十连共享秒冷却）；十连：每秒抽一次、共次，每次 -血（与单抽共享秒冷却）
+kit/info/tainted_enchanter.mcfunction,14,tellraw,职业卡片,1,┃ 概率：三星蓄力四星 10%大奖 0.6%
+kit/info/tainted_enchanter.mcfunction,15,tellraw,职业卡片,1,┃ 保底：前抽；第抽起每抽 +，第抽必出
 kit/info/tainted_enchanter.mcfunction,16,tellraw,职业卡片,1,│ 命数：
 kit/info/tainted_enchanter.mcfunction,17,tellraw,职业卡片,1,
 kit/info/tainted_enchanter.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以里·附魔师参战[ 返回 ]回到主大厅菜单
-kit/info/tainted_enchanter.mcfunction,19,tellraw,职业卡片,1,┃ 四星：随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 点（20 秒）
+kit/info/tainted_enchanter.mcfunction,19,tellraw,职业卡片,1,┃ 四星：随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收点（秒）
 kit/info/tainted_enchanter.mcfunction,20,tellraw,职业卡片,1,┃ 大奖：坐杀博徒 60 秒（生命恢复 IV，抽卡照常手动）
 kit/info/tainted_enderman.mcfunction,1,tellraw,职业卡片,1,
 kit/info/tainted_enderman.mcfunction,2,tellraw,职业卡片,1,│ 职业名：里·末影人
@@ -670,7 +667,7 @@ kit/info/tainted_farmer.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：铁胸�
 kit/info/tainted_farmer.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿（耐久III
 kit/info/tainted_farmer.mcfunction,11,tellraw,职业卡片,1,│ 靴子：铁靴子（耐久III
 kit/info/tainted_farmer.mcfunction,12,tellraw,职业卡片,1,│ 物品：工作台 x烤马铃薯 x开始一场起义召集农民
-kit/info/tainted_farmer.mcfunction,13,tellraw,职业卡片,1,│ 被动：与表农夫同款耕地被动：速度 II + 急迫 I秒并得麦种；播种得个小麦；吃面包再生 II + 抗性 II 各秒
+kit/info/tainted_farmer.mcfunction,13,tellraw,职业卡片,1,│ 被动：与表农夫同款耕地被动：速度 II + 急迫 I秒并得麦种；播种得个小麦；吃面包再生 II秒 + 抗性 II秒
 kit/info/tainted_farmer.mcfunction,14,tellraw,职业卡片,1,│ 技能：开始一场起义—— 召出血的农民起义领袖（常驻力量II+ 速度I），每秒召一只石锄农民，另有每秒由随机一只石锄农民召一只木锄农民；上限
 kit/info/tainted_farmer.mcfunction,15,tellraw,职业卡片,1,│ 技能冷却：开局个蛋，用掉不补
 kit/info/tainted_farmer.mcfunction,16,tellraw,职业卡片,1,│ 技能：召集农民—— 随机把最多只「农民」（地球召唤的同名农民也算）传送到落点
@@ -805,7 +802,7 @@ kit/info/tamer.mcfunction,8,tellraw,职业卡片,1,│ 头盔：锁链头盔（�
 kit/info/tamer.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：锁链胸甲
 kit/info/tamer.mcfunction,10,tellraw,职业卡片,1,│ 护腿：锁链护腿
 kit/info/tamer.mcfunction,11,tellraw,职业卡片,1,│ 靴子：锁链靴子
-kit/info/tamer.mcfunction,12,tellraw,职业卡片,1,│ 物品：南瓜派 x骨头 x苹果 x鞍 x狼蛋 x马蛋 x鹦鹉蛋 x海豚蛋 x狐狸蛋 x青蛙蛋 x海龟蛋 x山羊蛋 x鲑鱼蛋 x
+kit/info/tamer.mcfunction,12,tellraw,职业卡片,1,│ 物品：南瓜派 x骨头 x苹果 x鞍 x狼蛋 x马蛋 x鹦鹉蛋 x海豚蛋 x狐狸蛋 x青蛙蛋 x蝌蚪蛋 x海龟蛋 x山羊蛋 x鲑鱼蛋 x
 kit/info/tamer.mcfunction,13,tellraw,职业卡片,1,│ 被动：
 kit/info/tamer.mcfunction,14,tellraw,职业卡片,1,│ 技能：唤狼—— 每秒获得个狼蛋，右键放狼、用骨头驯服
 kit/info/tamer.mcfunction,15,tellraw,职业卡片,1,│ 技能冷却：秒补（上限
@@ -894,8 +891,8 @@ kit/info/werewolf.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以狼人
 kit/info/zhanshishi.mcfunction,1,tellraw,职业卡片,1,
 kit/info/zhanshishi.mcfunction,2,tellraw,职业卡片,1,│ 职业名：陷阱师
 kit/info/zhanshishi.mcfunction,3,tellraw,职业卡片,1,│ 分类：职业职业
-kit/info/zhanshishi.mcfunction,4,tellraw,职业卡片,1,│ 简介：满地埋雷，等人来踩
-kit/info/zhanshishi.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（木剑，击退 I）
+kit/info/zhanshishi.mcfunction,4,tellraw,职业卡片,1,│ 简介：用陷阱协助作战的阴险者
+kit/info/zhanshishi.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（木剑，击退I
 kit/info/zhanshishi.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/zhanshishi.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
 kit/info/zhanshishi.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔
@@ -904,10 +901,10 @@ kit/info/zhanshishi.mcfunction,10,tellraw,职业卡片,1,│ 护腿：铁护腿
 kit/info/zhanshishi.mcfunction,11,tellraw,职业卡片,1,│ 靴子：铁靴
 kit/info/zhanshishi.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟羊肉 x
 kit/info/zhanshishi.mcfunction,13,tellraw,职业卡片,1,│ 陷阱：丢在地上即布置；自己捡回是回收，别人捡走会触发
-kit/info/zhanshishi.mcfunction,14,tellraw,职业卡片,1,│ 绊索：上限秒补 1 → 缓慢 III + 失明 5 秒
-kit/info/zhanshishi.mcfunction,15,tellraw,职业卡片,1,│ 漂浮：每跳跃次 +1（无上限）→ 飘浮 XII 1 秒
-kit/info/zhanshishi.mcfunction,16,tellraw,职业卡片,1,│ 蠹虫：上限秒补 1 → 25 血「陷阱虫」（力量 I / 速度 I，对布陷阱者友好）
-kit/info/zhanshishi.mcfunction,17,tellraw,职业卡片,1,│ 猛毒：开局个，不补货 → 中毒 II + 挖掘疲劳 II + 虚弱 10 秒
+kit/info/zhanshishi.mcfunction,14,tellraw,职业卡片,1,│ 绊索：上限秒补→ 缓慢III+ 失明秒
+kit/info/zhanshishi.mcfunction,15,tellraw,职业卡片,1,│ 漂浮：每跳跃次 +（无上限）→ 飘浮 XII秒
+kit/info/zhanshishi.mcfunction,16,tellraw,职业卡片,1,│ 蠹虫：上限秒补血「陷阱虫」（力量I/ 速度I，对布陷阱者友好）
+kit/info/zhanshishi.mcfunction,17,tellraw,职业卡片,1,│ 猛毒：开局个，不补货 → 中毒II+ 挖掘疲劳II+ 虚弱秒
 kit/info/zhanshishi.mcfunction,18,tellraw,职业卡片,1,│ 爆炸：上限，死亡时补货 → 召唤引燃苦力怕
 kit/info/zhanshishi.mcfunction,19,tellraw,职业卡片,1,│ 命数：
 kit/info/zhanshishi.mcfunction,20,tellraw,职业卡片,1,
@@ -919,14 +916,14 @@ kit/info/zhuzhiwu.mcfunction,4,tellraw,职业卡片,1,│ 简介：以辞令退�
 kit/info/zhuzhiwu.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（石剑）
 kit/info/zhuzhiwu.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/zhuzhiwu.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
-kit/info/zhuzhiwu.mcfunction,8,tellraw,职业卡片,1,│ 头盔：皮革头盔（护甲 2）
-kit/info/zhuzhiwu.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：皮革胸甲（护甲 5）
-kit/info/zhuzhiwu.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿（护甲 3）
-kit/info/zhuzhiwu.mcfunction,11,tellraw,职业卡片,1,│ 靴子：皮革靴（护甲 2）
+kit/info/zhuzhiwu.mcfunction,8,tellraw,职业卡片,1,│ 头盔：皮革头盔（护甲
+kit/info/zhuzhiwu.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：皮革胸甲（护甲
+kit/info/zhuzhiwu.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿（护甲
+kit/info/zhuzhiwu.mcfunction,11,tellraw,职业卡片,1,│ 靴子：皮革靴（护甲
 kit/info/zhuzhiwu.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x
 kit/info/zhuzhiwu.mcfunction,13,tellraw,职业卡片,1,│ 被动：辞锋—— 命中任意实体时概率把它随机传送到另一名玩家处
 kit/info/zhuzhiwu.mcfunction,14,tellraw,职业卡片,1,│ 技能：辞令—— 右键令牌：秒内 攻击力、攻速x10、护甲、护甲韧性
-kit/info/zhuzhiwu.mcfunction,15,tellraw,职业卡片,1,│ 技能冷却：上限秒补 1
+kit/info/zhuzhiwu.mcfunction,15,tellraw,职业卡片,1,│ 技能冷却：上限秒补
 kit/info/zhuzhiwu.mcfunction,16,tellraw,职业卡片,1,│ 命数：
 kit/info/zhuzhiwu.mcfunction,17,tellraw,职业卡片,1,
 kit/info/zhuzhiwu.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以烛之武参战[ 返回 ]回到历史列表
@@ -966,18 +963,18 @@ kit/list/classic.mcfunction,3,tellraw,职业列表菜单,0,[弓箭手]远程消�
 kit/list/classic.mcfunction,4,tellraw,职业列表菜单,0,[坦克]高护甲低速的肉盾高护甲低速的肉盾
 kit/list/classic.mcfunction,5,tellraw,职业列表菜单,0,[刺客]高速突进的暗杀者高速突进的暗杀者
 kit/list/classic.mcfunction,6,tellraw,职业列表菜单,0,[纵火狂]把战场烧成灰烬的纵火者把战场烧成灰烬的纵火者
-kit/list/classic.mcfunction,7,tellraw,职业列表菜单,0,[幽灵]只有一次生命，靠速度与隐身周旋的潜行者只有一次生命，靠速度与隐身周旋的潜行者
+kit/list/classic.mcfunction,7,tellraw,职业列表菜单,0,[幽灵]以速度与隐身周旋的脆弱潜行者以速度与隐身周旋的脆弱潜行者
 kit/list/classic.mcfunction,8,tellraw,职业列表菜单,0,[渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手
 kit/list/classic.mcfunction,9,tellraw,职业列表菜单,0,[海盗]依托斧头与手炮的强夺者依托斧头与手炮的强夺者
-kit/list/classic.mcfunction,10,tellraw,职业列表菜单,0,[末影人]瞬移作战的远程刺客瞬移作战的远程刺客
+kit/list/classic.mcfunction,10,tellraw,职业列表菜单,0,[末影人]瞬移作战的突袭刺客瞬移作战的突袭刺客
 kit/list/classic.mcfunction,11,tellraw,职业列表菜单,0,[史莱姆]灵活跳跃的杂耍者灵活跳跃的杂耍者
 kit/list/classic.mcfunction,12,tellraw,职业列表菜单,0,[驯兽师]围绕动物的角色围绕动物的角色
-kit/list/classic.mcfunction,13,tellraw,职业列表菜单,0,[药剂师]用多种药水强化肉体的调配家用多种药水强化肉体的调配家
+kit/list/classic.mcfunction,13,tellraw,职业列表菜单,0,[药剂师]用多种药水强化自身的酿造者用多种药水强化自身的酿造者
 kit/list/classic.mcfunction,14,tellraw,职业列表菜单,0,[农夫]收获耕种果实的劳作者收获耕种果实的劳作者
 kit/list/classic.mcfunction,15,tellraw,职业列表菜单,0,[僵尸]多一条血条的血牛多一条血条的血牛
 kit/list/classic.mcfunction,16,tellraw,职业列表菜单,0,[狼人]永不满足的嗜血追猎者永不满足的嗜血追猎者
-kit/list/classic.mcfunction,17,tellraw,职业列表菜单,0,[炸弹兵]以巧妙爆炸致命打击的破坏者以巧妙爆炸致命打击的破坏者
-kit/list/classic.mcfunction,18,tellraw,职业列表菜单,0,[附魔师]拿书成长、越打越强的附魔战士拿书成长、越打越强的附魔战士
+kit/list/classic.mcfunction,17,tellraw,职业列表菜单,0,[炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者
+kit/list/classic.mcfunction,18,tellraw,职业列表菜单,0,[附魔师]以知识不断成长的求道者以知识不断成长的求道者
 kit/list/classic.mcfunction,19,tellraw,职业列表菜单,0,[表职业随机]只在经典（表）职业里随机一个并直接确认只在经典（表）职业里随机一个并直接确认
 kit/list/classic.mcfunction,20,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/classic_chaos.mcfunction,1,tellraw,职业列表菜单,0,═══ 经典（混沌） ═══
@@ -996,7 +993,7 @@ kit/list/classic_tainted.mcfunction,9,tellraw,职业列表菜单,0,[里·史莱�
 kit/list/classic_tainted.mcfunction,10,tellraw,职业列表菜单,0,[里·炸弹兵]狂轰滥炸敌人的疯狂者狂轰滥炸敌人的疯狂者
 kit/list/classic_tainted.mcfunction,11,tellraw,职业列表菜单,0,[里·末影人]在墙与墙之间开洞的传送者在墙与墙之间开洞的传送者
 kit/list/classic_tainted.mcfunction,12,tellraw,职业列表菜单,0,[里·农夫]让耕作化作暴动的起义者让耕作化作暴动的起义者
-kit/list/classic_tainted.mcfunction,13,tellraw,职业列表菜单,0,[里·附魔师]开局赌场、抽卡变强的赌徒开局赌场、抽卡变强的赌徒
+kit/list/classic_tainted.mcfunction,13,tellraw,职业列表菜单,0,[里·附魔师]用抽卡变强的癫狂赌徒用抽卡变强的癫狂赌徒
 kit/list/classic_tainted.mcfunction,14,tellraw,职业列表菜单,0,[里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认
 kit/list/classic_tainted.mcfunction,15,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/history.mcfunction,1,tellraw,职业列表菜单,0,═══ 历史 ═══
@@ -1008,7 +1005,7 @@ kit/list/meme.mcfunction,3,tellraw,职业列表菜单,0,[李朱俊泽]围绕李�
 kit/list/meme.mcfunction,4,tellraw,职业列表菜单,0,[汉堡小子]制作汉堡兽摧毁一切之人制作汉堡兽摧毁一切之人
 kit/list/meme.mcfunction,5,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/operator.mcfunction,1,tellraw,职业列表菜单,0,═══ 职业职业 ═══
-kit/list/operator.mcfunction,2,tellraw,职业列表菜单,0,[陷阱师]满地埋雷，等人来踩满地埋雷，等人来踩
+kit/list/operator.mcfunction,2,tellraw,职业列表菜单,0,[陷阱师]用陷阱协助作战的阴险者用陷阱协助作战的阴险者
 kit/list/operator.mcfunction,3,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list.mcfunction,1,tellraw,kit,0,═══════ 选择职业 ═══════
 kit/list.mcfunction,2,tellraw,kit,0,── 分类 ──
@@ -1039,9 +1036,9 @@ kit/tainted_arsonist.mcfunction,20,tellraw,kit,0,已选择里·纵火狂
 kit/tainted_bomber.mcfunction,27,tellraw,kit,0,已选择里·炸弹兵
 kit/tainted_enchanter.mcfunction,15,item-lore/item-name,kit,0,单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 kit/tainted_enchanter.mcfunction,16,item-lore/item-name,kit,0,十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
-kit/tainted_enchanter.mcfunction,55,tellraw,kit,0,已选择里·附魔师
-kit/tainted_enchanter.mcfunction,56,tellraw,kit,0,右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
-kit/tainted_enchanter.mcfunction,57,tellraw,kit,0,抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
+kit/tainted_enchanter.mcfunction,53,tellraw,kit,0,已选择里·附魔师
+kit/tainted_enchanter.mcfunction,54,tellraw,kit,0,右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
+kit/tainted_enchanter.mcfunction,55,tellraw,kit,0,抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
 kit/tainted_enderman.mcfunction,15,item-name,kit,0,传送枪
 kit/tainted_enderman.mcfunction,21,tellraw,kit,0,已选择里·末影人
 kit/tainted_farmer.mcfunction,20,item-name,kit,0,开始一场起义
@@ -1080,22 +1077,22 @@ kit/zhuzhiwu.mcfunction,13,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,14,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,27,tellraw,kit,0,已选择烛之武
 kit/zombie.mcfunction,20,tellraw,kit,0,已选择僵尸
-load.mcfunction,660,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,666,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,672,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,678,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,684,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,690,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,696,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,702,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,708,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,714,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,720,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,726,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,732,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,738,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,744,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,750,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,662,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,668,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,674,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,680,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,686,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,692,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,698,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,704,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,710,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,716,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,722,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,728,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,734,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,740,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,746,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,752,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
 lobby/build_stands.mcfunction,15,item-name,大厅,0,
 lobby/build_stands.mcfunction,17,item-name,大厅,0,
 lobby/build_stands.mcfunction,19,item-name,大厅,0,
@@ -1126,11 +1123,11 @@ lobby/give_items.mcfunction,4,item-name,大厅,0,已准备
 lobby/give_items.mcfunction,5,item-name,大厅,0,准备
 lobby/give_items.mcfunction,7,item-name,大厅,0,大厅剑
 lobby/menu.mcfunction,1,tellraw,大厅,0,═══════ 职业战争 ═══════
-lobby/menu.mcfunction,2,tellraw,大厅,0,[ 选择职业 ]查看职业介绍并选择
-lobby/menu.mcfunction,3,tellraw,大厅,0,[ 选择地图 ]选择本局对战地图
-lobby/menu.mcfunction,4,tellraw,大厅,0,[ 初始化我 ]清空背包并重置自身状态
+lobby/menu.mcfunction,2,tellraw,大厅,0,[ 选择职业 ]查看职业并选择
+lobby/menu.mcfunction,3,tellraw,大厅,0,[ 选择地图 ]选择对战地图
+lobby/menu.mcfunction,4,tellraw,大厅,0,[ 初始化我 ]重置自身状态
 lobby/menu.mcfunction,6,tellraw,大厅,0,
-lobby/ready_check.mcfunction,6,tellraw,大厅,0,只差未准备
+lobby/ready_check.mcfunction,6,tellraw,大厅,0,只剩未准备
 lobby/ready_off.mcfunction,7,title,大厅,0,已取消准备
 lobby/ready_on.mcfunction,7,title,大厅,0,已准备
 lobby/ready_toggle.mcfunction,7,title,大厅,0,请先选择职业
@@ -1208,15 +1205,14 @@ music/yu_ai/start.mcfunction,3,tellraw,music,1,[音乐] 雨爱
 player/eliminate.mcfunction,21,title,player,0,
 player/eliminate.mcfunction,22,title,player,0,你死完了！
 player/eliminate.mcfunction,25,tellraw,player,0,[淘汰]已死完
-skill/alchemist/elixir_deny.mcfunction,3,title,技能·alchemist,0,本命秘药已用尽（死亡后恢复）
 skill/alchemist/elixir_fire_res.mcfunction,3,title,技能·alchemist,0,抗火药水：3 分钟
 skill/alchemist/elixir_slow_fall.mcfunction,3,title,技能·alchemist,0,缓降药水：90 秒
-skill/alchemist/elixir_strength.mcfunction,3,title,技能·alchemist,0,力量药水：力量 I（40 秒）
+skill/alchemist/elixir_strength.mcfunction,3,title,技能·alchemist,0,力量药水：40 秒
 skill/alchemist/elixir_turtle.mcfunction,3,title,技能·alchemist,0,神龟药水：缓慢 IV + 抗性 III（40 秒）
-skill/alchemist/fire_invis.mcfunction,3,title,技能·alchemist,0,隐匿药剂：隐身 I（20 秒）
-skill/alchemist/fire_jump.mcfunction,3,title,技能·alchemist,0,跳跃药剂：跳跃提升 X（10 秒）
-skill/alchemist/fire_regen.mcfunction,3,title,技能·alchemist,0,再生药剂：生命恢复 II（15 秒）
-skill/alchemist/fire_speed.mcfunction,3,title,技能·alchemist,0,迅捷药剂：速度 III（15 秒）
+skill/alchemist/fire_invis.mcfunction,3,title,技能·alchemist,0,隐身药水：20 秒
+skill/alchemist/fire_jump.mcfunction,3,title,技能·alchemist,0,跳跃药水：跳跃提升 X（10 秒）
+skill/alchemist/fire_regen.mcfunction,3,title,技能·alchemist,0,再生药水：生命恢复 II（15 秒）
+skill/alchemist/fire_speed.mcfunction,3,title,技能·alchemist,0,迅捷药水：速度 III（15 秒）
 skill/alchemist/give_elixir_fire_res.mcfunction,1,item-name,技能·alchemist,0,抗火药水
 skill/alchemist/give_elixir_slow_fall.mcfunction,1,item-name,技能·alchemist,0,缓降药水
 skill/alchemist/give_elixir_strength.mcfunction,1,item-name,技能·alchemist,0,力量药水
@@ -1232,11 +1228,11 @@ skill/archer/steal.mcfunction,4,title,技能·archer,0,这把弓不属于你，�
 skill/archer/steal.mcfunction,7,tellraw,技能·archer,0,捡走了弓箭手的弓，30 秒后归还
 skill/arsonist/fire.mcfunction,3,title,技能·arsonist,0,燃烧瓶已投出
 skill/arsonist/give.mcfunction,2,item-name,技能·arsonist,0,燃烧瓶
-skill/arsonist/give.mcfunction,5,title,技能·arsonist,0,补给：+1 燃烧瓶
+skill/arsonist/give.mcfunction,5,title,技能·arsonist,0,+1 燃烧瓶
 skill/assassin/cast.mcfunction,5,title,技能·assassin,0,隐匿冷却中
 skill/assassin/fire.mcfunction,8,title,技能·assassin,0,隐匿：5 秒隐身 + 速度 III
 skill/assassin/give_item.mcfunction,4,item-name,技能·assassin,0,隐匿
-skill/assassin/handout.mcfunction,6,title,技能·assassin,0,隐匿已就绪
+skill/assassin/handout.mcfunction,6,title,技能·assassin,0,隐匿就绪
 skill/assassin/unhide.mcfunction,4,title,技能·assassin,0,隐匿结束
 skill/bomber/give_big.mcfunction,1,item-name,技能·bomber,0,大炸弹
 skill/bomber/give_fake.mcfunction,1,item-name,技能·bomber,0,假核弹
@@ -1272,11 +1268,11 @@ skill/book15/poem_7.mcfunction,2,tellraw,技能·book15,0,“岐王宅里寻常�
 skill/book15/poem_8.mcfunction,2,tellraw,技能·book15,0,“寻浊酒，试吟篇。避人鸥鹭更翩翩......五更犹作钱塘梦，睡觉方知过眼前。‌‌”
 skill/book15/poem_9.mcfunction,2,tellraw,技能·book15,0,“天空是我翅膀下的湖 / 我航行着 / 在银河霞光里挣出一条澄澈的路 / 增添动力的是寒素的片帆 / 照临虚空的是仅煴熜的蜡烛......”
 skill/book15/roll_sword.mcfunction,3,title,技能·book15,0,剑附魔已排队：把金剑拿在手上会自动附上
-skill/burger/announce.mcfunction,3,tellraw,技能·burger,0,[汉堡小子]有人蓄力已达秒，汉堡兽即将诞生……
-skill/burger/summon.mcfunction,2,tellraw,技能·burger,0,[汉堡小子]汉堡兽降临！
+skill/burger/announce.mcfunction,3,tellraw,技能·burger,0,[汉堡小子]汉堡小子蓄力已达秒，汉堡兽即将诞生...
+skill/burger/summon.mcfunction,2,tellraw,技能·burger,0,汉堡兽降临！
 skill/chaos/cast.mcfunction,5,title,技能·chaos,0,混沌重铸冷却中
 skill/chaos/cast_do.mcfunction,5,title,技能·chaos,0,混沌重铸
-skill/chaos/cast_do.mcfunction,8,item-lore/item-name,技能·chaos,0,混沌重铸右键：清掉手上的武器，随机重铸一把（冷却 30 秒）
+skill/chaos/cast_do.mcfunction,8,item-name,技能·chaos,0,混沌重铸
 skill/chaos/give_1.mcfunction,1,item-lore/item-name,技能·chaos,0,默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
 skill/chaos/give_10.mcfunction,1,item-lore/item-name,技能·chaos,0,大型手炮“人人为我......后半句怎么说来着？”
 skill/chaos/give_11.mcfunction,1,item-lore/item-name,技能·chaos,0,“让火焰烬化一切！”
@@ -1542,7 +1538,7 @@ skill/enchanter/name_refresh.mcfunction,193,bossbar,技能·enchanter,1,护甲 �
 skill/enchanter/sw_queue.mcfunction,8,title,技能·enchanter,0,剑升到级（拿剑时补附魔）
 skill/enderman/fire.mcfunction,3,title,技能·enderman,0,末影之珠已投出
 skill/enderman/give.mcfunction,6,title,技能·enderman,0,末影之珠 +1
-skill/enderman/kit_use.mcfunction,3,title,技能·enderman,0,传送枪装填中…
+skill/enderman/kit_use.mcfunction,3,title,技能·enderman,0,传送枪装填中
 skill/enderman/portal_close.mcfunction,3,bossbar,技能·enderman,0,□ 橙门
 skill/enderman/portal_close.mcfunction,6,bossbar,技能·enderman,0,□ 蓝门
 skill/enderman/portal_close.mcfunction,9,bossbar,技能·enderman,0,□ 红门
@@ -1551,17 +1547,17 @@ skill/enderman/portal_place.mcfunction,44,bossbar,技能·enderman,0,■ 橙门
 skill/enderman/portal_place.mcfunction,47,bossbar,技能·enderman,0,■ 蓝门
 skill/enderman/portal_place.mcfunction,50,bossbar,技能·enderman,0,■ 红门
 skill/enderman/portal_place.mcfunction,53,bossbar,技能·enderman,0,■ 紫门
-skill/enderman/portal_ray.mcfunction,47,title,技能·enderman,0,太远了——20 格内没有可开门的墙面
+skill/enderman/portal_ray.mcfunction,47,title,技能·enderman,0,太远了，20 格内无可开门墙面
 skill/enderman/soul_use.mcfunction,3,title,技能·enderman,0,魂石门装填中…
 skill/fisher/cast.mcfunction,5,title,技能·fisher,0,寻戟冷却中
-skill/fisher/fire.mcfunction,2,title,技能·fisher,0,你已持有三叉戟
-skill/fisher/fire.mcfunction,4,title,技能·fisher,0,三叉戟尚未离场
+skill/fisher/fire.mcfunction,2,title,技能·fisher,0,你已有三叉戟
+skill/fisher/fire.mcfunction,4,title,技能·fisher,0,三叉戟未离场
 skill/fisher/give_egg.mcfunction,2,item-name,技能·fisher,0,寻戟
-skill/fisher/handout.mcfunction,6,title,技能·fisher,0,寻回三叉戟已就绪
+skill/fisher/handout.mcfunction,6,title,技能·fisher,0,寻戟已就绪
 skill/fisher/refill.mcfunction,2,item-name,技能·fisher,0,
-skill/fisher/refill.mcfunction,6,title,技能·fisher,0,寻回三叉戟（冷却 30 秒）
+skill/fisher/refill.mcfunction,6,title,技能·fisher,0,寻戟（冷却 30 秒）
 skill/halley/auto.mcfunction,6,title,技能·halley,0,补给：天堂制造
-skill/halley/burn.mcfunction,4,tellraw,技能·halley,0,高温灼烧
+skill/halley/burn.mcfunction,4,tellraw,技能·halley,0,-高温灼烧-
 skill/halley/cast.mcfunction,5,title,技能·halley,0,天堂制造
 skill/halley/give_egg.mcfunction,2,item-name,技能·halley,0,天堂制造
 skill/halley/heat_warn.mcfunction,5,tellraw,技能·halley,0,温度升高......
@@ -1570,17 +1566,16 @@ skill/li_zhujunze/boom5.mcfunction,1,item-name,技能·li_zhujunze,0,李朱俊�
 skill/li_zhujunze/boom8.mcfunction,1,item-name,技能·li_zhujunze,0,李朱俊泽
 skill/li_zhujunze/cast.mcfunction,7,title,技能·li_zhujunze,0,iLsacuL 已出现
 skill/li_zhujunze/give_egg.mcfunction,2,item-name,技能·li_zhujunze,0,iLsacuLiLsacuL
-skill/mars/curse.mcfunction,12,title,技能·mars,0,诅咒降临
+skill/mars/curse.mcfunction,12,title,技能·mars,0,！被诅咒了！
 skill/mars/domain_cast.mcfunction,4,tellraw,技能·mars,0,领域展开
 skill/mars/domain_cast.mcfunction,5,tellraw,技能·mars,0,地 鸣
-skill/mars/giant_end.mcfunction,8,tellraw,技能·mars,0,地鸣停止了
+skill/mars/giant_end.mcfunction,8,tellraw,技能·mars,0,地鸣已停止
 skill/mars/giant_spawn.mcfunction,2,item-name,技能·mars,0,GIANTcontroller
-skill/mars/wild_hit.mcfunction,4,title,技能·mars,0,诅咒
 skill/pirate/fire.mcfunction,6,title,技能·pirate,0,手炮已射击，换弹冷却 30 秒
 skill/pirate/give_crossbow.mcfunction,2,item-name,技能·pirate,0,手炮
 skill/pirate/reload.mcfunction,2,title,技能·pirate,0,换弹冷却中
-skill/pirate/reload.mcfunction,7,title,技能·pirate,0,手炮已装填，无需换弹
-skill/pirate/reload.mcfunction,11,title,技能·pirate,0,换弹完成：手炮炮弹 ×1
+skill/pirate/reload.mcfunction,7,title,技能·pirate,0,手炮已装填
+skill/pirate/reload.mcfunction,11,title,技能·pirate,0,换弹完成
 skill/pirate/return.mcfunction,6,tellraw,技能·pirate,0,海盗的手炮已归还
 skill/pirate/steal.mcfunction,4,title,技能·pirate,0,这把弩不属于你，已没收
 skill/pirate/steal.mcfunction,7,tellraw,技能·pirate,0,捡走了海盗的手炮，30 秒后归还
@@ -1589,9 +1584,9 @@ skill/soul/archer_apply.mcfunction,3,item-name,技能·soul,0,魂石之弓
 skill/soul/archer_apply.mcfunction,8,title,技能·soul,0,魂石·疾射：无限 I 冲击 I（20 秒）
 skill/soul/bow_expire.mcfunction,8,title,技能·soul,0,魂石之弓已消失
 skill/soul/earth_apply.mcfunction,11,title,技能·soul,0,魂石·万物：4 只生灵将在此集结（2 秒）
-skill/soul/fisher_expire.mcfunction,11,title,技能·soul,0,魂石·激流已消失
+skill/soul/fisher_expire.mcfunction,11,title,技能·soul,0,魂石·激流已结束
 skill/soul/fisher_open.mcfunction,2,tellraw,技能·soul,0,无量空渔
-skill/soul/ghost_apply.mcfunction,7,title,技能·soul,0,魂石·幽影：隐身（20 秒），攻击玩家可召阴兵
+skill/soul/ghost_apply.mcfunction,7,title,技能·soul,0,魂石·幽影：隐身 20 秒，攻击玩家召唤阴兵
 skill/soul/give.mcfunction,18,item-name,技能·soul,0,战士魂石
 skill/soul/give.mcfunction,19,item-name,技能·soul,0,弓箭手魂石
 skill/soul/give.mcfunction,20,item-name,技能·soul,0,坦克魂石坦克魂石
@@ -1611,23 +1606,23 @@ skill/soul/give.mcfunction,33,item-name,技能·soul,0,史莱姆魂石
 skill/soul/give.mcfunction,34,item-name,技能·soul,0,火星魂石
 skill/soul/give.mcfunction,35,item-name,技能·soul,0,农夫魂石
 skill/soul/li_apply.mcfunction,12,item-name,技能·soul,0,iLsacuL
-skill/soul/li_apply.mcfunction,14,title,技能·soul,0,魂石·iLsacuL：获得一只抗性提升 V 的 iLsacuL（常驻）
-skill/soul/mars_expire.mcfunction,10,tellraw,技能·soul,0,地鸣停止了
-skill/soul/mars_expire.mcfunction,11,title,技能·soul,0,魂石·地鸣已消失
+skill/soul/li_apply.mcfunction,14,title,技能·soul,0,魂石·iLsacuL：召唤一只抗性提升 V 的 iLsacuL
+skill/soul/mars_expire.mcfunction,10,tellraw,技能·soul,0,地鸣已停止
+skill/soul/mars_expire.mcfunction,11,title,技能·soul,0,魂石·地鸣已结束
 skill/soul/mars_spawn.mcfunction,2,item-name,技能·soul,0,GIANTcontroller
-skill/soul/pirate_expire.mcfunction,8,title,技能·soul,0,魂石大型手炮已消失
-skill/soul/slime_apply.mcfunction,11,title,技能·soul,0,魂石·蓄力：跳跃提升 III + 速度 I + 蓄力火箭跳（20 秒）
-skill/soul/slime_expire.mcfunction,9,title,技能·soul,0,魂石·蓄力已消散
+skill/soul/pirate_expire.mcfunction,8,title,技能·soul,0,大型手炮已消失
+skill/soul/slime_apply.mcfunction,11,title,技能·soul,0,魂石·弹跳：跳跃提升 III + 速度 I + 火箭跳（20 秒）
+skill/soul/slime_expire.mcfunction,9,title,技能·soul,0,魂石·弹跳已结束
 skill/soul/soul_ep_expire.mcfunction,7,bossbar,技能·soul,0,□ 红门
 skill/soul/soul_ep_expire.mcfunction,10,bossbar,技能·soul,0,□ 紫门
-skill/soul/soul_ep_expire.mcfunction,13,title,技能·soul,0,魂石·传送已消散
-skill/soul/sun_apply.mcfunction,12,title,技能·soul,0,魂石·日蚀：10 格内其他人失明 20 秒，噪音会一直跟着他们
-skill/soul/tamer_apply.mcfunction,7,title,技能·soul,0,魂石·兽群：20 秒内每 5 秒一波（4 狗 + 16 兽）
+skill/soul/soul_ep_expire.mcfunction,13,title,技能·soul,0,魂石·传送已结束
+skill/soul/sun_apply.mcfunction,12,title,技能·soul,0,魂石·日蚀：10 格内其他人失明 10 秒，并被噪音持续干扰 20 秒
+skill/soul/tamer_apply.mcfunction,7,title,技能·soul,0,魂石·兽群：20 秒内每 5 秒一波（狗 + 其他动物）
 skill/soul/use_assassin.mcfunction,11,title,技能·soul,0,魂石·暗袭：速度 II + 隐身 I（20 秒）
 skill/soul/use_ep.mcfunction,3,item-name,技能·soul,0,魂石·传送枪
 skill/soul/use_ep.mcfunction,9,title,技能·soul,0,魂石·传送：红门 / 紫门（20 秒）
 skill/soul/use_farm.mcfunction,20,tellraw,技能·soul,0,农夫魂石·起义
-skill/soul/use_farm.mcfunction,22,title,技能·soul,0,魂石·起义：起义领袖已就位
+skill/soul/use_farm.mcfunction,22,title,技能·soul,0,魂石·起义：召唤 20 血起义领袖
 skill/soul/use_fisher.mcfunction,9,item-name,技能·soul,0,
 skill/soul/use_fisher.mcfunction,15,tellraw,技能·soul,0,领域展开
 skill/soul/use_fisher.mcfunction,24,title,技能·soul,0,魂石·激流：激流 I 三叉戟（20 秒）
@@ -1645,8 +1640,7 @@ skill/soul/zombie_expire.mcfunction,7,title,技能·soul,0,魂石·血怒已消�
 skill/sun/flare_cast.mcfunction,6,title,技能·sun,0,太阳耀斑冷却中
 skill/sun/flare_end.mcfunction,3,title,技能·sun,0,
 skill/sun/flare_end.mcfunction,4,title,技能·sun,0,信号恢复
-skill/sun/flare_fire.mcfunction,10,tellraw,技能·sun,0,领域展开：太阳耀斑
-skill/sun/flare_fire.mcfunction,13,title,技能·sun,0,太阳耀斑：15 秒冷却
+skill/sun/flare_fire.mcfunction,10,tellraw,技能·sun,0,太阳耀斑
 skill/sun/give_flare.mcfunction,2,item-name,技能·sun,0,太阳耀斑
 skill/sun/give_spot.mcfunction,2,item-name,技能·sun,0,太阳黑子
 skill/sun/noise/1.mcfunction,1,title,技能·sun,1,【菜乌驿站】您有十斤避孕套已送到菜乌驿站。取件码9-1-778
@@ -2191,7 +2185,7 @@ skill/tainted_archer/give_token_core.mcfunction,1,item-name,技能·tainted_arch
 skill/tainted_archer/give_token_turret.mcfunction,1,item-name,技能·tainted_archer,0,炮台
 skill/tainted_archer/refill_bow.mcfunction,8,title,技能·tainted_archer,0,换弹完成：4 支箭
 skill/tainted_archer/refill_core.mcfunction,6,title,技能·tainted_archer,0,熔火核心已就绪
-skill/tainted_archer/refill_turret.mcfunction,6,title,技能·tainted_archer,0,炮台令牌 +1
+skill/tainted_archer/refill_turret.mcfunction,6,title,技能·tainted_archer,0,炮台召唤 +1
 skill/tainted_archer/return_bow.mcfunction,6,tellraw,技能·tainted_archer,0,里·弓箭手的弓已归还
 skill/tainted_archer/steal_bow.mcfunction,4,title,技能·tainted_archer,0,这把弓不属于你，已没收
 skill/tainted_archer/steal_bow.mcfunction,7,tellraw,技能·tainted_archer,0,捡走了里·弓箭手的弓，30 秒后归还
@@ -2199,9 +2193,7 @@ skill/tainted_archer/turret_fire.mcfunction,31,title,技能·tainted_archer,0,�
 skill/tainted_bomber/refill_big.mcfunction,6,title,技能·tainted_bomber,0,补给：大炸弹 +1
 skill/tainted_bomber/refill_nuke.mcfunction,6,title,技能·tainted_bomber,0,补给：核弹 +1
 skill/tainted_bomber/refill_track.mcfunction,6,title,技能·tainted_bomber,0,补给：跟踪炸弹 +1
-skill/tainted_enchanter/cast.mcfunction,4,title,技能·tainted_enchanter,0,赌场已经开着了
-skill/tainted_enchanter/cast.mcfunction,7,title,技能·tainted_enchanter,0,坐杀博徒冷却中：刻
-skill/tainted_enchanter/end.mcfunction,1,tellraw,技能·tainted_enchanter,0,坐杀博徒 · 收束
+skill/tainted_enchanter/end.mcfunction,1,tellraw,技能·tainted_enchanter,0,坐杀博徒 已收束
 skill/tainted_enchanter/fx/fx_a_13.mcfunction,2,title,技能·tainted_enchanter,0,★★★ 开 奖 ★★★
 skill/tainted_enchanter/fx/fx_a_5.mcfunction,2,title,技能·tainted_enchanter,0,抽卡中
 skill/tainted_enchanter/fx/fx_b_10.mcfunction,2,title,技能·tainted_enchanter,0,水 晶 共 鸣
@@ -2212,934 +2204,14 @@ skill/tainted_enchanter/fx/fx_d_14.mcfunction,2,title,技能·tainted_enchanter,
 skill/tainted_enchanter/fx/fx_d_6.mcfunction,2,title,技能·tainted_enchanter,0,下 注…
 skill/tainted_enchanter/give_eggs.mcfunction,2,item-lore/item-name,技能·tainted_enchanter,0,单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 skill/tainted_enchanter/give_eggs.mcfunction,3,item-lore/item-name,技能·tainted_enchanter,0,十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
-skill/tainted_enchanter/hud_show.mcfunction,183,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,184,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,185,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,186,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,187,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,188,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,189,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/hud_show.mcfunction,190,bossbar,技能·tainted_enchanter,0,抽卡保底
-skill/tainted_enchanter/name_refresh.mcfunction,2,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,3,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,4,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,5,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,6,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,7,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,8,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,9,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,10,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,11,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,12,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,13,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,14,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,15,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,16,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,17,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,18,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,19,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,20,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,21,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,22,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,23,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,24,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,25,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,26,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,27,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,28,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,29,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,30,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,31,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,32,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,33,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,34,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,35,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,36,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,37,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,38,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,39,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,40,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,41,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,42,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,43,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,44,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,45,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,46,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,47,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,48,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,49,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,50,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,51,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,52,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,53,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,54,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,55,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,56,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,57,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,58,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,59,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,60,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,61,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,62,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,63,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,64,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,65,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,66,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,67,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,68,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,69,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,70,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,71,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,72,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,73,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,74,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,75,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,76,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,77,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,78,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,79,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,80,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,81,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,82,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,83,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,84,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,85,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,86,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,87,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,88,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,89,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,90,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,91,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,92,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,93,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,94,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,95,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,96,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,97,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,98,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,99,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,100,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,101,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,102,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,103,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,104,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,105,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,106,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,107,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,108,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,109,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,110,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,111,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,112,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,113,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,114,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,115,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,116,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,117,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,118,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,119,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,120,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,121,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,122,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,123,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,124,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,125,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,126,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,127,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,128,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,129,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,130,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,131,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,132,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,133,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,134,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,135,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,136,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,137,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,138,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,139,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,140,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,141,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,142,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,143,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,144,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,145,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,146,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,147,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,148,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,149,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,150,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,151,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,152,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,153,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,154,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,155,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,156,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,157,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,158,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,159,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,160,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,161,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,162,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,163,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,164,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,165,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,166,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,167,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,168,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,169,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,170,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,171,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 0
-skill/tainted_enchanter/name_refresh.mcfunction,172,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,173,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 1
-skill/tainted_enchanter/name_refresh.mcfunction,174,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,175,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 2
-skill/tainted_enchanter/name_refresh.mcfunction,176,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,177,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 3
-skill/tainted_enchanter/name_refresh.mcfunction,178,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,179,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 4
-skill/tainted_enchanter/name_refresh.mcfunction,180,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,181,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 5
-skill/tainted_enchanter/name_refresh.mcfunction,182,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,183,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 6
-skill/tainted_enchanter/name_refresh.mcfunction,184,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,185,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 7
-skill/tainted_enchanter/name_refresh.mcfunction,186,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,187,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 8
-skill/tainted_enchanter/name_refresh.mcfunction,188,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,189,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 9
-skill/tainted_enchanter/name_refresh.mcfunction,190,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,191,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 10
-skill/tainted_enchanter/name_refresh.mcfunction,192,bossbar,技能·tainted_enchanter,1,剑 · 附魔等级 11（满）
-skill/tainted_enchanter/name_refresh.mcfunction,193,bossbar,技能·tainted_enchanter,1,护甲 · 附魔等级 11（满）
-skill/tainted_enchanter/pity_name_1.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_1.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_2.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_3.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_4.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_5.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_6.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_7.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,2,bossbar,技能·tainted_enchanter,1,已连抽 0 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,3,bossbar,技能·tainted_enchanter,1,已连抽 1 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,4,bossbar,技能·tainted_enchanter,1,已连抽 2 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,5,bossbar,技能·tainted_enchanter,1,已连抽 3 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,6,bossbar,技能·tainted_enchanter,1,已连抽 4 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,7,bossbar,技能·tainted_enchanter,1,已连抽 5 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,8,bossbar,技能·tainted_enchanter,1,已连抽 6 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,9,bossbar,技能·tainted_enchanter,1,已连抽 7 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,10,bossbar,技能·tainted_enchanter,1,已连抽 8 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,11,bossbar,技能·tainted_enchanter,1,已连抽 9 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,12,bossbar,技能·tainted_enchanter,1,已连抽 10 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,13,bossbar,技能·tainted_enchanter,1,已连抽 11 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,14,bossbar,技能·tainted_enchanter,1,已连抽 12 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,15,bossbar,技能·tainted_enchanter,1,已连抽 13 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,16,bossbar,技能·tainted_enchanter,1,已连抽 14 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,17,bossbar,技能·tainted_enchanter,1,已连抽 15 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,18,bossbar,技能·tainted_enchanter,1,已连抽 16 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,19,bossbar,技能·tainted_enchanter,1,已连抽 17 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,20,bossbar,技能·tainted_enchanter,1,已连抽 18 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,21,bossbar,技能·tainted_enchanter,1,已连抽 19 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,22,bossbar,技能·tainted_enchanter,1,已连抽 20 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,23,bossbar,技能·tainted_enchanter,1,已连抽 21 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,24,bossbar,技能·tainted_enchanter,1,已连抽 22 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,25,bossbar,技能·tainted_enchanter,1,已连抽 23 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,26,bossbar,技能·tainted_enchanter,1,已连抽 24 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,27,bossbar,技能·tainted_enchanter,1,已连抽 25 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,28,bossbar,技能·tainted_enchanter,1,已连抽 26 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,29,bossbar,技能·tainted_enchanter,1,已连抽 27 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,30,bossbar,技能·tainted_enchanter,1,已连抽 28 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,31,bossbar,技能·tainted_enchanter,1,已连抽 29 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,32,bossbar,技能·tainted_enchanter,1,已连抽 30 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,33,bossbar,技能·tainted_enchanter,1,已连抽 31 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,34,bossbar,技能·tainted_enchanter,1,已连抽 32 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,35,bossbar,技能·tainted_enchanter,1,已连抽 33 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,36,bossbar,技能·tainted_enchanter,1,已连抽 34 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,37,bossbar,技能·tainted_enchanter,1,已连抽 35 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,38,bossbar,技能·tainted_enchanter,1,已连抽 36 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,39,bossbar,技能·tainted_enchanter,1,已连抽 37 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,40,bossbar,技能·tainted_enchanter,1,已连抽 38 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,41,bossbar,技能·tainted_enchanter,1,已连抽 39 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,42,bossbar,技能·tainted_enchanter,1,已连抽 40 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,43,bossbar,技能·tainted_enchanter,1,已连抽 41 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,44,bossbar,技能·tainted_enchanter,1,已连抽 42 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,45,bossbar,技能·tainted_enchanter,1,已连抽 43 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,46,bossbar,技能·tainted_enchanter,1,已连抽 44 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,47,bossbar,技能·tainted_enchanter,1,已连抽 45 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,48,bossbar,技能·tainted_enchanter,1,已连抽 46 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,49,bossbar,技能·tainted_enchanter,1,已连抽 47 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,50,bossbar,技能·tainted_enchanter,1,已连抽 48 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,51,bossbar,技能·tainted_enchanter,1,已连抽 49 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,52,bossbar,技能·tainted_enchanter,1,已连抽 50 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,53,bossbar,技能·tainted_enchanter,1,已连抽 51 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,54,bossbar,技能·tainted_enchanter,1,已连抽 52 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,55,bossbar,技能·tainted_enchanter,1,已连抽 53 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,56,bossbar,技能·tainted_enchanter,1,已连抽 54 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,57,bossbar,技能·tainted_enchanter,1,已连抽 55 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,58,bossbar,技能·tainted_enchanter,1,已连抽 56 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,59,bossbar,技能·tainted_enchanter,1,已连抽 57 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,60,bossbar,技能·tainted_enchanter,1,已连抽 58 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,61,bossbar,技能·tainted_enchanter,1,已连抽 59 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,62,bossbar,技能·tainted_enchanter,1,已连抽 60 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,63,bossbar,技能·tainted_enchanter,1,已连抽 61 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,64,bossbar,技能·tainted_enchanter,1,已连抽 62 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,65,bossbar,技能·tainted_enchanter,1,已连抽 63 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,66,bossbar,技能·tainted_enchanter,1,已连抽 64 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,67,bossbar,技能·tainted_enchanter,1,已连抽 65 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,68,bossbar,技能·tainted_enchanter,1,已连抽 66 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,69,bossbar,技能·tainted_enchanter,1,已连抽 67 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,70,bossbar,技能·tainted_enchanter,1,已连抽 68 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,71,bossbar,技能·tainted_enchanter,1,已连抽 69 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,72,bossbar,技能·tainted_enchanter,1,已连抽 70 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,73,bossbar,技能·tainted_enchanter,1,已连抽 71 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,74,bossbar,技能·tainted_enchanter,1,已连抽 72 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,75,bossbar,技能·tainted_enchanter,1,已连抽 73 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,76,bossbar,技能·tainted_enchanter,1,已连抽 74 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,77,bossbar,技能·tainted_enchanter,1,已连抽 75 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,78,bossbar,技能·tainted_enchanter,1,已连抽 76 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,79,bossbar,技能·tainted_enchanter,1,已连抽 77 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,80,bossbar,技能·tainted_enchanter,1,已连抽 78 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,81,bossbar,技能·tainted_enchanter,1,已连抽 79 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,82,bossbar,技能·tainted_enchanter,1,已连抽 80 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,83,bossbar,技能·tainted_enchanter,1,已连抽 81 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,84,bossbar,技能·tainted_enchanter,1,已连抽 82 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,85,bossbar,技能·tainted_enchanter,1,已连抽 83 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,86,bossbar,技能·tainted_enchanter,1,已连抽 84 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,87,bossbar,技能·tainted_enchanter,1,已连抽 85 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,88,bossbar,技能·tainted_enchanter,1,已连抽 86 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,89,bossbar,技能·tainted_enchanter,1,已连抽 87 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,90,bossbar,技能·tainted_enchanter,1,已连抽 88 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,91,bossbar,技能·tainted_enchanter,1,已连抽 89 抽
-skill/tainted_enchanter/pity_name_8.mcfunction,92,bossbar,技能·tainted_enchanter,1,已连抽 90 抽
+skill/tainted_enchanter/hud_show.mcfunction,183,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,184,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,185,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,186,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,187,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,188,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,189,bossbar,技能·tainted_enchanter,0,抽卡次数
+skill/tainted_enchanter/hud_show.mcfunction,190,bossbar,技能·tainted_enchanter,0,抽卡次数
 skill/tainted_enchanter/pull_4absorb.mcfunction,3,title,技能·tainted_enchanter,0,★★ 伤害吸收 20 点（20 秒）
 skill/tainted_enchanter/pull_4astro.mcfunction,4,title,技能·tainted_enchanter,0,★★ 召唤宇航员
 skill/tainted_enchanter/pull_4forester.mcfunction,4,title,技能·tainted_enchanter,0,★★ 召唤护林员
@@ -3161,7 +2233,6 @@ skill/tainted_farmer/rise_summon.mcfunction,18,tellraw,技能·tainted_farmer,0,
 skill/tainted_fisher/blue_cast.mcfunction,11,title,技能·tainted_fisher,0,领域展开冷却中
 skill/tainted_fisher/blue_cast.mcfunction,12,title,技能·tainted_fisher,0,术式顺转·「苍」冷却中
 skill/tainted_fisher/blue_start.mcfunction,14,tellraw,技能·tainted_fisher,0,位相
-skill/tainted_fisher/blue_start.mcfunction,16,title,技能·tainted_fisher,0,咏唱中…（1.5 秒）
 skill/tainted_fisher/cang_release.mcfunction,3,tellraw,技能·tainted_fisher,0,术式顺转「苍」
 skill/tainted_fisher/cang_release.mcfunction,16,title,技能·tainted_fisher,0,术式顺转·「苍」：冷却 45 秒
 skill/tainted_fisher/cang_tick.mcfunction,2,tellraw,技能·tainted_fisher,0,黄昏
@@ -3173,10 +2244,9 @@ skill/tainted_fisher/domain_end.mcfunction,11,title,技能·tainted_fisher,0,无
 skill/tainted_fisher/domain_open.mcfunction,2,tellraw,技能·tainted_fisher,0,无量空渔
 skill/tainted_fisher/domain_open.mcfunction,12,title,技能·tainted_fisher,0,领域展开：无量空渔 60 秒
 skill/tainted_fisher/domain_start.mcfunction,18,tellraw,技能·tainted_fisher,0,领域展开
-skill/tainted_fisher/domain_start.mcfunction,20,title,技能·tainted_fisher,0,领域展开中…（1 秒）
 skill/tainted_fisher/give_blue.mcfunction,2,item-name,技能·tainted_fisher,0,术式顺转·「苍」
 skill/tainted_fisher/give_domain.mcfunction,2,item-name,技能·tainted_fisher,0,领域展开
-skill/tainted_fisher/handout.mcfunction,8,title,技能·tainted_fisher,0,两个技能已就绪
+skill/tainted_fisher/handout.mcfunction,8,title,技能·tainted_fisher,0,技能已就绪
 skill/tainted_tamer/restock1.mcfunction,3,title,技能·tainted_tamer,0,召唤蛋已补充
 skill/tainted_tamer/restock2.mcfunction,2,title,技能·tainted_tamer,0,魔物召唤蛋已补充
 skill/tainted_tamer/start_cd1.mcfunction,7,title,技能·tainted_tamer,0,召唤完成（35 秒后补充整组）

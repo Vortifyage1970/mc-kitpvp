@@ -10,5 +10,5 @@ bossbar set kitpvp:tep_hud_red value 0
 bossbar set kitpvp:tep_hud_purple name {"text":"□ 紫门","color":"dark_gray"}
 bossbar set kitpvp:tep_hud_purple color white
 bossbar set kitpvp:tep_hud_purple value 0
-title @s actionbar {"text":"魂石·传送已消散","color":"gray"}
+title @s actionbar {"text":"魂石·传送已结束","color":"gray"}
 playsound minecraft:block.end_portal_frame.break master @s ~ ~ ~ 0.7 1.2
