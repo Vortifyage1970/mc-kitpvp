@@ -10,7 +10,7 @@ tellraw @s [{"text":"│ 胸甲：","color":"gray"},{"text":"金胸甲","color":
 tellraw @s [{"text":"│ 护腿：","color":"gray"},{"text":"金护腿","color":"white","hoverEvent":{"action":"show_item","contents":{"id":"minecraft:golden_leggings","Count":1}}}]
 tellraw @s [{"text":"│ 靴子：","color":"gray"},{"text":"金靴子","color":"white","hoverEvent":{"action":"show_item","contents":{"id":"minecraft:golden_boots","Count":1}}}]
 tellraw @s [{"text":"┃ 物品：","color":"gray"},{"text":"金胡萝卜","color":"white"},{"text":"24","color":"gold"},{"text":"、「单抽」、「十连」","color":"white"}]
-tellraw @s [{"text":"┃ 技能：","color":"gray"},{"text":"单抽","color":"gold"},{"text":"：右键受 3 点伤害抽一次（与十连共享 1 秒冷却）；","color":"white"},{"text":"十连","color":"gold"},{"text":"：受 20 点伤害连抽十次（与单抽共享 10 秒冷却）","color":"white"}]
+tellraw @s [{"text":"┃ 技能：","color":"gray"},{"text":"单抽","color":"gold"},{"text":"：右键受 3 点伤害抽一次（与十连共享 1 秒冷却）；","color":"white"},{"text":"十连","color":"gold"},{"text":"：每 0.8 秒抽一次、共 10 次，每次 -2.5 血（与单抽共享 10 秒冷却）","color":"white"}]
 tellraw @s [{"text":"┃ 概率：","color":"gray"},{"text":"三星 89.4% 蓄力","color":"white"},{"text":" / ","color":"dark_gray"},{"text":"四星 10%","color":"aqua"},{"text":" / ","color":"dark_gray"},{"text":"大奖 0.6%","color":"light_purple"}]
 tellraw @s [{"text":"┃ 保底：","color":"gray"},{"text":"前 73 抽 0.6%；第 74 抽起每抽 +6%，第 90 抽必出","color":"white"}]
 tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]

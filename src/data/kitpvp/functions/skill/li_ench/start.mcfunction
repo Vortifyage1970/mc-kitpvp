@@ -2,7 +2,7 @@
 scoreboard players set @s kitpvp.ench_domain_t 1200
 scoreboard players set @s kitpvp.ench_domain_cd 1200
 tag @s add kitpvp.ench_domain
-effect give @s minecraft:regeneration 1200 3 true
+effect give @s minecraft:regeneration 60 3 true
 tellraw @a [{"text":"◤　","color":"light_purple"},{"text":"领域展开 ・ 坐杀博徒","color":"white","bold":true},{"text":"　◢","color":"light_purple"}]
 playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.7 1.0
 particle minecraft:end_rod ~ ~1 ~ 1.4 1.4 1.4 0.05 28

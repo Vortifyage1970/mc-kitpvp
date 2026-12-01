@@ -1,8 +1,7 @@
-# 进度 = 已积累 / 本刻周期 的百分比（0..100），换手只改涨速、不改刻度
+# 进度 = bk_acc(0..100000，千分之一百分比) / 1000 → 0..100；换手只改涨速、不改刻度
 scoreboard players set #bk_pct kitpvp.game 0
 execute if score @s kitpvp.bk_th matches 1.. run scoreboard players operation #bk_pct kitpvp.game = @s kitpvp.bk_acc
-execute if score @s kitpvp.bk_th matches 1.. run scoreboard players operation #bk_pct kitpvp.game *= #bk_hundred kitpvp.game
-execute if score @s kitpvp.bk_th matches 1.. run scoreboard players operation #bk_pct kitpvp.game /= @s kitpvp.bk_th
+execute if score #bk_pct kitpvp.game matches 1.. run scoreboard players operation #bk_pct kitpvp.game /= #bk_1000 kitpvp.game
 execute if score #bk_pct kitpvp.game matches 101.. run scoreboard players set #bk_pct kitpvp.game 100
 execute if score @s kitpvp.bk_slot matches 1 run bossbar set kitpvp:bk_s1 players @s
 execute if score @s kitpvp.bk_slot matches 2 run bossbar set kitpvp:bk_s2 players @s

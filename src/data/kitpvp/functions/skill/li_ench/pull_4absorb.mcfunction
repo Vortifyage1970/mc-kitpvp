@@ -1,4 +1,4 @@
 # 四星：20 点伤害吸收 20 秒
-effect give @s minecraft:absorption 400 4 true
+effect give @s minecraft:absorption 20 4 true
 title @s actionbar [{"text":"★★ 伤害吸收 20 点","color":"aqua"},{"text":"（20 秒）","color":"gray"}]
 playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 0.8 1.2

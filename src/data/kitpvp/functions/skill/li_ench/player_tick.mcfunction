@@ -3,6 +3,7 @@ execute if score @s kitpvp.li_cd matches 1.. run scoreboard players remove @s ki
 execute if score @s kitpvp.li_cd matches ..0 run function kitpvp:skill/li_ench/give_eggs
 execute if score @s kitpvp.li_single_used > @s kitpvp.li_single_last run function kitpvp:skill/li_ench/single_use
 execute if score @s kitpvp.li_ten_used > @s kitpvp.li_ten_last run function kitpvp:skill/li_ench/ten_use
+execute if entity @s[tag=kitpvp.li_tenning] run function kitpvp:skill/li_ench/ten_pulse
 execute if score @s kitpvp.ench_domain_cd matches 1.. run scoreboard players remove @s kitpvp.ench_domain_cd 1
 execute if entity @s[tag=kitpvp.ench_domain] run function kitpvp:skill/li_ench/tick_domain
 execute if score @s kitpvp.ench_tmp matches 1.. run scoreboard players remove @s kitpvp.ench_tmp 1
