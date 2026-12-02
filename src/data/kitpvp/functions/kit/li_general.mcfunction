@@ -18,4 +18,3 @@ tag @s add kitpvp.selected
 function kitpvp:skill/li_general/give_bow
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"李将军","color":"gold","bold":true}]
-tellraw @s [{"text":"右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）","color":"dark_gray"}]

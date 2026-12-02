@@ -7,15 +7,15 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 720 |
-| 去重文案 | 588 |
+| 手写文案行 | 715 |
+| 去重文案 | 583 |
 | 生成文案行（卡片/HUD 表/歌词） | 1565 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
-| kit | 80 |
+| kit | 75 |
 | 职业列表菜单 | 64 |
 | summon | 60 |
 | 技能·soul | 57 |
@@ -186,8 +186,8 @@
 | [淘汰]已死完 | 1 | player/eliminate.mcfunction:25 |
 | [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手 | 1 | kit/list/classic_chaos.mcfunction:3 |
 | [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人 | 1 | kit/list/classic_chaos.mcfunction:2 |
-| [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子 | 1 | kit/list/classic_chaos.mcfunction:5 |
-| [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒 | 1 | kit/list/classic_chaos.mcfunction:4 |
+| [混沌纵火狂]与暴徒共同作恶的乱暴疯子与暴徒共同作恶的乱暴疯子 | 1 | kit/list/classic_chaos.mcfunction:5 |
+| [混沌药剂师]用混乱药剂决定战局的化合者用混乱药剂决定战局的化合者 | 1 | kit/list/classic_chaos.mcfunction:4 |
 | [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手 | 1 | kit/list/classic.mcfunction:8 |
 | [火星]掌控诅咒与混乱的邪恶行星化身掌控诅咒与混乱的邪恶行星化身 | 1 | kit/list/astral.mcfunction:7 |
 | [炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者 | 1 | kit/list/classic.mcfunction:17 |
@@ -346,10 +346,7 @@
 | 召集农民已就绪 | 1 | skill/tainted_farmer/rally_refill.mcfunction:5 |
 | 可疑草丛 | 1 | summon/earth_grass.mcfunction:2 |
 | 史莱姆魂石 | 1 | skill/soul/give.mcfunction:33 |
-| 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次 | 1 | kit/tainted_enchanter.mcfunction:54 |
 | 右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次 | 1 | kit/tainted_alchemist.mcfunction:22 |
-| 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次 | 1 | kit/chaos_alchemist.mcfunction:22 |
-| 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发） | 1 | kit/li_general.mcfunction:21 |
 | 右键钓竿准备 | 1 | lobby/enter.mcfunction:16 |
 | 叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃 | 1 | summon/earth_leaker.mcfunction:6 |
 | 吐根酊 | 1 | skill/chaos_alchemist/give_ipecac.mcfunction:1 |
@@ -410,10 +407,10 @@
 | 已选择水星 | 1 | kit/mercury.mcfunction:26 |
 | 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
 | 已选择海盗 | 1 | kit/pirate.mcfunction:26 |
-| 已选择混沌·纵火狂 | 1 | kit/chaos_arsonist.mcfunction:24 |
-| 已选择混沌·药剂师 | 1 | kit/chaos_alchemist.mcfunction:21 |
 | 已选择混沌弓箭手 | 1 | kit/chaos_archer.mcfunction:21 |
 | 已选择混沌战士 | 1 | kit/chaos.mcfunction:19 |
+| 已选择混沌纵火狂 | 1 | kit/chaos_arsonist.mcfunction:24 |
+| 已选择混沌药剂师 | 1 | kit/chaos_alchemist.mcfunction:21 |
 | 已选择渔夫 | 1 | kit/fisher.mcfunction:21 |
 | 已选择火星 | 1 | kit/mars.mcfunction:21 |
 | 已选择炸弹兵 | 1 | kit/bomber.mcfunction:32 |
@@ -453,14 +450,12 @@
 | 打火石 | 1 | kit/chaos_arsonist.mcfunction:16 |
 | 扰动者 | 1 | summon/earth_disruptor.mcfunction:2 |
 | 技能已就绪 | 1 | skill/tainted_fisher/handout.mcfunction:8 |
-| 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3） | 1 | kit/chaos_arsonist.mcfunction:25 |
 | 抗性箭 | 1 | skill/chaos_archer/arrow.mcfunction:17 |
 | 抗火药水 | 1 | skill/alchemist/give_elixir_fire_res.mcfunction:1 |
 | 抗火药水：3 分钟 | 1 | skill/alchemist/elixir_fire_res.mcfunction:3 |
 | 护林员 | 1 | summon/earth_forester.mcfunction:2 |
 | 护盾已消失 | 1 | skill/tank/expire.mcfunction:5 |
 | 抽卡中 | 1 | skill/tainted_enchanter/fx/fx_a_5.mcfunction:2 |
-| 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒 | 1 | kit/tainted_enchanter.mcfunction:55 |
 | 捡走了太阳的弓，30 秒后归还 | 1 | skill/sun/steal.mcfunction:7 |
 | 捡走了弓箭手的弓，30 秒后归还 | 1 | skill/archer/steal.mcfunction:7 |
 | 捡走了李将军的 AWP，30 秒后归还 | 1 | skill/li_general/steal.mcfunction:7 |
@@ -742,8 +737,7 @@
 
 ### `kit/chaos_alchemist.mcfunction`（kit）
 
-- L21 `tellraw` — 已选择混沌·药剂师
-- L22 `tellraw` — 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次
+- L21 `tellraw` — 已选择混沌药剂师
 
 ### `kit/chaos_archer.mcfunction`（kit）
 
@@ -752,8 +746,7 @@
 ### `kit/chaos_arsonist.mcfunction`（kit）
 
 - L16 `item-name` — 打火石
-- L24 `tellraw` — 已选择混沌·纵火狂
-- L25 `tellraw` — 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）
+- L24 `tellraw` — 已选择混沌纵火狂
 
 ### `kit/civil.mcfunction`（kit）
 
@@ -792,7 +785,6 @@
 
 - L12 `item-name` — 小刀
 - L20 `tellraw` — 已选择李将军
-- L21 `tellraw` — 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）
 
 ### `kit/li_zhujunze.mcfunction`（kit）
 
@@ -839,8 +831,8 @@
 - L1 `tellraw` — ═══ 经典（混沌） ═══
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
-- L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
-- L5 `tellraw` — [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子
+- L4 `tellraw` — [混沌药剂师]用混乱药剂决定战局的化合者用混乱药剂决定战局的化合者
+- L5 `tellraw` — [混沌纵火狂]与暴徒共同作恶的乱暴疯子与暴徒共同作恶的乱暴疯子
 - L6 `tellraw` — [返回]回到分类列表
 
 ### `kit/list/classic_tainted.mcfunction`（职业列表菜单）
@@ -947,8 +939,6 @@
 - L15 `item-lore/item-name` — 单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 - L16 `item-lore/item-name` — 十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
 - L53 `tellraw` — 已选择里·附魔师
-- L54 `tellraw` — 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
-- L55 `tellraw` — 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
 
 ### `kit/tainted_enderman.mcfunction`（kit）
 

@@ -203,11 +203,11 @@ scoreboard objectives add kitpvp.ca_type_prev dummy "混沌药剂师上一刻药
 scoreboard objectives add kitpvp.ca_elixir_type dummy "混沌药剂师手持秘药类型"
 scoreboard objectives add kitpvp.ca_elixir_type_prev dummy "混沌药剂师上一刻秘药类型"
 
-# 混沌·纵火狂（kit 37）：投「召唤暴徒」蛋（鸡蛋当载体），蛋每 10 秒补 1、场上暴徒每 1-2 秒随机一只自爆
+# 混沌纵火狂（kit 37）：投「召唤暴徒」蛋（鸡蛋当载体），蛋每 10 秒补 1、场上暴徒每 1-2 秒随机一只自爆
 scoreboard objectives add kitpvp.carson_used minecraft.used:minecraft.chicken_spawn_egg
-scoreboard objectives add kitpvp.carson_last dummy "混沌·纵火狂投蛋快照"
-scoreboard objectives add kitpvp.carson_boom dummy "混沌·纵火狂自爆节拍（60..120 刻）"
-scoreboard objectives add kitpvp.ctid dummy "混沌·纵火狂召唤物队槽编号"
+scoreboard objectives add kitpvp.carson_last dummy "混沌纵火狂投蛋快照"
+scoreboard objectives add kitpvp.carson_boom dummy "混沌纵火狂自爆节拍（60..120 刻）"
+scoreboard objectives add kitpvp.ctid dummy "混沌纵火狂召唤物队槽编号"
 scoreboard players set #carson_boom kitpvp.game 0
 scoreboard players set #carson_mod kitpvp.game 61
 
@@ -359,7 +359,7 @@ team modify trap_4 friendlyFire false
 team modify trap_5 friendlyFire false
 team modify trap_6 friendlyFire false
 
-# 混沌·纵火狂（kit 37）：暴徒的队槽（与主人同队才不咬主人；关友伤防主人自己砍到暴徒）
+# 混沌纵火狂（kit 37）：暴徒的队槽（与主人同队才不咬主人；关友伤防主人自己砍到暴徒）
 team add carson_1
 team add carson_2
 team add carson_3

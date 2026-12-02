@@ -178,8 +178,7 @@
 ## `kit/chaos_alchemist.mcfunction`
 
 - L7 `item-name` — 
-- L21 `tellraw` — 已选择混沌·药剂师
-- L22 `tellraw` — 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次
+- L21 `tellraw` — 已选择混沌药剂师
 
 ## `kit/chaos_archer.mcfunction`
 
@@ -190,8 +189,7 @@
 ## `kit/chaos_arsonist.mcfunction`
 
 - L16 `item-name` — 打火石
-- L24 `tellraw` — 已选择混沌·纵火狂
-- L25 `tellraw` — 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）
+- L24 `tellraw` — 已选择混沌纵火狂
 
 ## `kit/civil.mcfunction`
 
@@ -399,9 +397,9 @@
 ## `kit/info/chaos_alchemist.mcfunction`
 
 - L1 `tellraw`（生成） — 
-- L2 `tellraw`（生成） — │ 职业名：混沌·药剂师
+- L2 `tellraw`（生成） — │ 职业名：混沌药剂师
 - L3 `tellraw`（生成） — │ 分类：经典（混沌）
-- L4 `tellraw`（生成） — │ 简介：拿命试药的化学赌徒
+- L4 `tellraw`（生成） — │ 简介：用混乱药剂决定战局的化合者
 - L5 `tellraw`（生成） — │ 武器单次伤害：
 - L6 `tellraw`（生成） — │ 武器攻击速度：
 - L7 `tellraw`（生成） — │ 总护甲值：
@@ -416,7 +414,7 @@
 - L16 `tellraw`（生成） — │ 技能冷却：每条命一次（死亡重生后补充）
 - L17 `tellraw`（生成） — │ 命数：
 - L18 `tellraw`（生成） — 
-- L19 `tellraw`（生成） — [ 确认选择 ]以混沌·药剂师参战[ 返回 ]回到混沌职业列表
+- L19 `tellraw`（生成） — [ 确认选择 ]以混沌药剂师参战[ 返回 ]回到混沌职业列表
 
 ## `kit/info/chaos_archer.mcfunction`
 
@@ -441,9 +439,9 @@
 ## `kit/info/chaos_arsonist.mcfunction`
 
 - L1 `tellraw`（生成） — 
-- L2 `tellraw`（生成） — │ 职业名：混沌·纵火狂
+- L2 `tellraw`（生成） — │ 职业名：混沌纵火狂
 - L3 `tellraw`（生成） — │ 分类：经典（混沌）
-- L4 `tellraw`（生成） — │ 简介：放火召暴徒的疯子
+- L4 `tellraw`（生成） — │ 简介：与暴徒共同作恶的乱暴疯子
 - L5 `tellraw`（生成） — │ 武器单次伤害：
 - L6 `tellraw`（生成） — │ 武器攻击速度：
 - L7 `tellraw`（生成） — │ 总护甲值：
@@ -452,11 +450,11 @@
 - L10 `tellraw`（生成） — │ 护腿：皮革护腿（红色，火焰保护 II / 爆炸保护 II / 保护 II）
 - L11 `tellraw`（生成） — │ 靴子：锁链靴子（火焰保护 II / 爆炸保护 II）
 - L12 `tellraw`（生成） — │ 物品：打火石熟鸡肉 x
-- L13 `tellraw`（生成） — │ 技能：召唤暴徒—— 投蛋在落点召一只暴徒（火骷髅 / 小僵尸 / TNT 骷髅 / 盾僵尸，等概率，与你同队不打你）；场上暴徒每 3-6 秒随机一只原地自爆成苦力怕
+- L13 `tellraw`（生成） — │ 技能：召唤暴徒—— 使用蛋召唤一只暴徒（火 / 小僵尸 / TNT / 大哥，等概率）；场上暴徒每 3-6 秒随机一只原地自爆
 - L14 `tellraw`（生成） — │ 技能冷却：秒补（开局补满，上限
 - L15 `tellraw`（生成） — │ 命数：
 - L16 `tellraw`（生成） — 
-- L17 `tellraw`（生成） — [ 确认选择 ]以混沌·纵火狂参战[ 返回 ]回到混沌职业列表
+- L17 `tellraw`（生成） — [ 确认选择 ]以混沌纵火狂参战[ 返回 ]回到混沌职业列表
 
 ## `kit/info/civil.mcfunction`
 
@@ -1287,7 +1285,6 @@
 
 - L12 `item-name` — 小刀
 - L20 `tellraw` — 已选择李将军
-- L21 `tellraw` — 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）
 
 ## `kit/li_zhujunze.mcfunction`
 
@@ -1335,8 +1332,8 @@
 - L1 `tellraw` — ═══ 经典（混沌） ═══
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
-- L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
-- L5 `tellraw` — [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子
+- L4 `tellraw` — [混沌药剂师]用混乱药剂决定战局的化合者用混乱药剂决定战局的化合者
+- L5 `tellraw` — [混沌纵火狂]与暴徒共同作恶的乱暴疯子与暴徒共同作恶的乱暴疯子
 - L6 `tellraw` — [返回]回到分类列表
 
 ## `kit/list/classic_tainted.mcfunction`
@@ -1447,8 +1444,6 @@
 - L15 `item-lore/item-name` — 单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 - L16 `item-lore/item-name` — 十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
 - L53 `tellraw` — 已选择里·附魔师
-- L54 `tellraw` — 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
-- L55 `tellraw` — 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
 
 ## `kit/tainted_enderman.mcfunction`
 

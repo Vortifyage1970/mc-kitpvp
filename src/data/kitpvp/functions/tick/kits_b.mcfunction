@@ -75,7 +75,7 @@ execute as @a[scores={kitpvp.kit=35,kitpvp.alive=1},tag=!kitpvp.spectator] if sc
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitTaintedPotion:1b}}},y=-100,dy=100]
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitTaintedElixir:1b}}},y=-100,dy=100]
 
-# ===== 混沌·药剂师（kit 36）=====
+# ===== 混沌药剂师（kit 36）=====
 tag @a remove kitpvp.hold_ca_prev
 tag @a[tag=kitpvp.hold_ca] add kitpvp.hold_ca_prev
 tag @a[scores={kitpvp.kit=36}] remove kitpvp.hold_ca
@@ -114,7 +114,7 @@ kill @e[type=minecraft:potion,nbt={Item:{tag:{KitChaosElixir:1b}}},y=-100,dy=100
 # 再由 spawn_* 用蛋的 EntityTag 确认"这次真的是本职业的蛋"（见 04 §五）。
 # 冷却走完补满整套（自愈式，同太阳 / 药剂师）；#state 守卫避免在大厅里反复发蛋
 
-# ===== 混沌·纵火狂（kit 37）=====
+# ===== 混沌纵火狂（kit 37）=====
 # 使用入口：投蛋后以载体（鸡）位置召暴徒；使用侧在 cast 里自己起 10 秒补货冷却
 # ⚠ 必须带 at @s：cast 里按「距执行位置 16 格内找载体」定位，漏了 at @s 就是在世界原点找，
 #    结果既召错位置（退回玩家脚下），又清不掉落在地上的载体鸡

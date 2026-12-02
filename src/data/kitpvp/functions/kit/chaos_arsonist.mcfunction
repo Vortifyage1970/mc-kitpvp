@@ -1,4 +1,4 @@
-# 混沌·纵火狂（kit = 37）：火抗+爆抗一套、火焰附加石剑；投「召唤暴徒」蛋在落点召一只随机暴徒，
+# 混沌纵火狂（kit = 37）：火抗+爆抗一套、火焰附加石剑；投「召唤暴徒」蛋在落点召一只随机暴徒，
 # 场上的暴徒每 1-2 秒随机有一只自爆成苦力怕（见 skill/chaos_arsonist）
 function kitpvp:util/clear_player
 
@@ -21,5 +21,4 @@ function kitpvp:skill/chaos_arsonist/give_egg
 function kitpvp:skill/chaos_arsonist/give_egg
 function kitpvp:skill/chaos_arsonist/give_egg
 
-tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌·纵火狂","color":"dark_purple","bold":true}]
-tellraw @s [{"text":"投出「召唤暴徒」蛋召一只暴徒（不打你）；每 8 秒补 1 个（上限 3）","color":"dark_gray"}]
+tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌纵火狂","color":"dark_purple","bold":true}]

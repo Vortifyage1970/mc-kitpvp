@@ -51,5 +51,3 @@ function kitpvp:skill/tainted_enchanter/assign_slot
 function kitpvp:skill/tainted_enchanter/hud_show
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·附魔师","color":"dark_red","bold":true}]
-tellraw @s [{"text":"右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次","color":"dark_gray"}]
-tellraw @s [{"text":"抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒","color":"dark_gray"}]

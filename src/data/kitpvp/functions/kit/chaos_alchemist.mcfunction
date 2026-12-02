@@ -1,4 +1,4 @@
-# 混沌·药剂师（kit = 36）：化学试剂大杂烩。一技能三瓶喷溅共享 60 秒冷却；秘药三瓶每条命一次、死亡补满
+# 混沌药剂师（kit = 36）：化学试剂大杂烩。一技能三瓶喷溅共享 60 秒冷却；秘药三瓶每条命一次、死亡补满
 function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 36
@@ -18,5 +18,4 @@ tag @s remove kitpvp.chaos_alchemist_elixir_used
 function kitpvp:skill/chaos_alchemist/give_splash
 function kitpvp:skill/chaos_alchemist/give_elixir
 
-tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌·药剂师","color":"dark_purple","bold":true}]
-tellraw @s [{"text":"右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次","color":"dark_gray"}]
+tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌药剂师","color":"dark_purple","bold":true}]
