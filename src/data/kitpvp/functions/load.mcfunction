@@ -186,6 +186,14 @@ scoreboard objectives add kitpvp.pa_type dummy "药剂师手持药剂类型"
 scoreboard objectives add kitpvp.pa_type_prev dummy "药剂师上一刻药剂类型"
 scoreboard objectives add kitpvp.pa_drink_type dummy "药剂师手持秘药类型"
 scoreboard objectives add kitpvp.pa_drink_type_prev dummy "药剂师上一刻秘药类型"
+scoreboard objectives add kitpvp.tal_used minecraft.used:minecraft.splash_potion
+scoreboard objectives add kitpvp.tal_last dummy "里药剂师投掷快照"
+scoreboard objectives add kitpvp.tal_elixir_used minecraft.used:minecraft.splash_potion
+scoreboard objectives add kitpvp.tal_elixir_last dummy "里药剂师秘药投掷快照"
+scoreboard objectives add kitpvp.ta_type dummy "里药剂师手持药剂类型"
+scoreboard objectives add kitpvp.ta_type_prev dummy "里药剂师上一刻药剂类型"
+scoreboard objectives add kitpvp.ta_elixir_type dummy "里药剂师手持秘药类型"
+scoreboard objectives add kitpvp.ta_elixir_type_prev dummy "里药剂师上一刻秘药类型"
 
 # 里·驯兽师（kit 30）：七枚召唤蛋各一对 used/last（骷髅 / 恼鬼 / 烈焰人蛋与魂石共用同一统计）
 scoreboard objectives add kitpvp.ttamer_zombie_used minecraft.used:minecraft.zombie_spawn_egg
@@ -359,6 +367,11 @@ tag @a remove kitpvp.hold_pa
 tag @a remove kitpvp.hold_pa_prev
 tag @a remove kitpvp.hold_pa_drink
 tag @a remove kitpvp.hold_pa_drink_prev
+tag @a remove kitpvp.hold_ta
+tag @a remove kitpvp.hold_ta_prev
+tag @a remove kitpvp.hold_ta_drink
+tag @a remove kitpvp.hold_ta_drink_prev
+tag @a remove kitpvp.tainted_alchemist_elixir_used
 
 scoreboard players set @a kitpvp.kit 0
 scoreboard players set @a kitpvp.cd 0
@@ -440,6 +453,12 @@ scoreboard players set @a kitpvp.pa_type 0
 scoreboard players set @a kitpvp.pa_type_prev 0
 scoreboard players set @a kitpvp.pa_drink_type 0
 scoreboard players set @a kitpvp.pa_drink_type_prev 0
+scoreboard players set @a kitpvp.ta_type 0
+scoreboard players set @a kitpvp.ta_type_prev 0
+scoreboard players set @a kitpvp.ta_elixir_type 0
+scoreboard players set @a kitpvp.ta_elixir_type_prev 0
+scoreboard players set @a kitpvp.tal_last 0
+scoreboard players set @a kitpvp.tal_elixir_last 0
 scoreboard players set @a kitpvp.ttamer_tid 0
 # etid 不在这里清零：它必须和玩家所在的 earth_* 队保持一致，重载时清分不清队会重新撞槽
 scoreboard players add @a kitpvp.etid 0

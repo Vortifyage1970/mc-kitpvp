@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitTaintedPotion:1b,KitTaintedHurt:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:7b,Amplifier:1b,Duration:1,ShowParticles:0b}],CustomPotionColor:3092303,display:{Name:'{"text":"伤害药水","color":"red"}'}} 1

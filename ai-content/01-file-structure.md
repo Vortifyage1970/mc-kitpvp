@@ -98,6 +98,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─pluto.mcfunction
 │   │   │   │   │   ├─slime.mcfunction
 │   │   │   │   │   ├─sun.mcfunction
+│   │   │   │   │   ├─tainted_alchemist.mcfunction
 │   │   │   │   │   ├─tainted_archer.mcfunction
 │   │   │   │   │   ├─tainted_arsonist.mcfunction
 │   │   │   │   │   ├─tainted_bomber.mcfunction
@@ -154,6 +155,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─random_tainted.mcfunction
 │   │   │   │   ├─slime.mcfunction
 │   │   │   │   ├─sun.mcfunction
+│   │   │   │   ├─tainted_alchemist.mcfunction
 │   │   │   │   ├─tainted_archer.mcfunction
 │   │   │   │   ├─tainted_arsonist.mcfunction
 │   │   │   │   ├─tainted_bomber.mcfunction
@@ -2655,6 +2657,31 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─spot_fire.mcfunction
 │   │   │   │   │   ├─spot_hit.mcfunction
 │   │   │   │   │   └─steal.mcfunction
+│   │   │   │   ├─tainted_alchemist
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─clear_elixir.mcfunction
+│   │   │   │   │   ├─clear_splash.mcfunction
+│   │   │   │   │   ├─elixir_cast.mcfunction
+│   │   │   │   │   ├─elixir_deny.mcfunction
+│   │   │   │   │   ├─elixir_fire.mcfunction
+│   │   │   │   │   ├─elixir_fire_jump.mcfunction
+│   │   │   │   │   ├─elixir_fire_poison.mcfunction
+│   │   │   │   │   ├─elixir_fire_wither.mcfunction
+│   │   │   │   │   ├─fire.mcfunction
+│   │   │   │   │   ├─fire_hurt.mcfunction
+│   │   │   │   │   ├─fire_slow.mcfunction
+│   │   │   │   │   ├─fire_weak.mcfunction
+│   │   │   │   │   ├─give_elixir.mcfunction
+│   │   │   │   │   ├─give_elixir_jump.mcfunction
+│   │   │   │   │   ├─give_elixir_poison.mcfunction
+│   │   │   │   │   ├─give_elixir_wither.mcfunction
+│   │   │   │   │   ├─give_hurt.mcfunction
+│   │   │   │   │   ├─give_slow.mcfunction
+│   │   │   │   │   ├─give_splash.mcfunction
+│   │   │   │   │   ├─give_weak.mcfunction
+│   │   │   │   │   ├─refill_full.mcfunction
+│   │   │   │   │   ├─refill_splash.mcfunction
+│   │   │   │   │   └─restock_elixir.mcfunction
 │   │   │   │   ├─tainted_archer
 │   │   │   │   │   ├─core_apply.mcfunction
 │   │   │   │   │   ├─core_fire.mcfunction

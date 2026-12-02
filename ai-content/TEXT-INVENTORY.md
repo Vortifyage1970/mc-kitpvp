@@ -5,7 +5,7 @@
 
 - L15 `title`（生成） — 
 - L16 `title`（生成） — 建造模式
-- L17 `title`（生成） — 创造 / 已退出游戏统计
+- L17 `title`（生成） — 创造模式+退出游戏统计
 
 ## `debug/dummy.mcfunction`
 
@@ -34,13 +34,13 @@
 ## `debug/music.mcfunction`
 
 - L1 `tellraw`（生成） — ═══ 点歌（debug） ═══
-- L2 `tellraw`（生成） — [雨爱]播内置的《雨爱》（音符盒，114 个事件）
-- L3 `tellraw`（生成） — [ISOxo - 非人类]MVP 凯歌（Queen 胜利时的那首）
-- L4 `tellraw`（生成） — [伊邪那岐]MVP 凯歌（Vortifyage1970 胜利时的那首）
-- L5 `tellraw`（生成） — [Winning]默认 MVP 凯歌（Laura Shigihara - Winning）
-- L6 `tellraw`（生成） — [The Rumbling]地鸣（1:29）
-- L7 `tellraw`（生成） — [all my people]all my people（NBS 音符盒，约 34 秒，带歌词）
-- L8 `tellraw`（生成） — [ 停止全部 ]停掉所有正在放的曲子
+- L2 `tellraw`（生成） — [雨爱]《雨爱》
+- L3 `tellraw`（生成） — [ISOxo - 非人类]MVP 凯歌
+- L4 `tellraw`（生成） — [伊奘诺物质]MVP 凯歌
+- L5 `tellraw`（生成） — [Winning]默认 MVP 凯歌
+- L6 `tellraw`（生成） — [The Rumbling]地鸣
+- L7 `tellraw`（生成） — [all my people]all my people
+- L8 `tellraw`（生成） — [ 停止全部 ]停止播放
 - L9 `tellraw`（生成） — [ 返回 ]回到 debug 菜单
 
 ## `debug/music_amp.mcfunction`
@@ -62,13 +62,13 @@
 
 ## `debug/on.mcfunction`
 
-- L5 `tellraw`（生成） — [debug]已开启：单人开局不会自动判胜；自动结算停用。
+- L5 `tellraw`（生成） — [debug]已开启，自动结算停用。
 - L6 `tellraw`（生成） — ▶ force_start
 - L7 `tellraw`（生成） — ▶ play
 - L8 `tellraw`（生成） — ▶ build
 - L9 `tellraw`（生成） — ▶ status
 - L10 `tellraw`（生成） — ▶ music
-- L11 `tellraw`（生成） — ▶ dummy正前方 3 格生成 200 血铁套僵尸（训练假人）
+- L11 `tellraw`（生成） — ▶ dummy附近 3 格生成铁套僵尸（训练假人）
 - L12 `tellraw`（生成） — ▶ dummy_clear清掉所有训练假人
 - L13 `tellraw`（生成） — ▶ notch_mode
 - L14 `tellraw`（生成） — ▶ force_reset
@@ -126,7 +126,7 @@
 
 ## `game/start.mcfunction`
 
-- L5 `tellraw` — 需要至少 2 名已选职业的玩家才能开始
+- L5 `tellraw` — 至少需要2名已选职业的玩家才能开始
 
 ## `game/start_impl.mcfunction`
 
@@ -135,14 +135,14 @@
 
 ## `game/sudden_death_start.mcfunction`
 
-- L2 `tellraw` — 8 分钟已到，进入突然死亡！
+- L2 `tellraw` — 进入突然死亡模式！
 
 ## `game/timer_tick.mcfunction`
 
-- L9 `title` — 距突然死亡还有 4 分钟
-- L10 `title` — 距突然死亡还有 3 分钟
-- L11 `title` — 距突然死亡还有 2 分钟
-- L12 `title` — 距突然死亡还有 1 分钟
+- L9 `title` — 离突然死亡还有 4 分钟
+- L10 `title` — 离突然死亡还有 3 分钟
+- L11 `title` — 离突然死亡还有 2 分钟
+- L12 `title` — 离突然死亡还有 1 分钟
 
 ## `kit/alchemist.mcfunction`
 
@@ -172,8 +172,8 @@
 
 ## `kit/chaos.mcfunction`
 
-- L17 `item-lore/item-name` — 混沌重铸右键：清掉手上的武器，随机重铸一把（冷却 30 秒）
-- L18 `tellraw` — 已选择混沌战士
+- L18 `item-name` — 混沌重铸
+- L19 `tellraw` — 已选择混沌战士
 
 ## `kit/chaos_archer.mcfunction`
 
@@ -192,10 +192,8 @@
 
 ## `kit/enchanter.mcfunction`
 
-- L17 `item-lore/item-name` — 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）拿着它才会成长：附近越多人升得越快
+- L17 `item-lore/item-name` — 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）持有以成长，靠近其他人以增加升级速度
 - L41 `tellraw` — 已选择附魔师
-- L42 `tellraw` — 拿《神学大全》才会成长：6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒升 1 级（副手翻倍）
-- L43 `tellraw` — 1~9 级每级五件一起升；满 9 级后每级随机一件 +1
 
 ## `kit/enderman.mcfunction`
 
@@ -240,10 +238,10 @@
 - L11 `tellraw`（生成） — │ 靴子：绿色皮革靴子
 - L12 `item-name/tellraw`（生成） — │ 物品：迅捷药剂再生药剂跳跃药剂隐匿药剂抗火药水力量药水缓降药水神龟药水熟牛排 x
 - L13 `tellraw`（生成） — │ 被动：
-- L14 `tellraw`（生成） — │ 技能：药剂投掷—— 右键投出四瓶之一：速度III/ 再生II/ 隐身I各秒，跳跃提升X秒；投出一瓶，其余同时收走
+- L14 `tellraw`（生成） — │ 技能：药剂投掷—— 投出四瓶之一：速度III/ 再生II/ 隐身I各秒，跳跃提升X秒；冷却共享
 - L15 `tellraw`（生成） — │ 技能冷却：秒（补满一套）
-- L16 `tellraw`（生成） — │ 技能：本命秘药—— 右键饮下四瓶之一：抗火分钟 / 力量I秒 / 缓降秒 / 神龟（缓慢IV+ 抗性III秒；每条命一次
-- L17 `tellraw`（生成） — │ 技能冷却：每条命一次（死亡重生后补满）
+- L16 `tellraw`（生成） — │ 技能：神秘药剂—— 饮下四瓶之一：抗火分钟 / 力量I秒 / 缓降秒 / 神龟（缓慢IV+ 抗性III秒；每条命补充一次
+- L17 `tellraw`（生成） — │ 技能冷却：每条命一次（死亡重生后补充）
 - L18 `tellraw`（生成） — │ 命数：
 - L19 `tellraw`（生成） — 
 - L20 `tellraw`（生成） — [ 确认选择 ]以药剂师参战[ 返回 ]回到主大厅菜单
@@ -379,13 +377,12 @@
 - L9 `tellraw`（生成） — │ 胸甲：锁链胸甲
 - L10 `tellraw`（生成） — │ 护腿：锁链护腿（护甲值
 - L11 `tellraw`（生成） — │ 靴子：锁链靴子
-- L12 `tellraw`（生成） — │ 物品：熟牛排 x一把会碎的武器（19 种之一）「混沌重铸」望远镜
-- L13 `tellraw`（生成） — │ 被动：手里永远只有一把。它用得很快，用尽的一瞬就换成下一把——不会空手，也不会重复。
-- L14 `tellraw`（生成） — │ 技能：碎刃重铸—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
-- L15 `tellraw`（生成） — │ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-- L16 `tellraw`（生成） — │ 命数：
-- L17 `tellraw`（生成） — 
-- L18 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+- L12 `tellraw`（生成） — │ 物品：熟牛排 x一把易碎的武器（19 种之一）「混沌重铸」望远镜
+- L13 `tellraw`（生成） — │ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
+- L14 `tellraw`（生成） — │ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
+- L15 `tellraw`（生成） — │ 命数：
+- L16 `tellraw`（生成） — 
+- L17 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
 
 ## `kit/info/chaos_archer.mcfunction`
 
@@ -739,6 +736,29 @@
 - L20 `tellraw`（生成） — │ 命数：
 - L21 `tellraw`（生成） — 
 - L22 `tellraw`（生成） — [ 确认选择 ]以太阳参战[ 返回 ]回到主大厅菜单
+
+## `kit/info/tainted_alchemist.mcfunction`
+
+- L1 `tellraw`（生成） — 
+- L2 `tellraw`（生成） — │ 职业名：里·药剂师
+- L3 `tellraw`（生成） — │ 分类：经典（里）
+- L4 `tellraw`（生成） — │ 简介：用多种药水削弱对手的投毒者
+- L5 `tellraw`（生成） — │ 武器单次伤害：
+- L6 `tellraw`（生成） — │ 武器攻击速度：
+- L7 `tellraw`（生成） — │ 总护甲值：
+- L8 `tellraw`（生成） — │ 头盔：青色皮革头盔（保护 III）
+- L9 `tellraw`（生成） — │ 胸甲：青色皮革胸甲（保护 I）
+- L10 `tellraw`（生成） — │ 护腿：青色皮革护腿（保护 I）
+- L11 `tellraw`（生成） — │ 靴子：青色皮革靴子（保护 III）
+- L12 `tellraw`（生成） — │ 物品：虚弱药水缓慢药水伤害药水剧毒药水凋零药水跳跃太高药水
+- L13 `tellraw`（生成） — │ 被动：
+- L14 `tellraw`（生成） — │ 技能：药剂投掷—— 投出三瓶之一：虚弱I20 秒 / 缓慢IV25 秒 / 瞬间伤害II
+- L15 `tellraw`（生成） — │ 技能冷却：秒（补满一套）
+- L16 `tellraw`（生成） — │ 技能：秘药投掷—— 投出三瓶之一：剧毒I70 秒 / 凋零III30 秒 / 跳跃太高秒
+- L17 `tellraw`（生成） — │ 技能冷却：每条命一次（死亡重生后补充）
+- L18 `tellraw`（生成） — │ 命数：
+- L19 `tellraw`（生成） — 
+- L20 `tellraw`（生成） — [ 确认选择 ]以里·药剂师参战[ 返回 ]回到里职业列表
 
 ## `kit/info/tainted_archer.mcfunction`
 
@@ -1253,8 +1273,9 @@
 - L11 `tellraw` — [里·末影人]在墙与墙之间开洞的传送者在墙与墙之间开洞的传送者
 - L12 `tellraw` — [里·农夫]让耕作化作暴动的起义者让耕作化作暴动的起义者
 - L13 `tellraw` — [里·附魔师]用抽卡变强的癫狂赌徒用抽卡变强的癫狂赌徒
-- L14 `tellraw` — [里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认
-- L15 `tellraw` — [返回]回到分类列表
+- L14 `tellraw` — [里·药剂师]用多种药水削弱对手的投毒者用多种药水削弱对手的投毒者
+- L15 `tellraw` — [里职业随机]只在经典（里）职业里随机一个并直接确认只在经典（里）职业里随机一个并直接确认
+- L16 `tellraw` — [返回]回到分类列表
 
 ## `kit/list/history.mcfunction`
 
@@ -1280,13 +1301,13 @@
 
 - L1 `tellraw` — ═══════ 选择职业 ═══════
 - L2 `tellraw` — ── 分类 ──
-- L3 `tellraw` — [经典（表）]标准职业，平衡标准职业，平衡
-- L4 `tellraw` — [经典（里）]经典职业的黑暗强化版经典职业的黑暗强化版
-- L5 `tellraw` — [经典（混沌）]多职业杂糅，机制复杂多职业杂糅，机制复杂
-- L6 `tellraw` — [星象]基于星座/天象设计基于星座/天象设计
-- L7 `tellraw` — [职业职业]参考明日方舟，机制较复杂参考明日方舟，机制较复杂
-- L8 `tellraw` — [抽象]梗向、搞笑向梗向、搞笑向
-- L9 `tellraw` — [历史]基于历史人物/事件基于历史人物/事件
+- L3 `tellraw` — [经典（表）]简单而经典的标准职业简单而经典的标准职业
+- L4 `tellraw` — [经典（里）]堕化后获得强大能力的黑暗职业堕化后获得强大能力的黑暗职业
+- L5 `tellraw` — [经典（混沌）]拥抱混沌后的混乱职业拥抱混沌后的混乱职业
+- L6 `tellraw` — [星象]基于星座、天象的星体化身基于星座、天象的星体化身
+- L7 `tellraw` — [职业职业]参考明日方舟，带有独特机制的职业参考明日方舟，带有独特机制的职业
+- L8 `tellraw` — [抽象]带有捏他的搞笑职业带有捏他的搞笑职业
+- L9 `tellraw` — [历史]基于历史人物、事件的职业基于历史人物、事件的职业
 - L10 `tellraw` — [全职业随机]在全部已实装职业里随机一个并直接确认全部已实装职业里随机一个并直接确认
 - L11 `tellraw` — [返回]回到大厅菜单
 
@@ -1320,6 +1341,11 @@
 - L11 `item-name` — 
 - L26 `tellraw` — 已选择太阳
 
+## `kit/tainted_alchemist.mcfunction`
+
+- L21 `tellraw` — 已选择里·药剂师
+- L22 `tellraw` — 右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次
+
 ## `kit/tainted_archer.mcfunction`
 
 - L16 `item-name` — 小锤40
@@ -1337,9 +1363,9 @@
 
 - L15 `item-lore/item-name` — 单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
 - L16 `item-lore/item-name` — 十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却
-- L55 `tellraw` — 已选择里·附魔师
-- L56 `tellraw` — 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
-- L57 `tellraw` — 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
+- L53 `tellraw` — 已选择里·附魔师
+- L54 `tellraw` — 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次
+- L55 `tellraw` — 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒
 
 ## `kit/tainted_enderman.mcfunction`
 
@@ -1429,22 +1455,22 @@
 
 ## `load.mcfunction`
 
-- L660 `bossbar` — 剑 · 附魔等级 0
-- L666 `bossbar` — 剑 · 附魔等级 0
-- L672 `bossbar` — 剑 · 附魔等级 0
-- L678 `bossbar` — 剑 · 附魔等级 0
-- L684 `bossbar` — 剑 · 附魔等级 0
-- L690 `bossbar` — 剑 · 附魔等级 0
-- L696 `bossbar` — 剑 · 附魔等级 0
-- L702 `bossbar` — 剑 · 附魔等级 0
-- L708 `bossbar` — 护甲 · 附魔等级 0
-- L714 `bossbar` — 护甲 · 附魔等级 0
-- L720 `bossbar` — 护甲 · 附魔等级 0
-- L726 `bossbar` — 护甲 · 附魔等级 0
-- L732 `bossbar` — 护甲 · 附魔等级 0
-- L738 `bossbar` — 护甲 · 附魔等级 0
-- L744 `bossbar` — 护甲 · 附魔等级 0
-- L750 `bossbar` — 护甲 · 附魔等级 0
+- L681 `bossbar` — 剑 · 附魔等级 0
+- L687 `bossbar` — 剑 · 附魔等级 0
+- L693 `bossbar` — 剑 · 附魔等级 0
+- L699 `bossbar` — 剑 · 附魔等级 0
+- L705 `bossbar` — 剑 · 附魔等级 0
+- L711 `bossbar` — 剑 · 附魔等级 0
+- L717 `bossbar` — 剑 · 附魔等级 0
+- L723 `bossbar` — 剑 · 附魔等级 0
+- L729 `bossbar` — 护甲 · 附魔等级 0
+- L735 `bossbar` — 护甲 · 附魔等级 0
+- L741 `bossbar` — 护甲 · 附魔等级 0
+- L747 `bossbar` — 护甲 · 附魔等级 0
+- L753 `bossbar` — 护甲 · 附魔等级 0
+- L759 `bossbar` — 护甲 · 附魔等级 0
+- L765 `bossbar` — 护甲 · 附魔等级 0
+- L771 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -1487,14 +1513,14 @@
 ## `lobby/menu.mcfunction`
 
 - L1 `tellraw` — ═══════ 职业战争 ═══════
-- L2 `tellraw` — [ 选择职业 ]查看职业介绍并选择
-- L3 `tellraw` — [ 选择地图 ]选择本局对战地图
-- L4 `tellraw` — [ 初始化我 ]清空背包并重置自身状态
+- L2 `tellraw` — [ 选择职业 ]查看职业并选择
+- L3 `tellraw` — [ 选择地图 ]选择对战地图
+- L4 `tellraw` — [ 初始化我 ]重置自身状态
 - L6 `tellraw` — 
 
 ## `lobby/ready_check.mcfunction`
 
-- L6 `tellraw` — 只差未准备
+- L6 `tellraw` — 只剩未准备
 
 ## `lobby/ready_off.mcfunction`
 
@@ -1533,6 +1559,10 @@
 
 - L4 `tellraw` — [地图]已选择：沙漠
 
+## `map/select_duality.mcfunction`
+
+- L4 `tellraw` — [地图]已选择：祭坛
+
 ## `map/select_earth.mcfunction`
 
 - L4 `tellraw` — [地图]已选择：地球
@@ -1545,18 +1575,17 @@
 
 - L2 `tellraw` — ═══════ 选择地图 ═══════
 - L3 `tellraw` — [ 沙漠 ]经典沙漠地图
-- L4 `tellraw` — [ 竞技场 ]对称竞技场地图
-- L5 `tellraw` — [ 雪原 ]积雪覆盖的雪原地图
-- L6 `tellraw` — [ 地球 ]围绕地球的地图
-- L7 `tellraw` — [ 西安 ]围绕西安的地图
-- L8 `tellraw` — [ 豪宅 ]四层高的豪宅地图
-- L9 `tellraw` — [ 君士坦丁堡 ]被高大围墙围绕的四方城市
-- L10 `tellraw` — [ 多伦多 ]带有矿车交通的现代都市
-- L11 `tellraw` — [ 海洋 ]充满水与桥的优美岛屿群
-- L12 `tellraw` — [ 矿井 ]逐层深入的地底战场
-- L13 `tellraw` — [ 随机 ]随机地图
-- L14 `tellraw` — [ 返回 ]返回主菜单
-- L15 `tellraw` — 
+- L4 `tellraw` — [ 雪原 ]积雪覆盖的雪原地图
+- L5 `tellraw` — [ 地球 ]围绕地球的地图
+- L6 `tellraw` — [ 豪宅 ]四层高的豪宅地图
+- L7 `tellraw` — [ 君士坦丁堡 ]被高大围墙围绕的四方城市
+- L8 `tellraw` — [ 多伦多 ]带有矿车交通的现代都市
+- L9 `tellraw` — [ 海洋 ]充满水与桥的优美岛屿群
+- L10 `tellraw` — [ 矿井 ]逐层深入的地底战场
+- L11 `tellraw` — [ 祭坛 ]对称的二元祭祀竞技场
+- L12 `tellraw` — [ 随机 ]随机地图
+- L13 `tellraw` — [ 返回 ]返回主菜单
+- L14 `tellraw` — 
 
 ## `map/select_mineshaft.mcfunction`
 
@@ -1744,10 +1773,6 @@
 - L22 `title` — 你死完了！
 - L25 `tellraw` — [淘汰]已死完
 
-## `skill/alchemist/elixir_deny.mcfunction`
-
-- L3 `title` — 本命秘药已用尽（死亡后恢复）
-
 ## `skill/alchemist/elixir_fire_res.mcfunction`
 
 - L3 `title` — 抗火药水：3 分钟
@@ -1758,7 +1783,7 @@
 
 ## `skill/alchemist/elixir_strength.mcfunction`
 
-- L3 `title` — 力量药水：力量 I（40 秒）
+- L3 `title` — 力量药水：40 秒
 
 ## `skill/alchemist/elixir_turtle.mcfunction`
 
@@ -1766,19 +1791,19 @@
 
 ## `skill/alchemist/fire_invis.mcfunction`
 
-- L3 `title` — 隐匿药剂：隐身 I（20 秒）
+- L3 `title` — 隐身药水：20 秒
 
 ## `skill/alchemist/fire_jump.mcfunction`
 
-- L3 `title` — 跳跃药剂：跳跃提升 X（10 秒）
+- L3 `title` — 跳跃药水：跳跃提升 X（10 秒）
 
 ## `skill/alchemist/fire_regen.mcfunction`
 
-- L3 `title` — 再生药剂：生命恢复 II（15 秒）
+- L3 `title` — 再生药水：生命恢复 II（15 秒）
 
 ## `skill/alchemist/fire_speed.mcfunction`
 
-- L3 `title` — 迅捷药剂：速度 III（15 秒）
+- L3 `title` — 迅捷药水：速度 III（15 秒）
 
 ## `skill/alchemist/give_elixir_fire_res.mcfunction`
 
@@ -1836,7 +1861,7 @@
 ## `skill/arsonist/give.mcfunction`
 
 - L2 `item-name` — 燃烧瓶
-- L5 `title` — 补给：+1 燃烧瓶
+- L5 `title` — +1 燃烧瓶
 
 ## `skill/assassin/cast.mcfunction`
 
@@ -1852,7 +1877,7 @@
 
 ## `skill/assassin/handout.mcfunction`
 
-- L6 `title` — 隐匿已就绪
+- L6 `title` — 隐匿就绪
 
 ## `skill/assassin/unhide.mcfunction`
 
@@ -1975,11 +2000,11 @@
 
 ## `skill/burger/announce.mcfunction`
 
-- L3 `tellraw` — [汉堡小子]有人蓄力已达秒，汉堡兽即将诞生……
+- L3 `tellraw` — [汉堡小子]汉堡小子蓄力已达秒，汉堡兽即将诞生...
 
 ## `skill/burger/summon.mcfunction`
 
-- L2 `tellraw` — [汉堡小子]汉堡兽降临！
+- L2 `tellraw` — 汉堡兽降临！
 
 ## `skill/chaos/cast.mcfunction`
 
@@ -1988,7 +2013,7 @@
 ## `skill/chaos/cast_do.mcfunction`
 
 - L5 `title` — 混沌重铸
-- L8 `item-lore/item-name` — 混沌重铸右键：清掉手上的武器，随机重铸一把（冷却 30 秒）
+- L8 `item-name` — 混沌重铸
 
 ## `skill/chaos/give_1.mcfunction`
 
@@ -2428,7 +2453,7 @@
 
 ## `skill/enderman/kit_use.mcfunction`
 
-- L3 `title` — 传送枪装填中…
+- L3 `title` — 传送枪装填中
 
 ## `skill/enderman/portal_close.mcfunction`
 
@@ -2446,7 +2471,7 @@
 
 ## `skill/enderman/portal_ray.mcfunction`
 
-- L47 `title` — 太远了——20 格内没有可开门的墙面
+- L47 `title` — 太远了，20 格内无可开门墙面
 
 ## `skill/enderman/soul_use.mcfunction`
 
@@ -2458,8 +2483,8 @@
 
 ## `skill/fisher/fire.mcfunction`
 
-- L2 `title` — 你已持有三叉戟
-- L4 `title` — 三叉戟尚未离场
+- L2 `title` — 你已有三叉戟
+- L4 `title` — 三叉戟未离场
 
 ## `skill/fisher/give_egg.mcfunction`
 
@@ -2467,12 +2492,12 @@
 
 ## `skill/fisher/handout.mcfunction`
 
-- L6 `title` — 寻回三叉戟已就绪
+- L6 `title` — 寻戟已就绪
 
 ## `skill/fisher/refill.mcfunction`
 
 - L2 `item-name` — 
-- L6 `title` — 寻回三叉戟（冷却 30 秒）
+- L6 `title` — 寻戟（冷却 30 秒）
 
 ## `skill/halley/auto.mcfunction`
 
@@ -2480,7 +2505,7 @@
 
 ## `skill/halley/burn.mcfunction`
 
-- L4 `tellraw` — 高温灼烧
+- L4 `tellraw` — -高温灼烧-
 
 ## `skill/halley/cast.mcfunction`
 
@@ -2516,7 +2541,7 @@
 
 ## `skill/mars/curse.mcfunction`
 
-- L12 `title` — 诅咒降临
+- L12 `title` — ！被诅咒了！
 
 ## `skill/mars/domain_cast.mcfunction`
 
@@ -2525,15 +2550,11 @@
 
 ## `skill/mars/giant_end.mcfunction`
 
-- L8 `tellraw` — 地鸣停止了
+- L8 `tellraw` — 地鸣已停止
 
 ## `skill/mars/giant_spawn.mcfunction`
 
 - L2 `item-name` — GIANTcontroller
-
-## `skill/mars/wild_hit.mcfunction`
-
-- L4 `title` — 诅咒
 
 ## `skill/pirate/fire.mcfunction`
 
@@ -2546,8 +2567,8 @@
 ## `skill/pirate/reload.mcfunction`
 
 - L2 `title` — 换弹冷却中
-- L7 `title` — 手炮已装填，无需换弹
-- L11 `title` — 换弹完成：手炮炮弹 ×1
+- L7 `title` — 手炮已装填
+- L11 `title` — 换弹完成
 
 ## `skill/pirate/return.mcfunction`
 
@@ -2574,7 +2595,7 @@
 
 ## `skill/soul/fisher_expire.mcfunction`
 
-- L11 `title` — 魂石·激流已消失
+- L11 `title` — 魂石·激流已结束
 
 ## `skill/soul/fisher_open.mcfunction`
 
@@ -2582,7 +2603,7 @@
 
 ## `skill/soul/ghost_apply.mcfunction`
 
-- L7 `title` — 魂石·幽影：隐身（20 秒），攻击玩家可召阴兵
+- L7 `title` — 魂石·幽影：隐身 20 秒，攻击玩家召唤阴兵
 
 ## `skill/soul/give.mcfunction`
 
@@ -2608,12 +2629,12 @@
 ## `skill/soul/li_apply.mcfunction`
 
 - L12 `item-name` — iLsacuL
-- L14 `title` — 魂石·iLsacuL：获得一只抗性提升 V 的 iLsacuL（常驻）
+- L14 `title` — 魂石·iLsacuL：召唤一只抗性提升 V 的 iLsacuL
 
 ## `skill/soul/mars_expire.mcfunction`
 
-- L10 `tellraw` — 地鸣停止了
-- L11 `title` — 魂石·地鸣已消失
+- L10 `tellraw` — 地鸣已停止
+- L11 `title` — 魂石·地鸣已结束
 
 ## `skill/soul/mars_spawn.mcfunction`
 
@@ -2621,29 +2642,29 @@
 
 ## `skill/soul/pirate_expire.mcfunction`
 
-- L8 `title` — 魂石大型手炮已消失
+- L8 `title` — 大型手炮已消失
 
 ## `skill/soul/slime_apply.mcfunction`
 
-- L11 `title` — 魂石·蓄力：跳跃提升 III + 速度 I + 蓄力火箭跳（20 秒）
+- L11 `title` — 魂石·弹跳：跳跃提升 III + 速度 I + 火箭跳（20 秒）
 
 ## `skill/soul/slime_expire.mcfunction`
 
-- L9 `title` — 魂石·蓄力已消散
+- L9 `title` — 魂石·弹跳已结束
 
 ## `skill/soul/soul_ep_expire.mcfunction`
 
 - L7 `bossbar` — □ 红门
 - L10 `bossbar` — □ 紫门
-- L13 `title` — 魂石·传送已消散
+- L13 `title` — 魂石·传送已结束
 
 ## `skill/soul/sun_apply.mcfunction`
 
-- L12 `title` — 魂石·日蚀：10 格内其他人失明 20 秒，噪音会一直跟着他们
+- L12 `title` — 魂石·日蚀：10 格内其他人失明 10 秒，并被噪音持续干扰 20 秒
 
 ## `skill/soul/tamer_apply.mcfunction`
 
-- L7 `title` — 魂石·兽群：20 秒内每 5 秒一波（4 狗 + 16 兽）
+- L7 `title` — 魂石·兽群：20 秒内每 5 秒一波（狗 + 其他动物）
 
 ## `skill/soul/use_assassin.mcfunction`
 
@@ -2657,7 +2678,7 @@
 ## `skill/soul/use_farm.mcfunction`
 
 - L20 `tellraw` — 农夫魂石·起义
-- L22 `title` — 魂石·起义：起义领袖已就位
+- L22 `title` — 魂石·起义：召唤 20 血起义领袖
 
 ## `skill/soul/use_fisher.mcfunction`
 
@@ -2711,8 +2732,7 @@
 
 ## `skill/sun/flare_fire.mcfunction`
 
-- L10 `tellraw` — 领域展开：太阳耀斑
-- L13 `title` — 太阳耀斑：15 秒冷却
+- L10 `tellraw` — 太阳耀斑
 
 ## `skill/sun/give_flare.mcfunction`
 
@@ -3673,6 +3693,58 @@
 - L4 `title` — 这把弓不属于你，已没收
 - L7 `tellraw` — 捡走了太阳的弓，30 秒后归还
 
+## `skill/tainted_alchemist/elixir_fire_jump.mcfunction`
+
+- L3 `title` — 跳跃太高药水：跳跃提升（5 秒）
+
+## `skill/tainted_alchemist/elixir_fire_poison.mcfunction`
+
+- L3 `title` — 剧毒药水：剧毒 I（70 秒）
+
+## `skill/tainted_alchemist/elixir_fire_wither.mcfunction`
+
+- L3 `title` — 凋零药水：凋零 III（30 秒）
+
+## `skill/tainted_alchemist/fire_hurt.mcfunction`
+
+- L3 `title` — 伤害药水：瞬间伤害 II
+
+## `skill/tainted_alchemist/fire_slow.mcfunction`
+
+- L3 `title` — 缓慢药水：缓慢 IV（25 秒）
+
+## `skill/tainted_alchemist/fire_weak.mcfunction`
+
+- L3 `title` — 虚弱药水：虚弱 I（20 秒）
+
+## `skill/tainted_alchemist/give_elixir_jump.mcfunction`
+
+- L1 `item-name` — 跳跃太高药水
+
+## `skill/tainted_alchemist/give_elixir_poison.mcfunction`
+
+- L1 `item-name` — 剧毒药水
+
+## `skill/tainted_alchemist/give_elixir_wither.mcfunction`
+
+- L1 `item-name` — 凋零药水
+
+## `skill/tainted_alchemist/give_hurt.mcfunction`
+
+- L1 `item-name` — 伤害药水
+
+## `skill/tainted_alchemist/give_slow.mcfunction`
+
+- L1 `item-name` — 缓慢药水
+
+## `skill/tainted_alchemist/give_weak.mcfunction`
+
+- L1 `item-name` — 虚弱药水
+
+## `skill/tainted_alchemist/refill_full.mcfunction`
+
+- L4 `title` — 药剂已补满
+
 ## `skill/tainted_archer/core_fire.mcfunction`
 
 - L12 `title` — 熔火核心：个炮台进入熔火形态（30 秒）
@@ -3695,7 +3767,7 @@
 
 ## `skill/tainted_archer/refill_turret.mcfunction`
 
-- L6 `title` — 炮台令牌 +1
+- L6 `title` — 炮台召唤 +1
 
 ## `skill/tainted_archer/return_bow.mcfunction`
 
@@ -3722,14 +3794,9 @@
 
 - L6 `title` — 补给：跟踪炸弹 +1
 
-## `skill/tainted_enchanter/cast.mcfunction`
-
-- L4 `title` — 赌场已经开着了
-- L7 `title` — 坐杀博徒冷却中：刻
-
 ## `skill/tainted_enchanter/end.mcfunction`
 
-- L1 `tellraw` — 坐杀博徒 · 收束
+- L1 `tellraw` — 坐杀博徒 已收束
 
 ## `skill/tainted_enchanter/fx/fx_a_13.mcfunction`
 
@@ -3770,961 +3837,14 @@
 
 ## `skill/tainted_enchanter/hud_show.mcfunction`
 
-- L183 `bossbar` — 抽卡保底
-- L184 `bossbar` — 抽卡保底
-- L185 `bossbar` — 抽卡保底
-- L186 `bossbar` — 抽卡保底
-- L187 `bossbar` — 抽卡保底
-- L188 `bossbar` — 抽卡保底
-- L189 `bossbar` — 抽卡保底
-- L190 `bossbar` — 抽卡保底
-
-## `skill/tainted_enchanter/name_refresh.mcfunction`
-
-- L2 `bossbar`（生成） — 剑 · 附魔等级 0
-- L3 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L4 `bossbar`（生成） — 剑 · 附魔等级 1
-- L5 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L6 `bossbar`（生成） — 剑 · 附魔等级 2
-- L7 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L8 `bossbar`（生成） — 剑 · 附魔等级 3
-- L9 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L10 `bossbar`（生成） — 剑 · 附魔等级 4
-- L11 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L12 `bossbar`（生成） — 剑 · 附魔等级 5
-- L13 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L14 `bossbar`（生成） — 剑 · 附魔等级 6
-- L15 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L16 `bossbar`（生成） — 剑 · 附魔等级 7
-- L17 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L18 `bossbar`（生成） — 剑 · 附魔等级 8
-- L19 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L20 `bossbar`（生成） — 剑 · 附魔等级 9
-- L21 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L22 `bossbar`（生成） — 剑 · 附魔等级 10
-- L23 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L24 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L25 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L26 `bossbar`（生成） — 剑 · 附魔等级 0
-- L27 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L28 `bossbar`（生成） — 剑 · 附魔等级 1
-- L29 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L30 `bossbar`（生成） — 剑 · 附魔等级 2
-- L31 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L32 `bossbar`（生成） — 剑 · 附魔等级 3
-- L33 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L34 `bossbar`（生成） — 剑 · 附魔等级 4
-- L35 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L36 `bossbar`（生成） — 剑 · 附魔等级 5
-- L37 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L38 `bossbar`（生成） — 剑 · 附魔等级 6
-- L39 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L40 `bossbar`（生成） — 剑 · 附魔等级 7
-- L41 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L42 `bossbar`（生成） — 剑 · 附魔等级 8
-- L43 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L44 `bossbar`（生成） — 剑 · 附魔等级 9
-- L45 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L46 `bossbar`（生成） — 剑 · 附魔等级 10
-- L47 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L48 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L49 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L50 `bossbar`（生成） — 剑 · 附魔等级 0
-- L51 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L52 `bossbar`（生成） — 剑 · 附魔等级 1
-- L53 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L54 `bossbar`（生成） — 剑 · 附魔等级 2
-- L55 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L56 `bossbar`（生成） — 剑 · 附魔等级 3
-- L57 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L58 `bossbar`（生成） — 剑 · 附魔等级 4
-- L59 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L60 `bossbar`（生成） — 剑 · 附魔等级 5
-- L61 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L62 `bossbar`（生成） — 剑 · 附魔等级 6
-- L63 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L64 `bossbar`（生成） — 剑 · 附魔等级 7
-- L65 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L66 `bossbar`（生成） — 剑 · 附魔等级 8
-- L67 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L68 `bossbar`（生成） — 剑 · 附魔等级 9
-- L69 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L70 `bossbar`（生成） — 剑 · 附魔等级 10
-- L71 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L72 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L73 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L74 `bossbar`（生成） — 剑 · 附魔等级 0
-- L75 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L76 `bossbar`（生成） — 剑 · 附魔等级 1
-- L77 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L78 `bossbar`（生成） — 剑 · 附魔等级 2
-- L79 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L80 `bossbar`（生成） — 剑 · 附魔等级 3
-- L81 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L82 `bossbar`（生成） — 剑 · 附魔等级 4
-- L83 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L84 `bossbar`（生成） — 剑 · 附魔等级 5
-- L85 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L86 `bossbar`（生成） — 剑 · 附魔等级 6
-- L87 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L88 `bossbar`（生成） — 剑 · 附魔等级 7
-- L89 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L90 `bossbar`（生成） — 剑 · 附魔等级 8
-- L91 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L92 `bossbar`（生成） — 剑 · 附魔等级 9
-- L93 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L94 `bossbar`（生成） — 剑 · 附魔等级 10
-- L95 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L96 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L97 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L98 `bossbar`（生成） — 剑 · 附魔等级 0
-- L99 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L100 `bossbar`（生成） — 剑 · 附魔等级 1
-- L101 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L102 `bossbar`（生成） — 剑 · 附魔等级 2
-- L103 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L104 `bossbar`（生成） — 剑 · 附魔等级 3
-- L105 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L106 `bossbar`（生成） — 剑 · 附魔等级 4
-- L107 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L108 `bossbar`（生成） — 剑 · 附魔等级 5
-- L109 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L110 `bossbar`（生成） — 剑 · 附魔等级 6
-- L111 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L112 `bossbar`（生成） — 剑 · 附魔等级 7
-- L113 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L114 `bossbar`（生成） — 剑 · 附魔等级 8
-- L115 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L116 `bossbar`（生成） — 剑 · 附魔等级 9
-- L117 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L118 `bossbar`（生成） — 剑 · 附魔等级 10
-- L119 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L120 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L121 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L122 `bossbar`（生成） — 剑 · 附魔等级 0
-- L123 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L124 `bossbar`（生成） — 剑 · 附魔等级 1
-- L125 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L126 `bossbar`（生成） — 剑 · 附魔等级 2
-- L127 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L128 `bossbar`（生成） — 剑 · 附魔等级 3
-- L129 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L130 `bossbar`（生成） — 剑 · 附魔等级 4
-- L131 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L132 `bossbar`（生成） — 剑 · 附魔等级 5
-- L133 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L134 `bossbar`（生成） — 剑 · 附魔等级 6
-- L135 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L136 `bossbar`（生成） — 剑 · 附魔等级 7
-- L137 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L138 `bossbar`（生成） — 剑 · 附魔等级 8
-- L139 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L140 `bossbar`（生成） — 剑 · 附魔等级 9
-- L141 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L142 `bossbar`（生成） — 剑 · 附魔等级 10
-- L143 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L144 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L145 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L146 `bossbar`（生成） — 剑 · 附魔等级 0
-- L147 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L148 `bossbar`（生成） — 剑 · 附魔等级 1
-- L149 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L150 `bossbar`（生成） — 剑 · 附魔等级 2
-- L151 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L152 `bossbar`（生成） — 剑 · 附魔等级 3
-- L153 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L154 `bossbar`（生成） — 剑 · 附魔等级 4
-- L155 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L156 `bossbar`（生成） — 剑 · 附魔等级 5
-- L157 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L158 `bossbar`（生成） — 剑 · 附魔等级 6
-- L159 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L160 `bossbar`（生成） — 剑 · 附魔等级 7
-- L161 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L162 `bossbar`（生成） — 剑 · 附魔等级 8
-- L163 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L164 `bossbar`（生成） — 剑 · 附魔等级 9
-- L165 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L166 `bossbar`（生成） — 剑 · 附魔等级 10
-- L167 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L168 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L169 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-- L170 `bossbar`（生成） — 剑 · 附魔等级 0
-- L171 `bossbar`（生成） — 护甲 · 附魔等级 0
-- L172 `bossbar`（生成） — 剑 · 附魔等级 1
-- L173 `bossbar`（生成） — 护甲 · 附魔等级 1
-- L174 `bossbar`（生成） — 剑 · 附魔等级 2
-- L175 `bossbar`（生成） — 护甲 · 附魔等级 2
-- L176 `bossbar`（生成） — 剑 · 附魔等级 3
-- L177 `bossbar`（生成） — 护甲 · 附魔等级 3
-- L178 `bossbar`（生成） — 剑 · 附魔等级 4
-- L179 `bossbar`（生成） — 护甲 · 附魔等级 4
-- L180 `bossbar`（生成） — 剑 · 附魔等级 5
-- L181 `bossbar`（生成） — 护甲 · 附魔等级 5
-- L182 `bossbar`（生成） — 剑 · 附魔等级 6
-- L183 `bossbar`（生成） — 护甲 · 附魔等级 6
-- L184 `bossbar`（生成） — 剑 · 附魔等级 7
-- L185 `bossbar`（生成） — 护甲 · 附魔等级 7
-- L186 `bossbar`（生成） — 剑 · 附魔等级 8
-- L187 `bossbar`（生成） — 护甲 · 附魔等级 8
-- L188 `bossbar`（生成） — 剑 · 附魔等级 9
-- L189 `bossbar`（生成） — 护甲 · 附魔等级 9
-- L190 `bossbar`（生成） — 剑 · 附魔等级 10
-- L191 `bossbar`（生成） — 护甲 · 附魔等级 10
-- L192 `bossbar`（生成） — 剑 · 附魔等级 11（满）
-- L193 `bossbar`（生成） — 护甲 · 附魔等级 11（满）
-
-## `skill/tainted_enchanter/pity_name_1.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_2.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_3.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_4.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_5.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_6.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_7.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
-
-## `skill/tainted_enchanter/pity_name_8.mcfunction`
-
-- L2 `bossbar`（生成） — 已连抽 0 抽
-- L3 `bossbar`（生成） — 已连抽 1 抽
-- L4 `bossbar`（生成） — 已连抽 2 抽
-- L5 `bossbar`（生成） — 已连抽 3 抽
-- L6 `bossbar`（生成） — 已连抽 4 抽
-- L7 `bossbar`（生成） — 已连抽 5 抽
-- L8 `bossbar`（生成） — 已连抽 6 抽
-- L9 `bossbar`（生成） — 已连抽 7 抽
-- L10 `bossbar`（生成） — 已连抽 8 抽
-- L11 `bossbar`（生成） — 已连抽 9 抽
-- L12 `bossbar`（生成） — 已连抽 10 抽
-- L13 `bossbar`（生成） — 已连抽 11 抽
-- L14 `bossbar`（生成） — 已连抽 12 抽
-- L15 `bossbar`（生成） — 已连抽 13 抽
-- L16 `bossbar`（生成） — 已连抽 14 抽
-- L17 `bossbar`（生成） — 已连抽 15 抽
-- L18 `bossbar`（生成） — 已连抽 16 抽
-- L19 `bossbar`（生成） — 已连抽 17 抽
-- L20 `bossbar`（生成） — 已连抽 18 抽
-- L21 `bossbar`（生成） — 已连抽 19 抽
-- L22 `bossbar`（生成） — 已连抽 20 抽
-- L23 `bossbar`（生成） — 已连抽 21 抽
-- L24 `bossbar`（生成） — 已连抽 22 抽
-- L25 `bossbar`（生成） — 已连抽 23 抽
-- L26 `bossbar`（生成） — 已连抽 24 抽
-- L27 `bossbar`（生成） — 已连抽 25 抽
-- L28 `bossbar`（生成） — 已连抽 26 抽
-- L29 `bossbar`（生成） — 已连抽 27 抽
-- L30 `bossbar`（生成） — 已连抽 28 抽
-- L31 `bossbar`（生成） — 已连抽 29 抽
-- L32 `bossbar`（生成） — 已连抽 30 抽
-- L33 `bossbar`（生成） — 已连抽 31 抽
-- L34 `bossbar`（生成） — 已连抽 32 抽
-- L35 `bossbar`（生成） — 已连抽 33 抽
-- L36 `bossbar`（生成） — 已连抽 34 抽
-- L37 `bossbar`（生成） — 已连抽 35 抽
-- L38 `bossbar`（生成） — 已连抽 36 抽
-- L39 `bossbar`（生成） — 已连抽 37 抽
-- L40 `bossbar`（生成） — 已连抽 38 抽
-- L41 `bossbar`（生成） — 已连抽 39 抽
-- L42 `bossbar`（生成） — 已连抽 40 抽
-- L43 `bossbar`（生成） — 已连抽 41 抽
-- L44 `bossbar`（生成） — 已连抽 42 抽
-- L45 `bossbar`（生成） — 已连抽 43 抽
-- L46 `bossbar`（生成） — 已连抽 44 抽
-- L47 `bossbar`（生成） — 已连抽 45 抽
-- L48 `bossbar`（生成） — 已连抽 46 抽
-- L49 `bossbar`（生成） — 已连抽 47 抽
-- L50 `bossbar`（生成） — 已连抽 48 抽
-- L51 `bossbar`（生成） — 已连抽 49 抽
-- L52 `bossbar`（生成） — 已连抽 50 抽
-- L53 `bossbar`（生成） — 已连抽 51 抽
-- L54 `bossbar`（生成） — 已连抽 52 抽
-- L55 `bossbar`（生成） — 已连抽 53 抽
-- L56 `bossbar`（生成） — 已连抽 54 抽
-- L57 `bossbar`（生成） — 已连抽 55 抽
-- L58 `bossbar`（生成） — 已连抽 56 抽
-- L59 `bossbar`（生成） — 已连抽 57 抽
-- L60 `bossbar`（生成） — 已连抽 58 抽
-- L61 `bossbar`（生成） — 已连抽 59 抽
-- L62 `bossbar`（生成） — 已连抽 60 抽
-- L63 `bossbar`（生成） — 已连抽 61 抽
-- L64 `bossbar`（生成） — 已连抽 62 抽
-- L65 `bossbar`（生成） — 已连抽 63 抽
-- L66 `bossbar`（生成） — 已连抽 64 抽
-- L67 `bossbar`（生成） — 已连抽 65 抽
-- L68 `bossbar`（生成） — 已连抽 66 抽
-- L69 `bossbar`（生成） — 已连抽 67 抽
-- L70 `bossbar`（生成） — 已连抽 68 抽
-- L71 `bossbar`（生成） — 已连抽 69 抽
-- L72 `bossbar`（生成） — 已连抽 70 抽
-- L73 `bossbar`（生成） — 已连抽 71 抽
-- L74 `bossbar`（生成） — 已连抽 72 抽
-- L75 `bossbar`（生成） — 已连抽 73 抽
-- L76 `bossbar`（生成） — 已连抽 74 抽
-- L77 `bossbar`（生成） — 已连抽 75 抽
-- L78 `bossbar`（生成） — 已连抽 76 抽
-- L79 `bossbar`（生成） — 已连抽 77 抽
-- L80 `bossbar`（生成） — 已连抽 78 抽
-- L81 `bossbar`（生成） — 已连抽 79 抽
-- L82 `bossbar`（生成） — 已连抽 80 抽
-- L83 `bossbar`（生成） — 已连抽 81 抽
-- L84 `bossbar`（生成） — 已连抽 82 抽
-- L85 `bossbar`（生成） — 已连抽 83 抽
-- L86 `bossbar`（生成） — 已连抽 84 抽
-- L87 `bossbar`（生成） — 已连抽 85 抽
-- L88 `bossbar`（生成） — 已连抽 86 抽
-- L89 `bossbar`（生成） — 已连抽 87 抽
-- L90 `bossbar`（生成） — 已连抽 88 抽
-- L91 `bossbar`（生成） — 已连抽 89 抽
-- L92 `bossbar`（生成） — 已连抽 90 抽
+- L183 `bossbar` — 抽卡次数
+- L184 `bossbar` — 抽卡次数
+- L185 `bossbar` — 抽卡次数
+- L186 `bossbar` — 抽卡次数
+- L187 `bossbar` — 抽卡次数
+- L188 `bossbar` — 抽卡次数
+- L189 `bossbar` — 抽卡次数
+- L190 `bossbar` — 抽卡次数
 
 ## `skill/tainted_enchanter/pull_4absorb.mcfunction`
 
@@ -4791,7 +3911,6 @@
 ## `skill/tainted_fisher/blue_start.mcfunction`
 
 - L14 `tellraw` — 位相
-- L16 `title` — 咏唱中…（1.5 秒）
 
 ## `skill/tainted_fisher/cang_release.mcfunction`
 
@@ -4821,7 +3940,6 @@
 ## `skill/tainted_fisher/domain_start.mcfunction`
 
 - L18 `tellraw` — 领域展开
-- L20 `title` — 领域展开中…（1 秒）
 
 ## `skill/tainted_fisher/give_blue.mcfunction`
 
@@ -4833,7 +3951,7 @@
 
 ## `skill/tainted_fisher/handout.mcfunction`
 
-- L8 `title` — 两个技能已就绪
+- L8 `title` — 技能已就绪
 
 ## `skill/tainted_tamer/restock1.mcfunction`
 

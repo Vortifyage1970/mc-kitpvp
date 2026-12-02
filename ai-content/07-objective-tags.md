@@ -369,7 +369,18 @@
 | `kitpvp.hold_pa` | 当前手持药剂师的喷溅药剂（四种共用 `KitAlchemistPotion`） | tick（每刻重建，只对 kit=12） | tick（每刻重建）、clear_player、load | ✅ |
 | `kitpvp.hold_pa_prev` | 上一刻手持药剂师的喷溅药剂 | tick（每刻重建） | tick（每刻重建）、clear_player、load | ✅ |
 | `kitpvp.hold_pa_drink` | 当前手持药剂师的秘药（四种共用 `KitAlchemistElixir`） | tick（每刻重建，只对 kit=12） | tick（每刻重建）、clear_player、load | ✅ |
-| `kitpvp.hold_pa_drink_prev` | 上一刻手持药剂师的秘药 | tick（每刻重建） | tick（每刻重建）、clear_player、load | ✅ |
+| `kitpvp.hold_pa_drink_prev` | 上一刻手持药剂师的秘药 | tick（每刻重建） | tick（每刻重建）、clear_player、load | ✅
+| `kitpvp.tal_used` | `minecraft.used:minecraft.splash_potion` | 里·药剂师喷溅投掷（与表/纵火狂共用，粗筛） | load | tick → skill/tainted_alchemist/cast |
+| `kitpvp.tal_last` | 里·药剂师投掷快照 | join / clear_player | tick → skill/tainted_alchemist/cast |
+| `kitpvp.tal_elixir_used` | `minecraft.used:minecraft.splash_potion` | 里·药剂师秘药投掷（同上粗筛） | load | tick → skill/tainted_alchemist/elixir_cast |
+| `kitpvp.tal_elixir_last` | 里·药剂师秘药投掷快照 | join / clear_player | tick → skill/tainted_alchemist/elixir_cast |
+| `kitpvp.ta_type` | 里·药剂师手持药剂类型（1 虚弱 / 2 缓慢 / 3 伤害） | load（0） | tick 重建，fire 读 _prev |
+| `kitpvp.ta_type_prev` | 上一刻 `ta_type` | join / clear_player / load（0） | tick 每刻推进 |
+| `kitpvp.ta_elixir_type` | 里·药剂师手持秘药类型（1 剧毒 / 2 凋零 / 3 跳跃太高） | load（0） | tick 重建，elixir_fire 读 _prev |
+| `kitpvp.ta_elixir_type_prev` | 上一刻 `ta_elixir_type` | join / clear_player / load（0） | tick 每刻推进 |
+| `kitpvp.tainted_alchemist_elixir_used`（tag） | 本命秘药已用 | join / clear_player / after_death 摘 | elixir_deny 判定 |
+| `kitpvp.hold_ta` / `hold_ta_prev` | 手持里·药剂师喷溅药（三种共用 `KitTaintedPotion`） | tick 重建 | tick / clear_player / load |
+| `kitpvp.hold_ta_drink` / `hold_ta_drink_prev` | 手持里·药剂师秘药（三种共用 `KitTaintedElixir`） | tick 重建 | tick / clear_player / load | |
 | `kitpvp.alchemist_elixir_used` | 药剂师本命秘药已用掉（每条命一次；死亡重生由 player/after_death 清） | skill/alchemist/elixir_fire_* | player/after_death、kit/alchemist、clear_player、load | ✅ |
 | `kitpvp.tt_minion` | 里·驯兽师的召唤物（玩家不可见，用于 game/reset 清理） | summon/tainted_tamer_*（`Tags`） | —（随实体清场） | ❌ 挂实体上 |
 | `kitpvp.tt_minion_new` | 刚召唤出来、还没进队的召唤物 | summon/tainted_tamer_*（`Tags`） | skill/tainted_tamer/link（同刻移除） | ❌ 同刻自清 |

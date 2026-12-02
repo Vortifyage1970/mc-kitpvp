@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitTaintedPotion:1b,KitTaintedSlow:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:2b,Amplifier:3b,Duration:500,ShowParticles:0b}],CustomPotionColor:5526612,display:{Name:'{"text":"缓慢药水","color":"dark_gray"}'}} 1
