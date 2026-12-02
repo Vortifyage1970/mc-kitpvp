@@ -1381,7 +1381,6 @@ skill/chaos/give_7.mcfunction,1,item-lore/item-name,技能·chaos,0,他们最先
 skill/chaos/give_8.mcfunction,1,item-lore/item-name,技能·chaos,0,它每天都在升起，没有人问过它是否愿意。
 skill/chaos/give_9.mcfunction,1,item-lore,技能·chaos,0,权柄。别无所需。
 skill/chaos/start.mcfunction,3,item-lore/item-name,技能·chaos,0,默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
-skill/chaos/tome_switch.mcfunction,15,title,技能·chaos,0,《神学大全》的诅咒已注入下一把武器
 skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction,3,title,技能·chaos_alchemist,0,苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒
 skill/chaos_alchemist/elixir_fire_anodyne.mcfunction,3,title,技能·chaos_alchemist,0,安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒
 skill/chaos_alchemist/elixir_fire_somatropin.mcfunction,3,title,技能·chaos_alchemist,0,生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒

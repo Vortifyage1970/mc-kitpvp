@@ -12,4 +12,3 @@ function kitpvp:skill/book15/sw_roll_one
 function kitpvp:skill/book15/poem
 
 playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 0.6 1.2
-title @s actionbar {"text":"《神学大全》的诅咒已注入下一把武器","color":"dark_purple"}

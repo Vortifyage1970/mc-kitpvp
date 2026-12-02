@@ -7,8 +7,8 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 717 |
-| 去重文案 | 585 |
+| 手写文案行 | 716 |
+| 去重文案 | 584 |
 | 生成文案行（卡片/HUD 表/歌词） | 1566 |
 
 ## 1. 按子系统
@@ -22,7 +22,7 @@
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
 | 技能·tainted_enchanter | 32 |
-| 技能·chaos | 27 |
+| 技能·chaos | 26 |
 | 对局流程 | 23 |
 | 大厅 | 19 |
 | 技能·enchanter | 18 |
@@ -288,7 +288,6 @@
 | ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:7 |
 | 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）持有以成长，靠近其他人以增加升级速度 | 1 | kit/enchanter.mcfunction:17 |
 | 《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。 | 1 | skill/chaos/give_22.mcfunction:1 |
-| 《神学大全》的诅咒已注入下一把武器 | 1 | skill/chaos/tome_switch.mcfunction:15 |
 | 三叉戟未离场 | 1 | skill/fisher/fire.mcfunction:4 |
 | 下 注… | 1 | skill/tainted_enchanter/fx/fx_d_6.mcfunction:2 |
 | 中毒箭 | 1 | skill/chaos_archer/arrow.mcfunction:28 |
@@ -1510,10 +1509,6 @@
 ### `skill/chaos/start.mcfunction`（技能·chaos）
 
 - L3 `item-lore/item-name` — 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
-
-### `skill/chaos/tome_switch.mcfunction`（技能·chaos）
-
-- L15 `title` — 《神学大全》的诅咒已注入下一把武器
 
 ### `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`（技能·chaos_alchemist）
 

@@ -2187,10 +2187,6 @@
 
 - L3 `item-lore/item-name` — 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
 
-## `skill/chaos/tome_switch.mcfunction`
-
-- L15 `title` — 《神学大全》的诅咒已注入下一把武器
-
 ## `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`
 
 - L3 `title` — 苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒
