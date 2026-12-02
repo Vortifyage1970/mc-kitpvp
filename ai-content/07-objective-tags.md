@@ -197,6 +197,24 @@
 | `kitpvp.soul_mars_last` | 火星魂石快照 | load / join / clear_player | skill/soul/use_mars |
 | `kitpvp.soul_mars_timer` | 火星魂石倒计时（400 = 20 秒） | load（0）/ join（0）/ clear_player（0）/ use_mars（400） | tick → skill/soul/mars_tick（巨人死了也提前收场） |
 | `kitpvp.soul_farm_last` | 农夫魂石快照 | load / join / clear_player | skill/soul/use_farm |
+| `kitpvp.soul_potion_used` | `minecraft.used:minecraft.pufferfish_spawn_egg`（河豚蛋；本服只有药剂师魂石发它） | load | tick/slow2 → skill/soul/use_potion |
+| `kitpvp.soul_potion_last` | 药剂师魂石快照 | load / clear_player | skill/soul/use_potion |
+| `kitpvp.soul_potion_timer` | 药剂师魂石药水消失倒计时（400 = 20 秒） | skill/soul/use_potion（400）/ clear_player（0） | tick/kits_f → potion_tick → potion_expire |
+| `kitpvp.soul_potion_rng` | 药剂师魂石抽药水随机数（0..19） | skill/soul/potion_roll | skill/soul/potion_roll |
+| `kitpvp.soul_carson_used` | `minecraft.used:minecraft.wither_skeleton_spawn_egg`（凋灵骷髅蛋；唯一来源） | load | tick/slow2 → skill/soul/use_carson |
+| `kitpvp.soul_carson_last` | 纵火狂魂石快照 | load / clear_player | skill/soul/use_carson |
+| `kitpvp.soul_carson_timer` | 纵火狂魂石 1 秒召唤窗口（20 刻） | skill/soul/use_carson（20）/ clear_player（0） | tick/kits_f → carson_tick → carson_expire |
+| `kitpvp.soul_carson_left` | 纵火狂魂石还要召几只暴徒（5→0） | skill/soul/use_carson（5）/ carson_tick / clear_player（0） | carson_tick / carson_dump_one |
+| `kitpvp.soul_halley_used` | `minecraft.used:minecraft.phantom_spawn_egg`（幻翼蛋；唯一来源） | load | tick/slow2 → skill/soul/use_halley |
+| `kitpvp.soul_halley_last` | 哈雷彗星魂石快照 | load / clear_player | skill/soul/use_halley |
+| `kitpvp.soul_halley_timer` | 哈雷彗星魂石倒计时（400 = 20 秒） | skill/soul/use_halley（400）/ clear_player（0） | tick/kits_f → halley_tick（剩余 340/260/140/60/20 刻各放一次天堂制造）→ halley_expire |
+| `kitpvp.soul_cizhi_used` | `minecraft.used:minecraft.rabbit_spawn_egg`（兔子蛋；唯一来源） | load | tick/slow2 → skill/soul/use_cizhi |
+| `kitpvp.soul_cizhi_last` | 烛之武魂石快照 | load / clear_player | skill/soul/use_cizhi |
+| `kitpvp.soul_cizhi_timer` | 烛之武魂石倒计时（400 = 20 秒） | skill/soul/use_cizhi（400）/ clear_player（0） | tick/kits_f → cizhi_tick → cizhi_expire |
+| `kitpvp.soul_cz_rng` | 烛之武魂石 20% 掷数（0..19，余 0..3 触发） | skill/soul/cizhi_hit_roll | skill/soul/cizhi_hit_roll |
+| `kitpvp.soul_bomb_used` | `minecraft.used:minecraft.hoglin_spawn_egg`（疣猪兽蛋；唯一来源） | load | tick/slow2 → skill/soul/use_bomb |
+| `kitpvp.soul_bomb_last` | 炸弹兵魂石快照 | load / clear_player | skill/soul/use_bomb |
+| `kitpvp.soul_bomb_timer` | 炸弹兵魂石第二波倒计时（200 = 10 秒） | skill/soul/use_bomb（200）/ clear_player（0） | tick/kits_f → bomb_tick → bomb_delayed |
 | `kitpvp.tf_rise_last` | 里·农夫起义快照 | load / join / clear_player | skill/tainted_farmer/rise_dispatch |
 | `kitpvp.tf_rally_last` | 里·农夫召集快照 | load / join / clear_player | skill/tainted_farmer/rally_dispatch |
 | `kitpvp.tfid` | 里·农夫的农民队槽编号（1..6） | load / join / clear_player；game/start_impl（0） | skill/tainted_farmer/team_slot |
@@ -206,6 +224,13 @@
 | `kitpvp.cz_buff` | 玩家处于辞令状态（每刻重挂修饰符） | skill/zhuzhiwu/cizhi_cast | skill/zhuzhiwu/buff_tick、clear_player | ✅ |
 | `kitpvp.cz_self` | 烛之武被动结算期间的临时「自己」标记 | skill/zhuzhiwu/pull | skill/zhuzhiwu/pull（同刻摘掉） | ❌ 同刻自清 |
 | `kitpvp.cz_target` | 烛之武被动选中的被传送实体 | skill/zhuzhiwu/pull | skill/zhuzhiwu/pull（同刻摘掉） | ❌ 同刻自清 |
+| `kitpvp.soul_potion_active` | 药剂师魂石生效中（20 秒，到期清包） | skill/soul/use_potion | potion_expire、clear_player | ✅ |
+| `kitpvp.soul_carson_active` | 纵火狂魂石 1 秒召唤窗口生效中 | skill/soul/use_carson | carson_expire、clear_player | ✅ |
+| `kitpvp.soul_halley_active` | 哈雷彗星魂石生效中（20 秒） | skill/soul/use_halley | halley_expire、clear_player | ✅ |
+| `kitpvp.soul_cizhi_active` | 烛之武魂石生效中（20 秒，攻击 20% 传送） | skill/soul/use_cizhi | cizhi_expire、clear_player | ✅ |
+| `kitpvp.soul_bomb_active` | 炸弹兵魂石等待第二波核弹（10 秒） | skill/soul/use_bomb | bomb_delayed、clear_player | ✅ |
+| `kitpvp.soul_cz_self` / `kitpvp.soul_cz_target` | 烛之武魂石传送结算的临时标记 | skill/soul/cizhi_pull | skill/soul/cizhi_pull（同刻摘掉） | ❌ 同刻自清 |
+| `kitpvp.soul_bomb_self` | 炸弹兵魂石结算时排除使用者 | skill/soul/use_bomb、bomb_delayed | 同函数同刻摘掉 | ❌ 同刻自清 |
 | `kitpvp.tf_owner` | 起义军（领袖 / 石锄 / 木锄农民）归属的队槽编号（挂实体） | skill/tainted_farmer/rise_summon、wave_stone、wave_wood | util/team_join |
 | `kitpvp.tep_cd_s` | 魂石传送枪装填（4 = 0.2 秒） | skill/soul/use_ep、portal_place | tick 递减、soul_use |
 | `kitpvp.tep_ready` | 穿门后的免疫刻数（玩家 10 = 0.5 秒；实体 20 = 1 秒） | skill/enderman/arrive、ent_through_a/b | tick 递减 |
@@ -294,7 +319,7 @@
 | `#survivors` | 幸存者计数（check_winner） |
 | `#debug` | debug 模式开关（1=自动判定胜利关闭；菜单入口 `debug/on`） |
 | `#notch` | debug 的 Notch 模式开关（0/1 交替，`%2` 翻转） |
-| `#soul_count` | 魂石种类数（当前 18） |
+| `#soul_count` | 魂石种类数（当前 23） |
 | `#steam` | 玩家当前所在的队槽编号（1..6 幽灵 / 7..12 炮台 / 13..18 里·驯兽师 / 19..24 地球 / 25..30 炸弹兵 / 31..36 里·农夫 / 0 = 不在任何队；`util/team_index` 写入，`util/team_join` 消费） |
 | `#li_soul` | **已停用**（2026-11-10 魂石改成常驻种子、没有时限；load 仍置 -1 只为清残留） |
 | `#steam` | 地球魂石识别队伍用的临时编号（skill/soul/earth_team_id：0=不在任何队，写完立刻落在 1..24） |

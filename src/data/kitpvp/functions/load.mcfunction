@@ -97,6 +97,25 @@ scoreboard objectives add kitpvp.tfid dummy "里·农夫队槽编号（1..6）"
 scoreboard objectives add kitpvp.tf_owner dummy "起义军归属的队槽编号（挂实体）"
 scoreboard objectives add kitpvp.soul_farm_used minecraft.used:minecraft.zombie_villager_spawn_egg
 scoreboard objectives add kitpvp.soul_farm_last dummy "农夫魂石快照"
+# 新增魂石（18 药剂师 / 19 纵火狂 / 20 哈雷彗星 / 21 烛之武 / 22 炸弹兵）：各自独占一种没被别的职业 / 魂石用过的刷怪蛋
+scoreboard objectives add kitpvp.soul_potion_used minecraft.used:minecraft.pufferfish_spawn_egg
+scoreboard objectives add kitpvp.soul_potion_last dummy "药剂师魂石快照"
+scoreboard objectives add kitpvp.soul_potion_timer dummy "药剂师魂石药水消失倒计时（400 = 20 秒）"
+scoreboard objectives add kitpvp.soul_potion_rng dummy "药剂师魂石抽药水随机数"
+scoreboard objectives add kitpvp.soul_carson_used minecraft.used:minecraft.wither_skeleton_spawn_egg
+scoreboard objectives add kitpvp.soul_carson_last dummy "纵火狂魂石快照"
+scoreboard objectives add kitpvp.soul_carson_timer dummy "纵火狂魂石 1 秒召唤窗口（20 刻）"
+scoreboard objectives add kitpvp.soul_carson_left dummy "纵火狂魂石还要召几只暴徒"
+scoreboard objectives add kitpvp.soul_halley_used minecraft.used:minecraft.phantom_spawn_egg
+scoreboard objectives add kitpvp.soul_halley_last dummy "哈雷彗星魂石快照"
+scoreboard objectives add kitpvp.soul_halley_timer dummy "哈雷彗星魂石倒计时（400 = 20 秒）"
+scoreboard objectives add kitpvp.soul_cizhi_used minecraft.used:minecraft.rabbit_spawn_egg
+scoreboard objectives add kitpvp.soul_cizhi_last dummy "烛之武魂石快照"
+scoreboard objectives add kitpvp.soul_cizhi_timer dummy "烛之武魂石倒计时（400 = 20 秒）"
+scoreboard objectives add kitpvp.soul_cz_rng dummy "烛之武魂石 20% 掷数"
+scoreboard objectives add kitpvp.soul_bomb_used minecraft.used:minecraft.hoglin_spawn_egg
+scoreboard objectives add kitpvp.soul_bomb_last dummy "炸弹兵魂石快照"
+scoreboard objectives add kitpvp.soul_bomb_timer dummy "炸弹兵魂石第二波倒计时（200 = 10 秒）"
 scoreboard objectives add kitpvp.sun_hit_timer dummy "太阳魂石：被日蚀锁定的剩余刻数"
 scoreboard objectives add kitpvp.sun_hit_next dummy "太阳魂石：下一条噪音倒计时"
 scoreboard objectives add kitpvp.tep_cd_s dummy "魂石传送枪装填（4 = 0.2 秒）"
@@ -636,7 +655,7 @@ scoreboard objectives add kitpvp.trap_float_pick_last dummy "陷阱师：漂浮�
 scoreboard objectives add kitpvp.trap_worm_pick_last dummy "陷阱师：蠹虫陷阱 捡起快照"
 scoreboard objectives add kitpvp.trap_poison_pick_last dummy "陷阱师：猛毒陷阱 捡起快照"
 scoreboard objectives add kitpvp.trap_boom_pick_last dummy "陷阱师：爆炸陷阱 捡起快照"
-scoreboard players set #soul_count kitpvp.game 18
+scoreboard players set #soul_count kitpvp.game 23
 scoreboard players set #cz20 kitpvp.game 20
 scoreboard players set #cz10 kitpvp.game 10
 scoreboard players set #ghost_tid kitpvp.game 0

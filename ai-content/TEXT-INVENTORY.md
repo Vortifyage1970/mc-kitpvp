@@ -390,10 +390,9 @@
 - L12 `tellraw`（生成） — │ 物品：熟牛排 x一把易碎的武器（22 种之一，含《神学大全》）「混沌重铸」望远镜《神学大全》
 - L13 `tellraw`（生成） — │ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
 - L14 `tellraw`（生成） — │ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-- L15 `tellraw`（生成） — │ 神学大全：武器池里的一本：主手 -35% 移速、+1 攻击力（副手无效），耐久 2 次；换到下一把武器时，给新武器抽 5 次附魔并念一句诗
-- L16 `tellraw`（生成） — │ 命数：
-- L17 `tellraw`（生成） — 
-- L18 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+- L15 `tellraw`（生成） — │ 命数：
+- L16 `tellraw`（生成） — 
+- L17 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
 
 ## `kit/info/chaos_alchemist.mcfunction`
 
@@ -1535,22 +1534,22 @@
 
 ## `load.mcfunction`
 
-- L722 `bossbar` — 剑 · 附魔等级 0
-- L728 `bossbar` — 剑 · 附魔等级 0
-- L734 `bossbar` — 剑 · 附魔等级 0
-- L740 `bossbar` — 剑 · 附魔等级 0
-- L746 `bossbar` — 剑 · 附魔等级 0
-- L752 `bossbar` — 剑 · 附魔等级 0
-- L758 `bossbar` — 剑 · 附魔等级 0
-- L764 `bossbar` — 剑 · 附魔等级 0
-- L770 `bossbar` — 护甲 · 附魔等级 0
-- L776 `bossbar` — 护甲 · 附魔等级 0
-- L782 `bossbar` — 护甲 · 附魔等级 0
-- L788 `bossbar` — 护甲 · 附魔等级 0
-- L794 `bossbar` — 护甲 · 附魔等级 0
-- L800 `bossbar` — 护甲 · 附魔等级 0
-- L806 `bossbar` — 护甲 · 附魔等级 0
-- L812 `bossbar` — 护甲 · 附魔等级 0
+- L741 `bossbar` — 剑 · 附魔等级 0
+- L747 `bossbar` — 剑 · 附魔等级 0
+- L753 `bossbar` — 剑 · 附魔等级 0
+- L759 `bossbar` — 剑 · 附魔等级 0
+- L765 `bossbar` — 剑 · 附魔等级 0
+- L771 `bossbar` — 剑 · 附魔等级 0
+- L777 `bossbar` — 剑 · 附魔等级 0
+- L783 `bossbar` — 剑 · 附魔等级 0
+- L789 `bossbar` — 护甲 · 附魔等级 0
+- L795 `bossbar` — 护甲 · 附魔等级 0
+- L801 `bossbar` — 护甲 · 附魔等级 0
+- L807 `bossbar` — 护甲 · 附魔等级 0
+- L813 `bossbar` — 护甲 · 附魔等级 0
+- L819 `bossbar` — 护甲 · 附魔等级 0
+- L825 `bossbar` — 护甲 · 附魔等级 0
+- L831 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -2762,9 +2761,21 @@
 - L3 `item-name` — 魂石之弓
 - L8 `title` — 魂石·疾射：无限 I 冲击 I（20 秒）
 
+## `skill/soul/bomb_delayed.mcfunction`
+
+- L8 `title` — 魂石·核弹：第二波已落下
+
 ## `skill/soul/bow_expire.mcfunction`
 
 - L8 `title` — 魂石之弓已消失
+
+## `skill/soul/carson_expire.mcfunction`
+
+- L5 `title` — 魂石·纵火：5 只暴徒已全部登场
+
+## `skill/soul/cizhi_expire.mcfunction`
+
+- L4 `title` — 魂石·辞锋已结束
 
 ## `skill/soul/earth_apply.mcfunction`
 
@@ -2802,6 +2813,19 @@
 - L33 `item-name` — 史莱姆魂石
 - L34 `item-name` — 火星魂石
 - L35 `item-name` — 农夫魂石
+- L36 `item-name` — 药剂师魂石
+- L37 `item-name` — 纵火狂魂石
+- L38 `item-name` — 哈雷彗星魂石
+- L39 `item-name` — 烛之武魂石
+- L40 `item-name` — 炸弹兵魂石
+
+## `skill/soul/halley_boom.mcfunction`
+
+- L3 `title` — 天堂制造
+
+## `skill/soul/halley_expire.mcfunction`
+
+- L4 `title` — 魂石·天堂制造已结束
 
 ## `skill/soul/li_apply.mcfunction`
 
@@ -2820,6 +2844,33 @@
 ## `skill/soul/pirate_expire.mcfunction`
 
 - L8 `title` — 大型手炮已消失
+
+## `skill/soul/potion_expire.mcfunction`
+
+- L8 `title` — 魂石·药剂已消散
+
+## `skill/soul/potion_roll.mcfunction`
+
+- L16 `item-name` — 迅捷药剂
+- L18 `item-name` — 再生药剂
+- L20 `item-name` — 跳跃药剂
+- L22 `item-name` — 隐匿药剂
+- L24 `item-name` — 抗火药水
+- L26 `item-name` — 力量药水
+- L28 `item-name` — 缓降药水
+- L30 `item-name` — 神龟药水
+- L32 `item-name` — 虚弱药水
+- L34 `item-name` — 缓慢药水
+- L36 `item-name` — 伤害药水
+- L38 `item-name` — 剧毒药水
+- L40 `item-name` — 凋零药水
+- L42 `item-name` — 跳跃太高药水
+- L44 `item-name` — 吐根酊
+- L46 `item-name` — 肌肉松弛剂
+- L48 `item-name` — 肾上腺素
+- L50 `item-name` — 苯丙胺
+- L52 `item-name` — 安乐剂
+- L54 `item-name` — 生长激素
 
 ## `skill/soul/slime_apply.mcfunction`
 
@@ -2847,6 +2898,18 @@
 
 - L11 `title` — 魂石·暗袭：速度 II + 隐身 I（20 秒）
 
+## `skill/soul/use_bomb.mcfunction`
+
+- L14 `title` — 魂石·核弹：10 秒后第二波核弹
+
+## `skill/soul/use_carson.mcfunction`
+
+- L10 `title` — 魂石·纵火：1 秒内召来 5 只暴徒
+
+## `skill/soul/use_cizhi.mcfunction`
+
+- L9 `title` — 魂石·辞锋：20 秒内攻击有 20% 几率传送对手
+
 ## `skill/soul/use_ep.mcfunction`
 
 - L3 `item-name` — 魂石·传送枪
@@ -2863,6 +2926,10 @@
 - L15 `tellraw` — 领域展开
 - L24 `title` — 魂石·激流：激流 I 三叉戟（20 秒）
 
+## `skill/soul/use_halley.mcfunction`
+
+- L9 `title` — 魂石·天堂制造：20 秒内五度加速全场
+
 ## `skill/soul/use_mars.mcfunction`
 
 - L10 `tellraw` — 火星魂石·地鸣
@@ -2876,6 +2943,10 @@
 
 - L9 `item-name` — 大型手炮
 - L16 `title` — 魂石·大型手炮：1 把多重射击手炮 + 3 发炮弹（20 秒）
+
+## `skill/soul/use_potion.mcfunction`
+
+- L15 `title` — 魂石·药剂：随机 2 瓶药水（20 秒后消失）
 
 ## `skill/soul/use_tank.mcfunction`
 

@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（125 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（130 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.assassin_token  <- give_item
@@ -150,6 +150,12 @@ kill @e[tag=kitpvp.mars_token]
 kill @e[tag=kitpvp.mars_wild]
 # kitpvp.pluto_parrot  <- pluto_parrot
 kill @e[tag=kitpvp.pluto_parrot]
+# kitpvp.soul_bomb_token  <- give
+kill @e[tag=kitpvp.soul_bomb_token]
+# kitpvp.soul_carson_token  <- give
+kill @e[tag=kitpvp.soul_carson_token]
+# kitpvp.soul_cizhi_token  <- give
+kill @e[tag=kitpvp.soul_cizhi_token]
 # kitpvp.soul_earth_marker  <- earth_apply
 kill @e[tag=kitpvp.soul_earth_marker]
 # kitpvp.soul_ep_token  <- give
@@ -160,6 +166,8 @@ kill @e[tag=kitpvp.soul_farm_leader]
 kill @e[tag=kitpvp.soul_farm_token]
 # kitpvp.soul_fisher_token  <- give
 kill @e[tag=kitpvp.soul_fisher_token]
+# kitpvp.soul_halley_token  <- give
+kill @e[tag=kitpvp.soul_halley_token]
 # kitpvp.soul_li_pig  <- li_apply
 kill @e[tag=kitpvp.soul_li_pig]
 # kitpvp.soul_mars_controller  <- mars_spawn
@@ -172,6 +180,8 @@ kill @e[tag=kitpvp.soul_mars_token]
 kill @e[tag=kitpvp.soul_mars_wild]
 # kitpvp.soul_mercury_token  <- give
 kill @e[tag=kitpvp.soul_mercury_token]
+# kitpvp.soul_potion_token  <- give
+kill @e[tag=kitpvp.soul_potion_token]
 # kitpvp.soul_slime_token  <- give
 kill @e[tag=kitpvp.soul_slime_token]
 # kitpvp.soul_sun_token  <- give

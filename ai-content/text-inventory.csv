@@ -251,10 +251,9 @@ kit/info/chaos.mcfunction,11,tellraw,职业卡片,1,│ 靴子：锁链靴子
 kit/info/chaos.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x一把易碎的武器（22 种之一，含《神学大全》）「混沌重铸」望远镜《神学大全》
 kit/info/chaos.mcfunction,13,tellraw,职业卡片,1,│ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
 kit/info/chaos.mcfunction,14,tellraw,职业卡片,1,│ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 神学大全：武器池里的一本：主手 -35% 移速、+1 攻击力（副手无效），耐久 2 次；换到下一把武器时，给新武器抽 5 次附魔并念一句诗
-kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,│ 命数：
-kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,
-kit/info/chaos.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 命数：
+kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,
+kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
 kit/info/chaos_alchemist.mcfunction,1,tellraw,职业卡片,1,
 kit/info/chaos_alchemist.mcfunction,2,tellraw,职业卡片,1,│ 职业名：混沌药剂师
 kit/info/chaos_alchemist.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（混沌）
@@ -1162,22 +1161,22 @@ kit/zhuzhiwu.mcfunction,13,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,14,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,27,tellraw,kit,0,已选择烛之武
 kit/zombie.mcfunction,20,tellraw,kit,0,已选择僵尸
-load.mcfunction,722,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,728,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,734,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,740,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,746,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,752,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,758,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,764,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,770,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,776,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,782,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,788,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,794,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,800,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,806,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,812,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,741,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,747,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,753,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,759,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,765,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,771,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,777,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,783,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,789,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,795,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,801,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,807,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,813,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,819,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,825,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,831,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
 lobby/build_stands.mcfunction,15,item-name,大厅,0,
 lobby/build_stands.mcfunction,17,item-name,大厅,0,
 lobby/build_stands.mcfunction,19,item-name,大厅,0,
@@ -1692,7 +1691,10 @@ skill/pirate/steal.mcfunction,7,tellraw,技能·pirate,0,捡走了海盗的手�
 skill/soul/archer_apply.mcfunction,2,item-name,技能·soul,0,魂石之箭
 skill/soul/archer_apply.mcfunction,3,item-name,技能·soul,0,魂石之弓
 skill/soul/archer_apply.mcfunction,8,title,技能·soul,0,魂石·疾射：无限 I 冲击 I（20 秒）
+skill/soul/bomb_delayed.mcfunction,8,title,技能·soul,0,魂石·核弹：第二波已落下
 skill/soul/bow_expire.mcfunction,8,title,技能·soul,0,魂石之弓已消失
+skill/soul/carson_expire.mcfunction,5,title,技能·soul,0,魂石·纵火：5 只暴徒已全部登场
+skill/soul/cizhi_expire.mcfunction,4,title,技能·soul,0,魂石·辞锋已结束
 skill/soul/earth_apply.mcfunction,11,title,技能·soul,0,魂石·万物：4 只生灵将在此集结（2 秒）
 skill/soul/fisher_expire.mcfunction,11,title,技能·soul,0,魂石·激流已结束
 skill/soul/fisher_open.mcfunction,2,tellraw,技能·soul,0,无量空渔
@@ -1715,12 +1717,40 @@ skill/soul/give.mcfunction,32,item-name,技能·soul,0,末影人魂石
 skill/soul/give.mcfunction,33,item-name,技能·soul,0,史莱姆魂石
 skill/soul/give.mcfunction,34,item-name,技能·soul,0,火星魂石
 skill/soul/give.mcfunction,35,item-name,技能·soul,0,农夫魂石
+skill/soul/give.mcfunction,36,item-name,技能·soul,0,药剂师魂石
+skill/soul/give.mcfunction,37,item-name,技能·soul,0,纵火狂魂石
+skill/soul/give.mcfunction,38,item-name,技能·soul,0,哈雷彗星魂石
+skill/soul/give.mcfunction,39,item-name,技能·soul,0,烛之武魂石
+skill/soul/give.mcfunction,40,item-name,技能·soul,0,炸弹兵魂石
+skill/soul/halley_boom.mcfunction,3,title,技能·soul,0,天堂制造
+skill/soul/halley_expire.mcfunction,4,title,技能·soul,0,魂石·天堂制造已结束
 skill/soul/li_apply.mcfunction,12,item-name,技能·soul,0,iLsacuL
 skill/soul/li_apply.mcfunction,14,title,技能·soul,0,魂石·iLsacuL：召唤一只抗性提升 V 的 iLsacuL
 skill/soul/mars_expire.mcfunction,10,tellraw,技能·soul,0,地鸣已停止
 skill/soul/mars_expire.mcfunction,11,title,技能·soul,0,魂石·地鸣已结束
 skill/soul/mars_spawn.mcfunction,2,item-name,技能·soul,0,GIANTcontroller
 skill/soul/pirate_expire.mcfunction,8,title,技能·soul,0,大型手炮已消失
+skill/soul/potion_expire.mcfunction,8,title,技能·soul,0,魂石·药剂已消散
+skill/soul/potion_roll.mcfunction,16,item-name,技能·soul,0,迅捷药剂
+skill/soul/potion_roll.mcfunction,18,item-name,技能·soul,0,再生药剂
+skill/soul/potion_roll.mcfunction,20,item-name,技能·soul,0,跳跃药剂
+skill/soul/potion_roll.mcfunction,22,item-name,技能·soul,0,隐匿药剂
+skill/soul/potion_roll.mcfunction,24,item-name,技能·soul,0,抗火药水
+skill/soul/potion_roll.mcfunction,26,item-name,技能·soul,0,力量药水
+skill/soul/potion_roll.mcfunction,28,item-name,技能·soul,0,缓降药水
+skill/soul/potion_roll.mcfunction,30,item-name,技能·soul,0,神龟药水
+skill/soul/potion_roll.mcfunction,32,item-name,技能·soul,0,虚弱药水
+skill/soul/potion_roll.mcfunction,34,item-name,技能·soul,0,缓慢药水
+skill/soul/potion_roll.mcfunction,36,item-name,技能·soul,0,伤害药水
+skill/soul/potion_roll.mcfunction,38,item-name,技能·soul,0,剧毒药水
+skill/soul/potion_roll.mcfunction,40,item-name,技能·soul,0,凋零药水
+skill/soul/potion_roll.mcfunction,42,item-name,技能·soul,0,跳跃太高药水
+skill/soul/potion_roll.mcfunction,44,item-name,技能·soul,0,吐根酊
+skill/soul/potion_roll.mcfunction,46,item-name,技能·soul,0,肌肉松弛剂
+skill/soul/potion_roll.mcfunction,48,item-name,技能·soul,0,肾上腺素
+skill/soul/potion_roll.mcfunction,50,item-name,技能·soul,0,苯丙胺
+skill/soul/potion_roll.mcfunction,52,item-name,技能·soul,0,安乐剂
+skill/soul/potion_roll.mcfunction,54,item-name,技能·soul,0,生长激素
 skill/soul/slime_apply.mcfunction,11,title,技能·soul,0,魂石·弹跳：跳跃提升 III + 速度 I + 火箭跳（20 秒）
 skill/soul/slime_expire.mcfunction,9,title,技能·soul,0,魂石·弹跳已结束
 skill/soul/soul_ep_expire.mcfunction,7,bossbar,技能·soul,0,□ 红门
@@ -1729,6 +1759,9 @@ skill/soul/soul_ep_expire.mcfunction,13,title,技能·soul,0,魂石·传送已�
 skill/soul/sun_apply.mcfunction,12,title,技能·soul,0,魂石·日蚀：10 格内其他人失明 10 秒，并被噪音持续干扰 20 秒
 skill/soul/tamer_apply.mcfunction,7,title,技能·soul,0,魂石·兽群：20 秒内每 5 秒一波（狗 + 其他动物）
 skill/soul/use_assassin.mcfunction,11,title,技能·soul,0,魂石·暗袭：速度 II + 隐身 I（20 秒）
+skill/soul/use_bomb.mcfunction,14,title,技能·soul,0,魂石·核弹：10 秒后第二波核弹
+skill/soul/use_carson.mcfunction,10,title,技能·soul,0,魂石·纵火：1 秒内召来 5 只暴徒
+skill/soul/use_cizhi.mcfunction,9,title,技能·soul,0,魂石·辞锋：20 秒内攻击有 20% 几率传送对手
 skill/soul/use_ep.mcfunction,3,item-name,技能·soul,0,魂石·传送枪
 skill/soul/use_ep.mcfunction,9,title,技能·soul,0,魂石·传送：红门 / 紫门（20 秒）
 skill/soul/use_farm.mcfunction,20,tellraw,技能·soul,0,农夫魂石·起义
@@ -1736,11 +1769,13 @@ skill/soul/use_farm.mcfunction,22,title,技能·soul,0,魂石·起义：召唤 2
 skill/soul/use_fisher.mcfunction,9,item-name,技能·soul,0,
 skill/soul/use_fisher.mcfunction,15,tellraw,技能·soul,0,领域展开
 skill/soul/use_fisher.mcfunction,24,title,技能·soul,0,魂石·激流：激流 I 三叉戟（20 秒）
+skill/soul/use_halley.mcfunction,9,title,技能·soul,0,魂石·天堂制造：20 秒内五度加速全场
 skill/soul/use_mars.mcfunction,10,tellraw,技能·soul,0,火星魂石·地鸣
 skill/soul/use_mars.mcfunction,30,title,技能·soul,0,魂石·地鸣：巨人 20 秒
 skill/soul/use_mercury.mcfunction,6,title,技能·soul,0,魂石·极速：20 秒移动速度 +200%
 skill/soul/use_pirate.mcfunction,9,item-name,技能·soul,0,大型手炮
 skill/soul/use_pirate.mcfunction,16,title,技能·soul,0,魂石·大型手炮：1 把多重射击手炮 + 3 发炮弹（20 秒）
+skill/soul/use_potion.mcfunction,15,title,技能·soul,0,魂石·药剂：随机 2 瓶药水（20 秒后消失）
 skill/soul/use_tank.mcfunction,7,title,技能·soul,0,魂石·磐石：缓慢 III + 抗性 III（20 秒）
 skill/soul/use_warrior.mcfunction,8,title,技能·soul,0,魂石·战意：力量 I（20 秒）
 skill/soul/venus_apply.mcfunction,2,item-name,技能·soul,0,舔狗

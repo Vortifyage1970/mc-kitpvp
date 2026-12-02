@@ -94,6 +94,25 @@ scoreboard players operation @s kitpvp.soul_tamer_last = @s kitpvp.soul_tamer_us
 scoreboard players operation @s kitpvp.soul_sun_last = @s kitpvp.soul_sun_used
 scoreboard players operation @s kitpvp.soul_venus_last = @s kitpvp.soul_venus_used
 scoreboard players operation @s kitpvp.soul_slime_last = @s kitpvp.soul_slime_used
+# 新增魂石：快照对齐 + 计时归零 + 摘状态（药剂师魂石顺手收走背包里剩下的魂石药水）
+scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used
+scoreboard players set @s kitpvp.soul_potion_timer 0
+tag @s remove kitpvp.soul_potion_active
+clear @s minecraft:splash_potion{KitSoulPotion:1b}
+clear @s minecraft:potion{KitSoulPotion:1b}
+scoreboard players operation @s kitpvp.soul_carson_last = @s kitpvp.soul_carson_used
+scoreboard players set @s kitpvp.soul_carson_timer 0
+scoreboard players set @s kitpvp.soul_carson_left 0
+tag @s remove kitpvp.soul_carson_active
+scoreboard players operation @s kitpvp.soul_halley_last = @s kitpvp.soul_halley_used
+scoreboard players set @s kitpvp.soul_halley_timer 0
+tag @s remove kitpvp.soul_halley_active
+scoreboard players operation @s kitpvp.soul_cizhi_last = @s kitpvp.soul_cizhi_used
+scoreboard players set @s kitpvp.soul_cizhi_timer 0
+tag @s remove kitpvp.soul_cizhi_active
+scoreboard players operation @s kitpvp.soul_bomb_last = @s kitpvp.soul_bomb_used
+scoreboard players set @s kitpvp.soul_bomb_timer 0
+tag @s remove kitpvp.soul_bomb_active
 scoreboard players set @s kitpvp.bomb_small_cd 0
 scoreboard players set @s kitpvp.bomb_big_cd 0
 scoreboard players set @s kitpvp.bomb_fake_cd 0

@@ -13,6 +13,12 @@ execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator]
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_mercury_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_mercury_last = @s kitpvp.soul_mercury_used
 # 兜底：蛋真的用掉了就会在原地生出一只带 soul_mercury_token 的河豚；统计判据万一不涨（1.20.1 对刷怪蛋的 used 统计并不总是可靠），这条也能触发，use_mercury 会顺手把河豚清掉
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_venus_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_venus_last = @s kitpvp.soul_venus_used
+# 新增魂石快照初始化（中途加入的玩家分数未建，先对齐到当前 used，避免一进来就误触发一次）
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_potion_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_carson_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_carson_last = @s kitpvp.soul_carson_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_halley_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_halley_last = @s kitpvp.soul_halley_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_cizhi_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_cizhi_last = @s kitpvp.soul_cizhi_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_bomb_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_bomb_last = @s kitpvp.soul_bomb_used
 # 驯兽师 / 金星：落点 marker 与舔狗的每刻推进（太阳魂石不用 marker：标记在人身上）
 execute as @e[tag=kitpvp.soul_tamer_marker] at @s run function kitpvp:skill/soul/tamer_tick
 execute as @e[tag=kitpvp.soul_venus_dog] at @s run function kitpvp:skill/soul/venus_tick
@@ -48,6 +54,12 @@ execute as @a[tag=kitpvp.soul_ghost_active,scores={kitpvp.soul_ghost_timer=..0}]
 execute as @a[tag=kitpvp.soul_fisher_active] at @s run function kitpvp:skill/soul/fisher_tick
 # 火星魂石：巨人 20 秒 + 歌从最后 20 秒进；倒计时与提前收场都在 soul/mars_tick 里
 execute as @a[tag=kitpvp.soul_mars_active] at @s run function kitpvp:skill/soul/mars_tick
+# 新增魂石计时（药剂师 20s 药水消失 / 纵火狂 1s 召 5 暴徒 / 哈雷 20s 五段「天堂制造」/ 烛之武 20s / 炸弹兵 10s 第二波）
+execute as @a[tag=kitpvp.soul_potion_active] run function kitpvp:skill/soul/potion_tick
+execute as @a[tag=kitpvp.soul_carson_active] at @s run function kitpvp:skill/soul/carson_tick
+execute as @a[tag=kitpvp.soul_halley_active] at @s run function kitpvp:skill/soul/halley_tick
+execute as @a[tag=kitpvp.soul_cizhi_active] run function kitpvp:skill/soul/cizhi_tick
+execute as @a[tag=kitpvp.soul_bomb_active] run function kitpvp:skill/soul/bomb_tick
 execute as @a[scores={kitpvp.ghost_minion_cd=1..}] run scoreboard players remove @s kitpvp.ghost_minion_cd 1
 
 # 烛之武（kit 97）：辞令状态每刻重挂修饰符，到点摘除

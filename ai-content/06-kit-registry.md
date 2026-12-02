@@ -1552,9 +1552,9 @@
 
 ---
 
-## 五、魂石（18 种）
+## 五、魂石（23 种）
 
-魂石是突然死亡阶段发给所有人的一次性主动道具（`skill/soul/give` 随机发一枚，`#soul_count = 18`）。
+魂石是突然死亡阶段发给所有人的一次性主动道具（`skill/soul/give` 随机发一枚，`#soul_count = 23`）。
 触发方式统一是"spawn egg 的 `minecraft.used` 计数 > `*_last` 快照"（见 `07-objective-tags.md`），
 `use_*` 里**首行无条件推进快照**，再用"`at @s at @e[名字]`"定位落点、立刻 `kill` 掉那只载体蛋生物。
 
@@ -1578,6 +1578,11 @@
 | 15 | **末影人** | endermite（载体带 `soul_ep_token`） | 一次性获得「魂石·传送枪」**20 秒**：右键红门、潜行右键紫门，冷却 **0.2 秒**、门活 20 秒；里·末影人不会抽到这枚魂石；与里·末影人的橙/蓝门**互不冲突**（两条通道各有一对门）。多人同时拿到魂石时，同色的门按「后来者覆盖前者」共享一对（`soul/use_ep` / `soul_ep_expire`） |
 | 16 | **火星** | ravager（载体带 `soul_mars_token`，`NoAI` 静音） | 落点（使用者脚下 +8 格）召唤与火星「地鸣」**同副身躯、同表现**的巨人：1000 血 Giant + 800 血 controller 僵尸，**每 24 刻在巨人处刷一只地球生灵**（同 `wild_tick`），**持续 20 秒**；同一刻**歌曲 `rumbling` 从最后 20 秒进场、歌词从第 18 句接上**（见下）；巨人被提前打死也会立即收场（`soul/mars_spawn` / `use_mars` / `mars_tick` / `mars_wild_tick` / `mars_wild_spawn` / `mars_expire`） |
 | 17 | **农夫** | zombie_villager（载体带 `soul_farm_token`，`NoAI` 静音） | 落点召一只 **20 血**的「农民起义领袖」，**与使用者同队**、**没有时限**（不会自动消失），并带上里农夫的全部兵源特性：常驻力量 II / 速度 I、每 12 秒召一只石锄农民、另一路每 12 秒随机一只石锄农民召一只木锄农民（`soul/use_farm` / `summon/soul_farm_leader`） |
+| 18 | **药剂师** | pufferfish（载体带 `soul_potion_token`） | 一次性：从 **表 / 里 / 混沌** 三位药剂师的全部药水池（**20 瓶**：8 喷溅 + 12 秘药，见 `skill/soul/potion_roll`）随机抽 **2 瓶**（每次独立，可重复，且剥掉职业标记 → 就是普通药水）；**20 秒后**从背包消失（`soul/use_potion` 抽两次 / `potion_tick` / `potion_expire` 按 `KitSoulPotion` 清包，喷溅 + 饮用两种物品都清） |
+| 19 | **纵火狂** | wither_skeleton（载体带 `soul_carson_token`） | 一次性：**1 秒内随机召唤 5 只暴徒**（四种形态等概率，同混沌纵火狂；**自爆属性不变**，复用全局 boom 时钟，暴徒仍会按 3-6 秒节拍自爆）；归属走「主人有队沿用 / 无队才开 carson 槽」，绝不改主人的队（`soul/use_carson` / `carson_tick` / `carson_summon_once` / `carson_link`） |
+| 20 | **哈雷彗星** | phantom（载体带 `soul_halley_token`） | 一次性获得 **20 秒**：在第 **3 / 7 / 13 / 17 / 19 秒**各触发一次「天堂制造」——所有参战玩家速度 80、1 秒（同本体 `skill/halley/cast`，`soul/use_halley` / `halley_tick` / `halley_boom`） |
+| 21 | **烛之武** | rabbit（载体带 `soul_cizhi_token`） | 一次性获得 **20 秒**：每次攻击有 **20%** 几率把被攻击的玩家传送到另一名随机玩家处（同烛之武「辞锋」，但**只认玩家**；命中钩子复用 `skill/zhuzhiwu/hit`，`soul/use_cizhi` / `cizhi_hit_roll` / `cizhi_pull`） |
+| 22 | **炸弹兵** | hoglin（载体带 `soul_bomb_token`） | 一次性：**放下时** 与 **放下 10 秒后**，在**除使用者外**的每名参战玩家处各落一枚核弹（同炸弹兵核弹：半径 63、40 血、Fuse 5 秒）（`soul/use_bomb` / `bomb_tick` / `bomb_delayed`） |
 
 > 新增魂石的固定流程：`load` 加 `soul_X_used`（选一个没被占用的 spawn egg）与 `soul_X_last`；`skill/soul/give` 末尾加一行 `matches N`；
 > `#soul_count` 加一；写 `use_X`（首行推进快照 + 定位落点 + kill 载体）；`tick` 里加分发；`game/reset` 加清理；最后同步本表与 `07`。

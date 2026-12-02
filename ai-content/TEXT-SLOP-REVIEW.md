@@ -7,18 +7,18 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 716 |
-| 去重文案 | 584 |
-| 生成文案行（卡片/HUD 表/歌词） | 1566 |
+| 手写文案行 | 752 |
+| 去重文案 | 599 |
+| 生成文案行（卡片/HUD 表/歌词） | 1565 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
+| 技能·soul | 93 |
 | kit | 75 |
 | 职业列表菜单 | 64 |
 | summon | 60 |
-| 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
 | 技能·tainted_enchanter | 32 |
@@ -66,8 +66,8 @@
 | 文案 | 次数 | 位置（前 3 处） |
 |---|---|---|
 | 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
-| 剑 · 附魔等级 0 | 8 | load.mcfunction:722<br>load.mcfunction:728<br>load.mcfunction:734 |
-| 护甲 · 附魔等级 0 | 8 | load.mcfunction:770<br>load.mcfunction:776<br>load.mcfunction:782 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:741<br>load.mcfunction:747<br>load.mcfunction:753 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:789<br>load.mcfunction:795<br>load.mcfunction:801 |
 | 抽卡次数 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
 | [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:6 |
 | 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
@@ -83,6 +83,7 @@
 | □ 红门 | 3 | game/reset.mcfunction:59<br>skill/enderman/portal_close.mcfunction:9<br>skill/soul/soul_ep_expire.mcfunction:7 |
 | 农民 | 3 | summon/earth_farmer.mcfunction:2<br>summon/tainted_farmer_stone.mcfunction:2<br>summon/tainted_farmer_wood.mcfunction:2 |
 | 召集农民 | 3 | kit/tainted_farmer.mcfunction:21<br>skill/tainted_farmer/rally_do.mcfunction:5<br>skill/tainted_farmer/rally_refill.mcfunction:4 |
+| 天堂制造 | 3 | skill/halley/cast.mcfunction:5<br>skill/halley/give_egg.mcfunction:2<br>skill/soul/halley_boom.mcfunction:3 |
 | 手炮 | 3 | kit/pirate.mcfunction:18<br>lobby/build_stands.mcfunction:27<br>skill/pirate/give_crossbow.mcfunction:2 |
 | 核弹 | 3 | skill/bomber/give_nuke.mcfunction:1<br>summon/bomber_fake.mcfunction:2<br>summon/bomber_nuke.mcfunction:2 |
 | 混沌重铸 | 3 | kit/chaos.mcfunction:18<br>skill/chaos/cast_do.mcfunction:5<br>skill/chaos/cast_do.mcfunction:8 |
@@ -93,21 +94,28 @@
 | GIANTcontroller | 2 | skill/mars/giant_spawn.mcfunction:2<br>skill/soul/mars_spawn.mcfunction:2 |
 | □ 橙门 | 2 | game/reset.mcfunction:53<br>skill/enderman/portal_close.mcfunction:3 |
 | □ 蓝门 | 2 | game/reset.mcfunction:56<br>skill/enderman/portal_close.mcfunction:6 |
+| 伤害药水 | 2 | skill/soul/potion_roll.mcfunction:36<br>skill/tainted_alchemist/give_hurt.mcfunction:1 |
+| 再生药剂 | 2 | skill/alchemist/give_regen.mcfunction:1<br>skill/soul/potion_roll.mcfunction:18 |
 | 农民起义领袖 | 2 | summon/soul_farm_leader.mcfunction:2<br>summon/tainted_farmer_leader.mcfunction:2 |
+| 凋零药水 | 2 | skill/soul/potion_roll.mcfunction:40<br>skill/tainted_alchemist/give_elixir_wither.mcfunction:1 |
+| 剧毒药水 | 2 | skill/soul/potion_roll.mcfunction:38<br>skill/tainted_alchemist/give_elixir_poison.mcfunction:1 |
+| 力量药水 | 2 | skill/alchemist/give_elixir_strength.mcfunction:1<br>skill/soul/potion_roll.mcfunction:26 |
 | 十连右键：受 20 点伤害连抽十次与单抽共享 10 秒冷却 | 2 | kit/tainted_enchanter.mcfunction:16<br>skill/tainted_enchanter/give_eggs.mcfunction:3 |
 | 单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却 | 2 | kit/tainted_enchanter.mcfunction:15<br>skill/tainted_enchanter/give_eggs.mcfunction:2 |
+| 吐根酊 | 2 | skill/chaos_alchemist/give_ipecac.mcfunction:1<br>skill/soul/potion_roll.mcfunction:44 |
 | 嗜血狼牙 | 2 | kit/werewolf.mcfunction:17<br>lobby/build_stands.mcfunction:43 |
 | 地鸣已停止 | 2 | skill/mars/giant_end.mcfunction:8<br>skill/soul/mars_expire.mcfunction:10 |
 | 大炸弹 | 2 | skill/bomber/give_big.mcfunction:1<br>summon/bomber_big.mcfunction:2 |
-| 天堂制造 | 2 | skill/halley/cast.mcfunction:5<br>skill/halley/give_egg.mcfunction:2 |
 | 太阳耀斑 | 2 | skill/sun/flare_fire.mcfunction:10<br>skill/sun/give_flare.mcfunction:2 |
 | 太阳黑子 | 2 | skill/sun/give_spot.mcfunction:2<br>skill/sun/spot_fire.mcfunction:9 |
+| 安乐剂 | 2 | skill/chaos_alchemist/give_elixir_anodyne.mcfunction:1<br>skill/soul/potion_roll.mcfunction:52 |
 | 小僵尸 | 2 | summon/earth_grass_pop.mcfunction:4<br>summon/earth_grass_pop.mcfunction:5 |
 | 小炸弹 | 2 | skill/bomber/give_small.mcfunction:2<br>summon/bomber_small.mcfunction:2 |
 | 小锤40 | 2 | kit/tainted_archer.mcfunction:16<br>lobby/build_stands.mcfunction:47 |
 | 已准备 | 2 | lobby/give_items.mcfunction:4<br>lobby/ready_on.mcfunction:7 |
 | 开始一场起义 | 2 | kit/tainted_farmer.mcfunction:20<br>skill/tainted_farmer/rise_summon.mcfunction:18 |
 | 恶魔形态 | 2 | skill/civil/demon_start.mcfunction:20<br>skill/civil/give_demon_token.mcfunction:1 |
+| 抗火药水 | 2 | skill/alchemist/give_elixir_fire_res.mcfunction:1<br>skill/soul/potion_roll.mcfunction:24 |
 | 换弹冷却中 | 2 | skill/pirate/reload.mcfunction:2<br>skill/sun/pickup.mcfunction:5 |
 | 无量空渔 | 2 | skill/soul/fisher_open.mcfunction:2<br>skill/tainted_fisher/domain_open.mcfunction:2 |
 | 术式顺转·「苍」冷却中 | 2 | skill/tainted_fisher/blue_cast.mcfunction:12<br>skill/tainted_fisher/domain_cast.mcfunction:11 |
@@ -115,14 +123,26 @@
 | 板砖哥 | 2 | summon/earth_brick_fire.mcfunction:2<br>summon/earth_brick_knockback.mcfunction:2 |
 | 渔夫 | 2 | summon/earth_fisher1.mcfunction:2<br>summon/earth_fisher2.mcfunction:2 |
 | 狂战士药水 | 2 | kit/tainted_warrior.mcfunction:17<br>lobby/build_stands.mcfunction:45 |
+| 生长激素 | 2 | skill/chaos_alchemist/give_elixir_somatropin.mcfunction:1<br>skill/soul/potion_roll.mcfunction:54 |
 | 矿车矿车 | 2 | summon/earth_minecart.mcfunction:9<br>summon/earth_minecart_plain.mcfunction:6 |
+| 神龟药水 | 2 | skill/alchemist/give_elixir_turtle.mcfunction:1<br>skill/soul/potion_roll.mcfunction:30 |
+| 缓慢药水 | 2 | skill/soul/potion_roll.mcfunction:34<br>skill/tainted_alchemist/give_slow.mcfunction:1 |
+| 缓降药水 | 2 | skill/alchemist/give_elixir_slow_fall.mcfunction:1<br>skill/soul/potion_roll.mcfunction:28 |
+| 肌肉松弛剂 | 2 | skill/chaos_alchemist/give_relaxant.mcfunction:1<br>skill/soul/potion_roll.mcfunction:46 |
+| 肾上腺素 | 2 | skill/chaos_alchemist/give_adrenaline.mcfunction:1<br>skill/soul/potion_roll.mcfunction:48 |
 | 舔狗 | 2 | skill/soul/venus_apply.mcfunction:2<br>summon/venus_dog.mcfunction:2 |
+| 苯丙胺 | 2 | skill/chaos_alchemist/give_elixir_amphetamine.mcfunction:1<br>skill/soul/potion_roll.mcfunction:50 |
+| 虚弱药水 | 2 | skill/soul/potion_roll.mcfunction:32<br>skill/tainted_alchemist/give_weak.mcfunction:1 |
 | 补给：大炸弹 +1 | 2 | skill/bomber/refill_big.mcfunction:6<br>skill/tainted_bomber/refill_big.mcfunction:6 |
 | 补给：跟踪炸弹 +1 | 2 | skill/bomber/refill_track.mcfunction:6<br>skill/tainted_bomber/refill_track.mcfunction:6 |
 | 讲解石 | 2 | skill/earth/explainer_leave.mcfunction:7<br>summon/earth_explainer.mcfunction:5 |
 | 跟踪炸弹 | 2 | skill/bomber/give_track.mcfunction:1<br>summon/earth_tracker_bomb.mcfunction:5 |
+| 跳跃太高药水 | 2 | skill/soul/potion_roll.mcfunction:42<br>skill/tainted_alchemist/give_elixir_jump.mcfunction:1 |
+| 跳跃药剂 | 2 | skill/alchemist/give_jump.mcfunction:1<br>skill/soul/potion_roll.mcfunction:20 |
+| 迅捷药剂 | 2 | skill/alchemist/give_speed.mcfunction:1<br>skill/soul/potion_roll.mcfunction:16 |
 | 阴兵 | 2 | summon/earth_ghost_minion.mcfunction:2<br>summon/ghost_minion.mcfunction:2 |
 | 陷阱虫 | 2 | skill/zhanshishi/trigger_worm.mcfunction:8<br>summon/trap_worm.mcfunction:2 |
+| 隐匿药剂 | 2 | skill/alchemist/give_invis.mcfunction:1<br>skill/soul/potion_roll.mcfunction:22 |
 | 领域展开冷却中 | 2 | skill/tainted_fisher/blue_cast.mcfunction:11<br>skill/tainted_fisher/domain_cast.mcfunction:10 |
 | 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。 | 2 | skill/chaos/give_1.mcfunction:1<br>skill/chaos/start.mcfunction:3 |
 | +1 燃烧瓶 | 1 | skill/arsonist/give.mcfunction:5 |
@@ -302,7 +322,6 @@
 | 传送枪 | 1 | kit/tainted_enderman.mcfunction:15 |
 | 传送枪装填中 | 1 | skill/enderman/kit_use.mcfunction:3 |
 | 伤害箭 | 1 | skill/chaos_archer/arrow.mcfunction:26 |
-| 伤害药水 | 1 | skill/tainted_alchemist/give_hurt.mcfunction:1 |
 | 伤害药水：瞬间伤害 II | 1 | skill/tainted_alchemist/fire_hurt.mcfunction:3 |
 | 位相 | 1 | skill/tainted_fisher/blue_start.mcfunction:14 |
 | 低调的黑客有多可怕 | 1 | summon/earth_hacker_death.mcfunction:3 |
@@ -314,14 +333,12 @@
 | 僵尸魂石 | 1 | skill/soul/give.mcfunction:25 |
 | 光灵箭 | 1 | skill/chaos_archer/arrow.mcfunction:23 |
 | 内卫烟火之心 | 1 | summon/earth_dominion.mcfunction:5 |
-| 再生药剂 | 1 | skill/alchemist/give_regen.mcfunction:1 |
 | 再生药水：生命恢复 II（15 秒） | 1 | skill/alchemist/fire_regen.mcfunction:3 |
 | 农夫魂石 | 1 | skill/soul/give.mcfunction:35 |
 | 农夫魂石·起义 | 1 | skill/soul/use_farm.mcfunction:20 |
 | 冥王星 | 1 | summon/pluto_parrot.mcfunction:2 |
 | 准备 | 1 | lobby/give_items.mcfunction:5 |
 | 凋零箭 | 1 | skill/chaos_archer/arrow.mcfunction:19 |
-| 凋零药水 | 1 | skill/tainted_alchemist/give_elixir_wither.mcfunction:1 |
 | 凋零药水：凋零 III（30 秒） | 1 | skill/tainted_alchemist/elixir_fire_wither.mcfunction:3 |
 | 制冷模块 | 1 | skill/venus/give_chill.mcfunction:1 |
 | 制冷模块冷却中 | 1 | skill/venus/chill_cast.mcfunction:8 |
@@ -330,10 +347,8 @@
 | 刺客魂石 | 1 | skill/soul/give.mcfunction:21 |
 | 剑升到级（拿剑时补附魔） | 1 | skill/enchanter/sw_queue.mcfunction:8 |
 | 剑附魔已排队：把金剑拿在手上会自动附上 | 1 | skill/book15/roll_sword.mcfunction:3 |
-| 剧毒药水 | 1 | skill/tainted_alchemist/give_elixir_poison.mcfunction:1 |
 | 剧毒药水：剧毒 I（70 秒） | 1 | skill/tainted_alchemist/elixir_fire_poison.mcfunction:3 |
 | 力量箭 | 1 | skill/chaos_archer/arrow.mcfunction:27 |
-| 力量药水 | 1 | skill/alchemist/give_elixir_strength.mcfunction:1 |
 | 力量药水：40 秒 | 1 | skill/alchemist/elixir_strength.mcfunction:3 |
 | 反胃箭 | 1 | skill/chaos_archer/arrow.mcfunction:21 |
 | 发射器 | 1 | summon/earth_dispenser.mcfunction:2 |
@@ -350,8 +365,8 @@
 | 右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次 | 1 | kit/tainted_alchemist.mcfunction:22 |
 | 右键钓竿准备 | 1 | lobby/enter.mcfunction:16 |
 | 叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃 | 1 | summon/earth_leaker.mcfunction:6 |
-| 吐根酊 | 1 | skill/chaos_alchemist/give_ipecac.mcfunction:1 |
 | 吐根酊：抗性 III / 挖掘疲劳 VII / 中毒（20/20/40 秒） | 1 | skill/chaos_alchemist/fire_ipecac.mcfunction:3 |
+| 哈雷彗星魂石 | 1 | skill/soul/give.mcfunction:38 |
 | 嗅闻 | 1 | skill/werewolf/give_egg.mcfunction:2 |
 | 嗅闻：5 秒速度 I，猎物全体发光 | 1 | skill/werewolf/fire.mcfunction:8 |
 | 嗜血狼牙离群者而不是害群之马。这是他们回归的唯一机会。 | 1 | skill/chaos/give_13.mcfunction:1 |
@@ -379,7 +394,6 @@
 | 它们一致认为它会使仪式变得无趣。沥沥流出的鲜血是它最后无力的辩驳。 | 1 | skill/chaos/give_16.mcfunction:1 |
 | 它每天都在升起，没有人问过它是否愿意。 | 1 | skill/chaos/give_8.mcfunction:1 |
 | 宇航员 | 1 | summon/earth_astronaut.mcfunction:2 |
-| 安乐剂 | 1 | skill/chaos_alchemist/give_elixir_anodyne.mcfunction:1 |
 | 安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒 | 1 | skill/chaos_alchemist/elixir_fire_anodyne.mcfunction:3 |
 | 安德烈·尼古拉耶维奇·索科洛夫 | 1 | summon/earth_leaker.mcfunction:5 |
 | 寻戟 | 1 | skill/fisher/give_egg.mcfunction:2 |
@@ -452,7 +466,6 @@
 | 扰动者 | 1 | summon/earth_disruptor.mcfunction:2 |
 | 技能已就绪 | 1 | skill/tainted_fisher/handout.mcfunction:8 |
 | 抗性箭 | 1 | skill/chaos_archer/arrow.mcfunction:17 |
-| 抗火药水 | 1 | skill/alchemist/give_elixir_fire_res.mcfunction:1 |
 | 抗火药水：3 分钟 | 1 | skill/alchemist/elixir_fire_res.mcfunction:3 |
 | 护林员 | 1 | summon/earth_forester.mcfunction:2 |
 | 护盾已消失 | 1 | skill/tank/expire.mcfunction:5 |
@@ -514,6 +527,8 @@
 | 火车头 | 1 | summon/earth_atrain.mcfunction:5 |
 | 炮台召唤 +1 | 1 | skill/tainted_archer/refill_turret.mcfunction:6 |
 | 炮台已部署（存在上限 3） | 1 | skill/tainted_archer/turret_fire.mcfunction:31 |
+| 炸弹兵魂石 | 1 | skill/soul/give.mcfunction:40 |
+| 烛之武魂石 | 1 | skill/soul/give.mcfunction:39 |
 | 熔火核心 | 1 | skill/tainted_archer/give_token_core.mcfunction:1 |
 | 熔火核心已就绪 | 1 | skill/tainted_archer/refill_core.mcfunction:6 |
 | 熔火核心：个炮台进入熔火形态（30 秒） | 1 | skill/tainted_archer/core_fire.mcfunction:12 |
@@ -521,10 +536,8 @@
 | 燃烧瓶已投出 | 1 | skill/arsonist/fire.mcfunction:3 |
 | 猎杀：+5 饱食 +10 饱和，10 秒力量 I | 1 | skill/werewolf/feed.mcfunction:5 |
 | 生灵已降临 | 1 | skill/earth/summon.mcfunction:9 |
-| 生长激素 | 1 | skill/chaos_alchemist/give_elixir_somatropin.mcfunction:1 |
 | 生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒 | 1 | skill/chaos_alchemist/elixir_fire_somatropin.mcfunction:3 |
 | 瞬息万变的世界不会容许片刻犹豫。拉弓搭箭的那刻，他们曾想过真正属于他们的战场会是这样的吗？ | 1 | skill/chaos/give_3.mcfunction:1 |
-| 神龟药水 | 1 | skill/alchemist/give_elixir_turtle.mcfunction:1 |
 | 神龟药水：缓慢 IV + 抗性 III（40 秒） | 1 | skill/alchemist/elixir_turtle.mcfunction:3 |
 | 离突然死亡还有 1 分钟 | 1 | game/timer_tick.mcfunction:12 |
 | 离突然死亡还有 2 分钟 | 1 | game/timer_tick.mcfunction:11 |
@@ -532,16 +545,13 @@
 | 离突然死亡还有 4 分钟 | 1 | game/timer_tick.mcfunction:9 |
 | 种瓜得瓜，种豆得豆。劳作真正化为成果那一刻，他们立即断绝了对原来世界的念想。 | 1 | skill/chaos/give_21.mcfunction:1 |
 | 秦始皇 | 1 | summon/earth_qin.mcfunction:2 |
+| 纵火狂魂石 | 1 | skill/soul/give.mcfunction:37 |
 | 缓慢箭 | 1 | skill/chaos_archer/arrow.mcfunction:22 |
-| 缓慢药水 | 1 | skill/tainted_alchemist/give_slow.mcfunction:1 |
 | 缓慢药水：缓慢 IV（25 秒） | 1 | skill/tainted_alchemist/fire_slow.mcfunction:3 |
 | 缓降箭 | 1 | skill/chaos_archer/arrow.mcfunction:30 |
-| 缓降药水 | 1 | skill/alchemist/give_elixir_slow_fall.mcfunction:1 |
 | 缓降药水：90 秒 | 1 | skill/alchemist/elixir_slow_fall.mcfunction:3 |
 | 职业战争MVP次数： | 1 | game/end.mcfunction:34 |
-| 肌肉松弛剂 | 1 | skill/chaos_alchemist/give_relaxant.mcfunction:1 |
 | 肌肉松弛剂：再生 II / 隐身 / 漂浮 / 虚弱（25 秒） | 1 | skill/chaos_alchemist/fire_relaxant.mcfunction:3 |
-| 肾上腺素 | 1 | skill/chaos_alchemist/give_adrenaline.mcfunction:1 |
 | 肾上腺素：速度 II / 伤害吸收 V / 中毒 II 40 秒 | 1 | skill/chaos_alchemist/fire_adrenaline.mcfunction:3 |
 | 胜者： | 1 | game/end.mcfunction:17 |
 | 自爆模块 | 1 | skill/venus/give_bomb.mcfunction:1 |
@@ -551,10 +561,9 @@
 | 至少需要2名已选职业的玩家才能开始 | 1 | game/start.mcfunction:5 |
 | 舔狗已复活 | 1 | skill/venus/dog_respawn.mcfunction:6 |
 | 船夫 | 1 | summon/earth_boatman_wet.mcfunction:2 |
-| 苯丙胺 | 1 | skill/chaos_alchemist/give_elixir_amphetamine.mcfunction:1 |
 | 苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒 | 1 | skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction:3 |
+| 药剂师魂石 | 1 | skill/soul/give.mcfunction:36 |
 | 虚弱箭 | 1 | skill/chaos_archer/arrow.mcfunction:24 |
-| 虚弱药水 | 1 | skill/tainted_alchemist/give_weak.mcfunction:1 |
 | 虚弱药水：虚弱 I（20 秒） | 1 | skill/tainted_alchemist/fire_weak.mcfunction:3 |
 | 补水啦 | 1 | skill/earth/hydrator_death.mcfunction:5 |
 | 补给：+1 口水 | 1 | skill/civil/auto.mcfunction:9 |
@@ -577,10 +586,8 @@
 | 赌徒之蛋已使用：下一次领域不消耗冷却 | 1 | skill/tainted_enchanter/redraw.mcfunction:5 |
 | 超凡升天 | 1 | summon/earth_ascend.mcfunction:2 |
 | 跟踪炸弹跟踪炸弹 | 1 | summon/bomber_track.mcfunction:2 |
-| 跳跃太高药水 | 1 | skill/tainted_alchemist/give_elixir_jump.mcfunction:1 |
 | 跳跃太高药水：跳跃提升（5 秒） | 1 | skill/tainted_alchemist/elixir_fire_jump.mcfunction:3 |
 | 跳跃箭 | 1 | skill/chaos_archer/arrow.mcfunction:18 |
-| 跳跃药剂 | 1 | skill/alchemist/give_jump.mcfunction:1 |
 | 跳跃药水：跳跃提升 X（10 秒） | 1 | skill/alchemist/fire_jump.mcfunction:3 |
 | 踩中了漂浮陷阱！ | 1 | skill/zhanshishi/trigger_float.mcfunction:9 |
 | 踩中了猛毒陷阱！ | 1 | skill/zhanshishi/trigger_poison.mcfunction:11 |
@@ -589,7 +596,6 @@
 | 轰！ | 1 | skill/zhanshishi/trigger_boom.mcfunction:9 |
 | 辞令右键使用：10 秒 辞令状态 | 1 | skill/zhuzhiwu/give_token.mcfunction:2 |
 | 辞令：攻击 -4 / 攻速 x10 / 护甲 +10 / 韧性 +10（10 秒） | 1 | skill/zhuzhiwu/cizhi_cast.mcfunction:9 |
-| 迅捷药剂 | 1 | skill/alchemist/give_speed.mcfunction:1 |
 | 迅捷药水：速度 III（15 秒） | 1 | skill/alchemist/fire_speed.mcfunction:3 |
 | 这不过是一场游戏而已。如此认为的他们并未如预想中陷入劣势。 | 1 | skill/chaos/give_6.mcfunction:1 |
 | 这把弩不属于你，已没收 | 1 | skill/pirate/steal.mcfunction:4 |
@@ -607,7 +613,6 @@
 | 隐匿冷却中 | 1 | skill/assassin/cast.mcfunction:5 |
 | 隐匿就绪 | 1 | skill/assassin/handout.mcfunction:6 |
 | 隐匿结束 | 1 | skill/assassin/unhide.mcfunction:4 |
-| 隐匿药剂 | 1 | skill/alchemist/give_invis.mcfunction:1 |
 | 隐匿：5 秒隐身 + 速度 III | 1 | skill/assassin/fire.mcfunction:8 |
 | 隐身箭 | 1 | skill/chaos_archer/arrow.mcfunction:16 |
 | 隐身药水：20 秒 | 1 | skill/alchemist/fire_invis.mcfunction:3 |
@@ -625,6 +630,8 @@
 | 魂石·地鸣已结束 | 1 | skill/soul/mars_expire.mcfunction:11 |
 | 魂石·地鸣：巨人 20 秒 | 1 | skill/soul/use_mars.mcfunction:30 |
 | 魂石·大型手炮：1 把多重射击手炮 + 3 发炮弹（20 秒） | 1 | skill/soul/use_pirate.mcfunction:16 |
+| 魂石·天堂制造已结束 | 1 | skill/soul/halley_expire.mcfunction:4 |
+| 魂石·天堂制造：20 秒内五度加速全场 | 1 | skill/soul/use_halley.mcfunction:9 |
 | 魂石·幽影：隐身 20 秒，攻击玩家召唤阴兵 | 1 | skill/soul/ghost_apply.mcfunction:7 |
 | 魂石·弹跳已结束 | 1 | skill/soul/slime_expire.mcfunction:9 |
 | 魂石·弹跳：跳跃提升 III + 速度 I + 火箭跳（20 秒） | 1 | skill/soul/slime_apply.mcfunction:11 |
@@ -632,14 +639,22 @@
 | 魂石·日蚀：10 格内其他人失明 10 秒，并被噪音持续干扰 20 秒 | 1 | skill/soul/sun_apply.mcfunction:12 |
 | 魂石·暗袭：速度 II + 隐身 I（20 秒） | 1 | skill/soul/use_assassin.mcfunction:11 |
 | 魂石·极速：20 秒移动速度 +200% | 1 | skill/soul/use_mercury.mcfunction:6 |
+| 魂石·核弹：10 秒后第二波核弹 | 1 | skill/soul/use_bomb.mcfunction:14 |
+| 魂石·核弹：第二波已落下 | 1 | skill/soul/bomb_delayed.mcfunction:8 |
 | 魂石·激流已结束 | 1 | skill/soul/fisher_expire.mcfunction:11 |
 | 魂石·激流：激流 I 三叉戟（20 秒） | 1 | skill/soul/use_fisher.mcfunction:24 |
 | 魂石·疾射：无限 I 冲击 I（20 秒） | 1 | skill/soul/archer_apply.mcfunction:8 |
 | 魂石·磐石：缓慢 III + 抗性 III（20 秒） | 1 | skill/soul/use_tank.mcfunction:7 |
+| 魂石·纵火：1 秒内召来 5 只暴徒 | 1 | skill/soul/use_carson.mcfunction:10 |
+| 魂石·纵火：5 只暴徒已全部登场 | 1 | skill/soul/carson_expire.mcfunction:5 |
 | 魂石·舔狗：20 秒后自爆 | 1 | skill/soul/venus_apply.mcfunction:9 |
+| 魂石·药剂已消散 | 1 | skill/soul/potion_expire.mcfunction:8 |
+| 魂石·药剂：随机 2 瓶药水（20 秒后消失） | 1 | skill/soul/use_potion.mcfunction:15 |
 | 魂石·血怒已消散 | 1 | skill/soul/zombie_expire.mcfunction:7 |
 | 魂石·血怒：生命上限 +20、瞬间治疗 I、生命恢复 I（20 秒） | 1 | skill/soul/zombie_apply.mcfunction:9 |
 | 魂石·起义：召唤 20 血起义领袖 | 1 | skill/soul/use_farm.mcfunction:22 |
+| 魂石·辞锋已结束 | 1 | skill/soul/cizhi_expire.mcfunction:4 |
+| 魂石·辞锋：20 秒内攻击有 20% 几率传送对手 | 1 | skill/soul/use_cizhi.mcfunction:9 |
 | 魂石之弓 | 1 | skill/soul/archer_apply.mcfunction:3 |
 | 魂石之弓已消失 | 1 | skill/soul/bow_expire.mcfunction:8 |
 | 魂石之箭 | 1 | skill/soul/archer_apply.mcfunction:2 |
@@ -1012,22 +1027,22 @@
 
 ### `load.mcfunction`（load.mcfunction）
 
-- L722 `bossbar` — 剑 · 附魔等级 0
-- L728 `bossbar` — 剑 · 附魔等级 0
-- L734 `bossbar` — 剑 · 附魔等级 0
-- L740 `bossbar` — 剑 · 附魔等级 0
-- L746 `bossbar` — 剑 · 附魔等级 0
-- L752 `bossbar` — 剑 · 附魔等级 0
-- L758 `bossbar` — 剑 · 附魔等级 0
-- L764 `bossbar` — 剑 · 附魔等级 0
-- L770 `bossbar` — 护甲 · 附魔等级 0
-- L776 `bossbar` — 护甲 · 附魔等级 0
-- L782 `bossbar` — 护甲 · 附魔等级 0
-- L788 `bossbar` — 护甲 · 附魔等级 0
-- L794 `bossbar` — 护甲 · 附魔等级 0
-- L800 `bossbar` — 护甲 · 附魔等级 0
-- L806 `bossbar` — 护甲 · 附魔等级 0
-- L812 `bossbar` — 护甲 · 附魔等级 0
+- L741 `bossbar` — 剑 · 附魔等级 0
+- L747 `bossbar` — 剑 · 附魔等级 0
+- L753 `bossbar` — 剑 · 附魔等级 0
+- L759 `bossbar` — 剑 · 附魔等级 0
+- L765 `bossbar` — 剑 · 附魔等级 0
+- L771 `bossbar` — 剑 · 附魔等级 0
+- L777 `bossbar` — 剑 · 附魔等级 0
+- L783 `bossbar` — 剑 · 附魔等级 0
+- L789 `bossbar` — 护甲 · 附魔等级 0
+- L795 `bossbar` — 护甲 · 附魔等级 0
+- L801 `bossbar` — 护甲 · 附魔等级 0
+- L807 `bossbar` — 护甲 · 附魔等级 0
+- L813 `bossbar` — 护甲 · 附魔等级 0
+- L819 `bossbar` — 护甲 · 附魔等级 0
+- L825 `bossbar` — 护甲 · 附魔等级 0
+- L831 `bossbar` — 护甲 · 附魔等级 0
 
 ### `lobby/build_stands.mcfunction`（大厅）
 
@@ -1885,9 +1900,21 @@
 - L3 `item-name` — 魂石之弓
 - L8 `title` — 魂石·疾射：无限 I 冲击 I（20 秒）
 
+### `skill/soul/bomb_delayed.mcfunction`（技能·soul）
+
+- L8 `title` — 魂石·核弹：第二波已落下
+
 ### `skill/soul/bow_expire.mcfunction`（技能·soul）
 
 - L8 `title` — 魂石之弓已消失
+
+### `skill/soul/carson_expire.mcfunction`（技能·soul）
+
+- L5 `title` — 魂石·纵火：5 只暴徒已全部登场
+
+### `skill/soul/cizhi_expire.mcfunction`（技能·soul）
+
+- L4 `title` — 魂石·辞锋已结束
 
 ### `skill/soul/earth_apply.mcfunction`（技能·soul）
 
@@ -1925,6 +1952,19 @@
 - L33 `item-name` — 史莱姆魂石
 - L34 `item-name` — 火星魂石
 - L35 `item-name` — 农夫魂石
+- L36 `item-name` — 药剂师魂石
+- L37 `item-name` — 纵火狂魂石
+- L38 `item-name` — 哈雷彗星魂石
+- L39 `item-name` — 烛之武魂石
+- L40 `item-name` — 炸弹兵魂石
+
+### `skill/soul/halley_boom.mcfunction`（技能·soul）
+
+- L3 `title` — 天堂制造
+
+### `skill/soul/halley_expire.mcfunction`（技能·soul）
+
+- L4 `title` — 魂石·天堂制造已结束
 
 ### `skill/soul/li_apply.mcfunction`（技能·soul）
 
@@ -1943,6 +1983,33 @@
 ### `skill/soul/pirate_expire.mcfunction`（技能·soul）
 
 - L8 `title` — 大型手炮已消失
+
+### `skill/soul/potion_expire.mcfunction`（技能·soul）
+
+- L8 `title` — 魂石·药剂已消散
+
+### `skill/soul/potion_roll.mcfunction`（技能·soul）
+
+- L16 `item-name` — 迅捷药剂
+- L18 `item-name` — 再生药剂
+- L20 `item-name` — 跳跃药剂
+- L22 `item-name` — 隐匿药剂
+- L24 `item-name` — 抗火药水
+- L26 `item-name` — 力量药水
+- L28 `item-name` — 缓降药水
+- L30 `item-name` — 神龟药水
+- L32 `item-name` — 虚弱药水
+- L34 `item-name` — 缓慢药水
+- L36 `item-name` — 伤害药水
+- L38 `item-name` — 剧毒药水
+- L40 `item-name` — 凋零药水
+- L42 `item-name` — 跳跃太高药水
+- L44 `item-name` — 吐根酊
+- L46 `item-name` — 肌肉松弛剂
+- L48 `item-name` — 肾上腺素
+- L50 `item-name` — 苯丙胺
+- L52 `item-name` — 安乐剂
+- L54 `item-name` — 生长激素
 
 ### `skill/soul/slime_apply.mcfunction`（技能·soul）
 
@@ -1970,6 +2037,18 @@
 
 - L11 `title` — 魂石·暗袭：速度 II + 隐身 I（20 秒）
 
+### `skill/soul/use_bomb.mcfunction`（技能·soul）
+
+- L14 `title` — 魂石·核弹：10 秒后第二波核弹
+
+### `skill/soul/use_carson.mcfunction`（技能·soul）
+
+- L10 `title` — 魂石·纵火：1 秒内召来 5 只暴徒
+
+### `skill/soul/use_cizhi.mcfunction`（技能·soul）
+
+- L9 `title` — 魂石·辞锋：20 秒内攻击有 20% 几率传送对手
+
 ### `skill/soul/use_ep.mcfunction`（技能·soul）
 
 - L3 `item-name` — 魂石·传送枪
@@ -1985,6 +2064,10 @@
 - L15 `tellraw` — 领域展开
 - L24 `title` — 魂石·激流：激流 I 三叉戟（20 秒）
 
+### `skill/soul/use_halley.mcfunction`（技能·soul）
+
+- L9 `title` — 魂石·天堂制造：20 秒内五度加速全场
+
 ### `skill/soul/use_mars.mcfunction`（技能·soul）
 
 - L10 `tellraw` — 火星魂石·地鸣
@@ -1998,6 +2081,10 @@
 
 - L9 `item-name` — 大型手炮
 - L16 `title` — 魂石·大型手炮：1 把多重射击手炮 + 3 发炮弹（20 秒）
+
+### `skill/soul/use_potion.mcfunction`（技能·soul）
+
+- L15 `title` — 魂石·药剂：随机 2 瓶药水（20 秒后消失）
 
 ### `skill/soul/use_tank.mcfunction`（技能·soul）
 
