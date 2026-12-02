@@ -7,16 +7,16 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 702 |
-| 去重文案 | 574 |
-| 生成文案行（卡片/HUD 表/歌词） | 1536 |
+| 手写文案行 | 710 |
+| 去重文案 | 581 |
+| 生成文案行（卡片/HUD 表/歌词） | 1550 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
-| kit | 74 |
-| 职业列表菜单 | 62 |
+| kit | 77 |
+| 职业列表菜单 | 63 |
 | summon | 60 |
 | 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
@@ -48,6 +48,7 @@
 | 技能·mars | 5 |
 | 技能·tank | 5 |
 | 技能·archer | 4 |
+| 技能·li_general | 4 |
 | 技能·tainted_farmer | 4 |
 | 技能·tainted_tamer | 4 |
 | 技能·werewolf | 4 |
@@ -74,6 +75,7 @@
 | 蠹虫陷阱 | 6 | skill/zhanshishi/give_worm.mcfunction:2<br>skill/zhanshishi/give_worm.mcfunction:3<br>skill/zhanshishi/give_worm.mcfunction:4 |
 | 这是个陷阱！ | 6 | skill/zhanshishi/give_hook.mcfunction:2<br>skill/zhanshishi/give_hook.mcfunction:3<br>skill/zhanshishi/give_hook.mcfunction:4 |
 | iLsacuL | 4 | skill/soul/li_apply.mcfunction:12<br>summon/earth_ilsacul.mcfunction:2<br>summon/li_pig_copy.mcfunction:2 |
+| 这把弓不属于你，已没收 | 4 | skill/archer/steal.mcfunction:4<br>skill/li_general/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4 |
 | 领域展开 | 4 | skill/mars/domain_cast.mcfunction:4<br>skill/soul/use_fisher.mcfunction:15<br>skill/tainted_fisher/domain_start.mcfunction:18 |
 | □ 紫门 | 3 | game/reset.mcfunction:62<br>skill/enderman/portal_close.mcfunction:12<br>skill/soul/soul_ep_expire.mcfunction:10 |
 | □ 红门 | 3 | game/reset.mcfunction:59<br>skill/enderman/portal_close.mcfunction:9<br>skill/soul/soul_ep_expire.mcfunction:7 |
@@ -86,7 +88,6 @@
 | 燃烧瓶 | 3 | kit/arsonist.mcfunction:19<br>lobby/build_stands.mcfunction:23<br>skill/arsonist/give.mcfunction:2 |
 | 舔狗不在身边 | 3 | skill/venus/arm_fire.mcfunction:12<br>skill/venus/bomb_fire.mcfunction:15<br>skill/venus/chill_fire.mcfunction:12 |
 | 药剂已补满 | 3 | skill/alchemist/refill_full.mcfunction:4<br>skill/chaos_alchemist/refill_full.mcfunction:3<br>skill/tainted_alchemist/refill_full.mcfunction:4 |
-| 这把弓不属于你，已没收 | 3 | skill/archer/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4<br>skill/tainted_archer/steal_bow.mcfunction:4 |
 | GIANTcontroller | 2 | skill/mars/giant_spawn.mcfunction:2<br>skill/soul/mars_spawn.mcfunction:2 |
 | □ 橙门 | 2 | game/reset.mcfunction:53<br>skill/enderman/portal_close.mcfunction:3 |
 | □ 蓝门 | 2 | game/reset.mcfunction:56<br>skill/enderman/portal_close.mcfunction:6 |
@@ -174,6 +175,7 @@
 | [星象]基于星座、天象的星体化身基于星座、天象的星体化身 | 1 | kit/list.mcfunction:6 |
 | [星象随机]只在星象职业里随机一个并直接确认只在星象职业里随机一个并直接确认 | 1 | kit/list/astral.mcfunction:9 |
 | [末影人]瞬移作战的突袭刺客瞬移作战的突袭刺客 | 1 | kit/list/classic.mcfunction:10 |
+| [李将军]持重弓一箭定胜负的狙击者持重弓一箭定胜负的狙击者 | 1 | kit/list/history.mcfunction:3 |
 | [李朱俊泽]围绕李朱俊泽的职业围绕李朱俊泽的职业 | 1 | kit/list/meme.mcfunction:3 |
 | [水星]以极速与水流行动的青色行星化身以极速与水流行动的青色行星化身 | 1 | kit/list/astral.mcfunction:3 |
 | [汉堡小子]制作汉堡兽摧毁一切之人制作汉堡兽摧毁一切之人 | 1 | kit/list/meme.mcfunction:4 |
@@ -343,6 +345,7 @@
 | 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次 | 1 | kit/tainted_enchanter.mcfunction:54 |
 | 右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次 | 1 | kit/tainted_alchemist.mcfunction:22 |
 | 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次 | 1 | kit/chaos_alchemist.mcfunction:22 |
+| 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发） | 1 | kit/li_general.mcfunction:21 |
 | 右键钓竿准备 | 1 | lobby/enter.mcfunction:16 |
 | 叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃 | 1 | summon/earth_leaker.mcfunction:6 |
 | 吐根酊 | 1 | skill/chaos_alchemist/give_ipecac.mcfunction:1 |
@@ -381,6 +384,7 @@
 | 寻戟冷却中 | 1 | skill/fisher/cast.mcfunction:5 |
 | 寻戟已就绪 | 1 | skill/fisher/handout.mcfunction:6 |
 | 寻戟（冷却 30 秒） | 1 | skill/fisher/refill.mcfunction:6 |
+| 小刀 | 1 | kit/li_general.mcfunction:12 |
 | 小锤40“Build them up, break them down.” | 1 | skill/chaos/give_12.mcfunction:1 |
 | 已取消准备 | 1 | lobby/ready_off.mcfunction:7 |
 | 已选择僵尸 | 1 | kit/zombie.mcfunction:20 |
@@ -397,6 +401,7 @@
 | 已选择战士 | 1 | kit/warrior.mcfunction:19 |
 | 已选择文明小子 | 1 | kit/civil.mcfunction:32 |
 | 已选择末影人 | 1 | kit/enderman.mcfunction:19 |
+| 已选择李将军 | 1 | kit/li_general.mcfunction:20 |
 | 已选择李朱俊泽 | 1 | kit/li_zhujunze.mcfunction:20 |
 | 已选择水星 | 1 | kit/mercury.mcfunction:26 |
 | 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
@@ -451,10 +456,12 @@
 | 抽卡涨剑/甲进度，3 点升 1 级，各 11 级封顶；冷却 60 秒 | 1 | kit/tainted_enchanter.mcfunction:55 |
 | 捡走了太阳的弓，30 秒后归还 | 1 | skill/sun/steal.mcfunction:7 |
 | 捡走了弓箭手的弓，30 秒后归还 | 1 | skill/archer/steal.mcfunction:7 |
+| 捡走了李将军的 AWP，30 秒后归还 | 1 | skill/li_general/steal.mcfunction:7 |
 | 捡走了海盗的手炮，30 秒后归还 | 1 | skill/pirate/steal.mcfunction:7 |
 | 捡走了里·弓箭手的弓，30 秒后归还 | 1 | skill/tainted_archer/steal_bow.mcfunction:7 |
 | 换弹完成 | 1 | skill/pirate/reload.mcfunction:11 |
 | 换弹完成：14 支箭 | 1 | skill/archer/refill.mcfunction:8 |
+| 换弹完成：2 支箭 | 1 | skill/li_general/refill.mcfunction:8 |
 | 换弹完成：4 支箭 | 1 | skill/tainted_archer/refill_bow.mcfunction:8 |
 | 斧头哥 | 1 | summon/earth_axe.mcfunction:2 |
 | 无数悲叹的灵魂徘徊在其掌心。无法带来乐趣之人会被回收。 | 1 | skill/chaos/give_18.mcfunction:1 |
@@ -470,6 +477,7 @@
 | 术式顺转·「苍」：冷却 45 秒 | 1 | skill/tainted_fisher/cang_release.mcfunction:16 |
 | 术式顺转「苍」 | 1 | skill/tainted_fisher/cang_release.mcfunction:3 |
 | 权柄。别无所需。 | 1 | skill/chaos/give_9.mcfunction:1 |
+| 李将军的 AWP 已归还 | 1 | skill/li_general/return.mcfunction:6 |
 | 李朱俊泽魂石 | 1 | skill/soul/give.mcfunction:27 |
 | 核弹将在5秒后爆炸 | 1 | summon/bomber_nuke_warn.mcfunction:2 |
 | 正在高奏Queen的MVP凯歌：ISOxo - 非人类 | 1 | game/end.mcfunction:22 |
@@ -766,6 +774,12 @@
 
 - L30 `tellraw` — 已选择哈雷彗星
 
+### `kit/li_general.mcfunction`（kit）
+
+- L12 `item-name` — 小刀
+- L20 `tellraw` — 已选择李将军
+- L21 `tellraw` — 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）
+
 ### `kit/li_zhujunze.mcfunction`（kit）
 
 - L20 `tellraw` — 已选择李朱俊泽
@@ -837,7 +851,8 @@
 
 - L1 `tellraw` — ═══ 历史 ═══
 - L2 `tellraw` — [烛之武]以辞令退敌的说客以辞令退敌的说客
-- L3 `tellraw` — [返回]回到分类列表
+- L3 `tellraw` — [李将军]持重弓一箭定胜负的狙击者持重弓一箭定胜负的狙击者
+- L4 `tellraw` — [返回]回到分类列表
 
 ### `kit/list/meme.mcfunction`（职业列表菜单）
 
@@ -1756,6 +1771,19 @@
 ### `skill/halley/heat_warn.mcfunction`（技能·halley）
 
 - L5 `tellraw` — 温度升高......
+
+### `skill/li_general/refill.mcfunction`（技能·li_general）
+
+- L8 `title` — 换弹完成：2 支箭
+
+### `skill/li_general/return.mcfunction`（技能·li_general）
+
+- L6 `tellraw` — 李将军的 AWP 已归还
+
+### `skill/li_general/steal.mcfunction`（技能·li_general）
+
+- L4 `title` — 这把弓不属于你，已没收
+- L7 `tellraw` — 捡走了李将军的 AWP，30 秒后归还
 
 ### `skill/li_zhujunze/auto.mcfunction`（技能·li_zhujunze）
 

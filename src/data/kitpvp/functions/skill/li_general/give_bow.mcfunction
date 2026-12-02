@@ -1,0 +1,2 @@
+# 弓的 NBT 必须与 kit/li_general 完全一致，否则 li_general_pickup 触发器认不出
+give @s minecraft:bow{KitAWP:1b,Unbreakable:1b,Enchantments:[{id:"minecraft:power",lvl:7},{id:"minecraft:punch",lvl:1}],AttributeModifiers:[{AttributeName:"minecraft:generic.movement_speed",Name:"kitpvp.awp_move_main",Amount:-0.85,Operation:1,UUID:[I;98,0,1,1],Slot:"mainhand"},{AttributeName:"minecraft:generic.movement_speed",Name:"kitpvp.awp_move_off",Amount:-0.85,Operation:1,UUID:[I;98,0,1,2],Slot:"offhand"}]} 1

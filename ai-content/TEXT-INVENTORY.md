@@ -610,6 +610,25 @@
 - L17 `tellraw`（生成） — 
 - L18 `tellraw`（生成） — [ 确认选择 ]以哈雷彗星参战[ 返回 ]回到主大厅菜单
 
+## `kit/info/li_general.mcfunction`
+
+- L1 `tellraw`（生成） — 
+- L2 `tellraw`（生成） — │ 职业名：李将军
+- L3 `tellraw`（生成） — │ 分类：历史
+- L4 `tellraw`（生成） — │ 简介：持重弓一箭定胜负的狙击者
+- L5 `tellraw`（生成） — │ 武器单次伤害：
+- L6 `tellraw`（生成） — │ 武器攻击速度：
+- L7 `tellraw`（生成） — │ 总护甲值：
+- L8 `tellraw`（生成） — │ 头盔：铁头盔
+- L9 `tellraw`（生成） — │ 胸甲：青色皮革胸甲
+- L10 `tellraw`（生成） — │ 护腿：青色皮革护腿
+- L11 `tellraw`（生成） — │ 靴子：青色皮革靴子
+- L12 `tellraw`（生成） — │ 物品：AWP（弓 · 力量 VII / 冲击 I · 持弓移速 -85%）
+- L13 `tellraw`（生成） — │ 技能：换弹—— 把 AWP 丢出再捡起，补支箭（别人捡走会被没收，30 秒后归还）
+- L14 `tellraw`（生成） — │ 命数：
+- L15 `tellraw`（生成） — 
+- L16 `tellraw`（生成） — [ 确认选择 ]以李将军参战[ 返回 ]回到历史列表
+
 ## `kit/info/li_zhujunze.mcfunction`
 
 - L1 `tellraw`（生成） — 
@@ -1238,6 +1257,12 @@
 - L16 `tellraw`（生成） — 
 - L17 `tellraw`（生成） — [ 确认选择 ]以僵尸参战[ 返回 ]回到主大厅菜单
 
+## `kit/li_general.mcfunction`
+
+- L12 `item-name` — 小刀
+- L20 `tellraw` — 已选择李将军
+- L21 `tellraw` — 右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）
+
 ## `kit/li_zhujunze.mcfunction`
 
 - L10 `item-name` — 
@@ -1310,7 +1335,8 @@
 
 - L1 `tellraw` — ═══ 历史 ═══
 - L2 `tellraw` — [烛之武]以辞令退敌的说客以辞令退敌的说客
-- L3 `tellraw` — [返回]回到分类列表
+- L3 `tellraw` — [李将军]持重弓一箭定胜负的狙击者持重弓一箭定胜负的狙击者
+- L4 `tellraw` — [返回]回到分类列表
 
 ## `kit/list/meme.mcfunction`
 
@@ -2599,6 +2625,23 @@
 ## `skill/halley/heat_warn.mcfunction`
 
 - L5 `tellraw` — 温度升高......
+
+## `skill/li_general/give_bow.mcfunction`
+
+- L2 `item-name` — 
+
+## `skill/li_general/refill.mcfunction`
+
+- L8 `title` — 换弹完成：2 支箭
+
+## `skill/li_general/return.mcfunction`
+
+- L6 `tellraw` — 李将军的 AWP 已归还
+
+## `skill/li_general/steal.mcfunction`
+
+- L4 `title` — 这把弓不属于你，已没收
+- L7 `tellraw` — 捡走了李将军的 AWP，30 秒后归还
 
 ## `skill/li_zhujunze/auto.mcfunction`
 

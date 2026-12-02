@@ -22,6 +22,7 @@ D:\MC-KITPVP\SRC
 │   │   │       ├─ghost_soul_attack.json
 │   │   │       ├─lectern_teleport_1.json
 │   │   │       ├─lectern_teleport_2.json
+│   │   │       ├─li_general_pickup.json
 │   │   │       ├─lobby_launch.json
 │   │   │       ├─mars_hit.json
 │   │   │       ├─pirate_pickup.json
@@ -92,6 +93,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─fisher.mcfunction
 │   │   │   │   │   ├─ghost.mcfunction
 │   │   │   │   │   ├─halley.mcfunction
+│   │   │   │   │   ├─li_general.mcfunction
 │   │   │   │   │   ├─li_zhujunze.mcfunction
 │   │   │   │   │   ├─mars.mcfunction
 │   │   │   │   │   ├─mercury.mcfunction
@@ -145,6 +147,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─fisher.mcfunction
 │   │   │   │   ├─ghost.mcfunction
 │   │   │   │   ├─halley.mcfunction
+│   │   │   │   ├─li_general.mcfunction
 │   │   │   │   ├─li_zhujunze.mcfunction
 │   │   │   │   ├─list.mcfunction
 │   │   │   │   ├─mars.mcfunction
@@ -2425,6 +2428,12 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─heat.mcfunction
 │   │   │   │   │   ├─heat_warn.mcfunction
 │   │   │   │   │   └─near.mcfunction
+│   │   │   │   ├─li_general
+│   │   │   │   │   ├─give_bow.mcfunction
+│   │   │   │   │   ├─pickup.mcfunction
+│   │   │   │   │   ├─refill.mcfunction
+│   │   │   │   │   ├─return.mcfunction
+│   │   │   │   │   └─steal.mcfunction
 │   │   │   │   ├─li_zhujunze
 │   │   │   │   │   ├─apocalypse.mcfunction
 │   │   │   │   │   ├─auto.mcfunction

@@ -443,6 +443,22 @@ kit/info/halley.mcfunction,15,tellraw,职业卡片,1,│ 被动：临界加速�
 kit/info/halley.mcfunction,16,tellraw,职业卡片,1,│ 命数：
 kit/info/halley.mcfunction,17,tellraw,职业卡片,1,
 kit/info/halley.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以哈雷彗星参战[ 返回 ]回到主大厅菜单
+kit/info/li_general.mcfunction,1,tellraw,职业卡片,1,
+kit/info/li_general.mcfunction,2,tellraw,职业卡片,1,│ 职业名：李将军
+kit/info/li_general.mcfunction,3,tellraw,职业卡片,1,│ 分类：历史
+kit/info/li_general.mcfunction,4,tellraw,职业卡片,1,│ 简介：持重弓一箭定胜负的狙击者
+kit/info/li_general.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：
+kit/info/li_general.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
+kit/info/li_general.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
+kit/info/li_general.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔
+kit/info/li_general.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：青色皮革胸甲
+kit/info/li_general.mcfunction,10,tellraw,职业卡片,1,│ 护腿：青色皮革护腿
+kit/info/li_general.mcfunction,11,tellraw,职业卡片,1,│ 靴子：青色皮革靴子
+kit/info/li_general.mcfunction,12,tellraw,职业卡片,1,│ 物品：AWP（弓 · 力量 VII / 冲击 I · 持弓移速 -85%）
+kit/info/li_general.mcfunction,13,tellraw,职业卡片,1,│ 技能：换弹—— 把 AWP 丢出再捡起，补支箭（别人捡走会被没收，30 秒后归还）
+kit/info/li_general.mcfunction,14,tellraw,职业卡片,1,│ 命数：
+kit/info/li_general.mcfunction,15,tellraw,职业卡片,1,
+kit/info/li_general.mcfunction,16,tellraw,职业卡片,1,[ 确认选择 ]以李将军参战[ 返回 ]回到历史列表
 kit/info/li_zhujunze.mcfunction,1,tellraw,职业卡片,1,
 kit/info/li_zhujunze.mcfunction,2,tellraw,职业卡片,1,│ 职业名：李朱俊泽
 kit/info/li_zhujunze.mcfunction,3,tellraw,职业卡片,1,│ 分类：抽象
@@ -987,6 +1003,9 @@ kit/info/zombie.mcfunction,14,tellraw,职业卡片,1,│ 技能：无
 kit/info/zombie.mcfunction,15,tellraw,职业卡片,1,│ 命数：
 kit/info/zombie.mcfunction,16,tellraw,职业卡片,1,
 kit/info/zombie.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以僵尸参战[ 返回 ]回到主大厅菜单
+kit/li_general.mcfunction,12,item-name,kit,0,小刀
+kit/li_general.mcfunction,20,tellraw,kit,0,已选择李将军
+kit/li_general.mcfunction,21,tellraw,kit,0,右键把 AWP 丢出去再捡起来＝换弹（每次 2 发）
 kit/li_zhujunze.mcfunction,10,item-name,kit,0,
 kit/li_zhujunze.mcfunction,20,tellraw,kit,0,已选择李朱俊泽
 kit/list/astral.mcfunction,1,tellraw,职业列表菜单,0,═══ 星象 ═══
@@ -1042,7 +1061,8 @@ kit/list/classic_tainted.mcfunction,15,tellraw,职业列表菜单,0,[里职业�
 kit/list/classic_tainted.mcfunction,16,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/history.mcfunction,1,tellraw,职业列表菜单,0,═══ 历史 ═══
 kit/list/history.mcfunction,2,tellraw,职业列表菜单,0,[烛之武]以辞令退敌的说客以辞令退敌的说客
-kit/list/history.mcfunction,3,tellraw,职业列表菜单,0,[返回]回到分类列表
+kit/list/history.mcfunction,3,tellraw,职业列表菜单,0,[李将军]持重弓一箭定胜负的狙击者持重弓一箭定胜负的狙击者
+kit/list/history.mcfunction,4,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/meme.mcfunction,1,tellraw,职业列表菜单,0,═══ 抽象 ═══
 kit/list/meme.mcfunction,2,tellraw,职业列表菜单,0,[文明小子]惩奸除恶的板砖美猴王惩奸除恶的板砖美猴王
 kit/list/meme.mcfunction,3,tellraw,职业列表菜单,0,[李朱俊泽]围绕李朱俊泽的职业围绕李朱俊泽的职业
@@ -1620,6 +1640,11 @@ skill/halley/burn.mcfunction,4,tellraw,技能·halley,0,-高温灼烧-
 skill/halley/cast.mcfunction,5,title,技能·halley,0,天堂制造
 skill/halley/give_egg.mcfunction,2,item-name,技能·halley,0,天堂制造
 skill/halley/heat_warn.mcfunction,5,tellraw,技能·halley,0,温度升高......
+skill/li_general/give_bow.mcfunction,2,item-name,技能·li_general,0,
+skill/li_general/refill.mcfunction,8,title,技能·li_general,0,换弹完成：2 支箭
+skill/li_general/return.mcfunction,6,tellraw,技能·li_general,0,李将军的 AWP 已归还
+skill/li_general/steal.mcfunction,4,title,技能·li_general,0,这把弓不属于你，已没收
+skill/li_general/steal.mcfunction,7,tellraw,技能·li_general,0,捡走了李将军的 AWP，30 秒后归还
 skill/li_zhujunze/auto.mcfunction,7,title,技能·li_zhujunze,0,补给：iLsacuL +1
 skill/li_zhujunze/boom5.mcfunction,1,item-name,技能·li_zhujunze,0,李朱俊泽
 skill/li_zhujunze/boom8.mcfunction,1,item-name,技能·li_zhujunze,0,李朱俊泽
