@@ -155,6 +155,8 @@ scoreboard players operation @s kitpvp.tal_elixir_last = @s kitpvp.tal_elixir_us
 scoreboard players operation @s kitpvp.cal_last = @s kitpvp.cal_used
 scoreboard players operation @s kitpvp.cal_elixir_last = @s kitpvp.cal_elixir_used
 scoreboard players operation @s kitpvp.carson_last = @s kitpvp.carson_used
+# ctid 用补零保留：重载后队还在，编号必须和玩家所在队一致（同 etid / vtid）
+scoreboard players add @s kitpvp.ctid 0
 scoreboard players set @s kitpvp.pa_type 0
 scoreboard players set @s kitpvp.pa_type_prev 0
 scoreboard players set @s kitpvp.pa_drink_type 0

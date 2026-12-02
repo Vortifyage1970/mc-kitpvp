@@ -399,6 +399,8 @@
 | `kitpvp.carson_token`（实体 tag） | 投蛋生成的鸡载体 | give_egg（`EntityTag.Tags`） | cast 同刻清掉；gen_cleanup 兜底 |
 | `kitpvp.carson_thug` / `kitpvp.carson_exp`（实体 tag） | 暴徒本体 / 爆炸半径 2 的 TNT 形态 | 四个 summon_* 的 `Tags` | boom_one 杀本体；gen_cleanup 兜底 |
 | `kitpvp.carson_boom`（实体 tag） | 自爆用的苦力怕 | boom_one 的 `Tags` | 自爆即消失；gen_cleanup 兜底 |
+| `kitpvp.carson_thug_new`（实体 tag） | 刚召出、还没进队的暴徒（`_new` 不入清理表） | 四个 summon_* 的 `Tags` | link 同刻摘掉 |
+| `kitpvp.ctid` | 混沌·纵火狂召唤物队槽（1..6，对应 team `carson_*`） | kit / clear_player 补零 | link 选槽 |
 | `kitpvp.alchemist_elixir_used` | 药剂师本命秘药已用掉（每条命一次；死亡重生由 player/after_death 清） | skill/alchemist/elixir_fire_* | player/after_death、kit/alchemist、clear_player、load | ✅ |
 | `kitpvp.tt_minion` | 里·驯兽师的召唤物（玩家不可见，用于 game/reset 清理） | summon/tainted_tamer_*（`Tags`） | —（随实体清场） | ❌ 挂实体上 |
 | `kitpvp.tt_minion_new` | 刚召唤出来、还没进队的召唤物 | summon/tainted_tamer_*（`Tags`） | skill/tainted_tamer/link（同刻移除） | ❌ 同刻自清 |

@@ -207,6 +207,7 @@ scoreboard objectives add kitpvp.ca_elixir_type_prev dummy "混沌药剂师上�
 scoreboard objectives add kitpvp.carson_used minecraft.used:minecraft.chicken_spawn_egg
 scoreboard objectives add kitpvp.carson_last dummy "混沌·纵火狂投蛋快照"
 scoreboard objectives add kitpvp.carson_boom dummy "混沌·纵火狂自爆节拍（20..40 刻）"
+scoreboard objectives add kitpvp.ctid dummy "混沌·纵火狂召唤物队槽编号"
 scoreboard players set #carson_boom kitpvp.game 0
 scoreboard players set #carson_mod kitpvp.game 21
 
@@ -357,6 +358,20 @@ team modify trap_3 friendlyFire false
 team modify trap_4 friendlyFire false
 team modify trap_5 friendlyFire false
 team modify trap_6 friendlyFire false
+
+# 混沌·纵火狂（kit 37）：暴徒的队槽（与主人同队才不咬主人；关友伤防主人自己砍到暴徒）
+team add carson_1
+team add carson_2
+team add carson_3
+team add carson_4
+team add carson_5
+team add carson_6
+team modify carson_1 friendlyFire false
+team modify carson_2 friendlyFire false
+team modify carson_3 friendlyFire false
+team modify carson_4 friendlyFire false
+team modify carson_5 friendlyFire false
+team modify carson_6 friendlyFire false
 
 tag @a remove kitpvp.selected
 tag @a remove kitpvp.invincible

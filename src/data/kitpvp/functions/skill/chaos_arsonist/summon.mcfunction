@@ -16,3 +16,6 @@ execute if score @s kitpvp.rng matches 0..3 run function kitpvp:skill/chaos_arso
 execute if score @s kitpvp.rng matches 4..6 run function kitpvp:skill/chaos_arsonist/summon_zombie_baby
 execute if score @s kitpvp.rng matches 7..9 run function kitpvp:skill/chaos_arsonist/summon_skeleton_tnt
 execute if score @s kitpvp.rng matches 10..11 run function kitpvp:skill/chaos_arsonist/summon_zombie_shield
+
+# 归属：把刚召出的这只暴徒拉进主人的队（不然它会回头打主人）
+function kitpvp:skill/chaos_arsonist/link
