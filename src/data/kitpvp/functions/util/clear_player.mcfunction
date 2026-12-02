@@ -279,7 +279,8 @@ execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:ench_a5 pl
 execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:ench_a6 players
 execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:ench_a7 players
 execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:ench_a8 players
-scoreboard players set @s kitpvp.ench_slot 0
+# 24 槽 HUD：里·附魔师用 ench_s1..8 + ench_a1..8 + li_s1..8（保底）。8 组都要在 ench_slot 归零之前清，
+# 否则归零后再判 matches 1..8 永远不成立 → 换职业时 bossbar 残留（只有 force_reset 才被 load 清掉）
 execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:li_s1 players
 execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:li_s2 players
 execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:li_s3 players
@@ -288,5 +289,6 @@ execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:li_s5 play
 execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:li_s6 players
 execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:li_s7 players
 execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:li_s8 players
+scoreboard players set @s kitpvp.ench_slot 0
 tag @s remove kitpvp.fx_owner
 tag @s remove kitpvp.tank_tok
