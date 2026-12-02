@@ -2,7 +2,7 @@
 # 场上还有暴徒才点名（随机一只），没有就只重置节拍
 execute if entity @e[tag=kitpvp.carson_thug,limit=1] as @e[tag=kitpvp.carson_thug,sort=random,limit=1] at @s run function kitpvp:skill/chaos_arsonist/boom_one
 
-# 下一拍：40 + (0..127 % 41) = 40..80 刻（2-4 秒）
+# 下一拍：60 + (0..127 % 61) = 60..120 刻（3-6 秒）
 scoreboard players set #carson_roll kitpvp.game 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add #carson_roll kitpvp.game 1
 execute if predicate kitpvp:random/1in2 run scoreboard players add #carson_roll kitpvp.game 2
@@ -13,4 +13,4 @@ execute if predicate kitpvp:random/1in2 run scoreboard players add #carson_roll 
 execute if predicate kitpvp:random/1in2 run scoreboard players add #carson_roll kitpvp.game 64
 scoreboard players operation #carson_roll kitpvp.game %= #carson_mod kitpvp.game
 scoreboard players operation #carson_boom kitpvp.game = #carson_roll kitpvp.game
-scoreboard players add #carson_boom kitpvp.game 40
+scoreboard players add #carson_boom kitpvp.game 60
