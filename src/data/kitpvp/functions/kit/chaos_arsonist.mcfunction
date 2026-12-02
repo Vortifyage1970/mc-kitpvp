@@ -15,7 +15,7 @@ item replace entity @s weapon.mainhand with minecraft:stone_sword{Unbreakable:1b
 give @s minecraft:cooked_chicken 18
 give @s minecraft:flint_and_steel{display:{Name:'{"text":"打火石","color":"gold"}'}}
 
-scoreboard players set @s kitpvp.cd 200
+scoreboard players set @s kitpvp.cd 160
 # 开局直接补满 3 个蛋
 function kitpvp:skill/chaos_arsonist/give_egg
 function kitpvp:skill/chaos_arsonist/give_egg
