@@ -401,8 +401,7 @@
 | `kitpvp.carson_boom`（实体 tag） | 自爆用的苦力怕 | boom_one 的 `Tags` | 自爆即消失；gen_cleanup 兜底 |
 | `kitpvp.carson_thug_new`（实体 tag） | 刚召出、还没进队的暴徒（`_new` 不入清理表） | 四个 summon_* 的 `Tags` | link 同刻摘掉 |
 | `kitpvp.ctid` | 混沌纵火狂召唤物队槽（1..6，对应 team `carson_*`） | kit / clear_player 补零 | link 选槽 |
-| `kitpvp.tome_uses` | 混沌战士·《神学大全》剩余耐久（2 → 0，归零毁书） | kit/chaos（2）/ clear_player（0） | skill/chaos/tome_switch 递减 |
-| `kitpvp.hold_ct` / `hold_ct_prev` | 混沌战士主手是否拿着《神学大全》（1 = 拿着） | tick/kits_d 每刻重建 | tome_switch 的触发条件 |
+| `kitpvp.tome_armed`（玩家 tag） | 混沌战士刚拿过《神学大全》，等切到下一把混沌武器时结算（5 抽 + 念诗） | tick/kits_d 挂上 | skill/chaos/tome_switch 摘掉 / clear_player |
 | `kitpvp.alchemist_elixir_used` | 药剂师本命秘药已用掉（每条命一次；死亡重生由 player/after_death 清） | skill/alchemist/elixir_fire_* | player/after_death、kit/alchemist、clear_player、load | ✅ |
 | `kitpvp.tt_minion` | 里·驯兽师的召唤物（玩家不可见，用于 game/reset 清理） | summon/tainted_tamer_*（`Tags`） | —（随实体清场） | ❌ 挂实体上 |
 | `kitpvp.tt_minion_new` | 刚召唤出来、还没进队的召唤物 | summon/tainted_tamer_*（`Tags`） | skill/tainted_tamer/link（同刻移除） | ❌ 同刻自清 |

@@ -173,8 +173,7 @@
 ## `kit/chaos.mcfunction`
 
 - L18 `item-name` — 混沌重铸
-- L20 `item-lore/item-name` — 《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。
-- L22 `tellraw` — 已选择混沌战士
+- L19 `tellraw` — 已选择混沌战士
 
 ## `kit/chaos_alchemist.mcfunction`
 
@@ -388,10 +387,10 @@
 - L9 `tellraw`（生成） — │ 胸甲：锁链胸甲
 - L10 `tellraw`（生成） — │ 护腿：锁链护腿（护甲值
 - L11 `tellraw`（生成） — │ 靴子：锁链靴子
-- L12 `tellraw`（生成） — │ 物品：熟牛排 x一把易碎的武器（19 种之一）「混沌重铸」望远镜《神学大全》
+- L12 `tellraw`（生成） — │ 物品：熟牛排 x一把易碎的武器（22 种之一，含《神学大全》）「混沌重铸」望远镜《神学大全》
 - L13 `tellraw`（生成） — │ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
 - L14 `tellraw`（生成） — │ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-- L15 `tellraw`（生成） — │ 神学大全：主手 -35% 移速、+1 攻击力（副手无效）；每次换成混沌武器时给新武器抽 5 次附魔并念一句诗；耐久 2 次
+- L15 `tellraw`（生成） — │ 神学大全：武器池里的一本：主手 -35% 移速、+1 攻击力（副手无效），耐久 2 次；换到下一把武器时，给新武器抽 5 次附魔并念一句诗
 - L16 `tellraw`（生成） — │ 命数：
 - L17 `tellraw`（生成） — 
 - L18 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
@@ -1536,22 +1535,22 @@
 
 ## `load.mcfunction`
 
-- L723 `bossbar` — 剑 · 附魔等级 0
-- L729 `bossbar` — 剑 · 附魔等级 0
-- L735 `bossbar` — 剑 · 附魔等级 0
-- L741 `bossbar` — 剑 · 附魔等级 0
-- L747 `bossbar` — 剑 · 附魔等级 0
-- L753 `bossbar` — 剑 · 附魔等级 0
-- L759 `bossbar` — 剑 · 附魔等级 0
-- L765 `bossbar` — 剑 · 附魔等级 0
-- L771 `bossbar` — 护甲 · 附魔等级 0
-- L777 `bossbar` — 护甲 · 附魔等级 0
-- L783 `bossbar` — 护甲 · 附魔等级 0
-- L789 `bossbar` — 护甲 · 附魔等级 0
-- L795 `bossbar` — 护甲 · 附魔等级 0
-- L801 `bossbar` — 护甲 · 附魔等级 0
-- L807 `bossbar` — 护甲 · 附魔等级 0
-- L813 `bossbar` — 护甲 · 附魔等级 0
+- L722 `bossbar` — 剑 · 附魔等级 0
+- L728 `bossbar` — 剑 · 附魔等级 0
+- L734 `bossbar` — 剑 · 附魔等级 0
+- L740 `bossbar` — 剑 · 附魔等级 0
+- L746 `bossbar` — 剑 · 附魔等级 0
+- L752 `bossbar` — 剑 · 附魔等级 0
+- L758 `bossbar` — 剑 · 附魔等级 0
+- L764 `bossbar` — 剑 · 附魔等级 0
+- L770 `bossbar` — 护甲 · 附魔等级 0
+- L776 `bossbar` — 护甲 · 附魔等级 0
+- L782 `bossbar` — 护甲 · 附魔等级 0
+- L788 `bossbar` — 护甲 · 附魔等级 0
+- L794 `bossbar` — 护甲 · 附魔等级 0
+- L800 `bossbar` — 护甲 · 附魔等级 0
+- L806 `bossbar` — 护甲 · 附魔等级 0
+- L812 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -2152,6 +2151,10 @@
 
 - L1 `item-lore/item-name` — 种瓜得瓜，种豆得豆。劳作真正化为成果那一刻，他们立即断绝了对原来世界的念想。
 
+## `skill/chaos/give_22.mcfunction`
+
+- L1 `item-lore/item-name` — 《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。
+
 ## `skill/chaos/give_3.mcfunction`
 
 - L1 `item-lore` — 瞬息万变的世界不会容许片刻犹豫。拉弓搭箭的那刻，他们曾想过真正属于他们的战场会是这样的吗？
@@ -2186,8 +2189,7 @@
 
 ## `skill/chaos/tome_switch.mcfunction`
 
-- L14 `title` — 《神学大全》余次
-- L17 `title` — 《神学大全》已燃尽
+- L15 `title` — 《神学大全》的诅咒已注入下一把武器
 
 ## `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`
 

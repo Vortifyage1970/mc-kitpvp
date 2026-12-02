@@ -98,6 +98,9 @@ WEAPONS = [
     dict(item="minecraft:iron_hoe", uses=4, kind="melee", dmg=4.5, spd=-2.0,
          lore=["种瓜得瓜，种豆得豆。",
                "劳作真正化为成果那一刻，他们立即断绝了对原来世界的念想。"]),
+    dict(custom=True, name="《神学大全》", name_color="gold", item="minecraft:book", uses=2, kind="melee",
+         ench=[("minecraft:unbreaking", 1)], extra_tags=["KitChaosTome:1b"],
+         lore=["求道者以为知识永远是祝福。", "实际上，他们只是会将诅咒化作力量，无论代价。"]),
 ]
 
 U = "45,0,0,"
@@ -123,6 +126,8 @@ def item_snbt(index: int, w: dict) -> str:
         tags.append("ChaosCurse:1b")
     if w.get("invisible"):
         tags.append("ChaosInvisible:1b")
+    for t in w.get("extra_tags", []):
+        tags.append(t)
     attrs = []
     if "dmg" in w:
         attrs.append('{AttributeName:"minecraft:generic.attack_damage",Name:"kit.damage",Amount:%s,Operation:0,UUID:[I;%s1],Slot:"mainhand"}' % (w["dmg"], U))
@@ -239,6 +244,7 @@ function kitpvp:util/clear_player
 
 scoreboard players set @s kitpvp.kit 45
 tag @s add kitpvp.selected
+tag @s add kitpvp.arrow_user
 scoreboard players set @s kitpvp.alive 1
 
 item replace entity @s armor.head with minecraft:iron_helmet{Unbreakable:1b}
@@ -249,7 +255,7 @@ scoreboard players set @s kitpvp.lives 3
 function kitpvp:skill/chaos/start
 
 give @s minecraft:cooked_beef 18
-give @s minecraft:spyglass{ChaosToken:1b,Unbreakable:1b,display:{Name:'{"text":"混沌重铸","color":"dark_purple","italic":false}',Lore:['{"text":"右键：清掉手上的武器，随机重铸一把（冷却 30 秒）","color":"dark_purple","italic":false}']}} 1
+give @s minecraft:spyglass{ChaosToken:1b,Unbreakable:1b,display:{Name:'{"text":"混沌重铸","color":"dark_purple","italic":false}'}} 1
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌战士","color":"dark_purple","bold":true}]
 playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
 """)

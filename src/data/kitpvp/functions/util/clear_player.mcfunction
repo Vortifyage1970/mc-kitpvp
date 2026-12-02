@@ -293,9 +293,7 @@ scoreboard players set @s kitpvp.ench_slot 0
 tag @s remove kitpvp.fx_owner
 tag @s remove kitpvp.tank_tok
 
-# 混沌战士·《神学大全》（kit 45）：换手快照 + 主手属性修饰符 + 耐久计数
-tag @s remove kitpvp.hold_ct
-tag @s remove kitpvp.hold_ct_prev
+# 混沌战士·《神学大全》（kit 45）：待结算标记 + 主手属性修饰符
+tag @s remove kitpvp.tome_armed
 attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000-0000-00000000c701
 attribute @s minecraft:generic.attack_damage modifier remove 00000000-0000-0000-0000-00000000c702
-scoreboard players set @s kitpvp.tome_uses 0

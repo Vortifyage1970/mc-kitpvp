@@ -137,13 +137,9 @@ execute as @a[scores={kitpvp.kit=45},nbt={SelectedItem:{id:"minecraft:crossbow"}
 execute as @a[scores={kitpvp.kit=45}] at @s if data entity @s SelectedItem.tag.ChaosInvisible run effect give @s minecraft:invisibility 1 0 true
 
 # ===== 混沌战士·《神学大全》（kit 45）=====
-# 换手快照（顺序：先拷 prev 再重建 hold，见 05 §12）
-tag @a remove kitpvp.hold_ct_prev
-tag @a[tag=kitpvp.hold_ct] add kitpvp.hold_ct_prev
-tag @a remove kitpvp.hold_ct
-execute as @a[scores={kitpvp.kit=45}] if data entity @s SelectedItem.tag.KitChaosTome run tag @s add kitpvp.hold_ct
-# 主手从书切到混沌武器的那一 tick：抽 5 次附魔 + 念诗 + 书耐久 -1
-execute as @a[scores={kitpvp.kit=45},tag=kitpvp.hold_ct_prev,tag=!kitpvp.hold_ct] at @s if data entity @s SelectedItem.tag.ChaosBlade run function kitpvp:skill/chaos/tome_switch
+# 书本身就是池子武器（带 ChaosBlade），所以"待结算"用独立 tag：拿着书就挂上，之后切到别的混沌武器才结算
+execute as @a[scores={kitpvp.kit=45}] if data entity @s SelectedItem.tag.KitChaosTome run tag @s add kitpvp.tome_armed
+execute as @a[scores={kitpvp.kit=45},tag=kitpvp.tome_armed] at @s unless data entity @s SelectedItem.tag.KitChaosTome if data entity @s SelectedItem.tag.ChaosBlade run function kitpvp:skill/chaos/tome_switch
 # 被动属性（只有主手生效）
 execute as @a[scores={kitpvp.kit=45}] at @s run function kitpvp:skill/chaos/tome_passive
 # 陷阱师（kit 77）：两个补货倒计时按每刻走（不要搬进 slow2，否则冷却会变 2 倍长）
