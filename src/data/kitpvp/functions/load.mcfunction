@@ -203,6 +203,13 @@ scoreboard objectives add kitpvp.ca_type_prev dummy "混沌药剂师上一刻药
 scoreboard objectives add kitpvp.ca_elixir_type dummy "混沌药剂师手持秘药类型"
 scoreboard objectives add kitpvp.ca_elixir_type_prev dummy "混沌药剂师上一刻秘药类型"
 
+# 混沌·纵火狂（kit 37）：投「召唤暴徒」蛋（鸡蛋当载体），蛋每 10 秒补 1、场上暴徒每 1-2 秒随机一只自爆
+scoreboard objectives add kitpvp.carson_used minecraft.used:minecraft.chicken_spawn_egg
+scoreboard objectives add kitpvp.carson_last dummy "混沌·纵火狂投蛋快照"
+scoreboard objectives add kitpvp.carson_boom dummy "混沌·纵火狂自爆节拍（20..40 刻）"
+scoreboard players set #carson_boom kitpvp.game 0
+scoreboard players set #carson_mod kitpvp.game 21
+
 # 里·驯兽师（kit 30）：七枚召唤蛋各一对 used/last（骷髅 / 恼鬼 / 烈焰人蛋与魂石共用同一统计）
 scoreboard objectives add kitpvp.ttamer_zombie_used minecraft.used:minecraft.zombie_spawn_egg
 scoreboard objectives add kitpvp.ttamer_zombie_last dummy "里·驯兽师亡灵快照"

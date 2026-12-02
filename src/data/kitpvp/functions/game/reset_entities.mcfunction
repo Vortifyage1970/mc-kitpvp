@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（121 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（125 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.assassin_token  <- give_item
@@ -42,6 +42,14 @@ kill @e[tag=kitpvp.bomb_track]
 kill @e[tag=kitpvp.bomb_track_token]
 # kitpvp.burger_beast  <- burger_beast
 kill @e[tag=kitpvp.burger_beast]
+# kitpvp.carson_boom  <- boom_one
+kill @e[tag=kitpvp.carson_boom]
+# kitpvp.carson_exp  <- summon_skeleton_tnt
+kill @e[tag=kitpvp.carson_exp]
+# kitpvp.carson_thug  <- summon_skeleton_fire, summon_skeleton_tnt, summon_zombie_baby, summon_zombie_shield
+kill @e[tag=kitpvp.carson_thug]
+# kitpvp.carson_token  <- give_egg
+kill @e[tag=kitpvp.carson_token]
 # kitpvp.civil_token  <- give_demon_token
 kill @e[tag=kitpvp.civil_token]
 # kitpvp.cizhi_token  <- give_token

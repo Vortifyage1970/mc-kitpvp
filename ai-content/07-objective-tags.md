@@ -392,6 +392,13 @@
 | `kitpvp.chaos_alchemist_elixir_used`（tag） | 混沌·药剂师本命秘药已用 | join / clear_player / after_death 摘 | elixir_deny 判定 |
 | `kitpvp.hold_ca` / `hold_ca_prev` | 手持混沌·药剂师喷溅药（三种共用 `KitChaosPotion`） | tick 重建 | tick / clear_player / load |
 | `kitpvp.hold_ca_drink` / `hold_ca_drink_prev` | 手持混沌·药剂师秘药（三种共用 `KitChaosElixir`） | tick 重建 | tick / clear_player / load | |
+| `kitpvp.carson_used` | `minecraft.used:minecraft.chicken_spawn_egg`（本服只有混沌·纵火狂发鸡蛋） | 混沌·纵火狂投「召唤暴徒」蛋 | load | tick/kits_b → skill/chaos_arsonist/cast |
+| `kitpvp.carson_last` | 混沌·纵火狂投蛋快照 | join / clear_player / cast 首行 | tick/kits_b 触发条件 |
+| `kitpvp.carson_boom` | 混沌·纵火狂自爆节拍（20..40 刻，全场共用） | load（0） | tick/kits_b 递减 → boom_clock 重掷 |
+| `#carson_mod` / `#carson_roll` / `#carson_pool`（假玩家，`kitpvp.game`） | 取模常量 21 / 随机和 / 形态池 12 | load / summon / boom_clock | — |
+| `kitpvp.carson_token`（实体 tag） | 投蛋生成的鸡载体 | give_egg（`EntityTag.Tags`） | cast 同刻清掉；gen_cleanup 兜底 |
+| `kitpvp.carson_thug` / `kitpvp.carson_exp`（实体 tag） | 暴徒本体 / 爆炸半径 2 的 TNT 形态 | 四个 summon_* 的 `Tags` | boom_one 杀本体；gen_cleanup 兜底 |
+| `kitpvp.carson_boom`（实体 tag） | 自爆用的苦力怕 | boom_one 的 `Tags` | 自爆即消失；gen_cleanup 兜底 |
 | `kitpvp.alchemist_elixir_used` | 药剂师本命秘药已用掉（每条命一次；死亡重生由 player/after_death 清） | skill/alchemist/elixir_fire_* | player/after_death、kit/alchemist、clear_player、load | ✅ |
 | `kitpvp.tt_minion` | 里·驯兽师的召唤物（玩家不可见，用于 game/reset 清理） | summon/tainted_tamer_*（`Tags`） | —（随实体清场） | ❌ 挂实体上 |
 | `kitpvp.tt_minion_new` | 刚召唤出来、还没进队的召唤物 | summon/tainted_tamer_*（`Tags`） | skill/tainted_tamer/link（同刻移除） | ❌ 同刻自清 |

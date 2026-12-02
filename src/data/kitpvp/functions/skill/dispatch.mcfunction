@@ -22,3 +22,6 @@ execute if score @s kitpvp.kit matches 87 run function kitpvp:skill/civil/auto
 
 # kit = 88 李朱俊泽：iLsacuL 召唤蛋补货（上限 5，10 秒 1 个）
 execute if score @s kitpvp.kit matches 88 run function kitpvp:skill/li_zhujunze/auto
+
+# kit = 37 混沌·纵火狂：召唤暴徒蛋补货（上限 3，10 秒 1 个）
+execute if score @s kitpvp.kit matches 37 run function kitpvp:skill/chaos_arsonist/auto

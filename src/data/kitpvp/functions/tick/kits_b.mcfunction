@@ -113,3 +113,10 @@ kill @e[type=minecraft:potion,nbt={Item:{tag:{KitChaosElixir:1b}}},y=-100,dy=100
 # 骷髅 / 恼鬼 / 烈焰人蛋与魂石共用同一统计，所以每枚蛋各配一对 used/last（last 无条件推进），
 # 再由 spawn_* 用蛋的 EntityTag 确认"这次真的是本职业的蛋"（见 04 §五）。
 # 冷却走完补满整套（自愈式，同太阳 / 药剂师）；#state 守卫避免在大厅里反复发蛋
+
+# ===== 混沌·纵火狂（kit 37）=====
+# 使用入口：投蛋后以载体（鸡）位置召暴徒；使用侧在 cast 里自己起 10 秒补货冷却
+execute as @a[scores={kitpvp.kit=37,kitpvp.alive=1},tag=!kitpvp.spectator] if score @s kitpvp.carson_used > @s kitpvp.carson_last run function kitpvp:skill/chaos_arsonist/cast
+# 自爆节拍：每 1-2 秒随机点一只场上的暴徒自爆（全场共用一条时钟；没暴徒时只空转重置）
+execute if score #carson_boom kitpvp.game matches 0.. run scoreboard players remove #carson_boom kitpvp.game 1
+execute if score #carson_boom kitpvp.game matches ..0 run function kitpvp:skill/chaos_arsonist/boom_clock
