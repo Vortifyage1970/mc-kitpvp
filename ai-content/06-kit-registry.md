@@ -70,7 +70,7 @@
 | 32 | 里·炸弹兵 | 经典（里） | 已实现 |
 | 33 | 里·末影人 | 经典（里） | 已实现 |
 | 34 | 里·农夫 | 经典（里） | 已实现 |
-| 45 | 混沌战士 | 经典（混沌） | 已实现（21 把耗材武器 + 牛排 18 个，扩池子改 tools/gen_chaos.py） |
+| 45 | 混沌战士 | 经典（混沌） | 已实现（21 把耗材武器 + 牛排 18 个，扩池子改 tools/gen_chaos.py；2026-12 加《神学大全》：主手 -35% 移速/+1 攻击力、副手无效，每次换成混沌武器时按附魔师剑池抽 5 次附魔并念诗，耐久 2 次） |
 | 46 | 混沌弓箭手 | 经典（混沌） | 已实现 |
 | 65 | 太阳 | 星象 | 已实现 |
 | 66 | 水星 | 星象 | 已实现 |
@@ -1530,7 +1530,7 @@
 | 29 | 里·渔夫 | `KitTaintedFisherBlue` / `KitTaintedFisherDomain` | `tainted_fisher_*` |
 | 30 | 里·驯兽师 | `KitTtGroup1` / `KitTtGroup2` + 七枚蛋各自一枚（`KitTtZombie` … `KitTtBlaze`） | `ttamer_*`（技能函数在 `skill/tainted_tamer/`，召唤物在 `summon/tainted_tamer_*`） |
 | 33 | 里·末影人 | `KitPortalGun`（魂石版是蛋上的 tag `soul_ep_token`） | `enderman_*` 里的传送门那批（`portal_*` / `ent_through_*`） |
-| 45 | 混沌战士 | `ChaosBlade` / `ChaosId` / `ChaosUses` / `ChaosMelee` / `ChaosBow` / `ChaosXbow` / `ChaosTri` / `ChaosToken` / `ChaosCurse`（全部由 `tools/gen_chaos.py` 生成） | `chaos_*`（`chaos_give_1..20` / `chaos_use` / `chaos_hit` / `chaos_wipe`） |
+| 45 | 混沌战士 | `ChaosBlade` / `ChaosId` / `ChaosUses` / `ChaosMelee` / `ChaosBow` / `ChaosXbow` / `ChaosTri` / `ChaosToken` / `ChaosCurse`（全部由 `tools/gen_chaos.py` 生成）；另有 `KitChaosTome`（《神学大全》，手写，非生成） | `chaos_*`（`chaos_give_1..20` / `chaos_use` / `chaos_hit` / `chaos_wipe`）+ `chaos/tome_switch` / `tome_passive` |
 | 46 | 混沌弓箭手 | `ChaosBow`（与混沌武器池的弓共用标记，靠 `kit=46` 与 `ChaosId` 分流） | `skill/chaos_archer/{arrow,arrow_check,arrow_spent,xbow_check,xbow_fired}`、`skill/chaos/{shot_bow,use}` |
 | 65 | 太阳 | `KitSunBow` / `KitSunFlareEgg` / `KitSunspotEgg` | `sun_*` |
 | 66 | 水星 | —（无私有标记；常驻移速用玩家属性修饰符 `kitpvp.mercury_speed`） | `skill/mercury/`（仅 `passive`，无技能） |

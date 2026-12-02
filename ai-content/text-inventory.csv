@@ -88,7 +88,8 @@ kit/assassin.mcfunction,21,tellraw,kit,0,已选择刺客
 kit/bomber.mcfunction,32,tellraw,kit,0,已选择炸弹兵
 kit/burger.mcfunction,22,tellraw,kit,0,已选择汉堡小子
 kit/chaos.mcfunction,18,item-name,kit,0,混沌重铸
-kit/chaos.mcfunction,19,tellraw,kit,0,已选择混沌战士
+kit/chaos.mcfunction,20,item-lore/item-name,kit,0,《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。
+kit/chaos.mcfunction,22,tellraw,kit,0,已选择混沌战士
 kit/chaos_alchemist.mcfunction,7,item-name,kit,0,
 kit/chaos_alchemist.mcfunction,21,tellraw,kit,0,已选择混沌药剂师
 kit/chaos_archer.mcfunction,11,item-name,kit,0,
@@ -248,12 +249,13 @@ kit/info/chaos.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔
 kit/info/chaos.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：锁链胸甲
 kit/info/chaos.mcfunction,10,tellraw,职业卡片,1,│ 护腿：锁链护腿（护甲值
 kit/info/chaos.mcfunction,11,tellraw,职业卡片,1,│ 靴子：锁链靴子
-kit/info/chaos.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x一把易碎的武器（19 种之一）「混沌重铸」望远镜
+kit/info/chaos.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛排 x一把易碎的武器（19 种之一）「混沌重铸」望远镜《神学大全》
 kit/info/chaos.mcfunction,13,tellraw,职业卡片,1,│ 被动：碎刃—— 每把武器次：近战命中、射箭、放弩、掷三叉戟都算一次；用尽即清除并随机换上下一把
 kit/info/chaos.mcfunction,14,tellraw,职业卡片,1,│ 技能：混沌重铸—— 右键「混沌重铸」望远镜：立即清掉手上的武器、随机重铸一把（冷却秒）
-kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 命数：
-kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,
-kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+kit/info/chaos.mcfunction,15,tellraw,职业卡片,1,│ 神学大全：主手 -35% 移速、+1 攻击力（副手无效）；每次换成混沌武器时给新武器抽 5 次附魔并念一句诗；耐久 2 次
+kit/info/chaos.mcfunction,16,tellraw,职业卡片,1,│ 命数：
+kit/info/chaos.mcfunction,17,tellraw,职业卡片,1,
+kit/info/chaos.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
 kit/info/chaos_alchemist.mcfunction,1,tellraw,职业卡片,1,
 kit/info/chaos_alchemist.mcfunction,2,tellraw,职业卡片,1,│ 职业名：混沌药剂师
 kit/info/chaos_alchemist.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（混沌）
@@ -1161,22 +1163,22 @@ kit/zhuzhiwu.mcfunction,13,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,14,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,27,tellraw,kit,0,已选择烛之武
 kit/zombie.mcfunction,20,tellraw,kit,0,已选择僵尸
-load.mcfunction,722,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,728,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,734,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,740,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,746,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,752,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,758,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,764,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,770,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,776,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,782,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,788,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,794,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,800,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,806,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,812,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,723,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,729,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,735,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,741,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,747,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,753,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,759,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,765,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,771,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,777,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,783,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,789,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,795,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,801,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,807,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,813,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
 lobby/build_stands.mcfunction,15,item-name,大厅,0,
 lobby/build_stands.mcfunction,17,item-name,大厅,0,
 lobby/build_stands.mcfunction,19,item-name,大厅,0,
@@ -1379,6 +1381,8 @@ skill/chaos/give_7.mcfunction,1,item-lore/item-name,技能·chaos,0,他们最先
 skill/chaos/give_8.mcfunction,1,item-lore/item-name,技能·chaos,0,它每天都在升起，没有人问过它是否愿意。
 skill/chaos/give_9.mcfunction,1,item-lore,技能·chaos,0,权柄。别无所需。
 skill/chaos/start.mcfunction,3,item-lore/item-name,技能·chaos,0,默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
+skill/chaos/tome_switch.mcfunction,14,title,技能·chaos,0,《神学大全》余次
+skill/chaos/tome_switch.mcfunction,17,title,技能·chaos,0,《神学大全》已燃尽
 skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction,3,title,技能·chaos_alchemist,0,苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒
 skill/chaos_alchemist/elixir_fire_anodyne.mcfunction,3,title,技能·chaos_alchemist,0,安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒
 skill/chaos_alchemist/elixir_fire_somatropin.mcfunction,3,title,技能·chaos_alchemist,0,生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒

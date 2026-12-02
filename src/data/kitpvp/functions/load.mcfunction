@@ -208,6 +208,7 @@ scoreboard objectives add kitpvp.carson_used minecraft.used:minecraft.chicken_sp
 scoreboard objectives add kitpvp.carson_last dummy "混沌纵火狂投蛋快照"
 scoreboard objectives add kitpvp.carson_boom dummy "混沌纵火狂自爆节拍（60..120 刻）"
 scoreboard objectives add kitpvp.ctid dummy "混沌纵火狂召唤物队槽编号"
+scoreboard objectives add kitpvp.tome_uses dummy "混沌战士·神学大全剩余耐久"
 scoreboard players set #carson_boom kitpvp.game 0
 scoreboard players set #carson_mod kitpvp.game 61
 

@@ -7,22 +7,22 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 715 |
-| 去重文案 | 583 |
-| 生成文案行（卡片/HUD 表/歌词） | 1565 |
+| 手写文案行 | 718 |
+| 去重文案 | 586 |
+| 生成文案行（卡片/HUD 表/歌词） | 1566 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
-| kit | 75 |
+| kit | 76 |
 | 职业列表菜单 | 64 |
 | summon | 60 |
 | 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
 | 技能·tainted_enchanter | 32 |
-| 技能·chaos | 25 |
+| 技能·chaos | 27 |
 | 对局流程 | 23 |
 | 大厅 | 19 |
 | 技能·enchanter | 18 |
@@ -66,8 +66,8 @@
 | 文案 | 次数 | 位置（前 3 处） |
 |---|---|---|
 | 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
-| 剑 · 附魔等级 0 | 8 | load.mcfunction:722<br>load.mcfunction:728<br>load.mcfunction:734 |
-| 护甲 · 附魔等级 0 | 8 | load.mcfunction:770<br>load.mcfunction:776<br>load.mcfunction:782 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:723<br>load.mcfunction:729<br>load.mcfunction:735 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:771<br>load.mcfunction:777<br>load.mcfunction:783 |
 | 抽卡次数 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
 | [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:6 |
 | 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
@@ -287,6 +287,9 @@
 | ★★★ 开 奖 ★★★ | 1 | skill/tainted_enchanter/fx/fx_a_13.mcfunction:2 |
 | ★★★ 续时 60 秒 | 1 | skill/tainted_enchanter/pull_jackpot.mcfunction:7 |
 | 《神学大全》主手：-35% 移速、+1 攻击力、生命恢复 I副手：-10% 移速（升级速度减半）持有以成长，靠近其他人以增加升级速度 | 1 | kit/enchanter.mcfunction:17 |
+| 《神学大全》余次 | 1 | skill/chaos/tome_switch.mcfunction:14 |
+| 《神学大全》已燃尽 | 1 | skill/chaos/tome_switch.mcfunction:17 |
+| 《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。 | 1 | kit/chaos.mcfunction:20 |
 | 三叉戟未离场 | 1 | skill/fisher/fire.mcfunction:4 |
 | 下 注… | 1 | skill/tainted_enchanter/fx/fx_d_6.mcfunction:2 |
 | 中毒箭 | 1 | skill/chaos_archer/arrow.mcfunction:28 |
@@ -408,7 +411,7 @@
 | 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
 | 已选择海盗 | 1 | kit/pirate.mcfunction:26 |
 | 已选择混沌弓箭手 | 1 | kit/chaos_archer.mcfunction:21 |
-| 已选择混沌战士 | 1 | kit/chaos.mcfunction:19 |
+| 已选择混沌战士 | 1 | kit/chaos.mcfunction:22 |
 | 已选择混沌纵火狂 | 1 | kit/chaos_arsonist.mcfunction:24 |
 | 已选择混沌药剂师 | 1 | kit/chaos_alchemist.mcfunction:21 |
 | 已选择渔夫 | 1 | kit/fisher.mcfunction:21 |
@@ -733,7 +736,8 @@
 ### `kit/chaos.mcfunction`（kit）
 
 - L18 `item-name` — 混沌重铸
-- L19 `tellraw` — 已选择混沌战士
+- L20 `item-lore/item-name` — 《神学大全》求道者以为知识永远是祝福。实际上，他们只是会将诅咒化作力量，无论代价。
+- L22 `tellraw` — 已选择混沌战士
 
 ### `kit/chaos_alchemist.mcfunction`（kit）
 
@@ -1011,22 +1015,22 @@
 
 ### `load.mcfunction`（load.mcfunction）
 
-- L722 `bossbar` — 剑 · 附魔等级 0
-- L728 `bossbar` — 剑 · 附魔等级 0
-- L734 `bossbar` — 剑 · 附魔等级 0
-- L740 `bossbar` — 剑 · 附魔等级 0
-- L746 `bossbar` — 剑 · 附魔等级 0
-- L752 `bossbar` — 剑 · 附魔等级 0
-- L758 `bossbar` — 剑 · 附魔等级 0
-- L764 `bossbar` — 剑 · 附魔等级 0
-- L770 `bossbar` — 护甲 · 附魔等级 0
-- L776 `bossbar` — 护甲 · 附魔等级 0
-- L782 `bossbar` — 护甲 · 附魔等级 0
-- L788 `bossbar` — 护甲 · 附魔等级 0
-- L794 `bossbar` — 护甲 · 附魔等级 0
-- L800 `bossbar` — 护甲 · 附魔等级 0
-- L806 `bossbar` — 护甲 · 附魔等级 0
-- L812 `bossbar` — 护甲 · 附魔等级 0
+- L723 `bossbar` — 剑 · 附魔等级 0
+- L729 `bossbar` — 剑 · 附魔等级 0
+- L735 `bossbar` — 剑 · 附魔等级 0
+- L741 `bossbar` — 剑 · 附魔等级 0
+- L747 `bossbar` — 剑 · 附魔等级 0
+- L753 `bossbar` — 剑 · 附魔等级 0
+- L759 `bossbar` — 剑 · 附魔等级 0
+- L765 `bossbar` — 剑 · 附魔等级 0
+- L771 `bossbar` — 护甲 · 附魔等级 0
+- L777 `bossbar` — 护甲 · 附魔等级 0
+- L783 `bossbar` — 护甲 · 附魔等级 0
+- L789 `bossbar` — 护甲 · 附魔等级 0
+- L795 `bossbar` — 护甲 · 附魔等级 0
+- L801 `bossbar` — 护甲 · 附魔等级 0
+- L807 `bossbar` — 护甲 · 附魔等级 0
+- L813 `bossbar` — 护甲 · 附魔等级 0
 
 ### `lobby/build_stands.mcfunction`（大厅）
 
@@ -1504,6 +1508,11 @@
 ### `skill/chaos/start.mcfunction`（技能·chaos）
 
 - L3 `item-lore/item-name` — 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
+
+### `skill/chaos/tome_switch.mcfunction`（技能·chaos）
+
+- L14 `title` — 《神学大全》余次
+- L17 `title` — 《神学大全》已燃尽
 
 ### `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`（技能·chaos_alchemist）
 
