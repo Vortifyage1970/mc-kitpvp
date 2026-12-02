@@ -43,11 +43,11 @@ kill @e[type=minecraft:potion,nbt={Item:{tag:{KitAlchemistPotion:1b}}},y=-100,dy
 # 冷却走完补满一套；#state 守卫同太阳，避免在大厅里反复发药
 
 # ===== 里·药剂师（kit 35）=====
+tag @a remove kitpvp.hold_ta_prev
+tag @a[tag=kitpvp.hold_ta] add kitpvp.hold_ta_prev
 tag @a[scores={kitpvp.kit=35}] remove kitpvp.hold_ta
 execute as @a[scores={kitpvp.kit=35}] if data entity @s SelectedItem.tag.KitTaintedPotion run tag @s add kitpvp.hold_ta
 execute as @a[scores={kitpvp.kit=35}] if data entity @s Inventory[{Slot:40b,tag:{KitTaintedPotion:1b}}] run tag @s add kitpvp.hold_ta
-tag @a remove kitpvp.hold_ta_prev
-tag @a[tag=kitpvp.hold_ta] add kitpvp.hold_ta_prev
 execute as @a[scores={kitpvp.kit=35}] run scoreboard players operation @s kitpvp.ta_type_prev = @s kitpvp.ta_type
 scoreboard players set @a[scores={kitpvp.kit=35}] kitpvp.ta_type 0
 execute as @a[scores={kitpvp.kit=35}] if data entity @s SelectedItem.tag.KitTaintedWeak run scoreboard players set @s kitpvp.ta_type 1
@@ -58,11 +58,11 @@ execute as @a[scores={kitpvp.kit=35,kitpvp.ta_type=0}] if data entity @s Invento
 execute as @a[scores={kitpvp.kit=35,kitpvp.ta_type=0}] if data entity @s Inventory[{Slot:40b,tag:{KitTaintedHurt:1b}}] run scoreboard players set @s kitpvp.ta_type 3
 execute as @a[scores={kitpvp.kit=35,kitpvp.alive=1},tag=!kitpvp.spectator] if score @s kitpvp.tal_used > @s kitpvp.tal_last run function kitpvp:skill/tainted_alchemist/cast
 
+tag @a remove kitpvp.hold_ta_drink_prev
+tag @a[tag=kitpvp.hold_ta_drink] add kitpvp.hold_ta_drink_prev
 tag @a[scores={kitpvp.kit=35}] remove kitpvp.hold_ta_drink
 execute as @a[scores={kitpvp.kit=35}] if data entity @s SelectedItem.tag.KitTaintedElixir run tag @s add kitpvp.hold_ta_drink
 execute as @a[scores={kitpvp.kit=35}] if data entity @s Inventory[{Slot:40b,tag:{KitTaintedElixir:1b}}] run tag @s add kitpvp.hold_ta_drink
-tag @a remove kitpvp.hold_ta_drink_prev
-tag @a[tag=kitpvp.hold_ta_drink] add kitpvp.hold_ta_drink_prev
 execute as @a[scores={kitpvp.kit=35}] run scoreboard players operation @s kitpvp.ta_elixir_type_prev = @s kitpvp.ta_elixir_type
 scoreboard players set @a[scores={kitpvp.kit=35}] kitpvp.ta_elixir_type 0
 execute as @a[scores={kitpvp.kit=35}] if data entity @s SelectedItem.tag.KitTaintedPoison run scoreboard players set @s kitpvp.ta_elixir_type 1
@@ -76,11 +76,11 @@ kill @e[type=minecraft:potion,nbt={Item:{tag:{KitTaintedPotion:1b}}},y=-100,dy=1
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitTaintedElixir:1b}}},y=-100,dy=100]
 
 # ===== 混沌·药剂师（kit 36）=====
+tag @a remove kitpvp.hold_ca_prev
+tag @a[tag=kitpvp.hold_ca] add kitpvp.hold_ca_prev
 tag @a[scores={kitpvp.kit=36}] remove kitpvp.hold_ca
 execute as @a[scores={kitpvp.kit=36}] if data entity @s SelectedItem.tag.KitChaosPotion run tag @s add kitpvp.hold_ca
 execute as @a[scores={kitpvp.kit=36}] if data entity @s Inventory[{Slot:40b,tag:{KitChaosPotion:1b}}] run tag @s add kitpvp.hold_ca
-tag @a remove kitpvp.hold_ca_prev
-tag @a[tag=kitpvp.hold_ca] add kitpvp.hold_ca_prev
 execute as @a[scores={kitpvp.kit=36}] run scoreboard players operation @s kitpvp.ca_type_prev = @s kitpvp.ca_type
 scoreboard players set @a[scores={kitpvp.kit=36}] kitpvp.ca_type 0
 execute as @a[scores={kitpvp.kit=36}] if data entity @s SelectedItem.tag.KitChaosIpecac run scoreboard players set @s kitpvp.ca_type 1
@@ -91,11 +91,11 @@ execute as @a[scores={kitpvp.kit=36,kitpvp.ca_type=0}] if data entity @s Invento
 execute as @a[scores={kitpvp.kit=36,kitpvp.ca_type=0}] if data entity @s Inventory[{Slot:40b,tag:{KitChaosAdrenaline:1b}}] run scoreboard players set @s kitpvp.ca_type 3
 execute as @a[scores={kitpvp.kit=36,kitpvp.alive=1},tag=!kitpvp.spectator] if score @s kitpvp.cal_used > @s kitpvp.cal_last run function kitpvp:skill/chaos_alchemist/cast
 
+tag @a remove kitpvp.hold_ca_drink_prev
+tag @a[tag=kitpvp.hold_ca_drink] add kitpvp.hold_ca_drink_prev
 tag @a[scores={kitpvp.kit=36}] remove kitpvp.hold_ca_drink
 execute as @a[scores={kitpvp.kit=36}] if data entity @s SelectedItem.tag.KitChaosElixir run tag @s add kitpvp.hold_ca_drink
 execute as @a[scores={kitpvp.kit=36}] if data entity @s Inventory[{Slot:40b,tag:{KitChaosElixir:1b}}] run tag @s add kitpvp.hold_ca_drink
-tag @a remove kitpvp.hold_ca_drink_prev
-tag @a[tag=kitpvp.hold_ca_drink] add kitpvp.hold_ca_drink_prev
 execute as @a[scores={kitpvp.kit=36}] run scoreboard players operation @s kitpvp.ca_elixir_type_prev = @s kitpvp.ca_elixir_type
 scoreboard players set @a[scores={kitpvp.kit=36}] kitpvp.ca_elixir_type 0
 execute as @a[scores={kitpvp.kit=36}] if data entity @s SelectedItem.tag.KitChaosAmphetamine run scoreboard players set @s kitpvp.ca_elixir_type 1
