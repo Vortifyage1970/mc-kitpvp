@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitChaosElixir:1b,KitChaosSomatropin:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:10b,Amplifier:6b,Duration:80},{Id:21b,Amplifier:4b,Duration:1000},{Id:2b,Amplifier:3b,Duration:1200},{Id:17b,Amplifier:39b,Duration:1600,ShowParticles:0b}],CustomPotionColor:2,display:{Name:'{"text":"生长激素","color":"dark_green"}'}} 1

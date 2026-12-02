@@ -62,6 +62,8 @@ scoreboard players operation @s kitpvp.alchemist_last = @s kitpvp.alchemist_used
 scoreboard players operation @s kitpvp.alchemist_drink_last = @s kitpvp.alchemist_drink_used
 scoreboard players operation @s kitpvp.tal_last = @s kitpvp.tal_used
 scoreboard players operation @s kitpvp.tal_elixir_last = @s kitpvp.tal_elixir_used
+scoreboard players operation @s kitpvp.cal_last = @s kitpvp.cal_used
+scoreboard players operation @s kitpvp.cal_elixir_last = @s kitpvp.cal_elixir_used
 scoreboard players set @s kitpvp.pa_type 0
 scoreboard players set @s kitpvp.pa_type_prev 0
 scoreboard players set @s kitpvp.pa_drink_type 0

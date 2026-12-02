@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitChaosPotion:1b,KitChaosAdrenaline:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:1b,Amplifier:1b,Duration:500},{Id:22b,Amplifier:4b,Duration:850},{Id:19b,Amplifier:1b,Duration:800,ShowParticles:0b}],CustomPotionColor:65535,display:{Name:'{"text":"肾上腺素","color":"aqua"}'}} 1

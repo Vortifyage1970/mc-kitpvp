@@ -7,16 +7,16 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 686 |
-| 去重文案 | 559 |
-| 生成文案行（卡片/HUD 表/歌词） | 1519 |
+| 手写文案行 | 702 |
+| 去重文案 | 574 |
+| 生成文案行（卡片/HUD 表/歌词） | 1536 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
-| kit | 72 |
-| 职业列表菜单 | 61 |
+| kit | 74 |
+| 职业列表菜单 | 62 |
 | summon | 60 |
 | 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
@@ -33,6 +33,7 @@
 | load.mcfunction | 16 |
 | 技能·sun | 16 |
 | 技能·venus | 16 |
+| 技能·chaos_alchemist | 13 |
 | 技能·enderman | 13 |
 | 技能·tainted_alchemist | 13 |
 | 技能·tainted_archer | 10 |
@@ -63,10 +64,10 @@
 | 文案 | 次数 | 位置（前 3 处） |
 |---|---|---|
 | 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
-| 剑 · 附魔等级 0 | 8 | load.mcfunction:681<br>load.mcfunction:687<br>load.mcfunction:693 |
-| 护甲 · 附魔等级 0 | 8 | load.mcfunction:729<br>load.mcfunction:735<br>load.mcfunction:741 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:700<br>load.mcfunction:706<br>load.mcfunction:712 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:748<br>load.mcfunction:754<br>load.mcfunction:760 |
 | 抽卡次数 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
-| [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:4 |
+| [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:5 |
 | 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
 | 爆炸陷阱 | 6 | skill/zhanshishi/give_boom.mcfunction:2<br>skill/zhanshishi/give_boom.mcfunction:3<br>skill/zhanshishi/give_boom.mcfunction:4 |
 | 猛毒陷阱 | 6 | skill/zhanshishi/give_poison.mcfunction:2<br>skill/zhanshishi/give_poison.mcfunction:3<br>skill/zhanshishi/give_poison.mcfunction:4 |
@@ -84,6 +85,7 @@
 | 炮台 | 3 | skill/tainted_archer/give_token_turret.mcfunction:1<br>summon/earth_turret.mcfunction:2<br>summon/turret.mcfunction:1 |
 | 燃烧瓶 | 3 | kit/arsonist.mcfunction:19<br>lobby/build_stands.mcfunction:23<br>skill/arsonist/give.mcfunction:2 |
 | 舔狗不在身边 | 3 | skill/venus/arm_fire.mcfunction:12<br>skill/venus/bomb_fire.mcfunction:15<br>skill/venus/chill_fire.mcfunction:12 |
+| 药剂已补满 | 3 | skill/alchemist/refill_full.mcfunction:4<br>skill/chaos_alchemist/refill_full.mcfunction:3<br>skill/tainted_alchemist/refill_full.mcfunction:4 |
 | 这把弓不属于你，已没收 | 3 | skill/archer/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4<br>skill/tainted_archer/steal_bow.mcfunction:4 |
 | GIANTcontroller | 2 | skill/mars/giant_spawn.mcfunction:2<br>skill/soul/mars_spawn.mcfunction:2 |
 | □ 橙门 | 2 | game/reset.mcfunction:53<br>skill/enderman/portal_close.mcfunction:3 |
@@ -112,7 +114,6 @@
 | 狂战士药水 | 2 | kit/tainted_warrior.mcfunction:17<br>lobby/build_stands.mcfunction:45 |
 | 矿车矿车 | 2 | summon/earth_minecart.mcfunction:9<br>summon/earth_minecart_plain.mcfunction:6 |
 | 舔狗 | 2 | skill/soul/venus_apply.mcfunction:2<br>summon/venus_dog.mcfunction:2 |
-| 药剂已补满 | 2 | skill/alchemist/refill_full.mcfunction:4<br>skill/tainted_alchemist/refill_full.mcfunction:4 |
 | 补给：大炸弹 +1 | 2 | skill/bomber/refill_big.mcfunction:6<br>skill/tainted_bomber/refill_big.mcfunction:6 |
 | 补给：跟踪炸弹 +1 | 2 | skill/bomber/refill_track.mcfunction:6<br>skill/tainted_bomber/refill_track.mcfunction:6 |
 | 讲解石 | 2 | skill/earth/explainer_leave.mcfunction:7<br>summon/earth_explainer.mcfunction:5 |
@@ -181,6 +182,7 @@
 | [淘汰]已死完 | 1 | player/eliminate.mcfunction:25 |
 | [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手 | 1 | kit/list/classic_chaos.mcfunction:3 |
 | [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人 | 1 | kit/list/classic_chaos.mcfunction:2 |
+| [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒 | 1 | kit/list/classic_chaos.mcfunction:4 |
 | [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手 | 1 | kit/list/classic.mcfunction:8 |
 | [火星]掌控诅咒与混乱的邪恶行星化身掌控诅咒与混乱的邪恶行星化身 | 1 | kit/list/astral.mcfunction:7 |
 | [炸弹兵]掌握巧妙爆炸的破坏者掌握巧妙爆炸的破坏者 | 1 | kit/list/classic.mcfunction:17 |
@@ -340,8 +342,11 @@
 | 史莱姆魂石 | 1 | skill/soul/give.mcfunction:33 |
 | 右键「单抽」受 3 点伤害抽一次；「十连」受 20 点伤害抽十次 | 1 | kit/tainted_enchanter.mcfunction:54 |
 | 右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次 | 1 | kit/tainted_alchemist.mcfunction:22 |
+| 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次 | 1 | kit/chaos_alchemist.mcfunction:22 |
 | 右键钓竿准备 | 1 | lobby/enter.mcfunction:16 |
 | 叶卡捷琳娜·德米特里耶夫娜·库兹涅佐娃 | 1 | summon/earth_leaker.mcfunction:6 |
+| 吐根酊 | 1 | skill/chaos_alchemist/give_ipecac.mcfunction:1 |
+| 吐根酊：抗性 III / 挖掘疲劳 VII / 中毒（20/20/40 秒） | 1 | skill/chaos_alchemist/fire_ipecac.mcfunction:3 |
 | 嗅闻 | 1 | skill/werewolf/give_egg.mcfunction:2 |
 | 嗅闻：5 秒速度 I，猎物全体发光 | 1 | skill/werewolf/fire.mcfunction:8 |
 | 嗜血狼牙离群者而不是害群之马。这是他们回归的唯一机会。 | 1 | skill/chaos/give_13.mcfunction:1 |
@@ -369,6 +374,8 @@
 | 它们一致认为它会使仪式变得无趣。沥沥流出的鲜血是它最后无力的辩驳。 | 1 | skill/chaos/give_16.mcfunction:1 |
 | 它每天都在升起，没有人问过它是否愿意。 | 1 | skill/chaos/give_8.mcfunction:1 |
 | 宇航员 | 1 | summon/earth_astronaut.mcfunction:2 |
+| 安乐剂 | 1 | skill/chaos_alchemist/give_elixir_anodyne.mcfunction:1 |
+| 安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒 | 1 | skill/chaos_alchemist/elixir_fire_anodyne.mcfunction:3 |
 | 安德烈·尼古拉耶维奇·索科洛夫 | 1 | summon/earth_leaker.mcfunction:5 |
 | 寻戟 | 1 | skill/fisher/give_egg.mcfunction:2 |
 | 寻戟冷却中 | 1 | skill/fisher/cast.mcfunction:5 |
@@ -394,6 +401,7 @@
 | 已选择水星 | 1 | kit/mercury.mcfunction:26 |
 | 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
 | 已选择海盗 | 1 | kit/pirate.mcfunction:26 |
+| 已选择混沌·药剂师 | 1 | kit/chaos_alchemist.mcfunction:21 |
 | 已选择混沌弓箭手 | 1 | kit/chaos_archer.mcfunction:21 |
 | 已选择混沌战士 | 1 | kit/chaos.mcfunction:19 |
 | 已选择渔夫 | 1 | kit/fisher.mcfunction:21 |
@@ -502,6 +510,8 @@
 | 燃烧瓶已投出 | 1 | skill/arsonist/fire.mcfunction:3 |
 | 猎杀：+5 饱食 +10 饱和，10 秒力量 I | 1 | skill/werewolf/feed.mcfunction:5 |
 | 生灵已降临 | 1 | skill/earth/summon.mcfunction:9 |
+| 生长激素 | 1 | skill/chaos_alchemist/give_elixir_somatropin.mcfunction:1 |
+| 生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒 | 1 | skill/chaos_alchemist/elixir_fire_somatropin.mcfunction:3 |
 | 瞬息万变的世界不会容许片刻犹豫。拉弓搭箭的那刻，他们曾想过真正属于他们的战场会是这样的吗？ | 1 | skill/chaos/give_3.mcfunction:1 |
 | 神龟药水 | 1 | skill/alchemist/give_elixir_turtle.mcfunction:1 |
 | 神龟药水：缓慢 IV + 抗性 III（40 秒） | 1 | skill/alchemist/elixir_turtle.mcfunction:3 |
@@ -518,6 +528,10 @@
 | 缓降药水 | 1 | skill/alchemist/give_elixir_slow_fall.mcfunction:1 |
 | 缓降药水：90 秒 | 1 | skill/alchemist/elixir_slow_fall.mcfunction:3 |
 | 职业战争MVP次数： | 1 | game/end.mcfunction:34 |
+| 肌肉松弛剂 | 1 | skill/chaos_alchemist/give_relaxant.mcfunction:1 |
+| 肌肉松弛剂：再生 II / 隐身 / 漂浮 / 虚弱（25 秒） | 1 | skill/chaos_alchemist/fire_relaxant.mcfunction:3 |
+| 肾上腺素 | 1 | skill/chaos_alchemist/give_adrenaline.mcfunction:1 |
+| 肾上腺素：速度 II / 伤害吸收 V / 中毒 II 40 秒 | 1 | skill/chaos_alchemist/fire_adrenaline.mcfunction:3 |
 | 胜者： | 1 | game/end.mcfunction:17 |
 | 自爆模块 | 1 | skill/venus/give_bomb.mcfunction:1 |
 | 自爆模块冷却中 | 1 | skill/venus/bomb_cast.mcfunction:7 |
@@ -526,6 +540,8 @@
 | 至少需要2名已选职业的玩家才能开始 | 1 | game/start.mcfunction:5 |
 | 舔狗已复活 | 1 | skill/venus/dog_respawn.mcfunction:6 |
 | 船夫 | 1 | summon/earth_boatman_wet.mcfunction:2 |
+| 苯丙胺 | 1 | skill/chaos_alchemist/give_elixir_amphetamine.mcfunction:1 |
+| 苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒 | 1 | skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction:3 |
 | 虚弱箭 | 1 | skill/chaos_archer/arrow.mcfunction:24 |
 | 虚弱药水 | 1 | skill/tainted_alchemist/give_weak.mcfunction:1 |
 | 虚弱药水：虚弱 I（20 秒） | 1 | skill/tainted_alchemist/fire_weak.mcfunction:3 |
@@ -708,6 +724,11 @@
 - L18 `item-name` — 混沌重铸
 - L19 `tellraw` — 已选择混沌战士
 
+### `kit/chaos_alchemist.mcfunction`（kit）
+
+- L21 `tellraw` — 已选择混沌·药剂师
+- L22 `tellraw` — 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次
+
 ### `kit/chaos_archer.mcfunction`（kit）
 
 - L21 `tellraw` — 已选择混沌弓箭手
@@ -790,7 +811,8 @@
 - L1 `tellraw` — ═══ 经典（混沌） ═══
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
-- L4 `tellraw` — [返回]回到分类列表
+- L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
+- L5 `tellraw` — [返回]回到分类列表
 
 ### `kit/list/classic_tainted.mcfunction`（职业列表菜单）
 
@@ -969,22 +991,22 @@
 
 ### `load.mcfunction`（load.mcfunction）
 
-- L681 `bossbar` — 剑 · 附魔等级 0
-- L687 `bossbar` — 剑 · 附魔等级 0
-- L693 `bossbar` — 剑 · 附魔等级 0
-- L699 `bossbar` — 剑 · 附魔等级 0
-- L705 `bossbar` — 剑 · 附魔等级 0
-- L711 `bossbar` — 剑 · 附魔等级 0
-- L717 `bossbar` — 剑 · 附魔等级 0
-- L723 `bossbar` — 剑 · 附魔等级 0
-- L729 `bossbar` — 护甲 · 附魔等级 0
-- L735 `bossbar` — 护甲 · 附魔等级 0
-- L741 `bossbar` — 护甲 · 附魔等级 0
-- L747 `bossbar` — 护甲 · 附魔等级 0
-- L753 `bossbar` — 护甲 · 附魔等级 0
-- L759 `bossbar` — 护甲 · 附魔等级 0
-- L765 `bossbar` — 护甲 · 附魔等级 0
-- L771 `bossbar` — 护甲 · 附魔等级 0
+- L700 `bossbar` — 剑 · 附魔等级 0
+- L706 `bossbar` — 剑 · 附魔等级 0
+- L712 `bossbar` — 剑 · 附魔等级 0
+- L718 `bossbar` — 剑 · 附魔等级 0
+- L724 `bossbar` — 剑 · 附魔等级 0
+- L730 `bossbar` — 剑 · 附魔等级 0
+- L736 `bossbar` — 剑 · 附魔等级 0
+- L742 `bossbar` — 剑 · 附魔等级 0
+- L748 `bossbar` — 护甲 · 附魔等级 0
+- L754 `bossbar` — 护甲 · 附魔等级 0
+- L760 `bossbar` — 护甲 · 附魔等级 0
+- L766 `bossbar` — 护甲 · 附魔等级 0
+- L772 `bossbar` — 护甲 · 附魔等级 0
+- L778 `bossbar` — 护甲 · 附魔等级 0
+- L784 `bossbar` — 护甲 · 附魔等级 0
+- L790 `bossbar` — 护甲 · 附魔等级 0
 
 ### `lobby/build_stands.mcfunction`（大厅）
 
@@ -1462,6 +1484,58 @@
 ### `skill/chaos/start.mcfunction`（技能·chaos）
 
 - L3 `item-lore/item-name` — 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
+
+### `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒
+
+### `skill/chaos_alchemist/elixir_fire_anodyne.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒
+
+### `skill/chaos_alchemist/elixir_fire_somatropin.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒
+
+### `skill/chaos_alchemist/fire_adrenaline.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 肾上腺素：速度 II / 伤害吸收 V / 中毒 II 40 秒
+
+### `skill/chaos_alchemist/fire_ipecac.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 吐根酊：抗性 III / 挖掘疲劳 VII / 中毒（20/20/40 秒）
+
+### `skill/chaos_alchemist/fire_relaxant.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 肌肉松弛剂：再生 II / 隐身 / 漂浮 / 虚弱（25 秒）
+
+### `skill/chaos_alchemist/give_adrenaline.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 肾上腺素
+
+### `skill/chaos_alchemist/give_elixir_amphetamine.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 苯丙胺
+
+### `skill/chaos_alchemist/give_elixir_anodyne.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 安乐剂
+
+### `skill/chaos_alchemist/give_elixir_somatropin.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 生长激素
+
+### `skill/chaos_alchemist/give_ipecac.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 吐根酊
+
+### `skill/chaos_alchemist/give_relaxant.mcfunction`（技能·chaos_alchemist）
+
+- L1 `item-name` — 肌肉松弛剂
+
+### `skill/chaos_alchemist/refill_full.mcfunction`（技能·chaos_alchemist）
+
+- L3 `title` — 药剂已补满
 
 ### `skill/chaos_archer/arrow.mcfunction`（技能·chaos_archer）
 

@@ -31,6 +31,7 @@ tag @s remove kitpvp.sun_flare
 tag @s remove kitpvp.sun_self
 tag @s remove kitpvp.alchemist_elixir_used
 tag @s remove kitpvp.tainted_alchemist_elixir_used
+tag @s remove kitpvp.chaos_alchemist_elixir_used
 tag @s remove kitpvp.venus_dog_dead
 tag @s remove kitpvp.civil_demon
 tag @s remove kitpvp.hold_cb
@@ -43,6 +44,10 @@ tag @s remove kitpvp.hold_ta
 tag @s remove kitpvp.hold_ta_prev
 tag @s remove kitpvp.hold_ta_drink
 tag @s remove kitpvp.hold_ta_drink_prev
+tag @s remove kitpvp.hold_ca
+tag @s remove kitpvp.hold_ca_prev
+tag @s remove kitpvp.hold_ca_drink
+tag @s remove kitpvp.hold_ca_drink_prev
 tag @s remove kitpvp.in_water
 tag @s remove kitpvp.ready
 tag @s remove kitpvp.ready_pending
@@ -147,6 +152,8 @@ scoreboard players operation @s kitpvp.alchemist_last = @s kitpvp.alchemist_used
 scoreboard players operation @s kitpvp.alchemist_drink_last = @s kitpvp.alchemist_drink_used
 scoreboard players operation @s kitpvp.tal_last = @s kitpvp.tal_used
 scoreboard players operation @s kitpvp.tal_elixir_last = @s kitpvp.tal_elixir_used
+scoreboard players operation @s kitpvp.cal_last = @s kitpvp.cal_used
+scoreboard players operation @s kitpvp.cal_elixir_last = @s kitpvp.cal_elixir_used
 scoreboard players set @s kitpvp.pa_type 0
 scoreboard players set @s kitpvp.pa_type_prev 0
 scoreboard players set @s kitpvp.pa_drink_type 0

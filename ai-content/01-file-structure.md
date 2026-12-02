@@ -82,6 +82,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─bomber.mcfunction
 │   │   │   │   │   ├─burger.mcfunction
 │   │   │   │   │   ├─chaos.mcfunction
+│   │   │   │   │   ├─chaos_alchemist.mcfunction
 │   │   │   │   │   ├─chaos_archer.mcfunction
 │   │   │   │   │   ├─civil.mcfunction
 │   │   │   │   │   ├─earth.mcfunction
@@ -134,6 +135,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─bomber.mcfunction
 │   │   │   │   ├─burger.mcfunction
 │   │   │   │   ├─chaos.mcfunction
+│   │   │   │   ├─chaos_alchemist.mcfunction
 │   │   │   │   ├─chaos_archer.mcfunction
 │   │   │   │   ├─civil.mcfunction
 │   │   │   │   ├─earth.mcfunction
@@ -2258,6 +2260,31 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─tri_settle.mcfunction
 │   │   │   │   │   ├─use.mcfunction
 │   │   │   │   │   └─wipe.mcfunction
+│   │   │   │   ├─chaos_alchemist
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─clear_elixir.mcfunction
+│   │   │   │   │   ├─clear_splash.mcfunction
+│   │   │   │   │   ├─elixir_cast.mcfunction
+│   │   │   │   │   ├─elixir_deny.mcfunction
+│   │   │   │   │   ├─elixir_fire.mcfunction
+│   │   │   │   │   ├─elixir_fire_amphetamine.mcfunction
+│   │   │   │   │   ├─elixir_fire_anodyne.mcfunction
+│   │   │   │   │   ├─elixir_fire_somatropin.mcfunction
+│   │   │   │   │   ├─fire.mcfunction
+│   │   │   │   │   ├─fire_adrenaline.mcfunction
+│   │   │   │   │   ├─fire_ipecac.mcfunction
+│   │   │   │   │   ├─fire_relaxant.mcfunction
+│   │   │   │   │   ├─give_adrenaline.mcfunction
+│   │   │   │   │   ├─give_elixir.mcfunction
+│   │   │   │   │   ├─give_elixir_amphetamine.mcfunction
+│   │   │   │   │   ├─give_elixir_anodyne.mcfunction
+│   │   │   │   │   ├─give_elixir_somatropin.mcfunction
+│   │   │   │   │   ├─give_ipecac.mcfunction
+│   │   │   │   │   ├─give_relaxant.mcfunction
+│   │   │   │   │   ├─give_splash.mcfunction
+│   │   │   │   │   ├─refill_full.mcfunction
+│   │   │   │   │   ├─refill_splash.mcfunction
+│   │   │   │   │   └─restock_elixir.mcfunction
 │   │   │   │   ├─chaos_archer
 │   │   │   │   │   ├─arrow.mcfunction
 │   │   │   │   │   ├─arrow_check.mcfunction

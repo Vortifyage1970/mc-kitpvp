@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitChaosElixir:1b,KitChaosAmphetamine:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:1b,Amplifier:1b,Duration:2000},{Id:8b,Amplifier:1b,Duration:2000},{Id:11b,Amplifier:0b,Duration:600},{Id:9b,Amplifier:0b,Duration:3000,ShowParticles:0b}],CustomPotionColor:16777215,display:{Name:'{"text":"苯丙胺","color":"white"}'}} 1

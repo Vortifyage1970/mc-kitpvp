@@ -5,7 +5,7 @@
 # 不清的话 clear_player 里那些"离开某职业要带走的东西"（金星舔狗 / 冥王星鹦鹉）判断不到旧职业（见 04 §十四）。
 function kitpvp:util/clear_player
 
-scoreboard players set #pool_size kitpvp.game 44
+scoreboard players set #pool_size kitpvp.game 45
 
 scoreboard players set @s kitpvp.rng 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 1
@@ -63,4 +63,5 @@ execute if score @s kitpvp.rng matches 40 run scoreboard players set @s kitpvp.k
 execute if score @s kitpvp.rng matches 41 run scoreboard players set @s kitpvp.kit 15
 execute if score @s kitpvp.rng matches 42 run scoreboard players set @s kitpvp.kit 99
 execute if score @s kitpvp.rng matches 43 run scoreboard players set @s kitpvp.kit 35
+execute if score @s kitpvp.rng matches 44 run scoreboard players set @s kitpvp.kit 36
 function kitpvp:util/give_kit

@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitChaosPotion:1b,KitChaosRelaxant:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:10b,Amplifier:1b,Duration:200},{Id:14b,Amplifier:0b,Duration:300},{Id:25b,Amplifier:0b,Duration:200},{Id:18b,Amplifier:0b,Duration:500,ShowParticles:0b}],CustomPotionColor:16744192,display:{Name:'{"text":"肌肉松弛剂","color":"yellow"}'}} 1

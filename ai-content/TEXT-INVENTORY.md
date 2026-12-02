@@ -175,6 +175,12 @@
 - L18 `item-name` — 混沌重铸
 - L19 `tellraw` — 已选择混沌战士
 
+## `kit/chaos_alchemist.mcfunction`
+
+- L7 `item-name` — 
+- L21 `tellraw` — 已选择混沌·药剂师
+- L22 `tellraw` — 右键「药剂」投出三瓶之一，冷却 60 秒后补满；「秘药」每条命一次
+
 ## `kit/chaos_archer.mcfunction`
 
 - L11 `item-name` — 
@@ -383,6 +389,28 @@
 - L15 `tellraw`（生成） — │ 命数：
 - L16 `tellraw`（生成） — 
 - L17 `tellraw`（生成） — [ 确认选择 ]以混沌战士参战[ 返回 ]回到主大厅菜单
+
+## `kit/info/chaos_alchemist.mcfunction`
+
+- L1 `tellraw`（生成） — 
+- L2 `tellraw`（生成） — │ 职业名：混沌·药剂师
+- L3 `tellraw`（生成） — │ 分类：经典（混沌）
+- L4 `tellraw`（生成） — │ 简介：拿命试药的化学赌徒
+- L5 `tellraw`（生成） — │ 武器单次伤害：
+- L6 `tellraw`（生成） — │ 武器攻击速度：
+- L7 `tellraw`（生成） — │ 总护甲值：
+- L8 `tellraw`（生成） — │ 头盔：皮革头盔（保护 I）
+- L9 `tellraw`（生成） — │ 胸甲：皮革胸甲（保护 I）
+- L10 `tellraw`（生成） — │ 护腿：皮革护腿（保护 I）
+- L11 `tellraw`（生成） — │ 靴子：皮革靴子（保护 I）
+- L12 `tellraw`（生成） — │ 物品：吐根酊 / 肌肉松弛剂 / 肾上腺素 / 苯丙胺 / 安乐剂 / 生长激素
+- L13 `tellraw`（生成） — │ 技能：药剂投掷—— 三瓶之一：吐根酊（抗性 III 20 秒 / 挖掘疲劳 VII 20 秒 / 中毒 40 秒）、肌肉松弛剂（再生 II 10 秒 / 隐身 15 秒 / 漂浮 10 秒 / 虚弱 I 25 秒）、肾上腺素（速度 II 25 秒 / 伤害吸收 V 42.5 秒 / 中毒 II 40 秒）
+- L14 `tellraw`（生成） — │ 技能冷却：秒（补满一套）
+- L15 `tellraw`（生成） — │ 技能：秘药投掷—— 三瓶之一：苯丙胺（速度 II 100 秒 / 跳跃 II 100 秒 / 抗性 I 30 秒 / 反胃 150 秒）、安乐剂（力量 II 20 秒 / 失明 15 秒 / 瞬间伤害 / 凋零 II 20 秒）、生长激素（再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒）
+- L16 `tellraw`（生成） — │ 技能冷却：每条命一次（死亡重生后补充）
+- L17 `tellraw`（生成） — │ 命数：
+- L18 `tellraw`（生成） — 
+- L19 `tellraw`（生成） — [ 确认选择 ]以混沌·药剂师参战[ 返回 ]回到混沌职业列表
 
 ## `kit/info/chaos_archer.mcfunction`
 
@@ -1256,7 +1284,8 @@
 - L1 `tellraw` — ═══ 经典（混沌） ═══
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
-- L4 `tellraw` — [返回]回到分类列表
+- L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
+- L5 `tellraw` — [返回]回到分类列表
 
 ## `kit/list/classic_tainted.mcfunction`
 
@@ -1455,22 +1484,22 @@
 
 ## `load.mcfunction`
 
-- L681 `bossbar` — 剑 · 附魔等级 0
-- L687 `bossbar` — 剑 · 附魔等级 0
-- L693 `bossbar` — 剑 · 附魔等级 0
-- L699 `bossbar` — 剑 · 附魔等级 0
-- L705 `bossbar` — 剑 · 附魔等级 0
-- L711 `bossbar` — 剑 · 附魔等级 0
-- L717 `bossbar` — 剑 · 附魔等级 0
-- L723 `bossbar` — 剑 · 附魔等级 0
-- L729 `bossbar` — 护甲 · 附魔等级 0
-- L735 `bossbar` — 护甲 · 附魔等级 0
-- L741 `bossbar` — 护甲 · 附魔等级 0
-- L747 `bossbar` — 护甲 · 附魔等级 0
-- L753 `bossbar` — 护甲 · 附魔等级 0
-- L759 `bossbar` — 护甲 · 附魔等级 0
-- L765 `bossbar` — 护甲 · 附魔等级 0
-- L771 `bossbar` — 护甲 · 附魔等级 0
+- L700 `bossbar` — 剑 · 附魔等级 0
+- L706 `bossbar` — 剑 · 附魔等级 0
+- L712 `bossbar` — 剑 · 附魔等级 0
+- L718 `bossbar` — 剑 · 附魔等级 0
+- L724 `bossbar` — 剑 · 附魔等级 0
+- L730 `bossbar` — 剑 · 附魔等级 0
+- L736 `bossbar` — 剑 · 附魔等级 0
+- L742 `bossbar` — 剑 · 附魔等级 0
+- L748 `bossbar` — 护甲 · 附魔等级 0
+- L754 `bossbar` — 护甲 · 附魔等级 0
+- L760 `bossbar` — 护甲 · 附魔等级 0
+- L766 `bossbar` — 护甲 · 附魔等级 0
+- L772 `bossbar` — 护甲 · 附魔等级 0
+- L778 `bossbar` — 护甲 · 附魔等级 0
+- L784 `bossbar` — 护甲 · 附魔等级 0
+- L790 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -2102,6 +2131,58 @@
 ## `skill/chaos/start.mcfunction`
 
 - L3 `item-lore/item-name` — 默认并不代表着弱小。相反，它们故意使其强大，为了盛宴的传播与喝采。
+
+## `skill/chaos_alchemist/elixir_fire_amphetamine.mcfunction`
+
+- L3 `title` — 苯丙胺：速度 II / 跳跃 II（100 秒）/ 抗性 I 30 秒
+
+## `skill/chaos_alchemist/elixir_fire_anodyne.mcfunction`
+
+- L3 `title` — 安乐剂：力量 II 20 秒 / 凋零 II / 失明 15 秒
+
+## `skill/chaos_alchemist/elixir_fire_somatropin.mcfunction`
+
+- L3 `title` — 生长激素：再生 VII 4 秒 / 生命提升 V 50 秒 / 缓慢 IV 60 秒 / 饥饿 XL 80 秒
+
+## `skill/chaos_alchemist/fire_adrenaline.mcfunction`
+
+- L3 `title` — 肾上腺素：速度 II / 伤害吸收 V / 中毒 II 40 秒
+
+## `skill/chaos_alchemist/fire_ipecac.mcfunction`
+
+- L3 `title` — 吐根酊：抗性 III / 挖掘疲劳 VII / 中毒（20/20/40 秒）
+
+## `skill/chaos_alchemist/fire_relaxant.mcfunction`
+
+- L3 `title` — 肌肉松弛剂：再生 II / 隐身 / 漂浮 / 虚弱（25 秒）
+
+## `skill/chaos_alchemist/give_adrenaline.mcfunction`
+
+- L1 `item-name` — 肾上腺素
+
+## `skill/chaos_alchemist/give_elixir_amphetamine.mcfunction`
+
+- L1 `item-name` — 苯丙胺
+
+## `skill/chaos_alchemist/give_elixir_anodyne.mcfunction`
+
+- L1 `item-name` — 安乐剂
+
+## `skill/chaos_alchemist/give_elixir_somatropin.mcfunction`
+
+- L1 `item-name` — 生长激素
+
+## `skill/chaos_alchemist/give_ipecac.mcfunction`
+
+- L1 `item-name` — 吐根酊
+
+## `skill/chaos_alchemist/give_relaxant.mcfunction`
+
+- L1 `item-name` — 肌肉松弛剂
+
+## `skill/chaos_alchemist/refill_full.mcfunction`
+
+- L3 `title` — 药剂已补满
 
 ## `skill/chaos_archer/arrow.mcfunction`
 

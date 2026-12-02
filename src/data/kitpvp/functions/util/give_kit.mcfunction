@@ -12,6 +12,7 @@ execute if score @s kitpvp.kit matches 10 run function kitpvp:kit/slime
 execute if score @s kitpvp.kit matches 11 run function kitpvp:kit/tamer
 execute if score @s kitpvp.kit matches 12 run function kitpvp:kit/alchemist
 execute if score @s kitpvp.kit matches 35 run function kitpvp:kit/tainted_alchemist
+execute if score @s kitpvp.kit matches 36 run function kitpvp:kit/chaos_alchemist
 execute if score @s kitpvp.kit matches 13 run function kitpvp:kit/farmer
 execute if score @s kitpvp.kit matches 18 run function kitpvp:kit/werewolf
 execute if score @s kitpvp.kit matches 19 run function kitpvp:kit/bomber

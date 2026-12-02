@@ -194,6 +194,14 @@ scoreboard objectives add kitpvp.ta_type dummy "里药剂师手持药剂类型"
 scoreboard objectives add kitpvp.ta_type_prev dummy "里药剂师上一刻药剂类型"
 scoreboard objectives add kitpvp.ta_elixir_type dummy "里药剂师手持秘药类型"
 scoreboard objectives add kitpvp.ta_elixir_type_prev dummy "里药剂师上一刻秘药类型"
+scoreboard objectives add kitpvp.cal_used minecraft.used:minecraft.splash_potion
+scoreboard objectives add kitpvp.cal_last dummy "混沌药剂师投掷快照"
+scoreboard objectives add kitpvp.cal_elixir_used minecraft.used:minecraft.splash_potion
+scoreboard objectives add kitpvp.cal_elixir_last dummy "混沌药剂师秘药投掷快照"
+scoreboard objectives add kitpvp.ca_type dummy "混沌药剂师手持药剂类型"
+scoreboard objectives add kitpvp.ca_type_prev dummy "混沌药剂师上一刻药剂类型"
+scoreboard objectives add kitpvp.ca_elixir_type dummy "混沌药剂师手持秘药类型"
+scoreboard objectives add kitpvp.ca_elixir_type_prev dummy "混沌药剂师上一刻秘药类型"
 
 # 里·驯兽师（kit 30）：七枚召唤蛋各一对 used/last（骷髅 / 恼鬼 / 烈焰人蛋与魂石共用同一统计）
 scoreboard objectives add kitpvp.ttamer_zombie_used minecraft.used:minecraft.zombie_spawn_egg
@@ -372,6 +380,11 @@ tag @a remove kitpvp.hold_ta_prev
 tag @a remove kitpvp.hold_ta_drink
 tag @a remove kitpvp.hold_ta_drink_prev
 tag @a remove kitpvp.tainted_alchemist_elixir_used
+tag @a remove kitpvp.hold_ca
+tag @a remove kitpvp.hold_ca_prev
+tag @a remove kitpvp.hold_ca_drink
+tag @a remove kitpvp.hold_ca_drink_prev
+tag @a remove kitpvp.chaos_alchemist_elixir_used
 
 scoreboard players set @a kitpvp.kit 0
 scoreboard players set @a kitpvp.cd 0
@@ -457,6 +470,12 @@ scoreboard players set @a kitpvp.ta_type 0
 scoreboard players set @a kitpvp.ta_type_prev 0
 scoreboard players set @a kitpvp.ta_elixir_type 0
 scoreboard players set @a kitpvp.ta_elixir_type_prev 0
+scoreboard players set @a kitpvp.ca_type 0
+scoreboard players set @a kitpvp.ca_type_prev 0
+scoreboard players set @a kitpvp.ca_elixir_type 0
+scoreboard players set @a kitpvp.ca_elixir_type_prev 0
+scoreboard players set @a kitpvp.cal_last 0
+scoreboard players set @a kitpvp.cal_elixir_last 0
 scoreboard players set @a kitpvp.tal_last 0
 scoreboard players set @a kitpvp.tal_elixir_last 0
 scoreboard players set @a kitpvp.ttamer_tid 0

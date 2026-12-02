@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion{KitChaosPotion:1b,KitChaosIpecac:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:11b,Amplifier:2b,Duration:400},{Id:4b,Amplifier:6b,Duration:400},{Id:19b,Amplifier:0b,Duration:800,ShowParticles:0b}],CustomPotionColor:12632256,display:{Name:'{"text":"吐根酊","color":"gray"}'}} 1
