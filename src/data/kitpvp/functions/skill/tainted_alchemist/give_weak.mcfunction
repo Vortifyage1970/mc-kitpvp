@@ -1,1 +1,1 @@
-give @s minecraft:splash_potion{KitTaintedPotion:1b,KitTaintedWeak:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:18b,Amplifier:0b,Duration:400,ShowParticles:0b}],CustomPotionColor:11053224,display:{Name:'{"text":"虚弱药水","color":"gray"}'}} 1
+give @s minecraft:splash_potion{KitTaintedPotion:1b,KitTaintedWeak:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:18b,Amplifier:0b,Duration:400,ShowParticles:0b}],CustomPotionColor:13619151,display:{Name:'{"text":"虚弱药水","color":"gray"}'}} 1

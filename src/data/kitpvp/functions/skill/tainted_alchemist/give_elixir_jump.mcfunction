@@ -1,1 +1,1 @@
-give @s minecraft:splash_potion{KitTaintedElixir:1b,KitTaintedJump:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:8b,Amplifier:100b,Duration:100,ShowParticles:0b}],CustomPotionColor:2330216,display:{Name:'{"text":"跳跃太高药水","color":"yellow"}'}} 1
+give @s minecraft:splash_potion{KitTaintedElixir:1b,KitTaintedJump:1b,Potion:"minecraft:awkward",CustomPotionEffects:[{Id:8b,Amplifier:100b,Duration:100,ShowParticles:0b}],CustomPotionColor:16766720,display:{Name:'{"text":"跳跃太高药水","color":"yellow"}'}} 1
