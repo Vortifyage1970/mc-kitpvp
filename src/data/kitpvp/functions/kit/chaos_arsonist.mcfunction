@@ -22,4 +22,4 @@ function kitpvp:skill/chaos_arsonist/give_egg
 function kitpvp:skill/chaos_arsonist/give_egg
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌·纵火狂","color":"dark_purple","bold":true}]
-tellraw @s [{"text":"投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）","color":"dark_gray"}]
+tellraw @s [{"text":"投出「召唤暴徒」蛋召一只暴徒（不打你）；每 8 秒补 1 个（上限 3）","color":"dark_gray"}]

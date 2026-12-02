@@ -187,6 +187,12 @@
 - L14 `item-name` — 
 - L21 `tellraw` — 已选择混沌弓箭手
 
+## `kit/chaos_arsonist.mcfunction`
+
+- L16 `item-name` — 打火石
+- L24 `tellraw` — 已选择混沌·纵火狂
+- L25 `tellraw` — 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）
+
 ## `kit/civil.mcfunction`
 
 - L13 `item-name` — 
@@ -432,6 +438,26 @@
 - L16 `tellraw`（生成） — 
 - L17 `tellraw`（生成） — [ 确认选择 ]以混沌弓箭手参战[ 返回 ]回到主大厅菜单
 
+## `kit/info/chaos_arsonist.mcfunction`
+
+- L1 `tellraw`（生成） — 
+- L2 `tellraw`（生成） — │ 职业名：混沌·纵火狂
+- L3 `tellraw`（生成） — │ 分类：经典（混沌）
+- L4 `tellraw`（生成） — │ 简介：放火召暴徒的疯子
+- L5 `tellraw`（生成） — │ 武器单次伤害：
+- L6 `tellraw`（生成） — │ 武器攻击速度：
+- L7 `tellraw`（生成） — │ 总护甲值：
+- L8 `tellraw`（生成） — │ 头盔：锁链头盔（火焰保护 II / 爆炸保护 II）
+- L9 `tellraw`（生成） — │ 胸甲：皮革胸甲（红色，火焰保护 II / 爆炸保护 II / 保护 II）
+- L10 `tellraw`（生成） — │ 护腿：皮革护腿（红色，火焰保护 II / 爆炸保护 II / 保护 II）
+- L11 `tellraw`（生成） — │ 靴子：锁链靴子（火焰保护 II / 爆炸保护 II）
+- L12 `tellraw`（生成） — │ 物品：打火石熟鸡肉 x
+- L13 `tellraw`（生成） — │ 技能：召唤暴徒—— 投蛋在落点召一只暴徒（火骷髅 / 小僵尸 / TNT 骷髅 / 盾僵尸，等概率，与你同队不打你）；场上暴徒每 3-6 秒随机一只原地自爆成苦力怕
+- L14 `tellraw`（生成） — │ 技能冷却：秒补（开局补满，上限
+- L15 `tellraw`（生成） — │ 命数：
+- L16 `tellraw`（生成） — 
+- L17 `tellraw`（生成） — [ 确认选择 ]以混沌·纵火狂参战[ 返回 ]回到混沌职业列表
+
 ## `kit/info/civil.mcfunction`
 
 - L1 `tellraw`（生成） — 
@@ -497,7 +523,7 @@
 - L13 `tellraw`（生成） — │ 被动：只有拿《神学大全》才会成长（大厅不生效）
 - L14 `tellraw`（生成） — │ 书·主手：移速 -35%、攻击力 +1、每 2 秒生命恢复 I
 - L15 `tellraw`（生成） — │ 书·副手：移速 -10%；升级所需时间翻倍
-- L16 `tellraw`（生成） — │ 升级速度：附近 6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒 升 1 级
+- L16 `tellraw`（生成） — │ 升级速度：附近 6 格有人 15 秒 / 14 格有人 30 秒 / 其余 40 秒 升 1 级
 - L17 `tellraw`（生成） — │ 等级：1~9 级每级剑+四甲一起升；满 9 级后每级随机一件 +1；剑附魔排队，金剑拿在手上才附上
 - L18 `tellraw`（生成） — │ 命数：
 - L19 `tellraw`（生成） — 
@@ -840,7 +866,7 @@
 单次伤害：攻击速度：附魔：击退II、火焰附加IV
 - L6 `tellraw`（生成） — │ 武器攻击速度：
 - L7 `tellraw`（生成） — │ 总护甲值：
-- L8 `tellraw`（生成） — │ 头盔：皮革头盔（红色，火焰保护III
+- L8 `tellraw`（生成） — │ 头盔：皮革头盔（红色，火焰保护III，护甲 +2）
 - L9 `tellraw`（生成） — │ 胸甲：皮革胸甲（红色，火焰保护III
 - L10 `tellraw`（生成） — │ 护腿：皮革护腿（红色，火焰保护III
 - L11 `tellraw`（生成） — │ 靴子：皮革靴子（红色，火焰保护III
@@ -1197,10 +1223,10 @@
 - L2 `tellraw`（生成） — │ 职业名：陷阱师
 - L3 `tellraw`（生成） — │ 分类：职业职业
 - L4 `tellraw`（生成） — │ 简介：用陷阱协助作战的阴险者
-- L5 `tellraw`（生成） — │ 武器单次伤害：（木剑，击退 I）
+- L5 `tellraw`（生成） — │ 武器单次伤害：（石剑，击退 I）
 - L6 `tellraw`（生成） — │ 武器攻击速度：
 - L7 `tellraw`（生成） — │ 总护甲值：
-- L8 `tellraw`（生成） — │ 头盔：铁头盔
+- L8 `tellraw`（生成） — │ 头盔：铁头盔（护甲 +1）
 - L9 `tellraw`（生成） — │ 胸甲：皮革胸甲（黄）
 - L10 `tellraw`（生成） — │ 护腿：铁护腿
 - L11 `tellraw`（生成） — │ 靴子：铁靴
@@ -1310,7 +1336,8 @@
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
 - L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
-- L5 `tellraw` — [返回]回到分类列表
+- L5 `tellraw` — [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子
+- L6 `tellraw` — [返回]回到分类列表
 
 ## `kit/list/classic_tainted.mcfunction`
 
@@ -1408,6 +1435,7 @@
 
 ## `kit/tainted_arsonist.mcfunction`
 
+- L10 `item-name` — 
 - L20 `tellraw` — 已选择里·纵火狂
 
 ## `kit/tainted_bomber.mcfunction`
@@ -1494,6 +1522,7 @@
 
 ## `kit/zhanshishi.mcfunction`
 
+- L11 `item-name` — 
 - L38 `tellraw` — 已选择陷阱师
 
 ## `kit/zhuzhiwu.mcfunction`
@@ -1510,22 +1539,22 @@
 
 ## `load.mcfunction`
 
-- L700 `bossbar` — 剑 · 附魔等级 0
-- L706 `bossbar` — 剑 · 附魔等级 0
-- L712 `bossbar` — 剑 · 附魔等级 0
-- L718 `bossbar` — 剑 · 附魔等级 0
-- L724 `bossbar` — 剑 · 附魔等级 0
-- L730 `bossbar` — 剑 · 附魔等级 0
-- L736 `bossbar` — 剑 · 附魔等级 0
-- L742 `bossbar` — 剑 · 附魔等级 0
-- L748 `bossbar` — 护甲 · 附魔等级 0
-- L754 `bossbar` — 护甲 · 附魔等级 0
-- L760 `bossbar` — 护甲 · 附魔等级 0
-- L766 `bossbar` — 护甲 · 附魔等级 0
-- L772 `bossbar` — 护甲 · 附魔等级 0
-- L778 `bossbar` — 护甲 · 附魔等级 0
-- L784 `bossbar` — 护甲 · 附魔等级 0
-- L790 `bossbar` — 护甲 · 附魔等级 0
+- L722 `bossbar` — 剑 · 附魔等级 0
+- L728 `bossbar` — 剑 · 附魔等级 0
+- L734 `bossbar` — 剑 · 附魔等级 0
+- L740 `bossbar` — 剑 · 附魔等级 0
+- L746 `bossbar` — 剑 · 附魔等级 0
+- L752 `bossbar` — 剑 · 附魔等级 0
+- L758 `bossbar` — 剑 · 附魔等级 0
+- L764 `bossbar` — 剑 · 附魔等级 0
+- L770 `bossbar` — 护甲 · 附魔等级 0
+- L776 `bossbar` — 护甲 · 附魔等级 0
+- L782 `bossbar` — 护甲 · 附魔等级 0
+- L788 `bossbar` — 护甲 · 附魔等级 0
+- L794 `bossbar` — 护甲 · 附魔等级 0
+- L800 `bossbar` — 护甲 · 附魔等级 0
+- L806 `bossbar` — 护甲 · 附魔等级 0
+- L812 `bossbar` — 护甲 · 附魔等级 0
 
 ## `lobby/build_stands.mcfunction`
 
@@ -2229,6 +2258,30 @@
 - L28 `item-name` — 中毒箭
 - L29 `item-name` — 恢复箭
 - L30 `item-name` — 缓降箭
+
+## `skill/chaos_arsonist/auto.mcfunction`
+
+- L7 `title` — 补给：召唤暴徒 +1
+
+## `skill/chaos_arsonist/give_egg.mcfunction`
+
+- L3 `item-name` — 召唤暴徒
+
+## `skill/chaos_arsonist/summon_skeleton_fire.mcfunction`
+
+- L2 `item-name` — 暴徒
+
+## `skill/chaos_arsonist/summon_skeleton_tnt.mcfunction`
+
+- L2 `item-name` — 暴徒
+
+## `skill/chaos_arsonist/summon_zombie_baby.mcfunction`
+
+- L3 `item-name` — 暴徒
+
+## `skill/chaos_arsonist/summon_zombie_shield.mcfunction`
+
+- L3 `item-name` — 暴徒
 
 ## `skill/civil/auto.mcfunction`
 

@@ -7,16 +7,16 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 710 |
-| 去重文案 | 581 |
-| 生成文案行（卡片/HUD 表/歌词） | 1550 |
+| 手写文案行 | 720 |
+| 去重文案 | 588 |
+| 生成文案行（卡片/HUD 表/歌词） | 1565 |
 
 ## 1. 按子系统
 
 | 子系统 | 条数 |
 |---|---|
-| kit | 77 |
-| 职业列表菜单 | 63 |
+| kit | 80 |
+| 职业列表菜单 | 64 |
 | summon | 60 |
 | 技能·soul | 57 |
 | 技能·zhanshishi | 39 |
@@ -40,6 +40,7 @@
 | 技能·bomber | 9 |
 | 技能·civil | 8 |
 | 技能·pirate | 8 |
+| 技能·chaos_arsonist | 6 |
 | 技能·earth | 6 |
 | 技能·fisher | 6 |
 | 技能·assassin | 5 |
@@ -65,16 +66,17 @@
 | 文案 | 次数 | 位置（前 3 处） |
 |---|---|---|
 | 矿车 +1 | 11 | map/toronto/cart_1.mcfunction:6<br>map/toronto/cart_10.mcfunction:6<br>map/toronto/cart_11.mcfunction:6 |
-| 剑 · 附魔等级 0 | 8 | load.mcfunction:700<br>load.mcfunction:706<br>load.mcfunction:712 |
-| 护甲 · 附魔等级 0 | 8 | load.mcfunction:748<br>load.mcfunction:754<br>load.mcfunction:760 |
+| 剑 · 附魔等级 0 | 8 | load.mcfunction:722<br>load.mcfunction:728<br>load.mcfunction:734 |
+| 护甲 · 附魔等级 0 | 8 | load.mcfunction:770<br>load.mcfunction:776<br>load.mcfunction:782 |
 | 抽卡次数 | 8 | skill/tainted_enchanter/hud_show.mcfunction:183<br>skill/tainted_enchanter/hud_show.mcfunction:184<br>skill/tainted_enchanter/hud_show.mcfunction:185 |
-| [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:5 |
+| [返回]回到分类列表 | 7 | kit/list/astral.mcfunction:10<br>kit/list/classic.mcfunction:20<br>kit/list/classic_chaos.mcfunction:6 |
 | 漂浮陷阱 | 6 | skill/zhanshishi/give_float.mcfunction:2<br>skill/zhanshishi/give_float.mcfunction:3<br>skill/zhanshishi/give_float.mcfunction:4 |
 | 爆炸陷阱 | 6 | skill/zhanshishi/give_boom.mcfunction:2<br>skill/zhanshishi/give_boom.mcfunction:3<br>skill/zhanshishi/give_boom.mcfunction:4 |
 | 猛毒陷阱 | 6 | skill/zhanshishi/give_poison.mcfunction:2<br>skill/zhanshishi/give_poison.mcfunction:3<br>skill/zhanshishi/give_poison.mcfunction:4 |
 | 蠹虫陷阱 | 6 | skill/zhanshishi/give_worm.mcfunction:2<br>skill/zhanshishi/give_worm.mcfunction:3<br>skill/zhanshishi/give_worm.mcfunction:4 |
 | 这是个陷阱！ | 6 | skill/zhanshishi/give_hook.mcfunction:2<br>skill/zhanshishi/give_hook.mcfunction:3<br>skill/zhanshishi/give_hook.mcfunction:4 |
 | iLsacuL | 4 | skill/soul/li_apply.mcfunction:12<br>summon/earth_ilsacul.mcfunction:2<br>summon/li_pig_copy.mcfunction:2 |
+| 暴徒 | 4 | skill/chaos_arsonist/summon_skeleton_fire.mcfunction:2<br>skill/chaos_arsonist/summon_skeleton_tnt.mcfunction:2<br>skill/chaos_arsonist/summon_zombie_baby.mcfunction:3 |
 | 这把弓不属于你，已没收 | 4 | skill/archer/steal.mcfunction:4<br>skill/li_general/steal.mcfunction:4<br>skill/sun/steal.mcfunction:4 |
 | 领域展开 | 4 | skill/mars/domain_cast.mcfunction:4<br>skill/soul/use_fisher.mcfunction:15<br>skill/tainted_fisher/domain_start.mcfunction:18 |
 | □ 紫门 | 3 | game/reset.mcfunction:62<br>skill/enderman/portal_close.mcfunction:12<br>skill/soul/soul_ep_expire.mcfunction:10 |
@@ -184,6 +186,7 @@
 | [淘汰]已死完 | 1 | player/eliminate.mcfunction:25 |
 | [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手 | 1 | kit/list/classic_chaos.mcfunction:3 |
 | [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人 | 1 | kit/list/classic_chaos.mcfunction:2 |
+| [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子 | 1 | kit/list/classic_chaos.mcfunction:5 |
 | [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒 | 1 | kit/list/classic_chaos.mcfunction:4 |
 | [渔夫]以三叉戟与水流作战的猎手以三叉戟与水流作战的猎手 | 1 | kit/list/classic.mcfunction:8 |
 | [火星]掌控诅咒与混乱的邪恶行星化身掌控诅咒与混乱的邪恶行星化身 | 1 | kit/list/astral.mcfunction:7 |
@@ -337,6 +340,7 @@
 | 只剩未准备 | 1 | lobby/ready_check.mcfunction:6 |
 | 召唤完成（35 秒后补充整组） | 1 | skill/tainted_tamer/start_cd1.mcfunction:7 |
 | 召唤完成（60 秒后补充整组） | 1 | skill/tainted_tamer/start_cd2.mcfunction:8 |
+| 召唤暴徒 | 1 | skill/chaos_arsonist/give_egg.mcfunction:3 |
 | 召唤生灵 | 1 | skill/earth/give_egg.mcfunction:2 |
 | 召唤蛋已补充 | 1 | skill/tainted_tamer/restock1.mcfunction:3 |
 | 召集农民已就绪 | 1 | skill/tainted_farmer/rally_refill.mcfunction:5 |
@@ -406,6 +410,7 @@
 | 已选择水星 | 1 | kit/mercury.mcfunction:26 |
 | 已选择汉堡小子 | 1 | kit/burger.mcfunction:22 |
 | 已选择海盗 | 1 | kit/pirate.mcfunction:26 |
+| 已选择混沌·纵火狂 | 1 | kit/chaos_arsonist.mcfunction:24 |
 | 已选择混沌·药剂师 | 1 | kit/chaos_alchemist.mcfunction:21 |
 | 已选择混沌弓箭手 | 1 | kit/chaos_archer.mcfunction:21 |
 | 已选择混沌战士 | 1 | kit/chaos.mcfunction:19 |
@@ -445,8 +450,10 @@
 | 手炮已射击，换弹冷却 30 秒 | 1 | skill/pirate/fire.mcfunction:6 |
 | 手炮已装填 | 1 | skill/pirate/reload.mcfunction:7 |
 | 手炮换弹已就绪 | 1 | tick/life.mcfunction:7 |
+| 打火石 | 1 | kit/chaos_arsonist.mcfunction:16 |
 | 扰动者 | 1 | summon/earth_disruptor.mcfunction:2 |
 | 技能已就绪 | 1 | skill/tainted_fisher/handout.mcfunction:8 |
+| 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3） | 1 | kit/chaos_arsonist.mcfunction:25 |
 | 抗性箭 | 1 | skill/chaos_archer/arrow.mcfunction:17 |
 | 抗火药水 | 1 | skill/alchemist/give_elixir_fire_res.mcfunction:1 |
 | 抗火药水：3 分钟 | 1 | skill/alchemist/elixir_fire_res.mcfunction:3 |
@@ -559,6 +566,7 @@
 | 补给：+1 狼蛋 | 1 | skill/tamer/auto.mcfunction:9 |
 | 补给：iLsacuL +1 | 1 | skill/li_zhujunze/auto.mcfunction:7 |
 | 补给：假核弹 +1 | 1 | skill/bomber/refill_fake.mcfunction:6 |
+| 补给：召唤暴徒 +1 | 1 | skill/chaos_arsonist/auto.mcfunction:7 |
 | 补给：召唤生灵 +1 | 1 | skill/earth/auto.mcfunction:7 |
 | 补给：天堂制造 | 1 | skill/halley/auto.mcfunction:6 |
 | 补给：小炸弹 +1 | 1 | skill/bomber/refill_small.mcfunction:6 |
@@ -741,6 +749,12 @@
 
 - L21 `tellraw` — 已选择混沌弓箭手
 
+### `kit/chaos_arsonist.mcfunction`（kit）
+
+- L16 `item-name` — 打火石
+- L24 `tellraw` — 已选择混沌·纵火狂
+- L25 `tellraw` — 投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）
+
 ### `kit/civil.mcfunction`（kit）
 
 - L32 `tellraw` — 已选择文明小子
@@ -826,7 +840,8 @@
 - L2 `tellraw` — [混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 - L3 `tellraw` — [混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
 - L4 `tellraw` — [混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
-- L5 `tellraw` — [返回]回到分类列表
+- L5 `tellraw` — [混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子
+- L6 `tellraw` — [返回]回到分类列表
 
 ### `kit/list/classic_tainted.mcfunction`（职业列表菜单）
 
@@ -1006,22 +1021,22 @@
 
 ### `load.mcfunction`（load.mcfunction）
 
-- L700 `bossbar` — 剑 · 附魔等级 0
-- L706 `bossbar` — 剑 · 附魔等级 0
-- L712 `bossbar` — 剑 · 附魔等级 0
-- L718 `bossbar` — 剑 · 附魔等级 0
-- L724 `bossbar` — 剑 · 附魔等级 0
-- L730 `bossbar` — 剑 · 附魔等级 0
-- L736 `bossbar` — 剑 · 附魔等级 0
-- L742 `bossbar` — 剑 · 附魔等级 0
-- L748 `bossbar` — 护甲 · 附魔等级 0
-- L754 `bossbar` — 护甲 · 附魔等级 0
-- L760 `bossbar` — 护甲 · 附魔等级 0
-- L766 `bossbar` — 护甲 · 附魔等级 0
-- L772 `bossbar` — 护甲 · 附魔等级 0
-- L778 `bossbar` — 护甲 · 附魔等级 0
-- L784 `bossbar` — 护甲 · 附魔等级 0
-- L790 `bossbar` — 护甲 · 附魔等级 0
+- L722 `bossbar` — 剑 · 附魔等级 0
+- L728 `bossbar` — 剑 · 附魔等级 0
+- L734 `bossbar` — 剑 · 附魔等级 0
+- L740 `bossbar` — 剑 · 附魔等级 0
+- L746 `bossbar` — 剑 · 附魔等级 0
+- L752 `bossbar` — 剑 · 附魔等级 0
+- L758 `bossbar` — 剑 · 附魔等级 0
+- L764 `bossbar` — 剑 · 附魔等级 0
+- L770 `bossbar` — 护甲 · 附魔等级 0
+- L776 `bossbar` — 护甲 · 附魔等级 0
+- L782 `bossbar` — 护甲 · 附魔等级 0
+- L788 `bossbar` — 护甲 · 附魔等级 0
+- L794 `bossbar` — 护甲 · 附魔等级 0
+- L800 `bossbar` — 护甲 · 附魔等级 0
+- L806 `bossbar` — 护甲 · 附魔等级 0
+- L812 `bossbar` — 护甲 · 附魔等级 0
 
 ### `lobby/build_stands.mcfunction`（大厅）
 
@@ -1571,6 +1586,30 @@
 - L28 `item-name` — 中毒箭
 - L29 `item-name` — 恢复箭
 - L30 `item-name` — 缓降箭
+
+### `skill/chaos_arsonist/auto.mcfunction`（技能·chaos_arsonist）
+
+- L7 `title` — 补给：召唤暴徒 +1
+
+### `skill/chaos_arsonist/give_egg.mcfunction`（技能·chaos_arsonist）
+
+- L3 `item-name` — 召唤暴徒
+
+### `skill/chaos_arsonist/summon_skeleton_fire.mcfunction`（技能·chaos_arsonist）
+
+- L2 `item-name` — 暴徒
+
+### `skill/chaos_arsonist/summon_skeleton_tnt.mcfunction`（技能·chaos_arsonist）
+
+- L2 `item-name` — 暴徒
+
+### `skill/chaos_arsonist/summon_zombie_baby.mcfunction`（技能·chaos_arsonist）
+
+- L3 `item-name` — 暴徒
+
+### `skill/chaos_arsonist/summon_zombie_shield.mcfunction`（技能·chaos_arsonist）
+
+- L3 `item-name` — 暴徒
 
 ### `skill/civil/auto.mcfunction`（技能·civil）
 

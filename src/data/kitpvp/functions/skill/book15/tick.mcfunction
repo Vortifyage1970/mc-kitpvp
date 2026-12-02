@@ -6,12 +6,12 @@ execute if data entity @s SelectedItem{id:"minecraft:book"} run attribute @s min
 execute if data entity @s SelectedItem{id:"minecraft:book"} run attribute @s minecraft:generic.attack_damage modifier add 00000000-0000-0000-0000-00000000b002 "kitpvp.book_main_dmg" 1 add
 execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] run attribute @s minecraft:generic.movement_speed modifier add 00000000-0000-0000-0000-00000000b003 "kitpvp.book_off_slow" -0.10 multiply_base
 
-# 本刻周期（刻）：主手 6 格有人 300 / 14 格 500 / 其余 800；副手 ×2
+# 本刻周期（刻）：主手 6 格有人 300 / 14 格 600 / 其余 800；副手 ×2
 execute if data entity @s SelectedItem{id:"minecraft:book"} run scoreboard players set @s kitpvp.bk_th 800
-execute if data entity @s SelectedItem{id:"minecraft:book"} if entity @a[distance=0.5..14,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 500
+execute if data entity @s SelectedItem{id:"minecraft:book"} if entity @a[distance=0.5..14,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 600
 execute if data entity @s SelectedItem{id:"minecraft:book"} if entity @a[distance=0.5..6,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 300
 execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] run scoreboard players set @s kitpvp.bk_th 1600
-execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] if entity @a[distance=0.5..14,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 1000
+execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] if entity @a[distance=0.5..14,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 1200
 execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] if entity @a[distance=0.5..6,tag=!kitpvp.spectator,scores={kitpvp.alive=1}] run scoreboard players set @s kitpvp.bk_th 600
 
 # 统一进度：每刻加 100000/周期（周期长 → 加得少 → 涨得慢）；放下书只是暂停，不清零

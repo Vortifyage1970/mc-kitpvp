@@ -95,6 +95,9 @@ kit/chaos_alchemist.mcfunction,22,tellraw,kit,0,右键「药剂」投出三瓶�
 kit/chaos_archer.mcfunction,11,item-name,kit,0,
 kit/chaos_archer.mcfunction,14,item-name,kit,0,
 kit/chaos_archer.mcfunction,21,tellraw,kit,0,已选择混沌弓箭手
+kit/chaos_arsonist.mcfunction,16,item-name,kit,0,打火石
+kit/chaos_arsonist.mcfunction,24,tellraw,kit,0,已选择混沌·纵火狂
+kit/chaos_arsonist.mcfunction,25,tellraw,kit,0,投出「召唤暴徒」蛋召一只暴徒（不打你）；每 10 秒补 1 个（上限 3）
 kit/civil.mcfunction,13,item-name,kit,0,
 kit/civil.mcfunction,32,tellraw,kit,0,已选择文明小子
 kit/earth.mcfunction,24,tellraw,kit,0,已选择地球
@@ -289,6 +292,23 @@ kit/info/chaos_archer.mcfunction,14,tellraw,职业卡片,1,│ 被动：没有�
 kit/info/chaos_archer.mcfunction,15,tellraw,职业卡片,1,│ 命数：
 kit/info/chaos_archer.mcfunction,16,tellraw,职业卡片,1,
 kit/info/chaos_archer.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以混沌弓箭手参战[ 返回 ]回到主大厅菜单
+kit/info/chaos_arsonist.mcfunction,1,tellraw,职业卡片,1,
+kit/info/chaos_arsonist.mcfunction,2,tellraw,职业卡片,1,│ 职业名：混沌·纵火狂
+kit/info/chaos_arsonist.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（混沌）
+kit/info/chaos_arsonist.mcfunction,4,tellraw,职业卡片,1,│ 简介：放火召暴徒的疯子
+kit/info/chaos_arsonist.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：
+kit/info/chaos_arsonist.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
+kit/info/chaos_arsonist.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
+kit/info/chaos_arsonist.mcfunction,8,tellraw,职业卡片,1,│ 头盔：锁链头盔（火焰保护 II / 爆炸保护 II）
+kit/info/chaos_arsonist.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：皮革胸甲（红色，火焰保护 II / 爆炸保护 II / 保护 II）
+kit/info/chaos_arsonist.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿（红色，火焰保护 II / 爆炸保护 II / 保护 II）
+kit/info/chaos_arsonist.mcfunction,11,tellraw,职业卡片,1,│ 靴子：锁链靴子（火焰保护 II / 爆炸保护 II）
+kit/info/chaos_arsonist.mcfunction,12,tellraw,职业卡片,1,│ 物品：打火石熟鸡肉 x
+kit/info/chaos_arsonist.mcfunction,13,tellraw,职业卡片,1,│ 技能：召唤暴徒—— 投蛋在落点召一只暴徒（火骷髅 / 小僵尸 / TNT 骷髅 / 盾僵尸，等概率，与你同队不打你）；场上暴徒每 3-6 秒随机一只原地自爆成苦力怕
+kit/info/chaos_arsonist.mcfunction,14,tellraw,职业卡片,1,│ 技能冷却：秒补（开局补满，上限
+kit/info/chaos_arsonist.mcfunction,15,tellraw,职业卡片,1,│ 命数：
+kit/info/chaos_arsonist.mcfunction,16,tellraw,职业卡片,1,
+kit/info/chaos_arsonist.mcfunction,17,tellraw,职业卡片,1,[ 确认选择 ]以混沌·纵火狂参战[ 返回 ]回到混沌职业列表
 kit/info/civil.mcfunction,1,tellraw,职业卡片,1,
 kit/info/civil.mcfunction,2,tellraw,职业卡片,1,│ 职业名：文明小子
 kit/info/civil.mcfunction,3,tellraw,职业卡片,1,│ 分类：抽象
@@ -346,7 +366,7 @@ kit/info/enchanter.mcfunction,12,tellraw,职业卡片,1,│ 物品：熟牛肉 x
 kit/info/enchanter.mcfunction,13,tellraw,职业卡片,1,│ 被动：只有拿《神学大全》才会成长（大厅不生效）
 kit/info/enchanter.mcfunction,14,tellraw,职业卡片,1,│ 书·主手：移速 -35%、攻击力 +1、每 2 秒生命恢复 I
 kit/info/enchanter.mcfunction,15,tellraw,职业卡片,1,│ 书·副手：移速 -10%；升级所需时间翻倍
-kit/info/enchanter.mcfunction,16,tellraw,职业卡片,1,│ 升级速度：附近 6 格有人 15 秒 / 14 格有人 25 秒 / 其余 40 秒 升 1 级
+kit/info/enchanter.mcfunction,16,tellraw,职业卡片,1,│ 升级速度：附近 6 格有人 15 秒 / 14 格有人 30 秒 / 其余 40 秒 升 1 级
 kit/info/enchanter.mcfunction,17,tellraw,职业卡片,1,│ 等级：1~9 级每级剑+四甲一起升；满 9 级后每级随机一件 +1；剑附魔排队，金剑拿在手上才附上
 kit/info/enchanter.mcfunction,18,tellraw,职业卡片,1,│ 命数：
 kit/info/enchanter.mcfunction,19,tellraw,职业卡片,1,
@@ -641,7 +661,7 @@ kit/info/tainted_arsonist.mcfunction,5,tellraw,职业卡片,1,"│ 武器单次�
 单次伤害：攻击速度：附魔：击退II、火焰附加IV"
 kit/info/tainted_arsonist.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/tainted_arsonist.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
-kit/info/tainted_arsonist.mcfunction,8,tellraw,职业卡片,1,│ 头盔：皮革头盔（红色，火焰保护III
+kit/info/tainted_arsonist.mcfunction,8,tellraw,职业卡片,1,│ 头盔：皮革头盔（红色，火焰保护III，护甲 +2）
 kit/info/tainted_arsonist.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：皮革胸甲（红色，火焰保护III
 kit/info/tainted_arsonist.mcfunction,10,tellraw,职业卡片,1,│ 护腿：皮革护腿（红色，火焰保护III
 kit/info/tainted_arsonist.mcfunction,11,tellraw,职业卡片,1,│ 靴子：皮革靴子（红色，火焰保护III
@@ -950,10 +970,10 @@ kit/info/zhanshishi.mcfunction,1,tellraw,职业卡片,1,
 kit/info/zhanshishi.mcfunction,2,tellraw,职业卡片,1,│ 职业名：陷阱师
 kit/info/zhanshishi.mcfunction,3,tellraw,职业卡片,1,│ 分类：职业职业
 kit/info/zhanshishi.mcfunction,4,tellraw,职业卡片,1,│ 简介：用陷阱协助作战的阴险者
-kit/info/zhanshishi.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（木剑，击退 I）
+kit/info/zhanshishi.mcfunction,5,tellraw,职业卡片,1,│ 武器单次伤害：（石剑，击退 I）
 kit/info/zhanshishi.mcfunction,6,tellraw,职业卡片,1,│ 武器攻击速度：
 kit/info/zhanshishi.mcfunction,7,tellraw,职业卡片,1,│ 总护甲值：
-kit/info/zhanshishi.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔
+kit/info/zhanshishi.mcfunction,8,tellraw,职业卡片,1,│ 头盔：铁头盔（护甲 +1）
 kit/info/zhanshishi.mcfunction,9,tellraw,职业卡片,1,│ 胸甲：皮革胸甲（黄）
 kit/info/zhanshishi.mcfunction,10,tellraw,职业卡片,1,│ 护腿：铁护腿
 kit/info/zhanshishi.mcfunction,11,tellraw,职业卡片,1,│ 靴子：铁靴
@@ -1042,7 +1062,8 @@ kit/list/classic_chaos.mcfunction,1,tellraw,职业列表菜单,0,═══ 经�
 kit/list/classic_chaos.mcfunction,2,tellraw,职业列表菜单,0,[混沌战士]使一切陷入无法挽回的罪人使一切陷入无法挽回的罪人
 kit/list/classic_chaos.mcfunction,3,tellraw,职业列表菜单,0,[混沌弓箭手]倾泻魔法弹药的神射手倾泻魔法弹药的神射手
 kit/list/classic_chaos.mcfunction,4,tellraw,职业列表菜单,0,[混沌药剂师]拿命试药的化学赌徒拿命试药的化学赌徒
-kit/list/classic_chaos.mcfunction,5,tellraw,职业列表菜单,0,[返回]回到分类列表
+kit/list/classic_chaos.mcfunction,5,tellraw,职业列表菜单,0,[混沌纵火狂]放火召暴徒的疯子放火召暴徒的疯子
+kit/list/classic_chaos.mcfunction,6,tellraw,职业列表菜单,0,[返回]回到分类列表
 kit/list/classic_tainted.mcfunction,1,tellraw,职业列表菜单,0,═══ 经典（里） ═══
 kit/list/classic_tainted.mcfunction,2,tellraw,职业列表菜单,0,[里·战士]签订恶魔契约的狂暴战士签订恶魔契约的狂暴战士
 kit/list/classic_tainted.mcfunction,3,tellraw,职业列表菜单,0,[里·弓箭手]建立炮台摧毁敌人的射手工程师建立炮台摧毁敌人的射手工程师
@@ -1098,6 +1119,7 @@ kit/tainted_alchemist.mcfunction,21,tellraw,kit,0,已选择里·药剂师
 kit/tainted_alchemist.mcfunction,22,tellraw,kit,0,右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次
 kit/tainted_archer.mcfunction,16,item-name,kit,0,小锤40
 kit/tainted_archer.mcfunction,33,tellraw,kit,0,已选择里·弓箭手
+kit/tainted_arsonist.mcfunction,10,item-name,kit,0,
 kit/tainted_arsonist.mcfunction,20,tellraw,kit,0,已选择里·纵火狂
 kit/tainted_bomber.mcfunction,27,tellraw,kit,0,已选择里·炸弹兵
 kit/tainted_enchanter.mcfunction,15,item-lore/item-name,kit,0,单抽右键：受 3 点伤害抽一次与十连共享 1 秒冷却
@@ -1136,6 +1158,7 @@ kit/venus.mcfunction,38,tellraw,kit,0,已选择金星
 kit/warrior.mcfunction,19,tellraw,kit,0,已选择战士
 kit/werewolf.mcfunction,17,item-name,kit,0,嗜血狼牙
 kit/werewolf.mcfunction,24,tellraw,kit,0,已选择狼人
+kit/zhanshishi.mcfunction,11,item-name,kit,0,
 kit/zhanshishi.mcfunction,38,tellraw,kit,0,已选择陷阱师
 kit/zhuzhiwu.mcfunction,11,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,12,item-name,kit,0,
@@ -1143,22 +1166,22 @@ kit/zhuzhiwu.mcfunction,13,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,14,item-name,kit,0,
 kit/zhuzhiwu.mcfunction,27,tellraw,kit,0,已选择烛之武
 kit/zombie.mcfunction,20,tellraw,kit,0,已选择僵尸
-load.mcfunction,700,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,706,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,712,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,718,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,724,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,730,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,736,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,742,bossbar,load.mcfunction,0,剑 · 附魔等级 0
-load.mcfunction,748,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,754,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,760,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,766,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,772,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,778,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,784,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
-load.mcfunction,790,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,722,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,728,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,734,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,740,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,746,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,752,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,758,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,764,bossbar,load.mcfunction,0,剑 · 附魔等级 0
+load.mcfunction,770,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,776,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,782,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,788,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,794,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,800,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,806,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
+load.mcfunction,812,bossbar,load.mcfunction,0,护甲 · 附魔等级 0
 lobby/build_stands.mcfunction,15,item-name,大厅,0,
 lobby/build_stands.mcfunction,17,item-name,大厅,0,
 lobby/build_stands.mcfunction,19,item-name,大厅,0,
@@ -1391,6 +1414,12 @@ skill/chaos_archer/arrow.mcfunction,27,item-name,技能·chaos_archer,0,力量�
 skill/chaos_archer/arrow.mcfunction,28,item-name,技能·chaos_archer,0,中毒箭
 skill/chaos_archer/arrow.mcfunction,29,item-name,技能·chaos_archer,0,恢复箭
 skill/chaos_archer/arrow.mcfunction,30,item-name,技能·chaos_archer,0,缓降箭
+skill/chaos_arsonist/auto.mcfunction,7,title,技能·chaos_arsonist,0,补给：召唤暴徒 +1
+skill/chaos_arsonist/give_egg.mcfunction,3,item-name,技能·chaos_arsonist,0,召唤暴徒
+skill/chaos_arsonist/summon_skeleton_fire.mcfunction,2,item-name,技能·chaos_arsonist,0,暴徒
+skill/chaos_arsonist/summon_skeleton_tnt.mcfunction,2,item-name,技能·chaos_arsonist,0,暴徒
+skill/chaos_arsonist/summon_zombie_baby.mcfunction,3,item-name,技能·chaos_arsonist,0,暴徒
+skill/chaos_arsonist/summon_zombie_shield.mcfunction,3,item-name,技能·chaos_arsonist,0,暴徒
 skill/civil/auto.mcfunction,9,title,技能·civil,0,补给：+1 口水
 skill/civil/demon_cast.mcfunction,7,title,技能·civil,0,恶魔形态冷却中
 skill/civil/demon_end.mcfunction,17,title,技能·civil,0,恶魔形态结束

@@ -144,7 +144,7 @@
   主手: minecraft:stone_sword
   弓: minecraft:bow{KitBow:1b}（give 进背包，玩家自选槽位）
   食物: minecraft:cooked_beef x 24
-  其他: minecraft:arrow x 14
+  其他: minecraft:arrow x 15
 
 属性:
   护甲: 11
@@ -154,7 +154,7 @@
   名称: 换弹
   冷却: 无（拾取即重置）
   效果: |
-    丢出自己的弓并捡起，箭数重置为 14。
+    丢出自己的弓并捡起，箭数重置为 15。
     若弓被其他人捡起，进入 30 秒冷却，
     期间其他人无法获得此弓，30 秒后归还。
 
@@ -515,7 +515,7 @@
   胸甲: minecraft:iron_chestplate（无法破坏）
   护腿: minecraft:leather_leggings（无法破坏）
   靴子: minecraft:iron_boots（无法破坏）
-  食物: minecraft:cooked_beef x12
+  食物: minecraft:cooked_beef x8
   其他: minecraft:crafting_table x2
 
 属性:
@@ -536,8 +536,8 @@
 > 所以不需要额外挂 advancement —— 曾经加过一条 `player_hurt_entity`，实测每次命中会出两个麦种（stat 与 advancement 各发一次），已删除。
 > 播种与吃面包各一个 `minecraft.used`。快照 `farm_last` / `plant_last` / `bread_last` 在 `load` / `player/join` / `util/clear_player` 三处初始化。
 > **播种只给 0 或 1 个小麦**（`1in2` 一次判定，2026-11-15 削弱；原来 1~3 个的取模常量 `#farmer_roll` 已随之废弃）。
-> **面包是自己合的**：麦种 → 小麦 → 3 小麦合 1 面包 → 吃面包拿再生，`crafting_table x5` 就是给这条链准备的。
-> 装备口径来自 1.12.2 原图（铁锄攻速 -2.0 / 伤害 +4.5 与你给的值一致；原图是面包 x24，现改成牛排 x12）。
+> **面包是自己合的**：麦种 → 小麦 → 3 小麦合 1 面包 → 吃面包拿再生，`crafting_table x2` 就是给这条链准备的。
+> 装备口径来自 1.12.2 原图（铁锄攻速 -2.0 / 伤害 +4.5 与你给的值一致；原图是面包 x24，现改成牛排 x8）。
 
 ### 14 · 僵尸 · 经典（表）
 
@@ -587,7 +587,7 @@
   靴子: minecraft:iron_boots
   主手: minecraft:stone_axe「嗜血狼牙」{KitWerewolfAxe:1b}（实际伤害 5.5 / 攻速 1.4，靠 AttributeModifiers）
   食物: minecraft:mutton x 8
-  其他: minecraft:wolf_spawn_egg{KitWerewolfEgg:1b}（嗅闻令牌）x 2
+  其他: minecraft:wolf_spawn_egg{KitWerewolfEgg:1b}（嗅闻令牌）x 1
 
 属性:
   护甲: 11
@@ -602,8 +602,8 @@
 
 技能:
   名称: 嗅闻
-  类型: 主动（令牌 minecraft:wolf_spawn_egg{KitWerewolfEgg:1b}，开局 2 个、持有上限 2）
-  冷却: 40 秒补 1 个（上限 2 个；用掉即开始计时，计时中再用不重置）
+  类型: 主动（令牌 minecraft:wolf_spawn_egg{KitWerewolfEgg:1b}，开局 1 个、持有上限 1）
+  冷却: 40 秒补 1 个（上限 1 个；用掉即开始计时，计时中再用不重置）
   效果: |
     自身获得 5 秒速度 I；其他玩家（除自己、旁观者外）发光 5 秒。
     令牌刷出的那只狼由 skill/werewolf/cast 当场清掉（game/reset 另有一行兜底）。
@@ -791,7 +791,7 @@
 简介: 将敌人无情点燃的消耗狂徒
 
 装备:
-  头盔: minecraft:leather_helmet（红色，火焰保护 III）
+  头盔: minecraft:leather_helmet（红色，火焰保护 III，护甲 +2）
   胸甲: minecraft:leather_chestplate（红色，火焰保护 III）
   护腿: minecraft:leather_leggings（红色，火焰保护 III）
   靴子: minecraft:leather_boots（红色，火焰保护 III）
@@ -800,7 +800,7 @@
   其他: minecraft:flint_and_steel{无法破坏} x 1
 
 属性:
-  护甲: 7
+  护甲: 8
   护甲韧性: 0
   永久效果: 无
 
@@ -1015,7 +1015,7 @@
 
 技能组 1: 大炸弹 / 跟踪炸弹各算各的补货计时（用掉哪一枚只起哪一枚的计时）
   ① 大炸弹
-    类型: 主动（蘑菇牛蛋令牌，开局 4 个、上限 4）
+    类型: 主动（蘑菇牛蛋令牌，开局 3 个、上限 3）
     冷却: 20 秒补 1
     效果: 在落点召唤 Fuse:10s、ExplosionRadius:2b 的苦力怕
   ② 跟踪炸弹
@@ -1037,7 +1037,7 @@
 > **里·炸弹兵不发小炸弹**（2026-11-11 削弱）：可用令牌只有大炸弹 / 跟踪炸弹 / 核弹。
 > 核弹在里这里变成可补货令牌（15 秒 1 枚、上限 5），与表的"一次性 4 枚"不同。
 > 令牌与落点载体机制同表炸弹兵（见 19 号卡片下的说明）：五套令牌共用蘑菇牛蛋 + dispatch 分流。
-> 技能组 1 的两枚各算各的计时（大炸弹 20 秒、跟踪炸弹 20 秒，上限 4 / 2），用掉一枚不影响另一枚；
+> 技能组 1 的两枚各算各的计时（大炸弹 20 秒、跟踪炸弹 20 秒，上限 3 / 2），用掉一枚不影响另一枚；
 > 核弹（技能组 2）单独 15 秒补 1、上限 5。
 
 ### 34 · 里·农夫 · 经典（里）
@@ -1599,7 +1599,7 @@
 | 书·主手 | 移速 **−35%**（`movement_speed` 属性修饰符）、**攻击力 +1**、每 2 秒生命恢复 I |
 | 书·副手 | 移速 **−10%**；升级所需时间 **×2** |
 | 音画 | 主/副手都每 2 秒：翻书声 + 附魔粒子 |
-| 升级节拍 | 附近 **6 格**有人 → **15 秒**/级；**14 格**有人 → **25 秒**/级；其余 → **40 秒**/级 |
+| 升级节拍 | 附近 **6 格**有人 → **15 秒**/级；**14 格**有人 → **30 秒**/级；其余 → **40 秒**/级 |
 | 补偿 | 开局预置**半级**进度（`bk_half`，首个周期减半） |
 | 等级 | 1~9 级：每级 **剑 +1 且四件甲各 +1**；**满 9 级后**每级在 5 件里**随机 1 件 +1** |
 | 升级表现 | 聊天框念诗（占位待填）+ 自身发光 2 秒 |
