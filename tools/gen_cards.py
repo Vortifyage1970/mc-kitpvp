@@ -643,7 +643,7 @@ KITS = [
                 ("熟猪排 x24", hover("minecraft:cooked_porkchop"))],
          passive="—", passiveCol="dark_gray",
          skills=[("召唤生灵",
-                  "右键投出召唤蛋，随机召来一只友善生灵（33 种）；上限 3 个",
+                  "右键投出召唤蛋，随机召来一只友善生灵（35 种）；上限 3 个",
                   "15 秒补 1 个")],
          lives="3", livesCol="white", livesBold=False),
 

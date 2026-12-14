@@ -921,8 +921,6 @@
 - L16 `tellraw`（生成） — │ 命数：
 - L17 `tellraw`（生成） — 
 - L18 `tellraw`（生成） — [ 确认选择 ]以里·附魔师参战[ 返回 ]回到主大厅菜单
-- L19 `tellraw`（生成） — ┃ 四星：随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 点（20 秒）
-- L20 `tellraw`（生成） — ┃ 大奖：坐杀博徒 60 秒（生命恢复 IV，抽卡照常手动）
 
 ## `kit/info/tainted_enderman.mcfunction`
 
@@ -4505,6 +4503,10 @@
 ## `summon/earth_hacker_death.mcfunction`
 
 - L3 `tellraw` — 低调的黑客有多可怕
+
+## `summon/earth_hogrider.mcfunction`
+
+- L5 `item-name` — 野猪骑士的猪野猪骑士
 
 ## `summon/earth_hydrator.mcfunction`
 

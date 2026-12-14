@@ -710,8 +710,6 @@ kit/info/tainted_enchanter.mcfunction,15,tellraw,职业卡片,1,┃ 保底：前
 kit/info/tainted_enchanter.mcfunction,16,tellraw,职业卡片,1,│ 命数：
 kit/info/tainted_enchanter.mcfunction,17,tellraw,职业卡片,1,
 kit/info/tainted_enchanter.mcfunction,18,tellraw,职业卡片,1,[ 确认选择 ]以里·附魔师参战[ 返回 ]回到主大厅菜单
-kit/info/tainted_enchanter.mcfunction,19,tellraw,职业卡片,1,┃ 四星：随机魂石 / 召唤阴兵 / 护林员 / 宇航员 / 伤害吸收 20 点（20 秒）
-kit/info/tainted_enchanter.mcfunction,20,tellraw,职业卡片,1,┃ 大奖：坐杀博徒 60 秒（生命恢复 IV，抽卡照常手动）
 kit/info/tainted_enderman.mcfunction,1,tellraw,职业卡片,1,
 kit/info/tainted_enderman.mcfunction,2,tellraw,职业卡片,1,│ 职业名：里·末影人
 kit/info/tainted_enderman.mcfunction,3,tellraw,职业卡片,1,│ 分类：经典（里）
@@ -2506,6 +2504,7 @@ summon/earth_grass_pop.mcfunction,4,item-name,summon,0,小僵尸
 summon/earth_grass_pop.mcfunction,5,item-name,summon,0,小僵尸
 summon/earth_hacker.mcfunction,2,item-name,summon,0,黑客
 summon/earth_hacker_death.mcfunction,3,tellraw,summon,0,低调的黑客有多可怕
+summon/earth_hogrider.mcfunction,5,item-name,summon,0,野猪骑士的猪野猪骑士
 summon/earth_hydrator.mcfunction,5,item-name,summon,0,佩
 summon/earth_ilsacul.mcfunction,2,item-name,summon,0,iLsacuL
 summon/earth_leaker.mcfunction,5,item-name,summon,0,安德烈·尼古拉耶维奇·索科洛夫

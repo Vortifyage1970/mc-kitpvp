@@ -7,9 +7,9 @@
 
 | 项 | 数量 |
 |---|---|
-| 手写文案行 | 752 |
-| 去重文案 | 599 |
-| 生成文案行（卡片/HUD 表/歌词） | 1565 |
+| 手写文案行 | 753 |
+| 去重文案 | 600 |
+| 生成文案行（卡片/HUD 表/歌词） | 1563 |
 
 ## 1. 按子系统
 
@@ -18,7 +18,7 @@
 | 技能·soul | 93 |
 | kit | 75 |
 | 职业列表菜单 | 64 |
-| summon | 60 |
+| summon | 61 |
 | 技能·zhanshishi | 39 |
 | 地图 | 35 |
 | 技能·tainted_enchanter | 32 |
@@ -602,6 +602,7 @@
 | 进入突然死亡模式！ | 1 | game/sudden_death_start.mcfunction:2 |
 | 速度箭 | 1 | skill/chaos_archer/arrow.mcfunction:20 |
 | 里·弓箭手的弓已归还 | 1 | skill/tainted_archer/return_bow.mcfunction:6 |
+| 野猪骑士的猪野猪骑士 | 1 | summon/earth_hogrider.mcfunction:5 |
 | 金星魂石 | 1 | skill/soul/give.mcfunction:31 |
 | 铁头盔僵尸 | 1 | summon/zombie_iron_helmet.mcfunction:4 |
 | 铁套僵尸 | 1 | summon/zombie_iron_armor.mcfunction:2 |
@@ -2725,6 +2726,10 @@
 ### `summon/earth_hacker_death.mcfunction`（summon）
 
 - L3 `tellraw` — 低调的黑客有多可怕
+
+### `summon/earth_hogrider.mcfunction`（summon）
+
+- L5 `item-name` — 野猪骑士的猪野猪骑士
 
 ### `summon/earth_hydrator.mcfunction`（summon）
 

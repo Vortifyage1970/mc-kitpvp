@@ -1,8 +1,8 @@
 # 随机召一只生灵：1in2 连掷 7 次拼 0..127，再对"已实现的种类数"取模
-# ⚠ 取模用的是实现数（34），不是 2 的幂：空号会让某些编号永远掷不中，所以这个数必须等于"已实现的行数"。
-#   新增生灵时把数加一并启用对应那行即可（0..33 都满了）。
+# ⚠ 取模用的是实现数（35），不是 2 的幂：空号会让某些编号永远掷不中，所以这个数必须等于"已实现的行数"。
+#   新增生灵时把数加一并启用对应那行即可（0..34 都满了）。
 # 只负责"掷 + 召"：归属（link）、补货冷却、播报由调用方决定（地球职业在 summon，魂石在 soul/earth_step）
-scoreboard players set #pool_size kitpvp.game 34
+scoreboard players set #pool_size kitpvp.game 35
 
 scoreboard players set @s kitpvp.rng 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 1
@@ -49,3 +49,5 @@ execute if score @s kitpvp.rng matches 30 run function kitpvp:summon/earth_thres
 execute if score @s kitpvp.rng matches 31 run function kitpvp:summon/earth_skater
 execute if score @s kitpvp.rng matches 32 run function kitpvp:summon/earth_atrain
 execute if score @s kitpvp.rng matches 33 run function kitpvp:summon/earth_explainer
+# 34 野猪骑士（Hogrider）—— 2026-12-15 从 origin/测试 并入；只此一行 + #pool_size + summon/earth_hogrider 文件，回滚直接 revert 本次提交
+execute if score @s kitpvp.rng matches 34 run function kitpvp:summon/earth_hogrider
