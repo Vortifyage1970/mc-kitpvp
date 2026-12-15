@@ -144,11 +144,6 @@ scoreboard objectives add kitpvp.soul_next dummy "魂石间隔（marker / 实体
 # 大厅起跳按钮的 advancement：加载失败过一次（blocks 写成了标签），万一有谁被旧版本授过奖就永远不再触发 —— 每次 reload 清一遍
 advancement revoke @a only kitpvp:player/lobby_launch
 
-# 新魂石的 last 快照：/reload 时把在线玩家的快照对齐到当前 used，否则 `if score used > last` 因为 last 不存在而永远不成立
-scoreboard players operation @a kitpvp.soul_tamer_last = @a kitpvp.soul_tamer_used
-scoreboard players operation @a kitpvp.soul_sun_last = @a kitpvp.soul_sun_used
-scoreboard players operation @a kitpvp.soul_venus_last = @a kitpvp.soul_venus_used
-scoreboard players operation @a kitpvp.soul_slime_last = @a kitpvp.soul_slime_used
 scoreboard objectives add kitpvp.ghost_minion_cd dummy "阴兵召唤冷却"
 scoreboard objectives add kitpvp.tid dummy "队槽编号"
 scoreboard objectives add kitpvp.rng dummy
@@ -401,6 +396,7 @@ tag @a remove kitpvp.spectator
 tag @a remove kitpvp.death_immune
 tag @a remove kitpvp.keep_inventory
 tag @a remove kitpvp.respawn_pending
+# 下一刻 tick/life 先执行 player/join，按玩家同步技能计数。
 tag @a remove kitpvp.joined
 tag @a remove kitpvp.shield_held
 tag @a remove kitpvp.assassin_hidden
@@ -438,13 +434,6 @@ scoreboard players set @a kitpvp.trap_id 0
 scoreboard players set @a kitpvp.trap_team 0
 scoreboard players set @a kitpvp.trap_hook_cd 0
 scoreboard players set @a kitpvp.trap_worm_cd 0
-scoreboard players operation @a kitpvp.trap_hook_drop_last = @a kitpvp.trap_hook_drop_used
-scoreboard players operation @a kitpvp.trap_worm_drop_last = @a kitpvp.trap_worm_drop_used
-scoreboard players operation @a kitpvp.trap_hook_pick_last = @a kitpvp.trap_hook_pick_used
-scoreboard players operation @a kitpvp.trap_float_pick_last = @a kitpvp.trap_float_pick_used
-scoreboard players operation @a kitpvp.trap_worm_pick_last = @a kitpvp.trap_worm_pick_used
-scoreboard players operation @a kitpvp.trap_poison_pick_last = @a kitpvp.trap_poison_pick_used
-scoreboard players operation @a kitpvp.trap_boom_pick_last = @a kitpvp.trap_boom_pick_used
 scoreboard players set @a kitpvp.deaths 0
 scoreboard players set @a kitpvp.inv 0
 scoreboard players set @a kitpvp.death_detect 0
@@ -479,17 +468,6 @@ scoreboard objectives add kitpvp.bread_used minecraft.used:minecraft.bread
 scoreboard objectives add kitpvp.bread_last dummy "农夫面包快照"
 scoreboard players set #tick_slow2 kitpvp.game 0
 scoreboard players set #tick_slow4 kitpvp.game 0
-scoreboard players operation @a kitpvp.chaos_skill_last = @a kitpvp.chaos_skill_used
-scoreboard players operation @a kitpvp.soul_mercury_last = @a kitpvp.soul_mercury_used
-scoreboard players operation @a kitpvp.cizhi_last = @a kitpvp.cizhi_used
-scoreboard players operation @a kitpvp.trap_float_last = @a kitpvp.trap_jump_used
-scoreboard players operation @a kitpvp.halley_last = @a kitpvp.halley_used
-scoreboard players operation @a kitpvp.archer_shot_last = @a kitpvp.archer_shot
-scoreboard players operation @a kitpvp.chaos_xbow_last = @a kitpvp.chaos_xbow_used
-scoreboard players operation @a kitpvp.mars_domain_last = @a kitpvp.mars_domain_used
-scoreboard players operation @a kitpvp.farm_last = @a kitpvp.farm_used
-scoreboard players operation @a kitpvp.plant_last = @a kitpvp.plant_used
-scoreboard players operation @a kitpvp.bread_last = @a kitpvp.bread_used
 scoreboard players set @a kitpvp.turret_heal_cd 0
 scoreboard players set @a kitpvp.werewolf_hit_cd 0
 scoreboard players set @a kitpvp.sun_reload 0
@@ -505,10 +483,6 @@ scoreboard players set @a kitpvp.ca_type 0
 scoreboard players set @a kitpvp.ca_type_prev 0
 scoreboard players set @a kitpvp.ca_elixir_type 0
 scoreboard players set @a kitpvp.ca_elixir_type_prev 0
-scoreboard players set @a kitpvp.cal_last 0
-scoreboard players set @a kitpvp.cal_elixir_last 0
-scoreboard players set @a kitpvp.tal_last 0
-scoreboard players set @a kitpvp.tal_elixir_last 0
 scoreboard players set @a kitpvp.ttamer_tid 0
 # etid 不在这里清零：它必须和玩家所在的 earth_* 队保持一致，重载时清分不清队会重新撞槽
 scoreboard players add @a kitpvp.etid 0
@@ -524,16 +498,10 @@ scoreboard players set @a kitpvp.soul_slime_timer 0
 scoreboard players set @a kitpvp.rocket_charge 0
 scoreboard players set @a kitpvp.tep_cd 0
 scoreboard players set @a kitpvp.tep_ready 0
-scoreboard players operation @a kitpvp.tep_last = @a kitpvp.tep_used
 scoreboard players add #tep_pid kitpvp.game 0
 scoreboard players set @a kitpvp.tep_cd_s 0
 scoreboard players set @a kitpvp.soul_ep_timer 0
 scoreboard players set @a kitpvp.soul_mars_timer 0
-execute as @a run scoreboard players operation @s kitpvp.soul_ep_last = @s kitpvp.soul_ep_used
-execute as @a run scoreboard players operation @s kitpvp.soul_mars_last = @s kitpvp.soul_mars_used
-execute as @a run scoreboard players operation @s kitpvp.tf_rise_last = @s kitpvp.tf_rise_used
-execute as @a run scoreboard players operation @s kitpvp.tf_rally_last = @s kitpvp.tf_rally_used
-execute as @a run scoreboard players operation @s kitpvp.soul_farm_last = @s kitpvp.soul_farm_used
 # 传送门状态灯：两条 bossbar，橙/蓝各一条；没有门时是灰色空心方块 + 0 格进度；注意：1.20.1 的 bossbar 没有 `overlay` 这个属性（notched 样式属于 `style`），写了会让整份 load.mcfunction 不加载
 bossbar add kitpvp:tep_hud_orange {"text":"□ 橙门","color":"dark_gray"}
 bossbar add kitpvp:tep_hud_blue {"text":"□ 蓝门","color":"dark_gray"}
@@ -605,9 +573,6 @@ scoreboard players set @a kitpvp.bomb_track_cd 0
 scoreboard players set @a kitpvp.bomb_nuke_cd 0
 # btid 用补零保留：重载后队还在，编号必须和玩家所在队一致（同 etid / vtid）
 scoreboard players add @a kitpvp.btid 0
-execute as @a run scoreboard players operation @s kitpvp.bomb_last = @s kitpvp.bomb_used
-# 换过 criterion 的快照要重新对齐，否则 old 的快照值会一直压着新计数不触发
-execute as @a run scoreboard players operation @s kitpvp.tainted_core_last = @s kitpvp.tainted_core_used
 
 scoreboard players set #global kitpvp.map 0
 scoreboard players set #global kitpvp.map_random 0

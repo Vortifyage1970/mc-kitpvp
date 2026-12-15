@@ -71,46 +71,25 @@ scoreboard players set @s kitpvp.deaths 0
 scoreboard players set @s kitpvp.alive 1
 # 出生点编号每局由 map/*/spawn_N 重写，先归零（见 04 §十一）
 scoreboard players set @s kitpvp.spawn_slot 0
-# 所有 *_last 快照推到当前 used，避免清场后下一刻误判"刚用过"（见 05 §7）
-scoreboard players operation @s kitpvp.tank_last = @s kitpvp.tank_used
-scoreboard players operation @s kitpvp.assassin_last = @s kitpvp.assassin_used
-scoreboard players operation @s kitpvp.arsonist_last = @s kitpvp.arsonist_used
-scoreboard players operation @s kitpvp.fisher_last = @s kitpvp.fisher_used
-scoreboard players operation @s kitpvp.ready_last = @s kitpvp.ready_used
+function kitpvp:player/sync_usage
 scoreboard players set @s kitpvp.soul_rand 0
 scoreboard players set @s kitpvp.soul_next 0
 scoreboard players set @s kitpvp.soul_bow_timer 0
 scoreboard players set @s kitpvp.soul_pirate_timer 0
 scoreboard players set @s kitpvp.soul_fisher_timer 0
 scoreboard players set @s kitpvp.soul_zombie_timer 0
-scoreboard players operation @s kitpvp.soul_warrior_last = @s kitpvp.soul_warrior_used
-scoreboard players operation @s kitpvp.soul_archer_last = @s kitpvp.soul_archer_used
-scoreboard players operation @s kitpvp.soul_pirate_last = @s kitpvp.soul_pirate_used
-scoreboard players operation @s kitpvp.soul_fisher_last = @s kitpvp.soul_fisher_used
-scoreboard players operation @s kitpvp.soul_zombie_last = @s kitpvp.soul_zombie_used
-scoreboard players operation @s kitpvp.soul_earth_last = @s kitpvp.soul_earth_used
-scoreboard players operation @s kitpvp.soul_li_last = @s kitpvp.soul_li_used
-scoreboard players operation @s kitpvp.soul_tamer_last = @s kitpvp.soul_tamer_used
-scoreboard players operation @s kitpvp.soul_sun_last = @s kitpvp.soul_sun_used
-scoreboard players operation @s kitpvp.soul_venus_last = @s kitpvp.soul_venus_used
-scoreboard players operation @s kitpvp.soul_slime_last = @s kitpvp.soul_slime_used
-# 新增魂石：快照对齐 + 计时归零 + 摘状态（药剂师魂石顺手收走背包里剩下的魂石药水）
-scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used
+# 新增魂石：计时归零 + 摘状态（药剂师魂石顺手收走背包里剩下的魂石药水）
 scoreboard players set @s kitpvp.soul_potion_timer 0
 tag @s remove kitpvp.soul_potion_active
 clear @s minecraft:splash_potion{KitSoulPotion:1b}
 clear @s minecraft:potion{KitSoulPotion:1b}
-scoreboard players operation @s kitpvp.soul_carson_last = @s kitpvp.soul_carson_used
 scoreboard players set @s kitpvp.soul_carson_timer 0
 scoreboard players set @s kitpvp.soul_carson_left 0
 tag @s remove kitpvp.soul_carson_active
-scoreboard players operation @s kitpvp.soul_halley_last = @s kitpvp.soul_halley_used
 scoreboard players set @s kitpvp.soul_halley_timer 0
 tag @s remove kitpvp.soul_halley_active
-scoreboard players operation @s kitpvp.soul_cizhi_last = @s kitpvp.soul_cizhi_used
 scoreboard players set @s kitpvp.soul_cizhi_timer 0
 tag @s remove kitpvp.soul_cizhi_active
-scoreboard players operation @s kitpvp.soul_bomb_last = @s kitpvp.soul_bomb_used
 scoreboard players set @s kitpvp.soul_bomb_timer 0
 tag @s remove kitpvp.soul_bomb_active
 scoreboard players set @s kitpvp.bomb_small_cd 0
@@ -119,9 +98,6 @@ scoreboard players set @s kitpvp.bomb_fake_cd 0
 scoreboard players set @s kitpvp.bomb_track_cd 0
 scoreboard players set @s kitpvp.bomb_nuke_cd 0
 scoreboard players add @s kitpvp.btid 0
-scoreboard players operation @s kitpvp.bomb_last = @s kitpvp.bomb_used
-scoreboard players operation @s kitpvp.tainted_turret_last = @s kitpvp.tainted_turret_used
-scoreboard players operation @s kitpvp.tainted_core_last = @s kitpvp.tainted_core_used
 scoreboard players set @s kitpvp.turret_heal_cd 0
 tag @s remove kitpvp.soul_bow_held
 tag @s remove kitpvp.soul_pirate_held
@@ -141,63 +117,32 @@ tag @s remove kitpvp.rocket_full
 tag @s remove kitpvp.rocket_air
 tag @s remove kitpvp.soul_slime_active
 scoreboard players set @s kitpvp.rocket_charge 0
-scoreboard players operation @s kitpvp.tep_last = @s kitpvp.tep_used
 scoreboard players set @s kitpvp.tep_cd 0
 scoreboard players set @s kitpvp.tep_cd_s 0
-scoreboard players operation @s kitpvp.soul_ep_last = @s kitpvp.soul_ep_used
 tag @s remove kitpvp.soul_ep_active
 tag @s remove kitpvp.tep_locked
 scoreboard players set @s kitpvp.tep_ready 0
 scoreboard players set @s kitpvp.soul_slime_timer 0
 scoreboard players set @s kitpvp.soul_ghost_timer 0
 scoreboard players set @s kitpvp.ghost_minion_cd 0
-scoreboard players operation @s kitpvp.soul_ghost_last = @s kitpvp.soul_ghost_used
 scoreboard players set @s kitpvp.fisher_no_tri 0
 scoreboard players set @s kitpvp.ender_ammo 0
 scoreboard players set @s kitpvp.arsonist_ammo 0
-scoreboard players operation @s kitpvp.ender_last = @s kitpvp.ender_used
-scoreboard players operation @s kitpvp.werewolf_last = @s kitpvp.werewolf_used
-scoreboard players operation @s kitpvp.tamer_last = @s kitpvp.tamer_used
 scoreboard players set @s kitpvp.werewolf_hit_cd 0
-scoreboard players operation @s kitpvp.tainted_fisher_blue_last = @s kitpvp.tainted_fisher_blue_used
-scoreboard players operation @s kitpvp.tainted_fisher_domain_last = @s kitpvp.tainted_fisher_domain_used
 scoreboard players set @s kitpvp.tainted_fisher_cang_timer 0
 scoreboard players set @s kitpvp.tainted_fisher_domain_timer 0
 scoreboard players set @s kitpvp.sun_flare_timer 0
-scoreboard players operation @s kitpvp.sun_flare_last = @s kitpvp.sun_flare_used
-scoreboard players operation @s kitpvp.sun_spot_last = @s kitpvp.sun_spot_used
 scoreboard players set @s kitpvp.sun_reload 0
-scoreboard players operation @s kitpvp.alchemist_last = @s kitpvp.alchemist_used
-scoreboard players operation @s kitpvp.alchemist_drink_last = @s kitpvp.alchemist_drink_used
-scoreboard players operation @s kitpvp.tal_last = @s kitpvp.tal_used
-scoreboard players operation @s kitpvp.tal_elixir_last = @s kitpvp.tal_elixir_used
-scoreboard players operation @s kitpvp.cal_last = @s kitpvp.cal_used
-scoreboard players operation @s kitpvp.cal_elixir_last = @s kitpvp.cal_elixir_used
-scoreboard players operation @s kitpvp.carson_last = @s kitpvp.carson_used
 # ctid 用补零保留：重载后队还在，编号必须和玩家所在队一致（同 etid / vtid）
 scoreboard players add @s kitpvp.ctid 0
 scoreboard players set @s kitpvp.pa_type 0
 scoreboard players set @s kitpvp.pa_type_prev 0
 scoreboard players set @s kitpvp.pa_drink_type 0
 scoreboard players set @s kitpvp.pa_drink_type_prev 0
-scoreboard players operation @s kitpvp.ttamer_zombie_last = @s kitpvp.ttamer_zombie_used
-scoreboard players operation @s kitpvp.ttamer_skeleton_last = @s kitpvp.ttamer_skeleton_used
-scoreboard players operation @s kitpvp.ttamer_creeper_last = @s kitpvp.ttamer_creeper_used
-scoreboard players operation @s kitpvp.ttamer_vindicator_last = @s kitpvp.ttamer_vindicator_used
-scoreboard players operation @s kitpvp.ttamer_witch_last = @s kitpvp.ttamer_witch_used
-scoreboard players operation @s kitpvp.ttamer_vex_last = @s kitpvp.ttamer_vex_used
-scoreboard players operation @s kitpvp.ttamer_blaze_last = @s kitpvp.ttamer_blaze_used
-scoreboard players operation @s kitpvp.venus_chill_last = @s kitpvp.venus_chill_used
-scoreboard players operation @s kitpvp.venus_arm_last = @s kitpvp.venus_arm_used
-scoreboard players operation @s kitpvp.venus_bomb_last = @s kitpvp.venus_bomb_used
 scoreboard players set @s kitpvp.coldness 0
 scoreboard players set @s kitpvp.venus_cd3 0
 scoreboard players set @s kitpvp.venus_dog_timer 0
 scoreboard players set @s kitpvp.civil_demon_timer 0
-scoreboard players operation @s kitpvp.civil_last = @s kitpvp.civil_used
-scoreboard players operation @s kitpvp.civil_demon_last = @s kitpvp.civil_demon_used
-scoreboard players operation @s kitpvp.li_pig_last = @s kitpvp.li_pig_used
-scoreboard players operation @s kitpvp.earth_last = @s kitpvp.earth_used
 
 
 # 水星常驻的 +0.2 移速是玩家身上的属性修饰符，不摘掉会跟着带到别的职业（不存在时该命令静默失败）
@@ -215,23 +160,12 @@ attribute @s minecraft:generic.armor_toughness base set 0
 
 # 1.20.1 无 /heal
 effect give @s minecraft:instant_health 1 5 true
-scoreboard players operation @s kitpvp.soul_mercury_last = @s kitpvp.soul_mercury_used
-scoreboard players operation @s kitpvp.halley_last = @s kitpvp.halley_used
-scoreboard players operation @s kitpvp.archer_shot_last = @s kitpvp.archer_shot
-scoreboard players operation @s kitpvp.farm_last = @s kitpvp.farm_used
-scoreboard players operation @s kitpvp.plant_last = @s kitpvp.plant_used
-scoreboard players operation @s kitpvp.bread_last = @s kitpvp.bread_used
 # 火星魂石的歌与歌词都是逐玩家的播放链：清场时必须替这名玩家停掉，否则会一直放下去
 execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:music/rumbling/stop
 execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:music/rumbling_lyric/stop
 tag @s remove kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 0
-scoreboard players operation @s kitpvp.soul_mars_last = @s kitpvp.soul_mars_used
-scoreboard players operation @s kitpvp.mars_domain_last = @s kitpvp.mars_domain_used
 scoreboard players set @s kitpvp.mars_curse 0
-scoreboard players operation @s kitpvp.tf_rise_last = @s kitpvp.tf_rise_used
-scoreboard players operation @s kitpvp.tf_rally_last = @s kitpvp.tf_rally_used
-scoreboard players operation @s kitpvp.soul_farm_last = @s kitpvp.soul_farm_used
 execute if score @s kitpvp.burger_slot matches 1 run bossbar set kitpvp:burger_hud_1 players
 execute if score @s kitpvp.burger_slot matches 2 run bossbar set kitpvp:burger_hud_2 players
 execute if score @s kitpvp.burger_slot matches 3 run bossbar set kitpvp:burger_hud_3 players
@@ -247,7 +181,6 @@ scoreboard players set @s kitpvp.burger_slot 0
 tag @s remove kitpvp.cz_buff
 scoreboard players set @s kitpvp.cizhi_timer 0
 function kitpvp:skill/zhuzhiwu/cizhi_remove
-scoreboard players operation @s kitpvp.cizhi_last = @s kitpvp.cizhi_used
 clear @s minecraft:tripwire_hook{KitTrap:1b}
 clear @s minecraft:quartz{KitTrap:1b}
 clear @s minecraft:firework_star{KitTrap:1b}
@@ -257,14 +190,6 @@ scoreboard players set @s kitpvp.trap_id 0
 scoreboard players set @s kitpvp.trap_team 0
 scoreboard players set @s kitpvp.trap_hook_cd 0
 scoreboard players set @s kitpvp.trap_worm_cd 0
-scoreboard players operation @s kitpvp.trap_hook_drop_last = @s kitpvp.trap_hook_drop_used
-scoreboard players operation @s kitpvp.trap_worm_drop_last = @s kitpvp.trap_worm_drop_used
-scoreboard players operation @s kitpvp.trap_hook_pick_last = @s kitpvp.trap_hook_pick_used
-scoreboard players operation @s kitpvp.trap_float_pick_last = @s kitpvp.trap_float_pick_used
-scoreboard players operation @s kitpvp.trap_worm_pick_last = @s kitpvp.trap_worm_pick_used
-scoreboard players operation @s kitpvp.trap_poison_pick_last = @s kitpvp.trap_poison_pick_used
-scoreboard players operation @s kitpvp.trap_boom_pick_last = @s kitpvp.trap_boom_pick_used
-scoreboard players operation @s kitpvp.trap_float_last = @s kitpvp.trap_jump_used
 
 # ===== 附魔师 / 里·附魔师 的清理（移植）=====
 function kitpvp:skill/tainted_enchanter/cleanup_one

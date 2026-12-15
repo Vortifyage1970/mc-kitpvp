@@ -590,7 +590,28 @@ def check_map_registry():
     return "地图注册表、菜单、挂画和出生点一致", errors, True
 
 
+def check_usage_sync():
+    load = _body("kitpvp:load")
+    expected = set(re.findall(r"objectives add kitpvp\.(\w+)_last\b", load))
+    sources = {"archer_shot": "archer_shot", "trap_float": "trap_jump_used"}
+    commands = [line.strip() for line in _body("kitpvp:player/sync_usage").splitlines()
+                if line.strip() and not line.startswith("#")]
+    wanted = {f"scoreboard players operation @s kitpvp.{name}_last = @s kitpvp.{sources.get(name, name+'_used')}"
+              for name in expected}
+    bad = sorted(wanted.symmetric_difference(commands))
+    if len(commands) != len(set(commands)):
+        bad.append("player/sync_usage 重复同步")
+    if "tag @a remove kitpvp.joined" not in load or re.search(r"@a kitpvp\.\w+_last\b", load):
+        bad.append("重载应由 player/join 按玩家同步使用次数")
+    for rel in ("player/join", "util/clear_player"):
+        body = _body("kitpvp:" + rel)
+        if body.splitlines().count("function kitpvp:player/sync_usage") != 1 or "_last =" in body:
+            bad.append(f"{rel} 应统一调用 player/sync_usage")
+    return "玩家技能快照与计分板一致", bad, True
+
+
 ALL_FATAL = [
+    check_usage_sync,
     check_registry,
     check_map_registry,
     check_restore_cleanup,
