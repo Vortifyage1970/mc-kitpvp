@@ -300,6 +300,23 @@ def hints_shared_eggs() -> list[str]:
     return out
 
 
+def check_civil_swap() -> tuple[str, list[str], bool]:
+    bad = []
+    for phase, tag, give in (("start", "KitCivilSpit", "give_demon_spit"),
+                             ("end", "KitCivilDemonSpit", "give_spit")):
+        name = "skill/civil/demon_" + phase
+        lines = _body("kitpvp:" + name).splitlines()
+        take = ("execute store result score @s kitpvp.tmp run clear @s "
+                f"minecraft:splash_potion{{{tag}:1b}} 3")
+        grants = [f"execute if score @s kitpvp.tmp matches {i}.. run function kitpvp:skill/civil/{give}"
+                  for i in range(1, 4)]
+        swap = [s for s in lines if not s.startswith("#") and
+                (tag in s or s.endswith(f"function kitpvp:skill/civil/{give}"))]
+        if swap != [take, *grants]:
+            bad.append(f"{name}: 先移除至多 3 瓶 {tag}，再按实际移除量发放")
+    return "文明小子变身和还原按实际消耗等量换药", bad, True
+
+
 # --------------------------------------------------------------------------
 # 9) 1.12 旧物品 id（1.13 拍平后改名/不存在）会让整份函数静默不加载
 # --------------------------------------------------------------------------
@@ -483,6 +500,7 @@ ALL_FATAL = [
     check_bossbars,
     check_objective_refs,
     check_matches_comma,
+    check_civil_swap,
     check_legacy_items,
     check_execute_syntax,
     check_spawn_after_teleport,

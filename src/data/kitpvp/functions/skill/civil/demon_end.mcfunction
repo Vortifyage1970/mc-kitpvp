@@ -3,7 +3,7 @@ scoreboard players set @s kitpvp.civil_demon_timer 0
 
 # 恶魔口水换回普通口水（按当前瓶数换）
 scoreboard players set @s kitpvp.tmp 0
-execute store result score @s kitpvp.tmp run clear @s minecraft:splash_potion{KitCivilDemonSpit:1b} 0
+execute store result score @s kitpvp.tmp run clear @s minecraft:splash_potion{KitCivilDemonSpit:1b} 3
 execute if score @s kitpvp.tmp matches 1.. run function kitpvp:skill/civil/give_spit
 execute if score @s kitpvp.tmp matches 2.. run function kitpvp:skill/civil/give_spit
 execute if score @s kitpvp.tmp matches 3.. run function kitpvp:skill/civil/give_spit
