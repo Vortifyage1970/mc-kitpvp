@@ -11,6 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
+import map_registry
 import rcon
 import smoke
 
@@ -59,7 +60,9 @@ def benchmark(run, sample_heap):
     run("gamerule doMobSpawning false")
     run("gamerule randomTickSpeed 0")
     sample_heap()
-    for mid, name in [(9,"mansion"),(7,"earth"),(11,"toronto"),(10,"cobblestone"),(13,"mineshaft"),(14,"duality"),(12,"ocean"),(1,"desert"),(3,"snow")]:
+    active = map_registry.pool(map_registry.read())
+    for row in sorted(active, key=lambda r: r["key"] != "mansion"):
+        mid, name = int(row["id"]), row["key"]
         body=(smoke.SRC/"data/kitpvp/functions/map"/name/"restore.mcfunction").read_text("utf8")
         parts=re.findall(r"^place template kitpvp:\w+ (-?\d+) (-?\d+) (-?\d+)",body,re.M)
         xs,ys,zs=zip(*[tuple(map(int,p)) for p in parts])

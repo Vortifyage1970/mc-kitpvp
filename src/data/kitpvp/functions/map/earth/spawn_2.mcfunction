@@ -1,5 +1,5 @@
 tp @s -648 88 -651
-spawnpoint @s -648 89 -651
+spawnpoint @s -648 88 -651
 scoreboard players set @s kitpvp.spawn_slot 2
 execute at @s run summon minecraft:marker ~ ~ ~ {Tags:["kitpvp.spawn_anchor","kitpvp.spawn_anchor.2"]}
 tag @s add kitpvp.spawn_assigned

@@ -549,7 +549,8 @@ def check_empty_run() -> tuple[str, list[str], bool]:
 
 def check_restore_cleanup() -> tuple[str, list[str], bool]:
     bad = []
-    dispatch = _body("kitpvp:map/restore")
+    dispatch = _body("kitpvp:map/restore").replace(
+        "function kitpvp:map/dispatch_restore", _body("kitpvp:map/dispatch_restore"))
     sweep = _body("kitpvp:map/clear_drops")
     routes = re.findall(r"kitpvp\.map matches (\d+) run function kitpvp:map/(\w+)/restore", dispatch)
     if not routes or dispatch.rfind("function kitpvp:map/clear_drops") < dispatch.rfind("/restore"):
@@ -580,8 +581,18 @@ def check_registry():
     return "职业注册表、菜单和生成文件一致", errors, True
 
 
+def check_map_registry():
+    import map_registry
+    try:
+        errors = map_registry.check(map_registry.read())
+    except (OSError, ValueError) as error:
+        errors = [str(error)]
+    return "地图注册表、菜单、挂画和出生点一致", errors, True
+
+
 ALL_FATAL = [
     check_registry,
+    check_map_registry,
     check_restore_cleanup,
     check_cooldown_feedback,
     check_snapshot,

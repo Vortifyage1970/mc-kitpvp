@@ -82,6 +82,7 @@ python tools/bench_restore.py --lowmem
 | `find_text.py` | 在 region 里按文本搜（找某个职业名/提示语在哪个命令方块里） |
 | `normalize_noise.py` | 规范 `skill/sun/noise/` 的 128 条干扰文案 |
 | `scaffold.py` | 新建数据包骨架（已存在则不覆盖） |
+| `maps.csv` 和 `map_registry.py` | slot 留空表示已退役，x/z 是清扫起点，dx/dz 为含端点的坐标差，spawns 为出生点数。编辑后运行 `python tools/map_registry.py --write` 和 `python tools/check.py`。 |
 | `kits.csv` 和 `kit_registry.py` | 行顺序决定分发顺序，global_slot 是全池下标，slot 是分类池下标（无分类池时留空）。下标从零连续编号。通过 new_kit.py 新增职业，手改表后运行 `python tools/kit_registry.py --write`，再运行 `python tools/check.py` 校验菜单和生成结果 |
 | `new_kit.py` | 新建职业时生成所有需要改的文件骨架 |
 | `audit_refill.py` | 审计"补货型冷却"的两条不变量（使用侧写 cd、补货在慢拍且在使用之后） |
