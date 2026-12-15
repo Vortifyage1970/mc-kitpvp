@@ -10,7 +10,7 @@
   1. kit/<file>.mcfunction        职业定义（占位装备，技能待补）
   2. kit/info/<file>.mcfunction   职业卡片
   3. kit/list/<分类>.mcfunction   菜单加一行（插在 [返回] 之前）
-  4. util/give_kit                末尾加分派行
+  4. util/give_kit                通过 kits.csv 生成分派
   5. kit/random                   全职业池：pool_size+1、加一行映射
   6. kit/random_<分类>            （表/里/星象）分类池：同理
   7. 跑 tools/check.py 自证没漏
@@ -25,21 +25,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import kit_registry as registry
+from kit_registry import CATS
+
 ROOT = Path(__file__).resolve().parent.parent
 F = ROOT / "src/data/kitpvp/functions"
 KIT = F / "kit"
-
-# cat -> (list 文件名, 返回用的 list 名, 分类池 random_xxx 或 None, 默认颜色, 中文分类)
-CATS = {
-    "classic":  ("classic",         "classic",         "random_classic", "red",          "经典（表）"),
-    "tainted":  ("classic_tainted", "classic_tainted", "random_tainted", "dark_green",   "经典（里）"),
-    "chaos":    ("classic_chaos",   "classic_chaos",   None,             "dark_purple",  "经典（混沌）"),
-    "astral":   ("astral",          "astral",          "random_astral",  "gold",         "星象"),
-    "abstract": ("meme",            "meme",            None,             "light_purple", "抽象"),
-    "career":   ("operator",        "operator",        None,             "aqua",         "职业职业"),
-    "history":  ("history",         "history",         None,             "gold",         "历史"),
-}
-
 
 def read(p: Path) -> list[str]:
     return p.read_text(encoding="utf-8").splitlines()
@@ -119,25 +110,6 @@ def list_entry(file: str, name: str, color: str, brief: str) -> str:
     return "tellraw @s " + j(comp)
 
 
-def add_to_pool(p: Path, fid: int) -> None:
-    lines = read(p)
-    idx = None
-    give_i = None
-    for i, line in enumerate(lines):
-        m = re.search(r"#pool_size kitpvp\.game (\d+)", line)
-        if m:
-            idx = int(m.group(1))
-        if line.strip() == "function kitpvp:util/give_kit":
-            give_i = i
-    if idx is None or give_i is None:
-        raise SystemExit(f"[abort] {p.name} 找不到 #pool_size 或 give_kit 锚点，拒绝半写")
-    lines[give_i:give_i] = [f"execute if score @s kitpvp.rng matches {idx} run scoreboard players set @s kitpvp.kit {fid}"]
-    for i, line in enumerate(lines):
-        if re.search(r"#pool_size kitpvp\.game \d+", line):
-            lines[i] = re.sub(r"(#pool_size kitpvp\.game )\d+", rf"\g<1>{idx + 1}", line)
-    write(p, lines)
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", type=int, required=True)
@@ -158,18 +130,22 @@ def main() -> int:
     kit_p = KIT / f"{a.file}.mcfunction"
     info_p = KIT / "info" / f"{a.file}.mcfunction"
     list_p = KIT / "list" / f"{list_file}.mcfunction"
-    give_p = F / "util" / "give_kit.mcfunction"
-    all_pool = KIT / "random.mcfunction"
-    fam_pool = KIT / f"{pool}.mcfunction" if pool else None
-    for tag, p in [("kit", kit_p), ("info", info_p), ("give_kit", give_p), ("random", all_pool)] + ([("fam", fam_pool)] if fam_pool else []):
-        if p.exists() if tag in ("kit", "info") else (not p.exists()):
-            problems.append(f"{tag} 文件 {'已存在' if tag in ('kit','info') else '缺失'}: {p.relative_to(ROOT)}")
+    for path in (kit_p, info_p):
+        if path.exists():
+            problems.append(f"文件已存在: {path}")
+    rows = registry.read()
+    problems.extend(registry.check(rows))
+    count = sum(r["category"] == a.cat for r in rows)
+    rows.append(dict(id=str(a.id), key=a.file, category=a.cat,
+                     slot=str(count) if pool else "", global_slot=str(len(rows))))
+    try:
+        registry.render(rows)
+    except ValueError as error:
+        problems.append(str(error))
     if not list_p.exists():
         problems.append(f"list 文件缺失: {list_p.relative_to(ROOT)}")
     elif not any("[返回]" in ln for ln in read(list_p)):
         problems.append(f"{list_p.name} 里没有 [返回] 锚点")
-    if not any(re.search(r"#pool_size kitpvp\.game \d+", ln) for ln in read(all_pool)):
-        problems.append("random.mcfunction 缺 #pool_size 锚点")
     if problems:
         print("[abort] 校验未通过，未写任何文件：")
         for x in problems:
@@ -179,10 +155,6 @@ def main() -> int:
     # ---- 写 ----
     write(kit_p, kit_file(a.id, a.name, color, catcn, a.brief).splitlines())
     write(info_p, info_file(a.id, a.file, a.name, color, catcn, a.brief, back).splitlines())
-
-    g = read(give_p)
-    g.append(f"execute if score @s kitpvp.kit matches {a.id} run function kitpvp:kit/{a.file}")
-    write(give_p, g)
 
     lst = read(list_p)
     out, done = [], False
@@ -195,16 +167,14 @@ def main() -> int:
         raise SystemExit("[abort] list 插入失败")
     write(list_p, out)
 
-    add_to_pool(all_pool, a.id)
-    if fam_pool:
-        add_to_pool(fam_pool, a.id)
+    registry.save(rows)
 
     print("[ok] 已生成：")
     print(f"  kit/{a.file}.mcfunction, kit/info/{a.file}.mcfunction")
     print(f"  kit/list/{list_file}.mcfunction  (+1 菜单项)")
     print("  util/give_kit  (+1 分派)")
     print(f"  kit/random  (#pool_size+1, +1 映射)")
-    if fam_pool:
+    if pool:
         print(f"  kit/{pool}.mcfunction  (#pool_size+1, +1 映射)")
     print("提醒：装备 / 技能 / （若需要）load objective + tick 钩子 仍需你按 06/REVIEW 清单补齐；本工具不臆造。")
 

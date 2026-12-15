@@ -571,7 +571,17 @@ def check_restore_cleanup() -> tuple[str, list[str], bool]:
     return "地图复原后按模板范围清掉落物", bad, True
 
 
+def check_registry():
+    import kit_registry
+    try:
+        errors = kit_registry.check(kit_registry.read())
+    except (OSError, ValueError) as error:
+        errors = [str(error)]
+    return "职业注册表、菜单和生成文件一致", errors, True
+
+
 ALL_FATAL = [
+    check_registry,
     check_restore_cleanup,
     check_cooldown_feedback,
     check_snapshot,
