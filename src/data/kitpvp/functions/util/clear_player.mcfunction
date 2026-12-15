@@ -6,7 +6,7 @@ effect clear @s
 xp set @s 0 points
 xp set @s 0 levels
 
-execute as @s unless score #global kitpvp.game matches 1 run gamemode adventure @s
+execute unless score #state kitpvp.game matches 1 run gamemode adventure @s
 
 ride @s dismount
 

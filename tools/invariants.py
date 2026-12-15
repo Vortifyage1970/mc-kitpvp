@@ -422,6 +422,15 @@ def check_legacy_items() -> tuple[str, list[str], bool]:
     return "没有 1.12 旧物品 id（会让整份函数不加载）", bad, True
 
 
+def check_kit_gamemode() -> tuple[str, list[str], bool]:
+    lines = _body("kitpvp:util/clear_player").splitlines()
+    changes = [s for s in lines if not s.startswith("#") and "gamemode adventure" in s]
+    bad = []
+    if not changes or any("unless score #state kitpvp.game matches 1" not in s for s in changes):
+        bad.append("util/clear_player: 只有对局外才能切回冒险模式，请检查 #state")
+    return "换职业时按对局状态保留游戏模式", bad, True
+
+
 _SCORE_NO_OBJ = re.compile(r"\bif score (\S+) (matches|>=|<=|==|=|>|<)\s")
 
 
@@ -479,6 +488,7 @@ ALL_FATAL = [
     check_spawn_after_teleport,
     check_selector_syntax,
     check_score_objective,
+    check_kit_gamemode,
     check_empty_run,
 ]
 
