@@ -547,7 +547,32 @@ def check_empty_run() -> tuple[str, list[str], bool]:
                 bad.append(f"{rel}:{n}  `run` 后面为空: {s[:60]}")
     return "没有空的 run（空 run 会让整份函数不加载）", bad, True
 
+def check_restore_cleanup() -> tuple[str, list[str], bool]:
+    bad = []
+    dispatch = _body("kitpvp:map/restore")
+    sweep = _body("kitpvp:map/clear_drops")
+    routes = re.findall(r"kitpvp\.map matches (\d+) run function kitpvp:map/(\w+)/restore", dispatch)
+    if not routes or dispatch.rfind("function kitpvp:map/clear_drops") < dispatch.rfind("/restore"):
+        bad.append("map/restore: 必须在地图复原后清掉落物")
+    for mid, name in routes:
+        body = _body(f"kitpvp:map/{name}/restore")
+        if re.search(r"^kill @e\[x=", body, re.M):
+            bad.append(f"{name}: 区域清场未排除玩家")
+        positions = re.findall(r"^place template \S+ (-?\d+) -?\d+ (-?\d+)", body, re.M)
+        if not positions:
+            bad.append(f"{name}: 缺少模板坐标")
+            continue
+        xs, zs = zip(*[(int(x), int(z)) for x, z in positions])
+        # 模板边长 48，选择器 dx/dz 含起点，左右各留两格。
+        box = (f"x={min(xs)-2},y=-64,z={min(zs)-2},"
+               f"dx={max(xs)-min(xs)+51},dy=383,dz={max(zs)-min(zs)+51}")
+        if f"matches {mid} run kill @e[type=minecraft:item,{box}]" not in sweep:
+            bad.append(f"{name}: 掉落物清场范围与模板不符，预期 {box}")
+    return "地图复原后按模板范围清掉落物", bad, True
+
+
 ALL_FATAL = [
+    check_restore_cleanup,
     check_cooldown_feedback,
     check_snapshot,
     check_kit_gate,

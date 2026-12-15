@@ -15,3 +15,8 @@ execute if score #global kitpvp.map matches 11 run function kitpvp:map/toronto/r
 execute if score #global kitpvp.map matches 12 run function kitpvp:map/ocean/restore
 execute if score #global kitpvp.map matches 13 run function kitpvp:map/mineshaft/restore
 execute if score #global kitpvp.map matches 14 run function kitpvp:map/duality/restore
+
+# 容器和实体被替换后才可能产生新掉落。随机图随后归零，补扫不能再读大厅当前选图。
+scoreboard players operation #restored_map kitpvp.game = #global kitpvp.map
+function kitpvp:map/clear_drops
+execute if score #restored_map kitpvp.game matches 1.. run schedule function kitpvp:map/after_restore 2t replace

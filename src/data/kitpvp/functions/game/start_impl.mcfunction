@@ -6,6 +6,7 @@ tag @a remove kitpvp.ready_pending
 
 execute unless score #global kitpvp.map matches 1.. run function kitpvp:map/random
 
+schedule clear kitpvp:map/after_restore
 scoreboard players set #state kitpvp.game 1
 scoreboard players set #global kitpvp.timer 480
 

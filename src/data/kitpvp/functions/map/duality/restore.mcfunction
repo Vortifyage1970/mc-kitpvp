@@ -1,6 +1,6 @@
 # 祭坛（Duality）：2×2×2 共 8 块 48³ 模板，放置原点 (2000,68,2)
 # 盒子：x 2000..2095 / y 68..163 / z 2..97
-kill @e[x=2000,y=68,z=2,dx=96,dy=96,dz=96]
+kill @e[type=!minecraft:player,x=2000,y=68,z=2,dx=96,dy=96,dz=96]
 place template kitpvp:duality1 2000 68 2
 place template kitpvp:duality3 2000 68 50
 place template kitpvp:duality5 2000 116 2

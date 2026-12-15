@@ -620,6 +620,8 @@ execute as @a run scoreboard players operation @s kitpvp.bomb_last = @s kitpvp.b
 execute as @a run scoreboard players operation @s kitpvp.tainted_core_last = @s kitpvp.tainted_core_used
 
 scoreboard players set #global kitpvp.map 0
+schedule clear kitpvp:map/after_restore
+scoreboard players set #restored_map kitpvp.game 0
 scoreboard players set #global kitpvp.map_random 0
 scoreboard players set #global kitpvp.timer 0
 scoreboard players set #state kitpvp.game 0

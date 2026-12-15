@@ -412,6 +412,8 @@ execute as @a[tag=kitpvp.respawn_pending,tag=!kitpvp.spectator] unless entity @s
 
 ## 七、地图复原（`place template`）
 
+复原前清过掉落物，覆盖临时容器仍可能产生新物品。完整入口是 `map/restore`，它在各图 restore 之后立即清理该图范围内的物品实体，再延迟两刻仅在大厅补扫一次。开局和 reload 会取消补扫。新增地图还要更新 `map/clear_drops`，范围由模板水平并集外扩两格。区域清场的 @e 会选到玩家，必须显式排除。复原测试和可选低内存版见 tools/README.md。
+
 1. **模板必须随仓库提交。** 文件在 `src/data/kitpvp/structures/<名字>.nbt`，
    `map/*/restore` 里的 `place template kitpvp:<名字>` 靠它。
    ⚠ 这一行**解析失败**（模板名打错、行首混进全角字符/BOM、写坏的半行）不是"运行时报错"，
@@ -442,7 +444,7 @@ execute as @a[tag=kitpvp.respawn_pending,tag=!kitpvp.spectator] unless entity @s
    固定三步，别自己发明顺序：
 
    ```mcfunction
-   kill @e[x=6621,y=60,z=-47,dx=127,dy=96,dz=98]  # ① 清空这张图范围内的一切实体（玩家不受影响）
+   kill @e[type=!minecraft:player,x=6621,y=60,z=-47,dx=127,dy=96,dz=98]  # ① 清除区域内的非玩家实体
    # ② 方块回滚。顺序有意义：mansion3（西翼 6621 61 -47）和 mansion1 在 x 6651..6668 上重叠 18 格，
    #    两块重叠区内容不同，而世界与 mansion1 一致 ⇒ 先放 3 再放 1，让 1 覆盖重叠区
    place template kitpvp:mansion3 6621 61 -47
@@ -909,14 +911,14 @@ function kitpvp:util/team_join            # 把 team_new 加进 #steam 那套队
 
 ---
 
-## 十八、部署形态：从「局域网 + 内网穿透」改成「租的 2G2核服务器」（2026-11-26）
+## 十八、部署形态（2026-12-16 确认 2 核 4 GB）
 
 只影响**运行环境**，不影响数据包本身；但下面几条以后排查问题时要想起来：
 
-- **内存只有 2G**。常驻负担主要在实体上：地球生灵 / 起义军 / 陷阱师满图陷阱（掉落物也是实体）、
+- **内存 4 GB**。排查内存时同时留意多图结构模板缓存与实体数量，包括地球生灵 / 起义军 / 陷阱师满图陷阱（掉落物也是实体）、
   混沌武器的掉落与清理、音乐引擎（`nbs_*` 是逐玩家分数）。**不要再无上限地加召唤物**；
   "玩家可自由摆放"的技能（陷阱师这种），上限要么低、要么按玩家人数收敛。
-  JVM 建议 `-Xms2G -Xmx2G`，别让堆外和系统抢同一份内存。
+  结合实际 GC 后堆占用、进程驻留内存及系统换页速率评估 JVM 参数，给堆外和系统留空间。
 - **2 核**。tick 预算比本地紧：`tick/slow2` 与 `slow4` 分层的意义在这里放大——
   往每刻车道加东西前，先想清楚能不能降到 2/4 刻跑。
 - **远端玩家延迟高**。依赖"同一 tick 内命中→结算"的手感会变差（烛之武那种 1 刻窗口、

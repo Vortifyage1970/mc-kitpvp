@@ -353,6 +353,8 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─spawn_4.mcfunction
 │   │   │   │   │   ├─spawn_5.mcfunction
 │   │   │   │   │   └─spawn_6.mcfunction
+│   │   │   │   ├─after_restore.mcfunction
+│   │   │   │   ├─clear_drops.mcfunction
 │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   ├─random.mcfunction
 │   │   │   │   ├─restore.mcfunction

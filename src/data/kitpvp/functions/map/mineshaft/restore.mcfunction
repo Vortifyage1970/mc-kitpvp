@@ -1,6 +1,6 @@
 # 矿井：2×2×2 共 8 块 48³ 模板（逐层深入地底）；模板只存方块（导出时忽略实体），复原 = 先按并集清实体，再逐块 place；落点 = 各自结构方块坐标
 # 并集盒：x 4953..5048 / y 38..133 / z 4978..5073
-kill @e[x=4953,y=38,z=4978,dx=96,dy=96,dz=96]
+kill @e[type=!minecraft:player,x=4953,y=38,z=4978,dx=96,dy=96,dz=96]
 place template kitpvp:mineshaft1 4953 38 4978
 place template kitpvp:mineshaft2 4953 86 4978
 place template kitpvp:mineshaft3 5001 38 4978

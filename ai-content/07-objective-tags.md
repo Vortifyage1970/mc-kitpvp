@@ -328,6 +328,7 @@
 | `#lobby` | 大厅物品兜底补发的 60 刻节流计数器（tick） |
 | `#unready` | 大厅"未准备人数"计数（lobby/ready_check，用于"只差 1 人"提醒） |
 | `#cur` | 地图出生点随机游标（map/*/distribute） |
+| `#restored_map` | 本次复原地图编号，供 map/clear_drops 和两刻后的 map/after_restore 使用，避免随机选图归零或大厅改选导致扫错地图。 |
 | `#join_count` | 开局人数校验计数（game/start） |
 | `#pool_size` | 本次抽取的池大小，调用方按映射行数设置。全职业、表、里、星象、地图、地球生灵和魂石共用 `util/random_index`，魂石从 `#soul_count` 复制。 |
 | `#rng` | 抽取结果（从 0 开始），玩家分派前复制到各自的 `kitpvp.rng` 或 `kitpvp.soul_rand`。 |

@@ -3,7 +3,7 @@
 # 地图本体是 104×108：只有第 3 列 8 格、第 3 行 12 格有方块，所以 cobblestone3/6/9 很薄。
 # 模板只存方块（导出时关掉「包含实体」，导出角点上的 structure_block 也已剥掉），故不需要 decor。
 # 复原固定三步的前两步（见 04 §七）：① 按 3×3 并集清空实体 ② place 方块
-kill @e[x=-58,y=57,z=-5046,dx=144,dy=96,dz=144]
+kill @e[type=!minecraft:player,x=-58,y=57,z=-5046,dx=144,dy=96,dz=144]
 place template kitpvp:cobblestone1 -58 57 -5046
 place template kitpvp:cobblestone2 -10 57 -5046
 place template kitpvp:cobblestone3 38 57 -5046
