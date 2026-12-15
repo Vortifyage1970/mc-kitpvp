@@ -1,6 +1,7 @@
-"""构建可选的低内存数据包。原图保留在 src，输出仅写 out/kitpvp-lowmem.zip。"""
+"""Build from map_sources. --install updates src, --full packages original templates."""
 from __future__ import annotations
 
+import argparse
 import gzip
 import re
 import tempfile
@@ -56,8 +57,18 @@ def compact(path: Path, origin: tuple[int, int, int]):
     return commands, gzip.compress(nbt_bytes(name, root), compresslevel=6, mtime=0), len(removed)
 
 
+BEGIN = "# BEGIN generated air"
+END = "# END generated air"
+
+
 def build():
-    dest = ROOT / "out/kitpvp-lowmem.zip"
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--install", action="store_true")
+    mode.add_argument("--full", action="store_true")
+    mode.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    dest = ROOT / "out" / ("kitpvp-full.zip" if args.full else "kitpvp-lowmem.zip")
     dest.parent.mkdir(exist_ok=True)
     modified = {}
     total = 0
@@ -65,23 +76,43 @@ def build():
     for restore in sorted((PACK / "functions/map").glob("*/restore.mcfunction")):
         lines = []
         count = 0
-        for line in restore.read_text(encoding="utf-8").splitlines():
+        text = restore.read_text(encoding="utf-8")
+        original = re.sub(r"(?m)^# BEGIN generated air\n(?:fill [^\n]+\n)+# END generated air\n", "", text)
+        if BEGIN in original or END in original:
+            raise ValueError(f"broken generated region: {restore}")
+        for line in original.splitlines():
             match = PLACE.fullmatch(line)
             if match:
                 template = PACK / "structures" / (match[1] + ".nbt")
                 if template in used:
                     raise ValueError(f"shared template: {template}")
                 used.add(template)
-                fills, data, saved = compact(template, tuple(map(int, match.groups()[1:])))
-                if data:
-                    lines.extend(fills)
-                    modified[template] = data
-                    count += saved
+                source = ROOT / "map_sources" / template.name
+                if args.full:
+                    modified[template] = source.read_bytes()
+                else:
+                    fills, data, saved = compact(source, tuple(map(int, match.groups()[1:])))
+                    if data:
+                        lines.extend([BEGIN, *fills, END])
+                        count += saved
+                    modified[template] = data or source.read_bytes()
             lines.append(line)
-        if count:
+        if original != text or count:
             modified[restore] = ("\n".join(lines) + "\n").encode("utf-8")
         print(f"{restore.parent.name}: {count:,}", flush=True)
         total += count
+    for path, data in modified.items():
+        if args.install:
+            path.write_bytes(data)
+        elif args.check:
+            if path.suffix == ".nbt":
+                same = gzip.decompress(path.read_bytes()) == gzip.decompress(data)
+            else:
+                same = path.read_text("utf8") == data.decode("utf8")
+            if not same:
+                raise ValueError(f"stale generated map: {path}")
+    if args.check:
+        return
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         output = Path(tmp) / dest.name
         with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as pack:

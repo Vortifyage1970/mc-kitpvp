@@ -1,3 +1,79 @@
 # place template <template> [pos] [rotation] [mirror] [integrity] [seed]
+# BEGIN generated air
+fill -1234 83 -719 -1227 109 -712 minecraft:air
+fill -1234 83 -711 -1227 109 -704 minecraft:air
+fill -1234 83 -703 -1227 109 -696 minecraft:air
+fill -1234 83 -695 -1227 109 -688 minecraft:air
+fill -1234 83 -687 -1227 109 -680 minecraft:air
+fill -1234 63 -679 -1227 109 -672 minecraft:air
+fill -1226 83 -719 -1219 109 -712 minecraft:air
+fill -1226 77 -711 -1219 109 -704 minecraft:air
+fill -1226 77 -703 -1219 109 -696 minecraft:air
+fill -1226 75 -695 -1219 109 -688 minecraft:air
+fill -1226 83 -687 -1219 109 -680 minecraft:air
+fill -1226 63 -679 -1219 109 -672 minecraft:air
+fill -1218 83 -719 -1211 109 -712 minecraft:air
+fill -1218 67 -711 -1211 109 -704 minecraft:air
+fill -1218 71 -703 -1211 109 -696 minecraft:air
+fill -1218 68 -695 -1211 109 -688 minecraft:air
+fill -1218 83 -687 -1211 109 -680 minecraft:air
+fill -1218 63 -679 -1211 109 -672 minecraft:air
+fill -1210 83 -719 -1203 109 -712 minecraft:air
+fill -1210 66 -711 -1203 109 -704 minecraft:air
+fill -1210 68 -703 -1203 109 -696 minecraft:air
+fill -1210 67 -695 -1203 109 -688 minecraft:air
+fill -1210 83 -687 -1203 109 -680 minecraft:air
+fill -1210 63 -679 -1203 109 -672 minecraft:air
+fill -1202 83 -719 -1195 109 -712 minecraft:air
+fill -1202 72 -711 -1195 109 -704 minecraft:air
+fill -1202 64 -703 -1195 109 -696 minecraft:air
+fill -1202 68 -695 -1195 109 -688 minecraft:air
+fill -1202 83 -687 -1195 109 -680 minecraft:air
+fill -1202 63 -679 -1195 109 -672 minecraft:air
+fill -1194 83 -719 -1187 109 -712 minecraft:air
+fill -1194 68 -711 -1187 109 -704 minecraft:air
+fill -1194 72 -703 -1187 109 -696 minecraft:air
+fill -1194 73 -695 -1187 109 -688 minecraft:air
+fill -1194 83 -687 -1187 109 -680 minecraft:air
+fill -1194 63 -679 -1187 109 -672 minecraft:air
+# END generated air
 place template kitpvp:xian1 -1234 62 -719
+# BEGIN generated air
+fill -1186 83 -719 -1179 109 -712 minecraft:air
+fill -1186 72 -711 -1179 109 -704 minecraft:air
+fill -1186 77 -703 -1179 109 -696 minecraft:air
+fill -1186 78 -695 -1179 109 -688 minecraft:air
+fill -1186 83 -687 -1179 109 -680 minecraft:air
+fill -1186 63 -679 -1179 109 -672 minecraft:air
+fill -1178 83 -719 -1171 109 -712 minecraft:air
+fill -1178 83 -711 -1171 109 -704 minecraft:air
+fill -1178 83 -703 -1171 109 -696 minecraft:air
+fill -1178 83 -695 -1171 109 -688 minecraft:air
+fill -1178 83 -687 -1171 109 -680 minecraft:air
+fill -1178 63 -679 -1171 109 -672 minecraft:air
+fill -1170 63 -719 -1163 109 -712 minecraft:air
+fill -1170 63 -711 -1163 109 -704 minecraft:air
+fill -1170 63 -703 -1163 109 -696 minecraft:air
+fill -1170 63 -695 -1163 109 -688 minecraft:air
+fill -1170 63 -687 -1163 109 -680 minecraft:air
+fill -1170 63 -679 -1163 109 -672 minecraft:air
+fill -1162 63 -719 -1155 109 -712 minecraft:air
+fill -1162 63 -711 -1155 109 -704 minecraft:air
+fill -1162 63 -703 -1155 109 -696 minecraft:air
+fill -1162 63 -695 -1155 109 -688 minecraft:air
+fill -1162 63 -687 -1155 109 -680 minecraft:air
+fill -1162 63 -679 -1155 109 -672 minecraft:air
+fill -1154 63 -719 -1147 109 -712 minecraft:air
+fill -1154 63 -711 -1147 109 -704 minecraft:air
+fill -1154 63 -703 -1147 109 -696 minecraft:air
+fill -1154 63 -695 -1147 109 -688 minecraft:air
+fill -1154 63 -687 -1147 109 -680 minecraft:air
+fill -1154 63 -679 -1147 109 -672 minecraft:air
+fill -1146 63 -719 -1139 109 -712 minecraft:air
+fill -1146 63 -711 -1139 109 -704 minecraft:air
+fill -1146 63 -703 -1139 109 -696 minecraft:air
+fill -1146 63 -695 -1139 109 -688 minecraft:air
+fill -1146 63 -687 -1139 109 -680 minecraft:air
+fill -1146 63 -679 -1139 109 -672 minecraft:air
+# END generated air
 place template kitpvp:xian2 -1186 62 -719

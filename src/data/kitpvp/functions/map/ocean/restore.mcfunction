@@ -1,7 +1,190 @@
 # 海洋：2×3 块 48³ 拼图，ocean1 在西北角；落点 = 各结构方块的坐标
+# BEGIN generated air
+fill -7023 78 -7066 -7016 99 -7059 minecraft:air
+fill -7023 72 -7058 -7016 99 -7051 minecraft:air
+fill -7023 66 -7050 -7016 99 -7043 minecraft:air
+fill -7023 65 -7042 -7016 99 -7035 minecraft:air
+fill -7023 64 -7034 -7016 99 -7027 minecraft:air
+fill -7015 71 -7066 -7008 99 -7059 minecraft:air
+fill -7015 71 -7058 -7008 99 -7051 minecraft:air
+fill -7015 74 -7050 -7008 99 -7043 minecraft:air
+fill -7015 74 -7042 -7008 99 -7035 minecraft:air
+fill -7015 65 -7034 -7008 99 -7027 minecraft:air
+fill -7007 66 -7066 -7000 99 -7059 minecraft:air
+fill -7007 71 -7058 -7000 99 -7051 minecraft:air
+fill -7007 80 -7050 -7000 99 -7043 minecraft:air
+fill -7007 79 -7042 -7000 99 -7035 minecraft:air
+fill -7007 64 -7034 -7000 99 -7027 minecraft:air
+fill -6999 64 -7066 -6992 99 -7059 minecraft:air
+fill -6999 66 -7058 -6992 99 -7051 minecraft:air
+fill -6999 81 -7050 -6992 99 -7043 minecraft:air
+fill -6999 83 -7042 -6992 99 -7035 minecraft:air
+fill -6999 69 -7034 -6992 99 -7027 minecraft:air
+fill -6991 67 -7066 -6984 99 -7059 minecraft:air
+fill -6991 65 -7058 -6984 99 -7051 minecraft:air
+fill -6991 83 -7050 -6984 99 -7043 minecraft:air
+fill -6991 83 -7042 -6984 99 -7035 minecraft:air
+fill -6991 66 -7034 -6984 99 -7027 minecraft:air
+# END generated air
 place template kitpvp:ocean1 -7031 52 -7074
+# BEGIN generated air
+fill -6983 72 -7066 -6976 99 -7059 minecraft:air
+fill -6983 74 -7058 -6976 99 -7051 minecraft:air
+fill -6983 79 -7050 -6976 99 -7043 minecraft:air
+fill -6983 80 -7042 -6976 99 -7035 minecraft:air
+fill -6983 74 -7034 -6976 99 -7027 minecraft:air
+fill -6967 53 -7074 -6960 99 -7067 minecraft:air
+fill -6967 53 -7066 -6960 99 -7059 minecraft:air
+fill -6967 53 -7058 -6960 99 -7051 minecraft:air
+fill -6967 53 -7050 -6960 99 -7043 minecraft:air
+fill -6967 53 -7042 -6960 99 -7035 minecraft:air
+fill -6967 53 -7034 -6960 99 -7027 minecraft:air
+fill -6959 53 -7074 -6952 99 -7067 minecraft:air
+fill -6959 53 -7066 -6952 99 -7059 minecraft:air
+fill -6959 53 -7058 -6952 99 -7051 minecraft:air
+fill -6959 53 -7050 -6952 99 -7043 minecraft:air
+fill -6959 53 -7042 -6952 99 -7035 minecraft:air
+fill -6959 53 -7034 -6952 99 -7027 minecraft:air
+fill -6951 53 -7074 -6944 99 -7067 minecraft:air
+fill -6951 53 -7066 -6944 99 -7059 minecraft:air
+fill -6951 53 -7058 -6944 99 -7051 minecraft:air
+fill -6951 53 -7050 -6944 99 -7043 minecraft:air
+fill -6951 53 -7042 -6944 99 -7035 minecraft:air
+fill -6951 53 -7034 -6944 99 -7027 minecraft:air
+fill -6943 53 -7074 -6936 99 -7067 minecraft:air
+fill -6943 53 -7066 -6936 99 -7059 minecraft:air
+fill -6943 53 -7058 -6936 99 -7051 minecraft:air
+fill -6943 53 -7050 -6936 99 -7043 minecraft:air
+fill -6943 53 -7042 -6936 99 -7035 minecraft:air
+fill -6943 53 -7034 -6936 99 -7027 minecraft:air
+# END generated air
 place template kitpvp:ocean2 -6983 52 -7074
+# BEGIN generated air
+fill -7023 76 -7026 -7016 99 -7019 minecraft:air
+fill -7023 68 -7018 -7016 99 -7011 minecraft:air
+fill -7023 68 -7010 -7016 99 -7003 minecraft:air
+fill -7023 71 -7002 -7016 99 -6995 minecraft:air
+fill -7023 72 -6994 -7016 99 -6987 minecraft:air
+fill -7023 71 -6986 -7016 99 -6979 minecraft:air
+fill -7015 71 -7026 -7008 99 -7019 minecraft:air
+fill -7015 71 -7018 -7008 99 -7011 minecraft:air
+fill -7015 68 -7010 -7008 99 -7003 minecraft:air
+fill -7015 73 -6986 -7008 99 -6979 minecraft:air
+fill -7007 73 -7026 -7000 99 -7019 minecraft:air
+fill -7007 73 -7018 -7000 99 -7011 minecraft:air
+fill -7007 67 -7010 -7000 99 -7003 minecraft:air
+fill -7007 75 -6986 -7000 99 -6979 minecraft:air
+fill -6999 70 -7026 -6992 99 -7019 minecraft:air
+fill -6999 70 -7018 -6992 99 -7011 minecraft:air
+fill -6999 67 -7010 -6992 99 -7003 minecraft:air
+fill -6999 89 -6994 -6992 99 -6987 minecraft:air
+fill -6999 70 -6986 -6992 99 -6979 minecraft:air
+fill -6991 73 -7026 -6984 99 -7019 minecraft:air
+fill -6991 75 -7018 -6984 99 -7011 minecraft:air
+fill -6991 71 -7010 -6984 99 -7003 minecraft:air
+fill -6991 68 -7002 -6984 99 -6995 minecraft:air
+fill -6991 66 -6994 -6984 99 -6987 minecraft:air
+fill -6991 66 -6986 -6984 99 -6979 minecraft:air
+# END generated air
 place template kitpvp:ocean3 -7031 52 -7026
+# BEGIN generated air
+fill -6983 73 -7026 -6976 99 -7019 minecraft:air
+fill -6983 73 -7018 -6976 99 -7011 minecraft:air
+fill -6983 70 -7010 -6976 99 -7003 minecraft:air
+fill -6983 64 -7002 -6976 99 -6995 minecraft:air
+fill -6983 68 -6994 -6976 99 -6987 minecraft:air
+fill -6983 72 -6986 -6976 99 -6979 minecraft:air
+fill -6967 53 -7026 -6960 99 -7019 minecraft:air
+fill -6967 53 -7018 -6960 99 -7011 minecraft:air
+fill -6967 53 -7010 -6960 99 -7003 minecraft:air
+fill -6967 53 -7002 -6960 99 -6995 minecraft:air
+fill -6967 53 -6994 -6960 99 -6987 minecraft:air
+fill -6967 53 -6986 -6960 99 -6979 minecraft:air
+fill -6959 53 -7026 -6952 99 -7019 minecraft:air
+fill -6959 53 -7018 -6952 99 -7011 minecraft:air
+fill -6959 53 -7010 -6952 99 -7003 minecraft:air
+fill -6959 53 -7002 -6952 99 -6995 minecraft:air
+fill -6959 53 -6994 -6952 99 -6987 minecraft:air
+fill -6959 53 -6986 -6952 99 -6979 minecraft:air
+fill -6951 53 -7026 -6944 99 -7019 minecraft:air
+fill -6951 53 -7018 -6944 99 -7011 minecraft:air
+fill -6951 53 -7010 -6944 99 -7003 minecraft:air
+fill -6951 53 -7002 -6944 99 -6995 minecraft:air
+fill -6951 53 -6994 -6944 99 -6987 minecraft:air
+fill -6951 53 -6986 -6944 99 -6979 minecraft:air
+fill -6943 53 -7026 -6936 99 -7019 minecraft:air
+fill -6943 53 -7018 -6936 99 -7011 minecraft:air
+fill -6943 53 -7010 -6936 99 -7003 minecraft:air
+fill -6943 53 -7002 -6936 99 -6995 minecraft:air
+fill -6943 53 -6994 -6936 99 -6987 minecraft:air
+fill -6943 53 -6986 -6936 99 -6979 minecraft:air
+# END generated air
 place template kitpvp:ocean4 -6983 52 -7026
+# BEGIN generated air
+fill -7031 53 -6962 -7024 99 -6955 minecraft:air
+fill -7031 53 -6954 -7024 99 -6947 minecraft:air
+fill -7031 53 -6946 -7024 99 -6939 minecraft:air
+fill -7031 53 -6938 -7024 99 -6931 minecraft:air
+fill -7023 71 -6978 -7016 99 -6971 minecraft:air
+fill -7023 53 -6962 -7016 99 -6955 minecraft:air
+fill -7023 53 -6954 -7016 99 -6947 minecraft:air
+fill -7023 53 -6946 -7016 99 -6939 minecraft:air
+fill -7023 53 -6938 -7016 99 -6931 minecraft:air
+fill -7015 74 -6978 -7008 99 -6971 minecraft:air
+fill -7015 53 -6962 -7008 99 -6955 minecraft:air
+fill -7015 53 -6954 -7008 99 -6947 minecraft:air
+fill -7015 53 -6946 -7008 99 -6939 minecraft:air
+fill -7015 53 -6938 -7008 99 -6931 minecraft:air
+fill -7007 75 -6978 -7000 99 -6971 minecraft:air
+fill -7007 53 -6962 -7000 99 -6955 minecraft:air
+fill -7007 53 -6954 -7000 99 -6947 minecraft:air
+fill -7007 53 -6946 -7000 99 -6939 minecraft:air
+fill -7007 53 -6938 -7000 99 -6931 minecraft:air
+fill -6999 71 -6978 -6992 99 -6971 minecraft:air
+fill -6999 53 -6962 -6992 99 -6955 minecraft:air
+fill -6999 53 -6954 -6992 99 -6947 minecraft:air
+fill -6999 53 -6946 -6992 99 -6939 minecraft:air
+fill -6999 53 -6938 -6992 99 -6931 minecraft:air
+fill -6991 64 -6978 -6984 99 -6971 minecraft:air
+fill -6991 53 -6962 -6984 99 -6955 minecraft:air
+fill -6991 53 -6954 -6984 99 -6947 minecraft:air
+fill -6991 53 -6946 -6984 99 -6939 minecraft:air
+fill -6991 53 -6938 -6984 99 -6931 minecraft:air
+# END generated air
 place template kitpvp:ocean5 -7031 52 -6978
+# BEGIN generated air
+fill -6983 65 -6978 -6976 99 -6971 minecraft:air
+fill -6983 53 -6962 -6976 99 -6955 minecraft:air
+fill -6983 53 -6954 -6976 99 -6947 minecraft:air
+fill -6983 53 -6946 -6976 99 -6939 minecraft:air
+fill -6983 53 -6938 -6976 99 -6931 minecraft:air
+fill -6975 53 -6962 -6968 99 -6955 minecraft:air
+fill -6975 53 -6954 -6968 99 -6947 minecraft:air
+fill -6975 53 -6946 -6968 99 -6939 minecraft:air
+fill -6975 53 -6938 -6968 99 -6931 minecraft:air
+fill -6967 53 -6978 -6960 99 -6971 minecraft:air
+fill -6967 53 -6970 -6960 99 -6963 minecraft:air
+fill -6967 53 -6962 -6960 99 -6955 minecraft:air
+fill -6967 53 -6954 -6960 99 -6947 minecraft:air
+fill -6967 53 -6946 -6960 99 -6939 minecraft:air
+fill -6967 53 -6938 -6960 99 -6931 minecraft:air
+fill -6959 53 -6978 -6952 99 -6971 minecraft:air
+fill -6959 53 -6970 -6952 99 -6963 minecraft:air
+fill -6959 53 -6962 -6952 99 -6955 minecraft:air
+fill -6959 53 -6954 -6952 99 -6947 minecraft:air
+fill -6959 53 -6946 -6952 99 -6939 minecraft:air
+fill -6959 53 -6938 -6952 99 -6931 minecraft:air
+fill -6951 53 -6978 -6944 99 -6971 minecraft:air
+fill -6951 53 -6970 -6944 99 -6963 minecraft:air
+fill -6951 53 -6962 -6944 99 -6955 minecraft:air
+fill -6951 53 -6954 -6944 99 -6947 minecraft:air
+fill -6951 53 -6946 -6944 99 -6939 minecraft:air
+fill -6951 53 -6938 -6944 99 -6931 minecraft:air
+fill -6943 53 -6978 -6936 99 -6971 minecraft:air
+fill -6943 53 -6970 -6936 99 -6963 minecraft:air
+fill -6943 53 -6962 -6936 99 -6955 minecraft:air
+fill -6943 53 -6954 -6936 99 -6947 minecraft:air
+fill -6943 53 -6946 -6936 99 -6939 minecraft:air
+fill -6943 53 -6938 -6936 99 -6931 minecraft:air
+# END generated air
 place template kitpvp:ocean6 -6983 52 -6978

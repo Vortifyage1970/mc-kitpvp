@@ -52,7 +52,7 @@ python tools/build_lowmem.py
 python tools/bench_restore.py --lowmem
 ```
 
-普通版读取 src。低内存版读取 `out/kitpvp-lowmem.zip`，每次改动数据包后都要重新构建。安装时二选一，禁止同时加载两个同名空间的数据包。切回普通版时移走压缩包，换回同版本 src 的内容。使用原版默认的方块修改上限，每条新增 fill 最多 3008 格。
+默认测试和部署使用 src 中的低内存版。完整模板保存在 map_sources/。更新地图时修改完整模板和 restore 中生成区以外的命令，再运行 `python tools/build_lowmem.py --install` 更新 src，使用 `--check` 校验。无参数生成 out/kitpvp-lowmem.zip 供 --lowmem 测试，使用 --full 生成 out/kitpvp-full.zip 供回退。只安装一个版本。每条新增 fill 最多 3008 格。
 
 构建时只处理完整的 48³ 单调色板无实体模板。按 8×8 列找顶部连续至少 8 层的纯空气，保留底层。把这些空气的复原移到对应 place template 之前的 fill 指令，保留所有非空气记录、缺失格、容器数据、原有拼块顺序和源文件。低内存版必须走整张图的 restore，单独放置一个压缩后的模板不能清除这些位置。
 

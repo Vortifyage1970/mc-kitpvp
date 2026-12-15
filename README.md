@@ -138,3 +138,7 @@ git push deploy main     # 真正上线：deploy = ssh://root@<服务器>/opt/mc
 ## 说明
 
 本项目仅供朋友之间自娱自乐，不保证平衡性与兼容性。
+
+### 地图模板维护
+
+`src` 可直接部署，默认使用低内存模板。完整原件保存在 `map_sources/`。更新和回退方法见 [测试与构建说明](tools/README.md#地图复原和堆占用对照)。
