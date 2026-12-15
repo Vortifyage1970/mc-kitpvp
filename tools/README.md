@@ -42,6 +42,22 @@ python tools/smoke.py --keep     # 跑完不关，方便继续手测
 
 测试服的 `server.properties` 需要开 RCON（默认连 `127.0.0.1:25578`，密码 `testpw`；可用 `MC_RCON_HOST/PORT/PASS` 覆盖）。
 
+### 地图复原和堆占用对照
+
+在仓库根目录执行。使用与 smoke 相同的 `MC_TEST_SERVER`、`MC_JAVA`，需要已接受 EULA 的原版 1.20.1 服务端，以及带 jcmd 的 JDK（默认 G1）。测试只复制 server.jar 和 eula.txt，在 out 下创建临时超平坦世界，端口随机且仅监听本机。每次运行后关服并移除临时世界。
+
+```powershell
+python tools/bench_restore.py
+python tools/build_lowmem.py
+python tools/bench_restore.py --lowmem
+```
+
+普通版读取 src。低内存版读取 `out/kitpvp-lowmem.zip`，每次改动数据包后都要重新构建。安装时二选一，禁止同时加载两个同名空间的数据包。切回普通版时移走压缩包，换回同版本 src 的内容。使用原版默认的方块修改上限，每条新增 fill 最多 3008 格。
+
+构建时只处理完整的 48³ 单调色板无实体模板。按 8×8 列找顶部连续至少 8 层的纯空气，保留底层。把这些空气的复原移到对应 place template 之前的 fill 指令，保留所有非空气记录、缺失格、容器数据、原有拼块顺序和源文件。低内存版必须走整张图的 restore，单独放置一个压缩后的模板不能清除这些位置。
+
+测试会依次加载九张图，在豪宅、地球做重复复原和额外箱子掉物回归。比较最后一张图释放强加载、等待 6 秒后的 post-GC 数字与 reload 后的数字。强制 GC 只用于临时服测量，数值不代表进程总内存或线上峰值。命令旁的秒数包含本地通信耗时，不能当作 MSPT。测试没有真人玩家，不能覆盖真实存档内的区块卸载时序。
+
 ## 三、生成器（改了对应内容就要重跑）
 
 | 脚本 | 什么时候跑 |

@@ -1,0 +1,145 @@
+"""Exercise map restores on a disposable 1.20.1 server, never an existing world."""
+from __future__ import annotations
+
+import argparse
+import re
+import secrets
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import rcon
+import smoke
+
+
+def sample(java, pid):
+    jcmd = java.with_name("jcmd" + java.suffix)
+    def inspect(cmd):
+        return subprocess.check_output([jcmd, str(pid), cmd], timeout=30).decode(errors="replace")
+    inspect("GC.run")
+    info = inspect("GC.heap_info")
+    used = re.search(r"heap.*used (\d+)K", info)
+    if not used:
+        raise RuntimeError(info)
+    print(f"post-GC {int(used[1])/1024:.1f} MiB", flush=True)
+
+
+def benchmark(run, sample_heap):
+    run("gamerule doMobSpawning false")
+    run("gamerule randomTickSpeed 0")
+    sample_heap()
+    for mid, name in [(9,"mansion"),(7,"earth"),(11,"toronto"),(10,"cobblestone"),(13,"mineshaft"),(14,"duality"),(12,"ocean"),(1,"desert"),(3,"snow")]:
+        body=(smoke.SRC/"data/kitpvp/functions/map"/name/"restore.mcfunction").read_text("utf8")
+        parts=re.findall(r"^place template kitpvp:\w+ (-?\d+) (-?\d+) (-?\d+)",body,re.M)
+        xs,ys,zs=zip(*[tuple(map(int,p)) for p in parts])
+        x,z=min(xs),min(zs)
+        x2,z2=max(xs)+48,max(zs)+48
+        print(name,run(f"forceload add {x} {z} {x2} {z2}"),flush=True)
+        for _ in range(150):
+            if "passed" in run(f"execute if loaded {x} 70 {z} if loaded {x2} 70 {z2} if loaded {x} 70 {z2} if loaded {x2} 70 {z}").lower():
+                break
+            time.sleep(.2)
+        else:
+            raise RuntimeError("chunks not ready")
+        time.sleep(1)
+        if name == "mansion":
+            pos = f"{x+8} 130 {z+8}"
+            run("summon minecraft:cow " + pos + " {NoAI:1b,NoGravity:1b,UUID:[I;1,2,3,4]}")
+            probe = "data get entity 00000001-0000-0002-0000-000300000004 DeathTime"
+            print("before death", run(probe))
+            run("kill @e[type=cow]")
+            print("during death", run(probe))
+            time.sleep(1.7)
+            print("after death", run(probe))
+        run(f"scoreboard players set #global kitpvp.map {mid}")
+        for trial in range(3 if name in ('earth','mansion') else 1):
+            if trial==2:
+                run(f"setblock {x+8} {max(ys)+44} {z+8} minecraft:chest")
+                reply = run(f"item replace block {x+8} {max(ys)+44} {z+8} container.0 with minecraft:diamond 13")
+                if "Replaced" not in reply:
+                    raise RuntimeError(reply)
+            t=time.monotonic()
+            print(run("function kitpvp:game/reset"),round(time.monotonic()-t,2),flush=True)
+            time.sleep(1.5)
+            if "passed" in run('execute if entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}]').lower():
+                raise RuntimeError(f"{name}: leftover diamond")
+            if trial == 2 and "passed" in run(f"execute if block {x+8} {max(ys)+44} {z+8} minecraft:chest").lower():
+                raise RuntimeError(f"{name}: temporary container not restored")
+            pos={"mansion":"6661 77 -10","earth":"-687 95 -677"}.get(name)
+            if pos:
+                stock = run("data get block "+pos+" Items[0].id")
+                print("stock", stock, flush=True)
+                expected = "dried_kelp" if name == "mansion" else "ender_eye"
+                if expected not in stock:
+                    raise RuntimeError(stock)
+            sample_heap()
+        run(f"forceload remove {x} {z} {x2} {z2}")
+    time.sleep(6)
+    sample_heap()
+    print(run("reload"),flush=True)
+    time.sleep(6)
+    sample_heap()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lowmem", action="store_true")
+    args = parser.parse_args()
+    out = smoke.ROOT / "out"
+    out.mkdir(exist_ok=True)
+    base, java = smoke.SERVER_DIR, smoke.JAVA
+    with tempfile.TemporaryDirectory(prefix="kitpvp-bench-",dir=out) as tmp:
+        d=Path(tmp)
+        for file in ("server.jar","eula.txt"):
+            shutil.copy2(base/file,d/file)
+        if args.lowmem:
+            target = d / "world/datapacks"
+            target.mkdir(parents=True)
+            shutil.copy2(out / "kitpvp-lowmem.zip", target)
+        else:
+            shutil.copytree(smoke.SRC, d / "world/datapacks/kitpvp")
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1",0))
+            port=sock.getsockname()[1]
+        key=secrets.token_hex(18)
+        (d/"server.properties").write_text(
+            f"server-ip=127.0.0.1\nserver-port=0\nenable-rcon=true\nrcon.port={port}\nrcon.password={key}\n"
+            "level-type=minecraft:flat\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\n")
+        def run(cmd):
+            return rcon.run([cmd],host="127.0.0.1",port=port,password=key)[0].split("\n",1)[1].strip()
+        with (d/"run.log").open("wb") as log:
+            proc=subprocess.Popen([str(java),"-Xms512M","-Xmx2G","-XX:ActiveProcessorCount=2","-jar","server.jar","nogui"],cwd=d,stdout=log,stderr=subprocess.STDOUT)
+            try:
+                for _ in range(120):
+                    if proc.poll() is not None:
+                        raise RuntimeError("server terminated")
+                    try:
+                        if "players" in run("list"):
+                            break
+                    except OSError:
+                        time.sleep(1)
+                else:
+                    raise RuntimeError("startup timeout")
+                benchmark(run,lambda: sample(java,proc.pid))
+                errors = [line for line in (d/"run.log").read_text("utf8", errors="replace").splitlines()
+                          if "Failed to load function" in line or "Whilst parsing" in line]
+                if errors:
+                    raise RuntimeError(errors[:3])
+            except BaseException:
+                print((d/"run.log").read_text("utf8", errors="replace")[-5500:])
+                raise
+            finally:
+                if proc.poll() is None:
+                    try:
+                        run("stop")
+                        proc.wait(timeout=40)
+                    except (OSError,subprocess.TimeoutExpired):
+                        proc.terminate()
+                        proc.wait(timeout=15)
+
+
+if __name__=="__main__":
+    main()
