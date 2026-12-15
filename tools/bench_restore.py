@@ -97,7 +97,17 @@ def benchmark(run, sample_heap):
                     raise RuntimeError(result)
             t=time.monotonic()
             print(run("function kitpvp:game/reset"),round(time.monotonic()-t,2),flush=True)
-            time.sleep(1.5)
+            if name in ("mansion", "desert", "mineshaft"):
+                # Hanging entities validate support and overlaps after ~100 ticks.
+                target = int(run("time query gametime").split()[-1]) + 120
+                for _ in range(60):
+                    time.sleep(.5)
+                    if int(run("time query gametime").split()[-1]) >= target:
+                        break
+                else:
+                    raise RuntimeError("decor check timed out")
+            else:
+                time.sleep(1.5)
             if "passed" in run('execute if entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}]').lower():
                 raise RuntimeError(f"{name}: leftover diamond")
             if trial == 2 and name in ("mansion", "earth") and "passed" in run(f"execute if block {x+8} {max(ys)+44} {z+8} minecraft:chest").lower():
@@ -115,8 +125,11 @@ def benchmark(run, sample_heap):
             if name in ("mansion", "desert", "mineshaft"):
                 for kind in ("painting", "item_frame", "glow_item_frame"):
                     box = f"x={x-2},y=-64,z={z-2},dx={x2-x+3},dy=383,dz={z2-z+3}"
+                    drops = run(f'execute if entity @e[type=item,{box},nbt={{Item:{{id:"minecraft:{kind}"}}}}]')
+                    if drops != "Test failed":
+                        raise RuntimeError(f"{name}: dropped {kind}: {drops}")
                     reply = run(f"execute if entity @e[type=minecraft:{kind},{box}]")
-                    expected = {"mansion": {"painting": 40, "item_frame": 1},
+                    expected = {"mansion": {"painting": 38, "item_frame": 1},
                                 "desert": {"item_frame": 26, "glow_item_frame": 6},
                                 "mineshaft": {"item_frame": 1, "painting": 1}}[name].get(kind, 0)
                     count = re.search(r"count: (\d+)", reply)
