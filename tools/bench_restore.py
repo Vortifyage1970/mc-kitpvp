@@ -56,6 +56,32 @@ def check_core(run):
     print("Toronto cooldown checks passed")
 
 
+def check_round(run):
+    def expect(state):
+        if "passed" not in run(f"execute if score #state kitpvp.game matches {state}").lower():
+            raise RuntimeError(f"expected round state {state}")
+
+    run("function kitpvp:game/end")
+    expect(0)
+    run("scoreboard players set #global kitpvp.map 0")
+    run("scoreboard players set #state kitpvp.game 1")
+    run("function kitpvp:game/end")
+    expect(2)
+    run("function kitpvp:debug/force_reset")
+    expect(0)
+    run("scoreboard players set #state kitpvp.game 1")
+    run("function kitpvp:game/finish_reset")
+    expect(1)
+    run("function kitpvp:game/end")
+    expect(2)
+    for _ in range(50):
+        time.sleep(.5)
+        if "passed" in run("execute if score #state kitpvp.game matches 0").lower():
+            break
+    expect(0)
+    print("Round transition checks passed")
+
+
 def benchmark(run, sample_heap):
     run("gamerule doMobSpawning false")
     run("gamerule randomTickSpeed 0")
@@ -190,6 +216,7 @@ def main():
                 else:
                     raise RuntimeError("startup timeout")
                 check_core(run)
+                check_round(run)
                 if not args.core_only:
                     benchmark(run,lambda: sample(java,proc.pid))
                 errors = [line for line in (d/"run.log").read_text("utf8", errors="replace").splitlines()

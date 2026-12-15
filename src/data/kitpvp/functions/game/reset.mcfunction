@@ -1,4 +1,5 @@
-# 结算清理：game/end 用 schedule 在 200 刻后调用（设计文档 2.11 第 3~7 步）
+# 手动和定时重置共用入口。先取消旧回调，再安排本次复原的补扫。
+function kitpvp:game/cancel_pending
 execute as @a run function kitpvp:util/clear_player
 
 # iLsacuL 再清一遍：结算到重置这 10 秒里玩家还可能把新蛋放出来（见 04 §十四）
