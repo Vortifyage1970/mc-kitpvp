@@ -250,8 +250,8 @@ def cmd_emit_paintings(path: Path, out: Path) -> int:
         facing = nb["facing"][1]
         variant = nb["variant"][1]
         lines.append(
-            'summon minecraft:painting %d %d %d {TileX:%d,TileY:%d,TileZ:%d,facing:%db,variant:"%s"}'
-            % (tx, ty, tz, tx, ty, tz, facing, variant))
+            'summon minecraft:painting %d %d %d {Pos:[%dd,%dd,%dd],TileX:%d,TileY:%d,TileZ:%d,facing:%db,variant:"%s"}'
+            % (tx, ty, tz, tx, ty, tz, tx, ty, tz, facing, variant))
         n += 1
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("%s  →  %s（%d 幅画）" % (path.name, out.as_posix(), n))
@@ -279,7 +279,11 @@ def cmd_emit_entities(path: Path, out: Path, origin, decor: bool = False) -> int
         kept = _prepare_entity(nb, eid, decor)
         if eid in _HANGING and "blockPos" in e:
             bx, by, bz = e["blockPos"][1]
-            coord = "%d %d %d" % (bx + ox, by + oy, bz + oz)
+            anchor = (int(bx + ox), int(by + oy), int(bz + oz))
+            coord = "%d %d %d" % anchor
+            kept["Pos"] = (9, _L(6, list(anchor)))
+            for axis, value in zip("XYZ", anchor):
+                kept["Tile" + axis] = (3, value)
         else:
             px, py, pz = e["pos"][1]
             coord = "%s %s %s" % (_num(px + ox), _num(py + oy), _num(pz + oz))

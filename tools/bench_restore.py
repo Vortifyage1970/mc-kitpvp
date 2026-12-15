@@ -83,18 +83,24 @@ def benchmark(run, sample_heap):
             time.sleep(1.7)
             print("after death", run(probe))
         run(f"scoreboard players set #global kitpvp.map {mid}")
-        for trial in range(3 if name in ('earth','mansion') else 1):
-            if trial==2:
+        for trial in range(3 if name in ('earth','mansion','desert','mineshaft') else 1):
+            if trial==2 and name in ("mansion", "earth"):
                 run(f"setblock {x+8} {max(ys)+44} {z+8} minecraft:chest")
                 reply = run(f"item replace block {x+8} {max(ys)+44} {z+8} container.0 with minecraft:diamond 13")
                 if "Replaced" not in reply:
                     raise RuntimeError(reply)
+            spot = f"{x+8} 135 {z+8}"
+            for mob, nbt in (("experience_orb", "Value:1"), ("marker", 'Tags:["kitpvp.spawn_anchor"]'),
+                             ("cow", 'NoAI:1b,Tags:["kitpvp.earth_minion"]')):
+                result = run(f"summon minecraft:{mob} {spot} {{{nbt}}}")
+                if "Summoned" not in result:
+                    raise RuntimeError(result)
             t=time.monotonic()
             print(run("function kitpvp:game/reset"),round(time.monotonic()-t,2),flush=True)
             time.sleep(1.5)
             if "passed" in run('execute if entity @e[type=item,nbt={Item:{id:"minecraft:diamond"}}]').lower():
                 raise RuntimeError(f"{name}: leftover diamond")
-            if trial == 2 and "passed" in run(f"execute if block {x+8} {max(ys)+44} {z+8} minecraft:chest").lower():
+            if trial == 2 and name in ("mansion", "earth") and "passed" in run(f"execute if block {x+8} {max(ys)+44} {z+8} minecraft:chest").lower():
                 raise RuntimeError(f"{name}: temporary container not restored")
             pos={"mansion":"6661 77 -10","earth":"-687 95 -677"}.get(name)
             if pos:
@@ -103,6 +109,21 @@ def benchmark(run, sample_heap):
                 expected = "dried_kelp" if name == "mansion" else "ender_eye"
                 if expected not in stock:
                     raise RuntimeError(stock)
+            for selector in ("type=experience_orb", "tag=kitpvp.spawn_anchor", "tag=kitpvp.earth_minion"):
+                if "passed" in run(f"execute positioned {spot} if entity @e[{selector},distance=..64]").lower():
+                    raise RuntimeError(f"{name}: residual {selector}")
+            if name in ("mansion", "desert", "mineshaft"):
+                for kind in ("painting", "item_frame", "glow_item_frame"):
+                    box = f"x={x-2},y=-64,z={z-2},dx={x2-x+3},dy=383,dz={z2-z+3}"
+                    reply = run(f"execute if entity @e[type=minecraft:{kind},{box}]")
+                    expected = {"mansion": {"painting": 40, "item_frame": 1},
+                                "desert": {"item_frame": 26, "glow_item_frame": 6},
+                                "mineshaft": {"item_frame": 1, "painting": 1}}[name].get(kind, 0)
+                    count = re.search(r"count: (\d+)", reply)
+                    actual = int(count[1]) if count else (0 if reply == "Test failed" else -1)
+                    if actual != expected:
+                        raise RuntimeError(f"{name} {kind}: expected {expected}, got {reply}")
+                print(name, trial, "decor verified")
             sample_heap()
         run(f"forceload remove {x} {z} {x2} {z2}")
     time.sleep(6)
@@ -156,7 +177,7 @@ def main():
                 if not args.core_only:
                     benchmark(run,lambda: sample(java,proc.pid))
                 errors = [line for line in (d/"run.log").read_text("utf8", errors="replace").splitlines()
-                          if "Failed to load function" in line or "Whilst parsing" in line]
+                          if "Failed to load function" in line or "Whilst parsing" in line or "Hanging entity at invalid position" in line]
                 if errors:
                     raise RuntimeError(errors[:3])
             except BaseException:

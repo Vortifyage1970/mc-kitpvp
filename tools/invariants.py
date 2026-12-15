@@ -566,7 +566,7 @@ def check_restore_cleanup() -> tuple[str, list[str], bool]:
         # 模板边长 48，选择器 dx/dz 含起点，左右各留两格。
         box = (f"x={min(xs)-2},y=-64,z={min(zs)-2},"
                f"dx={max(xs)-min(xs)+51},dy=383,dz={max(zs)-min(zs)+51}")
-        if f"matches {mid} run kill @e[type=minecraft:item,{box}]" not in sweep:
+        if f"matches {mid} run kill @e[type=#kitpvp:round_drops,{box}]" not in sweep:
             bad.append(f"{name}: 掉落物清场范围与模板不符，预期 {box}")
     return "地图复原后按模板范围清掉落物", bad, True
 

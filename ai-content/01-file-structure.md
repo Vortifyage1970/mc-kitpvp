@@ -3221,6 +3221,8 @@ D:\MC-KITPVP\SRC
 │   │   │   ├─xian1.nbt
 │   │   │   └─xian2.nbt
 │   │   └─tags
+│   │       └─entity_types
+│   │           └─round_drops.json
 │   └─minecraft
 │       └─tags
 │           └─functions
