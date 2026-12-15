@@ -57,6 +57,25 @@ def check_cleanup(run):
     print("Per-entity snapshot and HUD cleanup checks passed")
 
 
+def check_tick_dispatch(run):
+    # Empty server: existing entities must keep ticking even without their caster.
+    probe = "@e[tag=bench_tick,limit=1]"
+    run('summon marker 0 90 0 {Tags:["bench_tick","kitpvp.earth_minion","kitpvp.earth_dominion"]}')
+    run("function kitpvp:tick/kits_d")
+    if "passed" not in run(f"execute if score {probe} kitpvp.dominion_age matches 1..").lower():
+        raise RuntimeError("ownerless Earth entity stopped ticking")
+    run(f"kill {probe}")
+    run('summon marker 0 90 0 {Tags:["bench_portal"]}')
+    portal = "@e[tag=bench_portal,limit=1]"
+    run(f"scoreboard players set {portal} kitpvp.tep_life 400")
+    run(f"tag {portal} add kitpvp.tep_portal")
+    run("function kitpvp:tick/kits_e")
+    if "passed" not in run(f"execute if score {portal} kitpvp.tep_life matches 1..399").lower():
+        raise RuntimeError("ownerless portal stopped ticking")
+    run(f"kill {portal}")
+    print("Ownerless tick checks passed")
+
+
 def check_core(run):
     kits = smoke.kits()
     if not kits:
@@ -244,6 +263,7 @@ def main():
                         time.sleep(1)
                 else:
                     raise RuntimeError("startup timeout")
+                check_tick_dispatch(run)
                 check_cleanup(run)
                 check_core(run)
                 check_round(run)

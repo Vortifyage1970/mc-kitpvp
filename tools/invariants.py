@@ -147,6 +147,8 @@ def check_slow_lanes() -> tuple[str, list[str], bool]:
             s = line.strip()
             if not s or s.startswith("#"):
                 continue
+            if lane == "slow2" and " as @a" not in s:
+                bad.append(f"tick/slow2:{n} 空服时会跳过此函数，独立实体任务需移出")
             for rx, why in SLOW_RED:
                 if rx.search(s):
                     bad.append(f"tick/{lane}.mcfunction:{n}  混入{why}: {s[:70]}")

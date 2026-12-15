@@ -14,18 +14,7 @@ execute as @a[scores={kitpvp.tep_ready=1..}] run scoreboard players remove @s ki
 # 末影人魂石：20 秒后收回传送枪并关掉红/紫门
 execute as @a[tag=kitpvp.soul_ep_active,scores={kitpvp.soul_ep_timer=1..}] run scoreboard players remove @s kitpvp.soul_ep_timer 1
 execute as @a[tag=kitpvp.soul_ep_active,scores={kitpvp.soul_ep_timer=..0}] run function kitpvp:skill/soul/soul_ep_expire
-# 门的寿命 / 粒子 / 状态灯
-execute as @e[tag=kitpvp.tep_portal] at @s run function kitpvp:skill/enderman/portal_tick
-# 玩家穿门（每个人 3 秒免疫；两扇门都齐了才生效）
-execute as @e[tag=kitpvp.tep_a] at @s as @a[distance=..1.3,scores={kitpvp.tep_ready=..0},tag=!kitpvp.spectator,tag=!kitpvp.tep_locked] run function kitpvp:skill/enderman/enter_b
-execute as @e[tag=kitpvp.tep_b] at @s as @a[distance=..1.3,scores={kitpvp.tep_ready=..0},tag=!kitpvp.spectator,tag=!kitpvp.tep_locked] run function kitpvp:skill/enderman/enter_a
-execute as @e[tag=kitpvp.tep_r] at @s as @a[distance=..1.3,scores={kitpvp.tep_ready=..0},tag=!kitpvp.spectator,tag=!kitpvp.tep_locked] run function kitpvp:skill/enderman/enter_p
-execute as @e[tag=kitpvp.tep_p] at @s as @a[distance=..1.3,scores={kitpvp.tep_ready=..0},tag=!kitpvp.spectator,tag=!kitpvp.tep_locked] run function kitpvp:skill/enderman/enter_r
-# 非玩家实体（召唤物 / 箭 / 掉落物）任何人的门都能穿；装饰类与 marker 不参与
-execute as @e[tag=kitpvp.tep_a] at @s as @e[type=!minecraft:player,type=!minecraft:marker,distance=..1.3,tag=!kitpvp.displayitem,tag=!kitpvp.tep_locked] unless score @s kitpvp.tep_ready matches 1.. run function kitpvp:skill/enderman/ent_through_b
-execute as @e[tag=kitpvp.tep_b] at @s as @e[type=!minecraft:player,type=!minecraft:marker,distance=..1.3,tag=!kitpvp.displayitem,tag=!kitpvp.tep_locked] unless score @s kitpvp.tep_ready matches 1.. run function kitpvp:skill/enderman/ent_through_a
-execute as @e[tag=kitpvp.tep_r] at @s as @e[type=!minecraft:player,type=!minecraft:marker,distance=..1.3,tag=!kitpvp.displayitem,tag=!kitpvp.tep_locked] unless score @s kitpvp.tep_ready matches 1.. run function kitpvp:skill/enderman/ent_through_p
-execute as @e[tag=kitpvp.tep_p] at @s as @e[type=!minecraft:player,type=!minecraft:marker,distance=..1.3,tag=!kitpvp.displayitem,tag=!kitpvp.tep_locked] unless score @s kitpvp.tep_ready matches 1.. run function kitpvp:skill/enderman/ent_through_r
+execute if entity @e[type=minecraft:marker,tag=kitpvp.tep_portal,limit=1] run function kitpvp:tick/portals
 # 实体侧的穿门免疫
 execute as @e[tag=kitpvp.tep_locked] at @s unless entity @e[tag=kitpvp.tep_portal,distance=..1.7] run tag @s remove kitpvp.tep_locked
 execute as @e[type=!minecraft:player,scores={kitpvp.tep_ready=1..}] run scoreboard players remove @s kitpvp.tep_ready 1
