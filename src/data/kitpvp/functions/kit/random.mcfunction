@@ -1,4 +1,3 @@
-# 1.20.1 无 /random：用 1in2 谓词连掷 7 次拼出 0..127，取模得到池内序号（0..pool_size-1）。
 # 序号→真实编号的映射写在末尾（0..46 共 47 个；编号不连续也能进池）
 # 新增职业时改 #pool_size 并在末尾追加一行映射。
 # 先按"旧职业"做一次离场清理：随机池是先改 kit 分数再发装备（不走 kit/<名> 的 clear_player 前置），
@@ -7,16 +6,8 @@ function kitpvp:util/clear_player
 
 scoreboard players set #pool_size kitpvp.game 47
 
-scoreboard players set @s kitpvp.rng 0
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 1
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 2
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 4
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 8
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 16
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 32
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 64
-
-scoreboard players operation @s kitpvp.rng %= #pool_size kitpvp.game
+function kitpvp:util/random_index
+scoreboard players operation @s kitpvp.rng = #rng kitpvp.game
 
 execute if score @s kitpvp.rng matches 0 run scoreboard players set @s kitpvp.kit 1
 execute if score @s kitpvp.rng matches 1 run scoreboard players set @s kitpvp.kit 2

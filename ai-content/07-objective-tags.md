@@ -329,7 +329,9 @@
 | `#unready` | 大厅"未准备人数"计数（lobby/ready_check，用于"只差 1 人"提醒） |
 | `#cur` | 地图出生点随机游标（map/*/distribute） |
 | `#join_count` | 开局人数校验计数（game/start） |
-| `#pool_size` | 随机池大小（kit/random 全职业 39 / kit/random_classic 表池 16 / kit/random_tainted 里池 11 / kit/random_astral 星象池 7、map/random） |
+| `#pool_size` | 本次抽取的池大小，调用方按映射行数设置。全职业、表、里、星象、地图、地球生灵和魂石共用 `util/random_index`，魂石从 `#soul_count` 复制。 |
+| `#rng` | 抽取结果（从 0 开始），玩家分派前复制到各自的 `kitpvp.rng` 或 `kitpvp.soul_rand`。 |
+| `#draw_limit` / `#draw_left` | 10 位拒绝采样的接受上界（不含）和剩余抽取次数，单次最多 16 抽。 |
 | `#noise_count` | 太阳干扰文案池条数（skill/sun/noise_pick，当前 128 = 上限；末尾 128 行分派与它一一对应） |
 | `#noise_step` | 太阳干扰的刷新间隔（刻；skill/sun/flare_tick，当前 10 = 每 0.5 秒一帧） |
 | `#ttid` | 炮台队槽分配游标（kit/tainted_archer） |

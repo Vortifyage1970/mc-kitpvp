@@ -169,6 +169,43 @@ def _kit_ids() -> dict[int, str]:
     return out
 
 
+def check_random_pools() -> tuple[str, list[str], bool]:
+    bad = []
+    ids = _kit_ids()
+    roll = _body("kitpvp:util/random_roll")
+    bits = re.findall(r"^execute if predicate kitpvp:random/1in2 run scoreboard players add #rng kitpvp\.game (\d+)$", roll, re.M)
+    if sorted(map(int, bits)) != [1 << i for i in range(10)]:
+        bad.append("util/random_roll: 10 个随机位应各使用一次")
+    menus = {"kit/random_classic": "classic", "kit/random_tainted": "classic_tainted",
+             "kit/random_astral": "astral"}
+    for name in ("kit/random", *menus, "map/random", "skill/earth/random", "skill/soul/give"):
+        body = _body("kitpvp:" + name)
+        if name == "skill/soul/give":
+            size = re.search(r"players set #soul_count kitpvp\.game (\d+)", _body("kitpvp:load"))
+            target = "@s kitpvp.soul_rand"
+            if "operation #pool_size kitpvp.game = #soul_count kitpvp.game" not in body:
+                bad.append(f"{name}: 抽取前未使用魂石池大小")
+        else:
+            size = re.search(r"players set #pool_size kitpvp\.game (\d+)", body)
+            target = "#rng kitpvp.game" if name == "map/random" else "@s kitpvp.rng"
+        slots = re.findall(rf"^execute if score {re.escape(target)} matches (\d+) run ", body, re.M)
+        if not size or not 1 <= int(size[1]) <= 1024 or sorted(map(int, slots)) != list(range(int(size[1]))):
+            bad.append(f"{name}: 池大小或序号不合法，应从 0 连续且不重复")
+        draw = "function kitpvp:util/random_index"
+        if target.startswith("@s"):
+            draw += f"\nscoreboard players operation {target} = #rng kitpvp.game"
+        if draw not in body:
+            bad.append(f"{name}: 未使用统一抽取函数")
+        if name in menus:
+            menu = _body("kitpvp:kit/list/" + menus[name])
+            expected = re.findall(r"kitpvp:kit/info/(\w+)", menu)
+            actual = [ids.get(int(i), f"未知职业 {i}") for i in
+                      re.findall(r"run scoreboard players set @s kitpvp\.kit (\d+)", body)]
+            if sorted(actual) != sorted(expected) or len(actual) != len(set(actual)):
+                bad.append(f"{name}: 分类菜单和池不一致或重复，差异 {sorted(set(actual) ^ set(expected))}")
+    return "随机池序号连续、池大小正确、分类与菜单一致", bad, True
+
+
 def _check_kit_sync_impl() -> tuple[str, list[str], bool]:
     bad: list[str] = []
     ids = _kit_ids()
@@ -516,6 +553,7 @@ ALL_FATAL = [
     check_kit_gate,
     check_slow_lanes,
     _check_kit_sync_impl,
+    check_random_pools,
     check_teams,
     check_bossbars,
     check_objective_refs,

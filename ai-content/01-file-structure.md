@@ -85,6 +85,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─chaos.mcfunction
 │   │   │   │   │   ├─chaos_alchemist.mcfunction
 │   │   │   │   │   ├─chaos_archer.mcfunction
+│   │   │   │   │   ├─chaos_arsonist.mcfunction
 │   │   │   │   │   ├─civil.mcfunction
 │   │   │   │   │   ├─earth.mcfunction
 │   │   │   │   │   ├─enchanter.mcfunction
@@ -139,6 +140,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─chaos.mcfunction
 │   │   │   │   ├─chaos_alchemist.mcfunction
 │   │   │   │   ├─chaos_archer.mcfunction
+│   │   │   │   ├─chaos_arsonist.mcfunction
 │   │   │   │   ├─civil.mcfunction
 │   │   │   │   ├─earth.mcfunction
 │   │   │   │   ├─enchanter.mcfunction
@@ -2247,6 +2249,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─give_2.mcfunction
 │   │   │   │   │   ├─give_20.mcfunction
 │   │   │   │   │   ├─give_21.mcfunction
+│   │   │   │   │   ├─give_22.mcfunction
 │   │   │   │   │   ├─give_3.mcfunction
 │   │   │   │   │   ├─give_4.mcfunction
 │   │   │   │   │   ├─give_5.mcfunction
@@ -2260,6 +2263,8 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─shot_tri.mcfunction
 │   │   │   │   │   ├─shot_xbow.mcfunction
 │   │   │   │   │   ├─start.mcfunction
+│   │   │   │   │   ├─tome_passive.mcfunction
+│   │   │   │   │   ├─tome_switch.mcfunction
 │   │   │   │   │   ├─tri_settle.mcfunction
 │   │   │   │   │   ├─use.mcfunction
 │   │   │   │   │   └─wipe.mcfunction
@@ -2295,6 +2300,18 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─cast.mcfunction
 │   │   │   │   │   ├─xbow_check.mcfunction
 │   │   │   │   │   └─xbow_fired.mcfunction
+│   │   │   │   ├─chaos_arsonist
+│   │   │   │   │   ├─auto.mcfunction
+│   │   │   │   │   ├─boom_clock.mcfunction
+│   │   │   │   │   ├─boom_one.mcfunction
+│   │   │   │   │   ├─cast.mcfunction
+│   │   │   │   │   ├─give_egg.mcfunction
+│   │   │   │   │   ├─link.mcfunction
+│   │   │   │   │   ├─summon.mcfunction
+│   │   │   │   │   ├─summon_skeleton_fire.mcfunction
+│   │   │   │   │   ├─summon_skeleton_tnt.mcfunction
+│   │   │   │   │   ├─summon_zombie_baby.mcfunction
+│   │   │   │   │   └─summon_zombie_shield.mcfunction
 │   │   │   │   ├─civil
 │   │   │   │   │   ├─auto.mcfunction
 │   │   │   │   │   ├─cast.mcfunction
@@ -2485,7 +2502,18 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   └─passive.mcfunction
 │   │   │   │   ├─soul
 │   │   │   │   │   ├─archer_apply.mcfunction
+│   │   │   │   │   ├─bomb_delayed.mcfunction
+│   │   │   │   │   ├─bomb_tick.mcfunction
 │   │   │   │   │   ├─bow_expire.mcfunction
+│   │   │   │   │   ├─carson_dump_one.mcfunction
+│   │   │   │   │   ├─carson_expire.mcfunction
+│   │   │   │   │   ├─carson_link.mcfunction
+│   │   │   │   │   ├─carson_summon_once.mcfunction
+│   │   │   │   │   ├─carson_tick.mcfunction
+│   │   │   │   │   ├─cizhi_expire.mcfunction
+│   │   │   │   │   ├─cizhi_hit_roll.mcfunction
+│   │   │   │   │   ├─cizhi_pull.mcfunction
+│   │   │   │   │   ├─cizhi_tick.mcfunction
 │   │   │   │   │   ├─dispatch_warrior.mcfunction
 │   │   │   │   │   ├─earth_apply.mcfunction
 │   │   │   │   │   ├─earth_assign.mcfunction
@@ -2498,6 +2526,9 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─ghost_expire.mcfunction
 │   │   │   │   │   ├─ghost_hurt.mcfunction
 │   │   │   │   │   ├─give.mcfunction
+│   │   │   │   │   ├─halley_boom.mcfunction
+│   │   │   │   │   ├─halley_expire.mcfunction
+│   │   │   │   │   ├─halley_tick.mcfunction
 │   │   │   │   │   ├─li_apply.mcfunction
 │   │   │   │   │   ├─mars_expire.mcfunction
 │   │   │   │   │   ├─mars_spawn.mcfunction
@@ -2505,6 +2536,9 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─mars_wild_spawn.mcfunction
 │   │   │   │   │   ├─mars_wild_tick.mcfunction
 │   │   │   │   │   ├─pirate_expire.mcfunction
+│   │   │   │   │   ├─potion_expire.mcfunction
+│   │   │   │   │   ├─potion_roll.mcfunction
+│   │   │   │   │   ├─potion_tick.mcfunction
 │   │   │   │   │   ├─slime_apply.mcfunction
 │   │   │   │   │   ├─slime_expire.mcfunction
 │   │   │   │   │   ├─soul_ep_expire.mcfunction
@@ -2519,15 +2553,20 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─tamer_wave.mcfunction
 │   │   │   │   │   ├─use_archer.mcfunction
 │   │   │   │   │   ├─use_assassin.mcfunction
+│   │   │   │   │   ├─use_bomb.mcfunction
+│   │   │   │   │   ├─use_carson.mcfunction
+│   │   │   │   │   ├─use_cizhi.mcfunction
 │   │   │   │   │   ├─use_earth.mcfunction
 │   │   │   │   │   ├─use_ep.mcfunction
 │   │   │   │   │   ├─use_farm.mcfunction
 │   │   │   │   │   ├─use_fisher.mcfunction
 │   │   │   │   │   ├─use_ghost.mcfunction
+│   │   │   │   │   ├─use_halley.mcfunction
 │   │   │   │   │   ├─use_li.mcfunction
 │   │   │   │   │   ├─use_mars.mcfunction
 │   │   │   │   │   ├─use_mercury.mcfunction
 │   │   │   │   │   ├─use_pirate.mcfunction
+│   │   │   │   │   ├─use_potion.mcfunction
 │   │   │   │   │   ├─use_slime.mcfunction
 │   │   │   │   │   ├─use_sun.mcfunction
 │   │   │   │   │   ├─use_tamer.mcfunction
@@ -3032,6 +3071,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─earth_grass_pop.mcfunction
 │   │   │   │   ├─earth_hacker.mcfunction
 │   │   │   │   ├─earth_hacker_death.mcfunction
+│   │   │   │   ├─earth_hogrider.mcfunction
 │   │   │   │   ├─earth_hydrator.mcfunction
 │   │   │   │   ├─earth_ilsacul.mcfunction
 │   │   │   │   ├─earth_leaker.mcfunction
@@ -3088,6 +3128,8 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─clear_item.mcfunction
 │   │   │   │   ├─clear_player.mcfunction
 │   │   │   │   ├─give_kit.mcfunction
+│   │   │   │   ├─random_index.mcfunction
+│   │   │   │   ├─random_roll.mcfunction
 │   │   │   │   ├─team_index.mcfunction
 │   │   │   │   └─team_join.mcfunction
 │   │   │   ├─load.mcfunction

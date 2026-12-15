@@ -1,17 +1,7 @@
-# 位随机（1in2 连掷 10 次 → 0..1023）再对 #soul_count 取模；新增魂石 = 追加 1 行 give + #soul_count +1；display.Name 会成为生成生物的 CustomName（已实测），坦克/刺客魂石靠它与令牌分流
-scoreboard players set @s kitpvp.soul_rand 0
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 1
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 2
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 4
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 8
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 16
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 32
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 64
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 128
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 256
-execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.soul_rand 512
-
-scoreboard players operation @s kitpvp.soul_rand %= #soul_count kitpvp.game
+# display.Name 会成为生成生物的 CustomName（已实测），坦克/刺客魂石靠它与令牌分流
+scoreboard players operation #pool_size kitpvp.game = #soul_count kitpvp.game
+function kitpvp:util/random_index
+scoreboard players operation @s kitpvp.soul_rand = #rng kitpvp.game
 # 里·末影人本来就有一把传送枪，别再把末影人魂石发给他（抽到 15 就顺延成 0）
 execute if score @s kitpvp.kit matches 33 if score @s kitpvp.soul_rand matches 15 run scoreboard players set @s kitpvp.soul_rand 0
 
