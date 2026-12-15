@@ -27,6 +27,34 @@ def sample(java, pid):
     print(f"post-GC {int(used[1])/1024:.1f} MiB", flush=True)
 
 
+def check_core(run):
+    kits = smoke.kits()
+    if not kits:
+        raise RuntimeError("no kits found")
+    for kid, name in kits:
+        # 唯一标签避免上一轮尚在死亡动画里的靶被重复选中。
+        tag = f"bench_dummy_{kid}"
+        run(f'summon minecraft:armor_stand 0 80 0 {{Tags:["{tag}"],NoGravity:1b,Invulnerable:1b}}')
+        actor = f"@e[tag={tag},limit=1]"
+        reply = run(f"execute as {actor} at @s run function kitpvp:kit/{name}")
+        result = run(f"execute if score {actor} kitpvp.kit matches {kid}")
+        if "Executed" not in reply or "passed" not in result.lower():
+            raise RuntimeError(f"{name}: {reply}, {result}, {run(f'scoreboard players get {actor} kitpvp.kit')}")
+        run(f"kill {actor}")
+    print(f"{len(kits)} kit IDs verified")
+    run("scoreboard players set #cart_cd1 kitpvp.game 9")
+    run("function kitpvp:tick/world")
+    if "passed" not in run("execute if score #cart_cd1 kitpvp.game matches 9").lower():
+        raise RuntimeError("cart cooldown advanced in lobby")
+    run("function kitpvp:map/toronto/cart_tick")
+    if "passed" not in run("execute if score #cart_cd1 kitpvp.game matches 8").lower():
+        raise RuntimeError("cart cooldown did not advance")
+    run("function kitpvp:map/toronto/cart_reset")
+    if "passed" not in run("execute if score #cart_cd1 kitpvp.game matches 0").lower():
+        raise RuntimeError("cart cooldown did not reset")
+    print("Toronto cooldown checks passed")
+
+
 def benchmark(run, sample_heap):
     run("gamerule doMobSpawning false")
     run("gamerule randomTickSpeed 0")
@@ -87,6 +115,7 @@ def benchmark(run, sample_heap):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lowmem", action="store_true")
+    parser.add_argument("--core-only", action="store_true")
     args = parser.parse_args()
     out = smoke.ROOT / "out"
     out.mkdir(exist_ok=True)
@@ -123,7 +152,9 @@ def main():
                         time.sleep(1)
                 else:
                     raise RuntimeError("startup timeout")
-                benchmark(run,lambda: sample(java,proc.pid))
+                check_core(run)
+                if not args.core_only:
+                    benchmark(run,lambda: sample(java,proc.pid))
                 errors = [line for line in (d/"run.log").read_text("utf8", errors="replace").splitlines()
                           if "Failed to load function" in line or "Whilst parsing" in line]
                 if errors:

@@ -331,6 +331,9 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   ├─cart_7.mcfunction
 │   │   │   │   │   ├─cart_8.mcfunction
 │   │   │   │   │   ├─cart_9.mcfunction
+│   │   │   │   │   ├─cart_buttons.mcfunction
+│   │   │   │   │   ├─cart_reset.mcfunction
+│   │   │   │   │   ├─cart_tick.mcfunction
 │   │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   │   ├─pass.mcfunction
 │   │   │   │   │   ├─restore.mcfunction

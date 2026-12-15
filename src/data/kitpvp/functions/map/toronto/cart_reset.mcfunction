@@ -1,0 +1,11 @@
+scoreboard players set #cart_cd1 kitpvp.game 0
+scoreboard players set #cart_cd2 kitpvp.game 0
+scoreboard players set #cart_cd3 kitpvp.game 0
+scoreboard players set #cart_cd4 kitpvp.game 0
+scoreboard players set #cart_cd5 kitpvp.game 0
+scoreboard players set #cart_cd6 kitpvp.game 0
+scoreboard players set #cart_cd7 kitpvp.game 0
+scoreboard players set #cart_cd8 kitpvp.game 0
+scoreboard players set #cart_cd9 kitpvp.game 0
+scoreboard players set #cart_cd10 kitpvp.game 0
+scoreboard players set #cart_cd11 kitpvp.game 0

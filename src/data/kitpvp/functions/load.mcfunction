@@ -459,17 +459,7 @@ scoreboard players set #mars_music kitpvp.game 0
 scoreboard players set #mars_wild kitpvp.game 0
 scoreboard players set #mars_pick kitpvp.game 0
 scoreboard players set #mars_pick_max kitpvp.game 6
-scoreboard players set #cart_cd1 kitpvp.game 0
-scoreboard players set #cart_cd2 kitpvp.game 0
-scoreboard players set #cart_cd3 kitpvp.game 0
-scoreboard players set #cart_cd4 kitpvp.game 0
-scoreboard players set #cart_cd5 kitpvp.game 0
-scoreboard players set #cart_cd6 kitpvp.game 0
-scoreboard players set #cart_cd7 kitpvp.game 0
-scoreboard players set #cart_cd8 kitpvp.game 0
-scoreboard players set #cart_cd9 kitpvp.game 0
-scoreboard players set #cart_cd10 kitpvp.game 0
-scoreboard players set #cart_cd11 kitpvp.game 0
+function kitpvp:map/toronto/cart_reset
 # ⚠ 先 remove 再 add：add 对已存在的目标是**静默无效**的，旧存档里这个目标曾是
 #   minecraft.used:minecraft.dolphin_spawn_egg（表驯兽师发 32 个海豚蛋 → 一召唤就误触发水星魂石）。
 #   凡改动过判据的统计目标，都必须 remove + add，否则老存档沿用旧判据。
