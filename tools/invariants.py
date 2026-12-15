@@ -82,6 +82,25 @@ def check_snapshot() -> tuple[str, list[str], bool]:
     return "快照首行（used>last 必须推进 last）", bad, True
 
 
+def check_cooldown_feedback() -> tuple[str, list[str], bool]:
+    """同一冷却分数在释放函数中可能立刻变为正值，包括间接调用的补货。"""
+    bad = []
+    ready = re.compile(r"if score @s (kitpvp\.\w+) matches \.\.0\b")
+    blocked = re.compile(r"if score @s (kitpvp\.\w+) matches 1\.\. run title @s actionbar")
+    for p in (FUNCS / "skill").glob("*/*.mcfunction"):
+        calls = {}
+        for n, line in enumerate(_read(p), 1):
+            if not line.startswith("execute "):
+                continue
+            if " run function " in line:
+                for score in ready.findall(line):
+                    calls[score] = n
+            m = blocked.search(line)
+            if m and m[1] in calls:
+                bad.append(f"{p.relative_to(FUNCS)}:{n}  {m[1]} 冷却提示应在第 {calls[m[1]]} 行释放前判定")
+    return "冷却提示先于同一分数控制的释放", bad, True
+
+
 # --------------------------------------------------------------------------
 # 2) kit 闸门号必须与函数内部 `kit matches N` 一致（里弓箭手 29 vs 24 那类）
 # --------------------------------------------------------------------------
@@ -492,6 +511,7 @@ def check_empty_run() -> tuple[str, list[str], bool]:
     return "没有空的 run（空 run 会让整份函数不加载）", bad, True
 
 ALL_FATAL = [
+    check_cooldown_feedback,
     check_snapshot,
     check_kit_gate,
     check_slow_lanes,

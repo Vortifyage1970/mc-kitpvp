@@ -3,5 +3,5 @@ scoreboard players operation @s kitpvp.venus_bomb_last = @s kitpvp.venus_bomb_us
 
 kill @e[type=minecraft:silverfish,tag=kitpvp.venus_token,distance=..16]
 
-execute if score @s kitpvp.venus_cd3 matches ..0 run function kitpvp:skill/venus/bomb_fire
 execute if score @s kitpvp.venus_cd3 matches 1.. run title @s actionbar {"text":"自爆模块冷却中","color":"gold"}
+execute if score @s kitpvp.venus_cd3 matches ..0 run function kitpvp:skill/venus/bomb_fire
