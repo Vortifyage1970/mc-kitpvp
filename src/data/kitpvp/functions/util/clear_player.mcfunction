@@ -59,6 +59,7 @@ execute if score @s kitpvp.kit matches 67 as @e[type=minecraft:wolf,tag=kitpvp.v
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/despawn
 scoreboard players set @s kitpvp.parrot_miss 0
 
+function kitpvp:player/release_hud
 scoreboard players set @s kitpvp.kit 0
 scoreboard players set @s kitpvp.cd 0
 scoreboard players set @s kitpvp.cd2 0
@@ -166,18 +167,9 @@ execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:music/rumb
 tag @s remove kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 0
 scoreboard players set @s kitpvp.mars_curse 0
-execute if score @s kitpvp.burger_slot matches 1 run bossbar set kitpvp:burger_hud_1 players
-execute if score @s kitpvp.burger_slot matches 2 run bossbar set kitpvp:burger_hud_2 players
-execute if score @s kitpvp.burger_slot matches 3 run bossbar set kitpvp:burger_hud_3 players
-execute if score @s kitpvp.burger_slot matches 4 run bossbar set kitpvp:burger_hud_4 players
-execute if score @s kitpvp.burger_slot matches 5 run bossbar set kitpvp:burger_hud_5 players
-execute if score @s kitpvp.burger_slot matches 6 run bossbar set kitpvp:burger_hud_6 players
-execute if score @s kitpvp.burger_slot matches 7 run bossbar set kitpvp:burger_hud_7 players
-execute if score @s kitpvp.burger_slot matches 8 run bossbar set kitpvp:burger_hud_8 players
 scoreboard players set @s kitpvp.burger_charge 0
 scoreboard players set @s kitpvp.burger_snd 20
 scoreboard players set @s kitpvp.burger_announced 0
-scoreboard players set @s kitpvp.burger_slot 0
 tag @s remove kitpvp.cz_buff
 scoreboard players set @s kitpvp.cizhi_timer 0
 function kitpvp:skill/zhuzhiwu/cizhi_remove
@@ -207,33 +199,6 @@ attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cb
 attribute @s minecraft:generic.attack_speed modifier remove 00000000-0000-0000-0000-0000000000cc
 scoreboard players set @s kitpvp.ench_aspd 0
-execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:ench_s1 players
-execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:ench_s2 players
-execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:ench_s3 players
-execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:ench_s4 players
-execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:ench_s5 players
-execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:ench_s6 players
-execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:ench_s7 players
-execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:ench_s8 players
-execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:ench_a1 players
-execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:ench_a2 players
-execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:ench_a3 players
-execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:ench_a4 players
-execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:ench_a5 players
-execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:ench_a6 players
-execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:ench_a7 players
-execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:ench_a8 players
-# 24 槽 HUD：里·附魔师用 ench_s1..8 + ench_a1..8 + li_s1..8（保底）。8 组都要在 ench_slot 归零之前清，
-# 否则归零后再判 matches 1..8 永远不成立 → 换职业时 bossbar 残留（只有 force_reset 才被 load 清掉）
-execute if score @s kitpvp.ench_slot matches 1 run bossbar set kitpvp:li_s1 players
-execute if score @s kitpvp.ench_slot matches 2 run bossbar set kitpvp:li_s2 players
-execute if score @s kitpvp.ench_slot matches 3 run bossbar set kitpvp:li_s3 players
-execute if score @s kitpvp.ench_slot matches 4 run bossbar set kitpvp:li_s4 players
-execute if score @s kitpvp.ench_slot matches 5 run bossbar set kitpvp:li_s5 players
-execute if score @s kitpvp.ench_slot matches 6 run bossbar set kitpvp:li_s6 players
-execute if score @s kitpvp.ench_slot matches 7 run bossbar set kitpvp:li_s7 players
-execute if score @s kitpvp.ench_slot matches 8 run bossbar set kitpvp:li_s8 players
-scoreboard players set @s kitpvp.ench_slot 0
 tag @s remove kitpvp.fx_owner
 tag @s remove kitpvp.tank_tok
 

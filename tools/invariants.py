@@ -610,7 +610,30 @@ def check_usage_sync():
     return "玩家技能快照与计分板一致", bad, True
 
 
+def check_hud_release():
+    bad = []
+    for rel in ("player/join", "player/eliminate", "util/clear_player"):
+        if "function kitpvp:player/release_hud" not in _body("kitpvp:" + rel).splitlines():
+            bad.append(f"{rel} 未释放 HUD")
+    release = _body("kitpvp:player/release_hud")
+    groups = {"burger": ("burger_hud_",), "ench": ("ench_s", "ench_a", "li_s"), "bk": ("bk_s",)}
+    for group, bars in groups.items():
+        prefix = f"execute if score @s kitpvp.{group}_slot matches "
+        unbind = f"kitpvp:player/unbind_{group}"
+        call = prefix + "1..8 run function " + unbind
+        reset = f"scoreboard players set @s kitpvp.{group}_slot 0"
+        if call not in release or release.find(reset) < release.find(call):
+            bad.append(f"{group} 需要先解绑再归零")
+        lines = _body(unbind).splitlines()
+        for bar in bars:
+            for slot in range(1, 9):
+                if f"{prefix}{slot} run bossbar set kitpvp:{bar}{slot} players" not in lines:
+                    bad.append(f"{bar}{slot} 缺少对应解绑命令")
+    return "淘汰和换职业时按旧槽解绑 HUD", bad, True
+
+
 ALL_FATAL = [
+    check_hud_release,
     check_usage_sync,
     check_registry,
     check_map_registry,

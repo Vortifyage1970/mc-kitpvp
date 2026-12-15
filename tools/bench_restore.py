@@ -28,6 +28,35 @@ def sample(java, pid):
     print(f"post-GC {int(used[1])/1024:.1f} MiB", flush=True)
 
 
+def check_cleanup(run):
+    # Two distinct usage counts catch accidental cross-entity scoreboard copies.
+    def expect(actor, objective, value):
+        result = run(f"execute if score {actor} kitpvp.{objective} matches {value}")
+        if "passed" not in result.lower():
+            raise RuntimeError(f"{actor}: {objective} expected {value}, got {result}")
+
+    for value in (3, 17):
+        run(f'summon armor_stand 0 80 0 {{Tags:["cleanup","case{value}"],NoGravity:1b}}')
+        actor = f"@e[tag=case{value},limit=1]"
+        run(f"scoreboard players set {actor} kitpvp.chaos_skill_used {value}")
+        run(f"scoreboard players set {actor} kitpvp.trap_jump_used {value}")
+    run("execute as @e[tag=cleanup] run function kitpvp:util/clear_player")
+    for value in (3, 17):
+        actor = f"@e[tag=case{value},limit=1]"
+        expect(actor, "chaos_skill_last", value)
+        expect(actor, "trap_float_last", value)
+        for slot in ("burger_slot", "ench_slot", "bk_slot"):
+            run(f"scoreboard players set {actor} kitpvp.{slot} 5")
+        run(f"scoreboard players set {actor} kitpvp.kit 89")
+        run(f"execute as {actor} run function kitpvp:player/eliminate")
+        for slot in ("burger_slot", "ench_slot", "bk_slot"):
+            expect(actor, slot, 0)
+        expect(actor, "kit", 89)
+        expect(actor, "alive", 0)
+    run("kill @e[tag=cleanup]")
+    print("Per-entity snapshot and HUD cleanup checks passed")
+
+
 def check_core(run):
     kits = smoke.kits()
     if not kits:
@@ -215,6 +244,7 @@ def main():
                         time.sleep(1)
                 else:
                     raise RuntimeError("startup timeout")
+                check_cleanup(run)
                 check_core(run)
                 check_round(run)
                 if not args.core_only:

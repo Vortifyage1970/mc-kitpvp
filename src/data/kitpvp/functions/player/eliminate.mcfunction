@@ -8,6 +8,7 @@ tag @s remove kitpvp.pirate_reload_cd
 tag @s remove kitpvp.sun_flare
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/despawn
 
+function kitpvp:player/release_hud
 scoreboard players set @s kitpvp.lives 0
 scoreboard players set @s kitpvp.alive 0
 scoreboard players set @s kitpvp.inv 0

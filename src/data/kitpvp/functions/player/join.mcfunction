@@ -1,6 +1,7 @@
 # 玩家生命周期起点：由 tick 通过 [tag=!kitpvp.joined] 触发
 tag @s add kitpvp.joined
 
+function kitpvp:player/release_hud
 scoreboard players set @s kitpvp.kit 0
 scoreboard players set @s kitpvp.cd 0
 scoreboard players set @s kitpvp.cd2 0
@@ -52,7 +53,6 @@ scoreboard players set @s kitpvp.tfid 0
 scoreboard players set @s kitpvp.burger_charge 0
 scoreboard players set @s kitpvp.burger_snd 20
 scoreboard players set @s kitpvp.burger_announced 0
-scoreboard players set @s kitpvp.burger_slot 0
 scoreboard players set @s kitpvp.cizhi_timer 0
 scoreboard players set @s kitpvp.trap_id 0
 scoreboard players set @s kitpvp.trap_team 0
