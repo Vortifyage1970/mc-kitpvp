@@ -2,7 +2,7 @@
 """生成 1.20.1 数据包标准骨架，已存在则不覆盖"""
 import pathlib, json
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "src"
+ROOT = pathlib.Path(__file__).resolve().parents[2] / "src"
 NS = "kitpvp"          # ← 命名空间，只改这里就能全项目改名
 
 dirs = [

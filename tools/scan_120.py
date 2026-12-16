@@ -4,7 +4,7 @@
 
 1.20.1 的区块是「扁平」结构：root 下直接是 block_entities / sections …，
 没有 1.12.2 的 Level 包装（旧扫描器因此什么都扫不到）。
-用法：python out/scan_120.py <region.mca> [仅显示 id 含此子串]
+用法：python tools/scan_120.py <region.mca> [仅显示 id 含此子串]
 """
 import struct
 import sys

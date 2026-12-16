@@ -10,7 +10,7 @@
 - 版本：Minecraft Java Edition **1.20.1**（pack_format 15）
 - 形式：纯数据包，无模组、无插件
 - 人数：3～6 人小规模联机
-- 职业目标为 79 个（不含混沌），另加若干混沌职业。当前全职业池包含 47 个职业，详见[职业注册表](ai-content/06-kit-registry.md)。
+- 职业目标为 79 个（不含混沌），另加若干混沌职业。当前全职业池包含 47 个职业，详见[职业注册表](tools/kits.csv)。
 
 ## 玩法
 
@@ -77,68 +77,15 @@ src/
 
 ## 开发
 
-本项目自带一套给 AI 与开发者用的约束文档，放在 **`ai-content/`**（**随仓库分发**；以 `_` 开头的原始导出数据不入库）：
+从 [开发指南](CONTRIBUTING.md)、[工具说明](tools/README.md) 或 [资料索引](ai-content/README.md) 开始。在项目根目录运行 `python tools --help` 可查看命令。
 
-| 文件 | 作用 |
+| 位置 | 用途 |
 |---|---|
-| `00-version.md` | 1.20.1 版本红线、注释红线 |
-| `01-file-structure.md` | 函数 / 文件清单（可自动生成） |
-| `02-available-functions-1.20.1.md` | 命令手册与经验 |
-| `03-project-spec.md` | 设计规则（唯一依据） |
-| `04-hazards-reminder.md` | 已知坑位与约定 |
-| `05-skill-patterns.md` | 技能实现模板 |
-| `06-kit-registry.md` | 职业编号 / 分类 / 卡片 |
-| `07-objective-tags.md` | objective / tag / 物品标记账本 |
-
-维护契约见 `03-project-spec.md` §6：**规则在 03，实例在 06，账本在 07；代码是事实。**
-"做到哪一步"看 `06-kit-registry.md` 总表的**状态**列，本 README 只给概览。
-
-`tools/` 下的脚本（**随仓库分发**，完整用法见 [`tools/README.md`](tools/README.md)）：
-
-| 脚本 | 作用 |
-|---|---|
-| `ai.py` | 读取 `ai-content/` 当上下文的 AI 助手 CLI |
-| `check.py` | 体检：函数引用断链 + JSON 合法性 + 模板引用 + 单实体选择器 + objective criteria + 清场覆盖 + 注释统计 |
-| `gen_cleanup.py` | 从所有 `summon` / 蛋的 `EntityTag` / 运行期 `tag @e add` 反推，生成 `game/reset_entities.mcfunction`（清场白名单） |
-| `gen_structure.py` | 重新扫描 `src/`，刷新 `01-file-structure.md` 的目录树 |
-| `gen_cards.py` | 生成 `kit/info/*.mcfunction` 职业卡片（改数值改脚本再重跑，别手改） |
-| `scan_logs.py` | 读世界日志，定位"function 静默不加载"的加载期报错 |
-| `normalize_noise.py` | 规范 `skill/sun/noise/` 的 128 条干扰文案：修粘贴破损（裸换行 / 漏引号）+ 换亮色配色 |
-| `scaffold.py` | 生成新建数据包的标准骨架（已存在则不覆盖） |
-
-改完代码建议跑一次：
-
-```
-python tools/check.py           # 必跑：断链 / JSON / 模板 / 判据 / 清场覆盖
-python tools/gen_structure.py   # 增删文件后
-python tools/gen_cleanup.py     # 动过 summon / 刷怪蛋时必跑
-python tools/smoke.py           # 提交前：真开一台测试服跑一遍行为回归
-```
-
-`smoke.py` 需要一台**独立的** vanilla 1.20.1 测试服（别拿生产服），路径用环境变量指：
-
-```
-set MC_TEST_SERVER=D:\mc-test-server
-set MC_JAVA=C:\path\to\java.exe
-```
-
-改了职业数值 / 装备，卡片要重新生成：
-
-```
-python tools/gen_cards.py
-```
-
-上线（服务器上配了 `post-receive` 钩子，推上去会自动部署 + `/reload`）：
-
-```
-git push origin main     # GitHub 备份
-git push deploy main     # 真正上线：deploy = ssh://root@<服务器>/opt/mc-kitpvp
-```
+| [src](src/) | 可直接安装的数据包，默认使用低内存地图 |
+| [map_sources](map_sources/) | 完整地图模板，更新方式见[构建说明](tools/README.md#地图复原和堆占用对照) |
+| [职业表](tools/kits.csv) 和 [地图表](tools/maps.csv) | 编号、分类和随机池 |
+| `out/` | 本地 ZIP、报告、临时文件和旧实验，不随仓库分发 |
 
 ## 说明
 
 本项目仅供朋友之间自娱自乐，不保证平衡性与兼容性。
-
-### 地图模板维护
-
-`src` 可直接部署，默认使用低内存模板。完整原件保存在 `map_sources/`。更新和回退方法见 [测试与构建说明](tools/README.md#地图复原和堆占用对照)。

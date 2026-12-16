@@ -229,9 +229,10 @@ def main():
     parser.add_argument("--core-only", action="store_true")
     args = parser.parse_args()
     out = smoke.ROOT / "out"
-    out.mkdir(exist_ok=True)
+    scratch = out / "tmp"
+    scratch.mkdir(parents=True, exist_ok=True)
     base, java = smoke.SERVER_DIR, smoke.JAVA
-    with tempfile.TemporaryDirectory(prefix="kitpvp-bench-",dir=out) as tmp:
+    with tempfile.TemporaryDirectory(prefix="kitpvp-bench-", dir=scratch) as tmp:
         d=Path(tmp)
         for file in ("server.jar","eula.txt"):
             shutil.copy2(base/file,d/file)

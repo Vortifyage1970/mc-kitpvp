@@ -1,17 +1,9 @@
-# 数据包目录结构（1.20.1）
+# 数据包文件索引
 
-> 本文件由每次改动后重新扫描 `src/` 生成，是**唯一的函数/文件清单权威**。
-> 任何新增、改名的函数或数据文件，都必须重新扫描后更新本文件。
-> 只写目录树，不写解释。找不到的文件 = 不存在，不要假设。
->
-> ⚠ `skill/sun/noise/` 是**纯文案池**（128 个 .mcfunction，每份 = 4 行文本 + 1 行 playsound）。
-> **不要读里面的内容**——它只为「随机刷屏」存在，读它纯粹浪费 token；要确认文件在不在，看本目录树就够。
-
-## 目录树
+> 由 python tools/gen_structure.py 扫描 src/ 生成。文件变动后可重新生成，实际内容以 src/ 为准。
 
 ```
-D:\MC-KITPVP\SRC
-│  pack.mcmeta
+src/
 ├─data
 │   ├─kitpvp
 │   │   ├─advancements
@@ -50,6 +42,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─dummy_clear.mcfunction
 │   │   │   │   ├─force_reset.mcfunction
 │   │   │   │   ├─force_start.mcfunction
+│   │   │   │   ├─force_start_checked.mcfunction
 │   │   │   │   ├─music.mcfunction
 │   │   │   │   ├─music_amp.mcfunction
 │   │   │   │   ├─music_rumbling.mcfunction
@@ -61,14 +54,18 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─status.mcfunction
 │   │   │   │   └─suicide.mcfunction
 │   │   │   ├─game
+│   │   │   │   ├─cancel_pending.mcfunction
 │   │   │   │   ├─check_winner.mcfunction
 │   │   │   │   ├─end.mcfunction
+│   │   │   │   ├─end_impl.mcfunction
+│   │   │   │   ├─finish_reset.mcfunction
 │   │   │   │   ├─li_purge.mcfunction
 │   │   │   │   ├─li_purge_verify.mcfunction
 │   │   │   │   ├─reset.mcfunction
 │   │   │   │   ├─reset_entities.mcfunction
 │   │   │   │   ├─soul_tick.mcfunction
 │   │   │   │   ├─start.mcfunction
+│   │   │   │   ├─start_checked.mcfunction
 │   │   │   │   ├─start_impl.mcfunction
 │   │   │   │   ├─sudden_death_start.mcfunction
 │   │   │   │   ├─sudden_drop.mcfunction
@@ -358,6 +355,8 @@ D:\MC-KITPVP\SRC
 │   │   │   │   │   └─spawn_6.mcfunction
 │   │   │   │   ├─after_restore.mcfunction
 │   │   │   │   ├─clear_drops.mcfunction
+│   │   │   │   ├─dispatch_distribute.mcfunction
+│   │   │   │   ├─dispatch_restore.mcfunction
 │   │   │   │   ├─distribute.mcfunction
 │   │   │   │   ├─random.mcfunction
 │   │   │   │   ├─restore.mcfunction
@@ -2114,6 +2113,7 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─invincible.mcfunction
 │   │   │   │   ├─join.mcfunction
 │   │   │   │   ├─on_death.mcfunction
+│   │   │   │   ├─release_hud.mcfunction
 │   │   │   │   ├─spawn_anchor.mcfunction
 │   │   │   │   ├─spawn_take_1.mcfunction
 │   │   │   │   ├─spawn_take_2.mcfunction
@@ -2123,7 +2123,11 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─spawn_take_6.mcfunction
 │   │   │   │   ├─spawn_take_7.mcfunction
 │   │   │   │   ├─spawn_take_8.mcfunction
-│   │   │   │   └─spawn_take_9.mcfunction
+│   │   │   │   ├─spawn_take_9.mcfunction
+│   │   │   │   ├─sync_usage.mcfunction
+│   │   │   │   ├─unbind_bk.mcfunction
+│   │   │   │   ├─unbind_burger.mcfunction
+│   │   │   │   └─unbind_ench.mcfunction
 │   │   │   ├─skill
 │   │   │   │   ├─alchemist
 │   │   │   │   │   ├─cast.mcfunction
@@ -3115,7 +3119,12 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─zombie_iron_armor.mcfunction
 │   │   │   │   └─zombie_iron_helmet.mcfunction
 │   │   │   ├─tick
+│   │   │   │   ├─alchemist.mcfunction
 │   │   │   │   ├─burger.mcfunction
+│   │   │   │   ├─chaos_alchemist.mcfunction
+│   │   │   │   ├─earth_effects.mcfunction
+│   │   │   │   ├─earth_grass.mcfunction
+│   │   │   │   ├─earth_units.mcfunction
 │   │   │   │   ├─ench.mcfunction
 │   │   │   │   ├─kits_a.mcfunction
 │   │   │   │   ├─kits_b.mcfunction
@@ -3126,8 +3135,10 @@ D:\MC-KITPVP\SRC
 │   │   │   │   ├─life.mcfunction
 │   │   │   │   ├─lobby.mcfunction
 │   │   │   │   ├─player.mcfunction
+│   │   │   │   ├─portals.mcfunction
 │   │   │   │   ├─slow2.mcfunction
 │   │   │   │   ├─slow4.mcfunction
+│   │   │   │   ├─tainted_alchemist.mcfunction
 │   │   │   │   └─world.mcfunction
 │   │   │   ├─util
 │   │   │   │   ├─clear_item.mcfunction

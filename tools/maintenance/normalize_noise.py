@@ -2,7 +2,7 @@
 """规范化 skill/sun/noise/ 的 128 条干扰文案：修粘贴破损 + 换亮色配色。
 
 用法：
-    python tools/normalize_noise.py
+    python tools/maintenance/normalize_noise.py
 
 只做三件事，**不动文案文字**：
 
@@ -22,7 +22,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 NOISE = ROOT / "src" / "data" / "kitpvp" / "functions" / "skill" / "sun" / "noise"
 
 # (主标题, 副标题, 行动栏, 长文, 菱形前缀)

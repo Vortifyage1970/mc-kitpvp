@@ -1,6 +1,8 @@
 import json, os, re
 
-OUT = r"D:\mc-kitpvp\src\data\kitpvp\functions\kit\info"
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parents[1] / "src/data/kitpvp/functions/kit/info"
 ENC_CN = {
     "minecraft:fire_protection": "火焰保护", "minecraft:protection": "保护",
     "minecraft:depth_strider": "深海探索者", "minecraft:feather_falling": "摔落保护",

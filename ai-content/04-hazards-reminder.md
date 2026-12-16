@@ -856,7 +856,7 @@ function kitpvp:util/team_join            # 把 team_new 加进 #steam 那套队
 | 火星魂石的巨人 | 敌对所有人（地鸣原味） | 设计如此 |
 | 李朱俊泽的 iLsacuL 复制体 | 复制父体的队 | ✓ |
 
-**新增队槽时**：`load` 里 `team add` → 重跑 `out/gen_team_files.py`（生成 `util/team_index` 与 `util/team_join`）
+**新增队槽时**：`load` 里 `team add` → 重跑 `tools/gen_team_files.py --write`（生成 `util/team_index` 与 `util/team_join`）
 → `skill/soul/earth_step` 里补 6 行映射。
 
 ---

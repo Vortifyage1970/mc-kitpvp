@@ -1,53 +1,26 @@
 # 参与开发
 
-这是一个 **Minecraft 1.20.1 纯数据包**项目（职业战争 / KitPvP）。`src/` 是唯一事实来源，其余都是围绕它自检、回归、文档的工具。
+在仓库根目录使用 Python 3.10+。查看 [项目概览](README.md)、[资料索引](ai-content/README.md) 和 [工具说明](tools/README.md)。数据包运行于 Minecraft Java 1.20.1。
 
-## 先看这两处
+## 修改入口
 
-| 位置 | 内容 |
+| 想改什么 | 修改及生成方式 |
 |---|---|
-| [`README.md`](README.md) | 概览、玩法、目录结构、开发流程 |
-| [`ai-content/`](ai-content/) | 约束文档与设计依据，**动手前必读** |
-| [`tools/README.md`](tools/README.md) | 每个脚本干什么、什么时候必须跑 |
+| 新职业 | `python tools/new_kit.py --help` 查看参数。脚手架会更新菜单、职业表并运行检查。补齐装备与技能后再检查。 |
+| 职业编号和池顺序 | 编辑 [kits.csv](tools/kits.csv)，运行 `python tools/kit_registry.py --write`，同步菜单与职业文件。 |
+| 地图编号、出生点数、复原范围 | 编辑 [maps.csv](tools/maps.csv)，运行 `python tools/map_registry.py --write`。地图目录内维护出生点与复原逻辑，另同步菜单。 |
+| 地图模板 | 编辑 [map_sources](map_sources/) 与 restore 中生成区以外的命令，运行 `python tools build --install`。 |
+| 召唤物、刷怪蛋、实体标签 | 运行 `python tools/gen_cleanup.py`，核对清理范围和装饰保护。 |
+| 新队伍 | 修改 `tools/gen_team_files.py` 的 FAMILIES 并运行 `python tools/gen_team_files.py --write`，同步 load 和 soul/earth_step。 |
+| 新增或删除函数 | `python tools index` 刷新文件索引。 |
+| 职业卡片 | 先确认卡片是否由 `tools/gen_cards.py` 维护。生成后检查差异，保留手写卡片。 |
 
-文档的权威顺序：**规则在 `03-project-spec.md`，实例在 `06-kit-registry.md`，objective/tag/物品标记账本在 `07-objective-tags.md`；代码是事实。**
+## 按改动选择验证
 
-`04-hazards-reminder.md` 是踩坑合集（18 节 + 17.x 细目），**1.20.1 的语法红线、静默不加载、补货冷却、清场策略都在里面**，改任何新机制前建议先搜一遍。
-
-## 环境
-
-```bash
-python -m venv .venv
-# 只用标准库；只有 tools/ai.py 需要额外装：pip install openai rich python-dotenv
-```
-
-行为回归（`tools/smoke.py`）需要一台**独立的** vanilla 1.20.1 服务端，且 `server.properties` 里开 RCON：
-
-```bash
-set MC_TEST_SERVER=D:\mc-test-server   # 服务端目录（默认值就是它）
-set MC_JAVA=C:\path\to\java.exe        # 默认指向官方启动器自带 java
-python tools/smoke.py
-```
-
-## 提交前必须过
-
-```bash
-python tools/check.py        # 断链 / JSON / 模板 / 选择器 / 判据 / 清场覆盖
-python tools/gen_cleanup.py  # 只在你动过 summon / 刷怪蛋时
-python tools/smoke.py        # 真开一台服务器跑一遍入口 + 所有职业
-```
-
-**`check.py` 有 FAIL 就不要提交**：其中多数问题会让整份 `.mcfunction` 在加载期被丢弃——`reload` 不报错、游戏照常能进，只是那个技能"点了没反应"，非常难查。
-
-## 常见改动分别要跑什么
-
-| 你改了什么 | 还要跑 |
-|---|---|
-| 新增/删除任意 `.mcfunction` | `tools/gen_structure.py` |
-| 新增召唤物、刷怪蛋、运行期 `tag @e add` | `tools/gen_cleanup.py`（漏跑 = 跨局残留） |
-| 职业数值 / 装备 | `tools/gen_cards.py`（卡片是生成的，别手改） |
-| 新增职业 | `tools/new_kit.py` 生成骨架，再看 `06-kit-registry.md` 编号表 |
-| 新增地图 | 参考 `map/` 下任一地图：`restore` / `distribute` / `pass` / `spawn_N`，并接入 `map/restore`、`map/distribute`、`map/random`、`select_menu` |
+- 文档、工具和输出目录调整时，验证相关路径、命令和输出。
+- 数据包逻辑改动先用 `python tools check` 检查引用、计分板、清场和生成文件。
+- 改职业、回合或 tick 调度时，可用 `python tools test` 运行隔离服核心回归。涉及地图复原时加 `--maps`。
+- 改地图生成逻辑时，用 `python tools build --check` 比对生成结果和 src。需要测压缩包时先构建，再执行 `python tools test --maps --lowmem`。
 
 ## 代码约定（摘要）
 
@@ -59,20 +32,6 @@ python tools/smoke.py        # 真开一台服务器跑一遍入口 + 所有职�
 
 ## 分支与上线
 
-- 功能分支自己开，**不要直接在 `main` 上堆大改**；`测试` 分支是历史遗留的实验分支。
-- 合进 `main` 前跑一遍上面三条自检，PR 描述里附上 `check.py` / `smoke.py` 的结果。
-- `main` 推上去只是备份；**上线要另外推 `deploy`**（服务器 `post-receive` 钩子会自动部署 + `/reload`）：
+功能改动在独立分支提交，按可回滚的范围拆分。合并前记录相关检查结果。`git push origin main` 只更新 GitHub。`git push deploy main` 会同步 src 并触发正式服重载，可能重置对局。纯文档和工具改动无需重载。
 
-```bash
-git push origin main
-git push deploy main
-```
-
-## 目录
-
-| 目录 | 入库 | 说明 |
-|---|---|---|
-| `src/` | ✅ | 数据包本体 |
-| `tools/` | ✅ | 自检 / 回归 / 生成器 / 存档扫描 |
-| `ai-content/` | ✅ | 约束文档、注册表、历史 1.12.2 资料（`_` 开头的原始 dump 不入库） |
-| `out/`、`balance/` | ❌ | 一次性调试脚本与导出数据 |
+需要回退时，按从新到旧的顺序执行 `git revert <提交>`，检查后再推送相应远端。Git 不管理 out 下的本地文件。

@@ -4,7 +4,7 @@
 用法：
     python tools/gen_structure.py
 
-只替换文件里第一个 ``` 代码块的内容，其余文字（标题、说明）保持不变。
+目录和标题均由此脚本维护。
 """
 from __future__ import annotations
 
@@ -31,22 +31,13 @@ def tree_lines(dirpath: Path, prefix: str = "") -> list[str]:
 
 
 def build_tree() -> list[str]:
-    body = ["D:\\MC-KITPVP\\SRC", "│  pack.mcmeta"]
-    body += [line for line in tree_lines(SRC) if line.strip() != "pack.mcmeta"]
-    return body
+    return ["src/", *tree_lines(SRC)]
 
 
 HEADER = [
-    "# 数据包目录结构（1.20.1）",
+    "# 数据包文件索引",
     "",
-    "> 本文件由每次改动后重新扫描 `src/` 生成，是**唯一的函数/文件清单权威**。",
-    "> 任何新增、改名的函数或数据文件，都必须重新扫描后更新本文件。",
-    "> 只写目录树，不写解释。找不到的文件 = 不存在，不要假设。",
-    ">",
-    "> ⚠ `skill/sun/noise/` 是**纯文案池**（128 个 .mcfunction，每份 = 4 行文本 + 1 行 playsound）。",
-    "> **不要读里面的内容**——它只为「随机刷屏」存在，读它纯粹浪费 token；要确认文件在不在，看本目录树就够。",
-    "",
-    "## 目录树",
+    "> 由 python tools/gen_structure.py 扫描 src/ 生成。文件变动后可重新生成，实际内容以 src/ 为准。",
     "",
 ]
 

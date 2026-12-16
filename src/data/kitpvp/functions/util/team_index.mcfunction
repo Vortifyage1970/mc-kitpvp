@@ -1,10 +1,10 @@
-# 读「这名玩家现在在哪套队」：命令读不到实体所属队伍，只能逐队比对（42 行机械展开，由 out/gen_team_files.py 生成）。
+# 读「这名玩家现在在哪套队」：命令读不到实体所属队伍，只能逐队比对（42 行机械展开，由 tools/gen_team_files.py 生成）。
 # 编号写进 #steam：
 #   1..6    幽灵（阴兵）      7..12   里·弓箭手（炮台）   13..18  里·驯兽师
 #   19..24  地球              25..30  炸弹兵              31..36  里·农夫
 #   37..42  陷阱师（陷阱虫）  43..    备用
 #   0 = 不在任何队
-# 加新队槽：load 里 team add → out/gen_team_files.py 的 FAMILIES 加一行 → 重跑（生成 team_index / team_join）
+# 加新队槽：load 里 team add → tools/gen_team_files.py 的 FAMILIES 加一行 → 重跑（生成 team_index / team_join）
 #           → skill/soul/earth_step 追加 6 行进队映射。
 scoreboard players set #steam kitpvp.game 0
 execute if entity @s[team=ghost_1] run scoreboard players set #steam kitpvp.game 1
