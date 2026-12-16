@@ -5,9 +5,9 @@
 扫描 src/data/kitpvp/functions/**/*.mcfunction 里的：
   tellraw / title·subtitle·actionbar / bossbar name / display.Name / Lore / CustomName
 输出：
-  ai-content/TEXT-SLOP-REVIEW.md   手写文案（生成文件已排除）+ 生成文案的改动入口
-  ai-content/TEXT-INVENTORY.md     逐文件逐行全量
-  ai-content/text-inventory.csv    明细表（file,line,kind,subsystem,generated,text）
+  out/reports/TEXT-SLOP-REVIEW.md   手写文案（生成文件已排除）+ 生成文案的改动入口
+  out/reports/TEXT-INVENTORY.md     逐文件逐行全量
+  out/reports/text-inventory.csv    明细表（file,line,kind,subsystem,generated,text）
 
 用法: python tools/text_report.py
 """
@@ -22,6 +22,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "out/reports"
+REPORTS.mkdir(parents=True, exist_ok=True)
 FUNC = ROOT / "src/data/kitpvp/functions"
 TEXT_RE = re.compile(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)"')
 LORES = re.compile(r"Lore:\[(.*?)\]\}", re.S)
@@ -84,7 +86,7 @@ for f in sorted(FUNC.rglob("*.mcfunction")):
         rows.append({"file": rel, "line": n, "kind": "/".join(sorted(set(kinds))),
                      "sub": sub(rel), "gen": bool(GEN.search(rel)), "prose": prose})
 
-with open(ROOT / "ai-content/text-inventory.csv", "w", encoding="utf-8", newline="") as fh:
+with open(REPORTS / "text-inventory.csv", "w", encoding="utf-8", newline="") as fh:
     wr = csv.writer(fh)
     wr.writerow(["file", "line", "kind", "subsystem", "generated", "text"])
     for r in rows:
@@ -129,7 +131,7 @@ for r in hand:
         cur = r["file"]
         md.append("\n### `%s`（%s）\n" % (cur, r["sub"]))
     md.append("- L%d `%s` — %s" % (r["line"], r["kind"], "".join(r["prose"])))
-open(ROOT / "ai-content/TEXT-SLOP-REVIEW.md", "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
+open(REPORTS / "TEXT-SLOP-REVIEW.md", "w", encoding="utf-8", newline="\n").write("\n".join(md) + "\n")
 
 full = ["# 玩家可见文本 · 逐行全量\n"]
 cur = None
@@ -138,5 +140,5 @@ for r in rows:
         cur = r["file"]
         full.append("\n## `%s`\n" % cur)
     full.append("- L%d `%s`%s — %s" % (r["line"], r["kind"], "（生成）" if r["gen"] else "", "".join(r["prose"])))
-open(ROOT / "ai-content/TEXT-INVENTORY.md", "w", encoding="utf-8", newline="\n").write("\n".join(full) + "\n")
+open(REPORTS / "TEXT-INVENTORY.md", "w", encoding="utf-8", newline="\n").write("\n".join(full) + "\n")
 print("手写文案行:", len(hand), "| 去重:", len(uniq), "| 生成行:", len(gen))

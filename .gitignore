@@ -19,7 +19,7 @@ build/
 !.env.example
 .ai_history
 
-# 一次性调试脚本与导出数据（工具与文档已入库，见 tools/README.md）
+# 本地发布包、报告、助手草稿、测试临时目录和历史归档（含备份）
 out/
 balance/
 

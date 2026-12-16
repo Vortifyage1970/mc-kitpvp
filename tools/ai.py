@@ -2,7 +2,7 @@
 """
 KitPvP AI 助手（终端 Markdown 渲染版）
 
-- 启动时自动读取 ai-content/ 下所有 .md（递归）
+- 启动时自动读取 项目索引、版本约定与设计说明
 - /read     读取指定文件进上下文（支持编号 / 范围 a-b / 相对路径 / 文件名 / 模糊匹配）
 - /reload   重新读取 ai-content（改了 md 不用重启）
 - /context  查看当前已加载的上下文摘要
@@ -14,9 +14,9 @@ KitPvP AI 助手（终端 Markdown 渲染版）
 1. 输入：使用 prompt_toolkit，支持括号粘贴 / 多行输入 / 历史记录，
    粘贴多行文本不会再被拆成一条条命令。
    - Enter 提交；Alt+Enter 或 Esc+Enter 插入换行。
-2. 输出：AI 每次回复都会自动落盘到 out/ 目录，
-   - 代码块        → 按代码块上方标注的路径写出（如 out/src/.../foo.mcfunction）
-   - 完整回复原文  → out/_last_reply.md
+2. 输出：AI 每次回复都会自动落盘到 out/ai/ 目录，
+   - 代码块        → 按代码块上方标注的路径写出（如 out/ai/src/.../foo.mcfunction）
+   - 完整回复原文  → out/ai/_last_reply.md
    这样长行不会被终端折行破坏，直接从文件里复制即可，不会报错。
 
 依赖: pip install rich openai python-dotenv prompt_toolkit
@@ -43,7 +43,7 @@ from rich.live import Live
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CTX  = ROOT / "ai-content"
 SRC  = ROOT / "src"
-OUT  = ROOT / "out"
+OUT  = ROOT / "out/ai"
 
 load_dotenv(ROOT / ".env")
 
@@ -64,7 +64,7 @@ SYSTEM = """你是 Minecraft 1.20.1 数据包专家。
   - 不带 "以下是..." 之类的引导
 - 代码块外可以有简短说明（哪个文件、做什么）
 - 一个文件一个代码块，代码块前一行写明文件路径
-  （例如：src/data/kitpvp/function/foo.mcfunction）
+  （例如：src/data/kitpvp/functions/foo.mcfunction）
 - 代码块内的每一行都必须完整，禁止为了排版而人为换行
 
 【mcfunction 规则】
@@ -77,12 +77,15 @@ SYSTEM = """你是 Minecraft 1.20.1 数据包专家。
 # ---------------------------------------------------------------- 上下文加载
 
 def load_context() -> tuple[str, list[str]]:
-    """读取 ai-content 下所有 .md（递归），返回 (拼接内容, 文件列表)。"""
+    """读取 默认上下文，返回 (拼接内容, 文件列表)。"""
     if not CTX.exists():
         console.print(f"[yellow]⚠️  未找到目录: {CTX}[/yellow]")
         return "", []
 
-    files = sorted(CTX.rglob("*.md"))
+    files = [CTX / name for name in ("README.md", "00-version.md", "03-project-spec.md")]
+    if os.getenv("KITPVP_AI_CONTEXT") == "full":
+        files = sorted(CTX.glob("*.md"))
+    files = [p for p in files if p.is_file()]
     if not files:
         console.print(f"[yellow]⚠️  {CTX} 下没有 .md 文件[/yellow]")
         return "", []
@@ -255,7 +258,7 @@ def _guess_path(head_text: str) -> Optional[str]:
 
 
 def export_reply(text: str) -> list[str]:
-    """把回复里的代码块落盘到 out/，并保存一份完整原文。
+    """把回复里的代码块落盘到 out/ai/，并保存一份完整原文。
     返回写出的、相对 ROOT 的路径列表。
     """
     written: list[str] = []
@@ -391,7 +394,7 @@ HELP_TEXT = """[bold]可用命令[/bold]
   [cyan]/read 4-9[/cyan]            按范围读取（含 4 和 9）
   [cyan]/read 1 3 4-9 12[/cyan]     编号与范围混用
   [cyan]/read foo.mcfunction[/cyan] 按文件名 / 相对路径 / 模糊匹配读取
-  [cyan]/reload[/cyan]              重新读取 ai-content/ 下的 .md
+  [cyan]/reload[/cyan]              重新读取 默认上下文
   [cyan]/context[/cyan]             查看当前已加载的上下文与历史条数
   [cyan]/clear[/cyan]               清空对话历史（保留 system 与上下文）
   [cyan]/help[/cyan]                显示本帮助
@@ -402,8 +405,8 @@ HELP_TEXT = """[bold]可用命令[/bold]
   直接粘贴多行文本不会被拆成多条命令。
 
 [bold]输出落盘[/bold]
-  每次回复都会写入 [cyan]out/[/cyan]：代码块按标注路径写出，完整原文写入
-  [cyan]out/_last_reply.md[/cyan]。长行被终端折行时，从文件复制即可。
+  每次回复都会写入 [cyan]out/ai/[/cyan]：代码块按标注路径写出，完整原文写入
+  [cyan]out/ai/_last_reply.md[/cyan]。长行被终端折行时，从文件复制即可。
 """
 
 
