@@ -620,8 +620,12 @@ scoreboard players set #lobby kitpvp.game 0
 scoreboard players set #unready kitpvp.game 0
 scoreboard players set #ttamer kitpvp.game 0
 scoreboard players set #btid kitpvp.game 0
-scoreboard players add #vtid kitpvp.game 0
-scoreboard players add #ptid kitpvp.game 0
+# 旧版把归属号和查询临时值混用。保留低号段给旧存档，重载时只提高发号上限。
+execute unless score #pet_seq kitpvp.game matches 1000000.. run scoreboard players set #pet_seq kitpvp.game 1000000
+execute as @a[scores={kitpvp.vtid=1..}] run scoreboard players operation #pet_seq kitpvp.game > @s kitpvp.vtid
+execute as @a[scores={kitpvp.ptid=1..}] run scoreboard players operation #pet_seq kitpvp.game > @s kitpvp.ptid
+execute as @e[tag=kitpvp.venus_dog] run scoreboard players operation #pet_seq kitpvp.game > @s kitpvp.dog_owner
+execute as @e[tag=kitpvp.pluto_parrot] run scoreboard players operation #pet_seq kitpvp.game > @s kitpvp.parrot_owner
 scoreboard players set #pparrot kitpvp.game 0
 scoreboard players set #vdog kitpvp.game 0
 scoreboard players set #litimer kitpvp.game 0

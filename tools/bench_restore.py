@@ -76,6 +76,45 @@ def check_tick_dispatch(run):
     print("Ownerless tick checks passed")
 
 
+def check_pet_owners(run):
+    for kit, owner, pet, field in (("venus", "vtid", "venus_dog", "dog_owner"),
+                                   ("pluto", "ptid", "pluto_parrot", "parrot_owner")):
+        actors = ["@e[tag=pet_case_a,limit=1]", "@e[tag=pet_case_b,limit=1]"]
+        for name in ("a", "b"):
+            run(f'summon armor_stand 0 80 0 {{Tags:["pet_case_{name}"],NoGravity:1b}}')
+
+        def call(actor, action):
+            result = run(f"execute as {actor} at @s run function kitpvp:{action}")
+            if "Executed" not in result:
+                raise RuntimeError(result)
+
+        def select(actor):
+            call(actor, "kit/" + kit)
+            if kit == "pluto":
+                call(actor, "skill/pluto/spawn")
+
+        first, second = actors
+        select(first)
+        select(second)
+        call(first, "skill/venus/dog_alive_check" if kit == "venus" else "skill/pluto/check")
+        select(first)
+        # Looking up A must not rewind issuance to B's current number.
+        if "passed" not in run(f"execute if score {first} kitpvp.{owner} > {second} kitpvp.{owner}").lower():
+            raise RuntimeError(f"{kit}: owner number reused")
+        call(first, "player/eliminate")
+        time.sleep(1.5)
+        for actor, expected in ((first, 0), (second, 1)):
+            run("scoreboard players set #probe kitpvp.game 0")
+            run(f"execute as @e[tag=kitpvp.{pet}] if score @s kitpvp.{field} = {actor} kitpvp.{owner} run scoreboard players add #probe kitpvp.game 1")
+            if "passed" not in run(f"execute if score #probe kitpvp.game matches {expected}").lower():
+                raise RuntimeError(f"{kit}: wrong pet count for {actor}")
+        call(second, "util/clear_player")
+        for actor in actors:
+            run(f"kill {actor}")
+        time.sleep(1.5)
+    print("Venus and Pluto owner isolation passed")
+
+
 def check_core(run):
     kits = smoke.kits()
     if not kits:
@@ -266,6 +305,7 @@ def main():
                     raise RuntimeError("startup timeout")
                 check_tick_dispatch(run)
                 check_cleanup(run)
+                check_pet_owners(run)
                 check_core(run)
                 check_round(run)
                 if not args.core_only:

@@ -23,12 +23,11 @@ scoreboard players set @s kitpvp.coldness 0
 tag @s remove kitpvp.venus_dog_dead
 
 # 舔狗归属编号：每选一次金星就领一个新号，旧号不复用——两人同号会让双方都认错狗（见 04 §十四）；换号之前先把旧号那只清掉：首次选职时 kit 还不是 67，util/clear_player 那段不会替我们清
-scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid
-execute if score @s kitpvp.vtid matches 1.. as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run kill @s
+function kitpvp:skill/venus/despawn
 
-scoreboard players set @s kitpvp.vtid 0
-scoreboard players add #vtid kitpvp.game 1
-scoreboard players operation @s kitpvp.vtid = #vtid kitpvp.game
+# 发号只用 #pet_seq。跟随、重生和清场均不得回写这个计数。
+scoreboard players add #pet_seq kitpvp.game 1
+scoreboard players operation @s kitpvp.vtid = #pet_seq kitpvp.game
 
 function kitpvp:skill/venus/summon_dog
 function kitpvp:skill/venus/give_chill

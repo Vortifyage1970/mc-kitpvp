@@ -6,6 +6,9 @@ tag @s remove kitpvp.shield_held
 tag @s remove kitpvp.assassin_hidden
 tag @s remove kitpvp.pirate_reload_cd
 tag @s remove kitpvp.sun_flare
+execute if score @s kitpvp.kit matches 67 run function kitpvp:skill/venus/despawn
+tag @s remove kitpvp.venus_dog_dead
+scoreboard players set @s kitpvp.venus_dog_timer 0
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/despawn
 
 function kitpvp:player/release_hud

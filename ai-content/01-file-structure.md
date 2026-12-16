@@ -2987,6 +2987,7 @@ src/
 │   │   │   │   │   ├─chill_expire.mcfunction
 │   │   │   │   │   ├─chill_fire.mcfunction
 │   │   │   │   │   ├─chill_mark.mcfunction
+│   │   │   │   │   ├─despawn.mcfunction
 │   │   │   │   │   ├─dog_alive_check.mcfunction
 │   │   │   │   │   ├─dog_follow.mcfunction
 │   │   │   │   │   ├─dog_respawn.mcfunction

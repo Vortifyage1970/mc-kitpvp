@@ -53,9 +53,7 @@ tag @s remove kitpvp.ready
 tag @s remove kitpvp.ready_pending
 
 # 只有正在离开金星职业的玩家才清理自己的舔狗；其他职业的 vtid 可能与金星玩家重合
-execute if score @s kitpvp.kit matches 67 run scoreboard players add @s kitpvp.vtid 0
-execute if score @s kitpvp.kit matches 67 run scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid
-execute if score @s kitpvp.kit matches 67 as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run kill @s
+execute if score @s kitpvp.kit matches 67 run function kitpvp:skill/venus/despawn
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/despawn
 scoreboard players set @s kitpvp.parrot_miss 0
 

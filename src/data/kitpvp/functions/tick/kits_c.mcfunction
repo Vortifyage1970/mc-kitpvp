@@ -24,7 +24,7 @@ execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=67,kitpvp
 # 舔狗复活：没有狗就开始 30 秒计时（自爆模块会自己置好计时，这里兜住掉虚空等意外）
 execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=67,kitpvp.alive=1},tag=!kitpvp.venus_dog_dead,tag=!kitpvp.spectator] at @s run function kitpvp:skill/venus/dog_alive_check
 execute as @a[tag=kitpvp.venus_dog_dead,scores={kitpvp.venus_dog_timer=1..}] run scoreboard players remove @s kitpvp.venus_dog_timer 1
-execute as @a[tag=kitpvp.venus_dog_dead,scores={kitpvp.alive=1,kitpvp.venus_dog_timer=..0}] at @s run function kitpvp:skill/venus/dog_respawn
+execute if score #state kitpvp.game matches 1 as @a[tag=kitpvp.venus_dog_dead,tag=!kitpvp.spectator,scores={kitpvp.kit=67,kitpvp.vtid=1..,kitpvp.alive=1,kitpvp.venus_dog_timer=..0}] at @s run function kitpvp:skill/venus/dog_respawn
 
 # ===== 冥王星（kit 71）=====
 # 鹦鹉跟随：每刻把 2 格外的鹦鹉拉到肩头。**只在局内**（大厅里没有鹦鹉）
