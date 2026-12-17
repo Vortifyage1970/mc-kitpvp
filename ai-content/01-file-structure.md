@@ -358,6 +358,8 @@ src/
 │   │   │   │   ├─dispatch_distribute.mcfunction
 │   │   │   │   ├─dispatch_restore.mcfunction
 │   │   │   │   ├─distribute.mcfunction
+│   │   │   │   ├─finish_restore.mcfunction
+│   │   │   │   ├─prepare_round.mcfunction
 │   │   │   │   ├─random.mcfunction
 │   │   │   │   ├─restore.mcfunction
 │   │   │   │   ├─select_arena.mcfunction
@@ -2926,6 +2928,7 @@ src/
 │   │   │   │   │   ├─blue_start.mcfunction
 │   │   │   │   │   ├─cang_release.mcfunction
 │   │   │   │   │   ├─cang_tick.mcfunction
+│   │   │   │   │   ├─check_cast.mcfunction
 │   │   │   │   │   ├─domain_cast.mcfunction
 │   │   │   │   │   ├─domain_end.mcfunction
 │   │   │   │   │   ├─domain_open.mcfunction

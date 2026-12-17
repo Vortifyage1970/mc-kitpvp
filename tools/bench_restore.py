@@ -115,6 +115,23 @@ def check_pet_owners(run):
     print("Venus and Pluto owner isolation passed")
 
 
+def check_shared_cooldown(run):
+    run('summon marker 0 90 0 {Tags:["bench_cooldown"]}')
+    actor = "@e[tag=bench_cooldown,limit=1]"
+    for cd, cd2, expected in ((0, 0, 0), (1, 0, 1), (0, 21, 2), (900, 900, 45), (4800, 4800, 240)):
+        run(f"scoreboard players set {actor} kitpvp.cd {cd}")
+        run(f"scoreboard players set {actor} kitpvp.cd2 {cd2}")
+        run(f"execute as {actor} run function kitpvp:skill/tainted_fisher/check_cast")
+        if "passed" not in run(f"execute if score {actor} kitpvp.tmp matches {expected}").lower():
+            raise RuntimeError(f"shared cooldown {cd}/{cd2}: expected {expected}")
+    run(f"tag {actor} add kitpvp.tainted_fisher_cang")
+    run(f"execute as {actor} run function kitpvp:skill/tainted_fisher/check_cast")
+    if "passed" not in run(f"execute if score {actor} kitpvp.tmp matches -1").lower():
+        raise RuntimeError("windup mistaken for cooldown")
+    run(f"kill {actor}")
+    print("Shared cooldown checks passed")
+
+
 def check_core(run):
     kits = smoke.kits()
     if not kits:
@@ -338,6 +355,7 @@ def main():
                 check_tick_dispatch(run)
                 check_cleanup(run)
                 check_pet_owners(run)
+                check_shared_cooldown(run)
                 check_core(run)
                 check_round(run)
                 if not args.core_only:
