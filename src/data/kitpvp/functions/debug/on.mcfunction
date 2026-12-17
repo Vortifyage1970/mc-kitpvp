@@ -15,4 +15,5 @@ tellraw @a [{"text":"▶ force_reset","color":"aqua","clickEvent":{"action":"run
 tellraw @a [{"text":"▶ sudden_death","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:game/sudden_death_start"},"hoverEvent":{"action":"show_text","contents":"立刻进入突然死亡"}}]
 tellraw @a [{"text":"▶ soul_stone_give","color":"aqua","clickEvent":{"action":"run_command","value":"/execute as @a run function kitpvp:skill/soul/give"},"hoverEvent":{"action":"show_text","contents":"给所有存活玩家发魂石"}}]
 tellraw @a [{"text":"▶ suicide","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/suicide"},"hoverEvent":{"action":"show_text","contents":"自杀"}}]
+tellraw @a [{"text":"▶ trial","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/trial"},"hoverEvent":{"action":"show_text","contents":"试炼场景：靶场 / 竞技场 I·II·III / 农场 / 收容所 / 村庄 / 洞窟 / 大厅 / 山坳 / 雪原 / 沙漠 / 沉船"}}]
 tellraw @a [{"text":"▶ off","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/off"},"hoverEvent":{"action":"show_text","contents":"关闭 debug 模式"}}]
