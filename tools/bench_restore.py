@@ -169,6 +169,36 @@ def check_round(run):
     print("Round transition checks passed")
 
 
+def check_drop_window(run, spot):
+    # Inject after the 2-tick pass. Starting another round must close the window.
+    def drop():
+        result = run(f'summon item {spot} {{Tags:["bench_drop"],Item:{{id:"minecraft:diamond",Count:1b}}}}')
+        if "Summoned" not in result:
+            raise RuntimeError(result)
+
+    def expect(present):
+        reply = run("execute if entity @e[tag=bench_drop]")
+        if ("passed" in reply.lower()) != present:
+            raise RuntimeError(f"map cleanup expected present={present}: {reply}")
+
+    time.sleep(.35)
+    drop()
+    expect(True)
+    time.sleep(1.5)
+    expect(False)
+    drop()
+    run("function kitpvp:game/cancel_pending")
+    run("scoreboard players set #state kitpvp.game 1")
+    run("function kitpvp:map/prepare_round")
+    expect(False)
+    drop()
+    run("function kitpvp:map/finish_restore")
+    expect(True)
+    run("kill @e[tag=bench_drop]")
+    run("scoreboard players set #state kitpvp.game 0")
+    print("Late drops, next-round cleanup and active-round protection passed")
+
+
 def benchmark(run, sample_heap):
     run("gamerule doMobSpawning false")
     run("gamerule randomTickSpeed 0")
@@ -213,6 +243,8 @@ def benchmark(run, sample_heap):
                     raise RuntimeError(result)
             t=time.monotonic()
             print(run("function kitpvp:game/reset"),round(time.monotonic()-t,2),flush=True)
+            if name == "mansion" and trial == 1:
+                check_drop_window(run, spot)
             if name in ("mansion", "desert", "mineshaft"):
                 # Hanging entities validate support and overlaps after ~100 ticks.
                 target = int(run("time query gametime").split()[-1]) + 120

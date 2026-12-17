@@ -18,6 +18,7 @@ tag @a[tag=kitpvp.selected] remove kitpvp.respawn_pending
 gamemode survival @a[tag=kitpvp.selected]
 
 function kitpvp:map/distribute
+function kitpvp:map/prepare_round
 
 # 地图规定的天光：君士坦丁堡正午定格、地球白天定格（结算时 game/end 把 doDaylightCycle 放回 true）
 execute if score #global kitpvp.map matches 10 run gamerule doDaylightCycle false
