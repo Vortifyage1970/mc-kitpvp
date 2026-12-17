@@ -586,6 +586,9 @@ scoreboard objectives add kitpvp.burger_snd dummy "汉堡小子提示音计时"
 scoreboard objectives add kitpvp.burger_slot dummy "汉堡小子 bossbar 槽位（1..8）"
 scoreboard objectives add kitpvp.burger_announced dummy "汉堡小子 25 秒提示是否已发"
 # 烛之武（kit 97）：辞令令牌 / 状态计时 / 被动掷数
+# 试炼场地：@s 记录自己在哪张图（1 靶场 / 2 竞技场 / 3 农场 / 4 收容所），#trial 是"本次要进哪张"
+scoreboard objectives add kitpvp.trial dummy "试炼场地编号（1 靶场 / 2 竞技场 / 3 农场 / 4 收容所）"
+scoreboard players set #trial kitpvp.game 0
 scoreboard objectives add kitpvp.cizhi_used minecraft.used:minecraft.sniffer_spawn_egg
 scoreboard objectives add kitpvp.cizhi_last dummy "烛之武：辞令令牌快照"
 scoreboard objectives add kitpvp.cizhi_timer dummy "烛之武：辞令剩余刻数（200 = 10 秒）"

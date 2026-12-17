@@ -68,7 +68,9 @@ bossbar set kitpvp:tep_hud_purple value 0
 weather clear
 
 # 回大厅（坐标见 lobby/spawn 顶部的坐标注册表）—— 只能在上面把实体清完之后走人
-execute as @a run function kitpvp:lobby/enter
+execute as @a[tag=!kitpvp.in_trial] run function kitpvp:lobby/enter
+# 试炼场地里的玩家不参与结算：不拉回大厅，保持创造模式留在原地（上面 clear_player 会把他们切成冒险）
+execute as @a[tag=kitpvp.in_trial] run gamemode creative @s
 
 function kitpvp:map/restore
 # 地图复原会重新载入其区域；再扫一次，避免刚载入的旧狼漏过前面的清理

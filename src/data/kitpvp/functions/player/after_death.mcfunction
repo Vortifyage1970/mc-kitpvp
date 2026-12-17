@@ -3,7 +3,8 @@ tag @s remove kitpvp.respawn_pending
 tag @s remove kitpvp.assassin_hidden
 
 # 出生点被水/方块占住时原版会把人丢到主大厅出生点，这里按锚点送回自己的出生点（见 04 §十一）
-function kitpvp:player/spawn_anchor
+# 试炼场地的玩家不走大厅锚点，由 trial/respawn 送回自己那张试炼图的出生点
+execute unless entity @s[tag=kitpvp.in_trial] run function kitpvp:player/spawn_anchor
 
 # 舔狗跟着重生：重生是跨区块传送，当刻不拉一把，狗可能留在旧区块里再也追不上（见 04 §十四）
 execute if score @s kitpvp.kit matches 67 at @s run function kitpvp:skill/venus/dog_follow
@@ -40,3 +41,6 @@ playsound minecraft:block.note_block.pling master @s ~ ~ ~ 1 1.2
 
 # 陷阱师：爆炸陷阱「死亡时补货」
 execute if score @s kitpvp.kit matches 77 run function kitpvp:skill/zhanshishi/refill_boom
+
+# 试炼场地：原地复活（不扣命、不回大厅）
+execute if entity @s[tag=kitpvp.in_trial] run function kitpvp:trial/respawn
