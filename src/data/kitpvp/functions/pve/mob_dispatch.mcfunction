@@ -1,0 +1,9 @@
+execute if score #pve_type kitpvp.game matches 1 run function kitpvp:pve/mob/zombie
+execute if score #pve_type kitpvp.game matches 2 run function kitpvp:pve/mob/skeleton
+execute if score #pve_type kitpvp.game matches 3 run function kitpvp:pve/mob/brick
+execute if score #pve_type kitpvp.game matches 4 run function kitpvp:pve/mob/bomb
+execute if score #pve_type kitpvp.game matches 5 run function kitpvp:pve/mob/axe
+execute if score #pve_type kitpvp.game matches 6 run function kitpvp:pve/mob/dispenser
+execute if score #pve_type kitpvp.game matches 7 run function kitpvp:pve/mob/grass
+execute if score #pve_type kitpvp.game matches 8 run function kitpvp:pve/mob/leader_small
+execute if score #pve_type kitpvp.game matches 9 run function kitpvp:pve/mob/boss

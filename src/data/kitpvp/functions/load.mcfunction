@@ -587,6 +587,23 @@ scoreboard objectives add kitpvp.burger_slot dummy "汉堡小子 bossbar 槽位�
 scoreboard objectives add kitpvp.burger_announced dummy "汉堡小子 25 秒提示是否已发"
 # 烛之武（kit 97）：辞令令牌 / 状态计时 / 被动掷数
 # 试炼场地：@s 记录自己在哪张图（1 靶场 / 2 竞技场 / 3 农场 / 4 收容所），#trial 是"本次要进哪张"
+# 试炼：尸潮（PVE）—— 状态 0 空闲 / 1 战斗 / 2 准备；波次、倒计时、存活数
+scoreboard objectives add kitpvp.pve dummy "PVE：玩家是否在尸潮里"
+scoreboard objectives add kitpvp.pve_kills dummy "PVE：击杀数（预留）"
+scoreboard players set #pve kitpvp.game 0
+scoreboard players set #pve_wave kitpvp.game 0
+scoreboard players set #pve_timer kitpvp.game 0
+scoreboard players set #pve_left kitpvp.game 0
+scoreboard players set #pve_total kitpvp.game 0
+scoreboard players set #pve_spot kitpvp.game 0
+scoreboard players set #pve_top kitpvp.game 0
+scoreboard players set #pve_type kitpvp.game 0
+bossbar add kitpvp:pve {"text":"试炼：尸潮","color":"red"}
+bossbar set kitpvp:pve color red
+bossbar set kitpvp:pve max 8
+bossbar set kitpvp:pve value 0
+bossbar set kitpvp:pve visible false
+bossbar set kitpvp:pve players
 scoreboard objectives add kitpvp.trial dummy "试炼场地编号（1 靶场 / 2 竞技场 / 3 农场 / 4 收容所）"
 scoreboard players set #trial kitpvp.game 0
 scoreboard objectives add kitpvp.cizhi_used minecraft.used:minecraft.sniffer_spawn_egg

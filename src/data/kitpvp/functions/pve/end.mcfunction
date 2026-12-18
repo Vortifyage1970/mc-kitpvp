@@ -1,0 +1,9 @@
+# 收场：清怪、收 HUD、把所有人送回大厅
+scoreboard players set #pve kitpvp.game 0
+scoreboard players set #pve_timer kitpvp.game 0
+scoreboard players set #pve_left kitpvp.game 0
+scoreboard players set #pve_top kitpvp.game 0
+kill @e[tag=kitpvp.pve_mob]
+bossbar set kitpvp:pve players
+bossbar set kitpvp:pve visible false
+execute as @a[tag=kitpvp.in_pve] run function kitpvp:pve/exit_one

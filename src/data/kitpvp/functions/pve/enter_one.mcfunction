@@ -1,0 +1,22 @@
+# 单个玩家进场
+scoreboard players set @s kitpvp.pve 1
+scoreboard players add #pve_top kitpvp.game 1
+tag @s add kitpvp.in_pve
+tag @s add kitpvp.pve_fighting
+tag @s remove kitpvp.pve_dead
+tag @s remove kitpvp.pve_queued
+tag @s remove kitpvp.in_lobby
+tag @s remove kitpvp.ready
+tag @s remove kitpvp.ready_pending
+tag @s remove kitpvp.spectator
+
+gamemode adventure @s
+effect clear @s
+effect give @s minecraft:instant_health 1 5 true
+effect give @s minecraft:saturation 1 5 true
+scoreboard players set @s kitpvp.lives 1
+scoreboard players set @s kitpvp.alive 1
+tag @s add kitpvp.invincible
+scoreboard players set @s kitpvp.inv 100
+
+tp @s 995.5 50 994.5 0 0

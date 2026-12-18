@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（132 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（135 个；来源写在每行上面的注释里）----
 # kitpvp.arsonist_fire  <- place_one
 kill @e[tag=kitpvp.arsonist_fire]
 # kitpvp.assassin_token  <- give_item
@@ -154,6 +154,12 @@ kill @e[tag=kitpvp.mars_token]
 kill @e[tag=kitpvp.mars_wild]
 # kitpvp.pluto_parrot  <- pluto_parrot
 kill @e[tag=kitpvp.pluto_parrot]
+# kitpvp.pve_bomb  <- bomb
+kill @e[tag=kitpvp.pve_bomb]
+# kitpvp.pve_boss  <- boss
+kill @e[tag=kitpvp.pve_boss]
+# kitpvp.pve_mob  <- axe, bomb, boss, brick, dispenser, grass, leader_small, skeleton, zombie
+kill @e[tag=kitpvp.pve_mob]
 # kitpvp.soul_bomb_token  <- give
 kill @e[tag=kitpvp.soul_bomb_token]
 # kitpvp.soul_carson_token  <- give
