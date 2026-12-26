@@ -7,4 +7,5 @@ execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_3] run team join earth_
 execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_4] run team join earth_4 @e[tag=kitpvp.li_pig_copy_new]
 execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_5] run team join earth_5 @e[tag=kitpvp.li_pig_copy_new]
 execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_6] run team join earth_6 @e[tag=kitpvp.li_pig_copy_new]
+execute if entity @s[tag=kitpvp.pve_mob] as @e[tag=kitpvp.li_pig_copy_new,distance=..2] run function kitpvp:pve/earth/child
 tag @e[tag=kitpvp.li_pig_copy_new] remove kitpvp.li_pig_copy_new

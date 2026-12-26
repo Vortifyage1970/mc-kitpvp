@@ -1,5 +1,8 @@
 # 真正开局：把队列里的人送进竞技场
 scoreboard players set #pve kitpvp.game 2
+scoreboard players set #arena_hackers kitpvp.game 0
+scoreboard players set #arena_pig kitpvp.game 0
+scoreboard players set #arena_apoc kitpvp.game 0
 scoreboard players set #pve_wave kitpvp.game 0
 scoreboard players set #pve_timer kitpvp.game 100
 scoreboard players set #pve_left kitpvp.game 0

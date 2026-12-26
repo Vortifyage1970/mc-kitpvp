@@ -49,7 +49,7 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 <div class="row"><label>数量<input id="count" type="number" min="1" max="64"></label><label>延迟 · 刻<input id="delay" type="number" min="0"></label><label>间隔 · 刻<input id="gap" type="number" min="0"></label></div>
 <label><input type="checkbox" id="target"> 作为本波目标组</label>
 </section></main>
-<footer><small>本地编辑 · 导出 ZIP 依赖 pve/arena1，置于基础包之上。地球生灵为实验选项，坐骑、衍生物和地形效果需实测。保存文件不会修改服务器。</small></footer>
+<footer><small>本地编辑 · 导出 ZIP 依赖 codex/wave-editor 同版本，置于基础包之上。地球生灵会改变地形，请先在独立测试世界试打。保存文件不会修改服务器。</small></footer>
 <script>
 const [mobs,cells,initial]=/*DATA*/;
 const $=id=>document.getElementById(id), clone=structuredClone
@@ -67,7 +67,7 @@ function row(parent,txt,end,active,click){
  const b=document.createElement('button'),s=document.createElement('span')
  s.textContent=txt;b.append(s,end);b.classList.toggle('active',active);b.onclick=click;$(parent).append(b)
 }
-for(const [title,earth] of [['尸潮 · 原有单位',false],['地球 · 实验生灵',true]]){
+for(const [title,earth] of [['尸潮 · 原有单位',false],['地球 · 35 种生灵',true]]){
  const opt=document.createElement('optgroup');opt.label=title
  for(const [k,[name]] of Object.entries(mobs))if(k.startsWith('earth_')===earth)opt.append(new Option(name,k))
  $('mob').append(opt)

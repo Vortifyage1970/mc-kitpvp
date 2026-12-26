@@ -311,10 +311,83 @@ def benchmark(run, sample_heap):
     sample_heap()
 
 
+def earth_pack():
+    import arena_editor as editor
+    import zipfile
+    import io
+    waves = editor.original()
+    mobs = [k for k in editor.MOBS if k.startswith("earth_")]
+    assert len(mobs) == 35
+    waves[0]["groups"] = [dict(waves[0]["groups"][0], mob=k) for k in mobs]
+    waves[1]["groups"][0].update(mob="earth_grass", target=True)
+    buf = io.BytesIO(editor.compile_pack(waves))
+    with zipfile.ZipFile(buf, "a") as archive:
+        lines = ["scoreboard players set #passed kitpvp.game 0",
+                 "scoreboard players set #leaks kitpvp.game 0"]
+        for i, key in enumerate(mobs):
+            count = 3 if key == "earth_leaker" else 1
+            lines += [
+                f"execute positioned 1000 50 1000 run function kitpvp:pve/unit/{key}",
+                "function kitpvp:pve/count",
+                f"execute if score #pve_left kitpvp.game matches {count} run scoreboard players add #passed kitpvp.game 1",
+                f"execute unless score #pve_left kitpvp.game matches {count} run scoreboard players set #missing kitpvp.game {i}",
+                "function kitpvp:pve/end",
+                "execute if entity @e[tag=kitpvp.wave_unit] run scoreboard players add #leaks kitpvp.game 1",
+                "execute if entity @e[tag=kitpvp.earth_minion] run scoreboard players add #leaks kitpvp.game 1",
+            ]
+        archive.writestr("data/kitpvp/functions/earth_test.mcfunction", "\n".join(lines))
+    return buf.getvalue()
+
+
+def check_earth(run):
+    def expect(holder, value):
+        if "passed" not in run(f"execute if score {holder} kitpvp.game matches {value}").lower():
+            raise RuntimeError(run(f"scoreboard players get {holder} kitpvp.game"),
+                               run("scoreboard players get #missing kitpvp.game"))
+
+    run("forceload add 992 992 1008 1008")
+    run("time set midnight")
+    run("fill 992 49 992 1008 49 1008 stone")
+    run("function kitpvp:earth_test")
+    expect("#passed", 35)
+    expect("#leaks", 0)
+    print("35 Earth spawns passed")
+    run("execute positioned 1000 50 1000 run function kitpvp:pve/unit/earth_grass_goal")
+    check = "execute at @e[tag=kitpvp.wave_goal,limit=1] run function kitpvp:pve/earth/probe"
+    run(check)
+    run("execute store result score #goals kitpvp.game if entity @e[tag=kitpvp.wave_goal]")
+    expect("#goals", 1)
+    run("scoreboard players set @e[tag=kitpvp.wave_goal] kitpvp.earth_grass_arm 0")
+    run(check)
+    run("function kitpvp:pve/count")
+    expect("#pve_left", 2)
+    run("execute store result score #goals kitpvp.game if entity @e[tag=kitpvp.wave_goal]")
+    expect("#goals", 0)
+    run("function kitpvp:pve/end")
+    for mode, expected in [("pve/mob/grass", 2), ("summon/earth_grass", 0)]:
+        run(f"execute positioned 1000 50 1000 run function kitpvp:{mode}")
+        run("damage @e[tag=kitpvp.earth_grass,limit=1] 3")
+        time.sleep(.5)
+        run("function kitpvp:pve/count")
+        expect("#pve_left", expected)
+        run("execute store result score #kids kitpvp.game if entity @e[type=zombie,nbt={IsBaby:1b},tag=kitpvp.earth_minion]")
+        expect("#kids", 2)
+        run("function kitpvp:pve/end")
+        run("kill @e[tag=kitpvp.earth_minion]")
+    run("execute positioned 1000 50 1000 run function kitpvp:pve/unit/earth_ilsacul")
+    run("scoreboard players set #arena_pig kitpvp.game 59")
+    run("function kitpvp:pve/earth/tick")
+    run("function kitpvp:pve/count")
+    expect("#pve_left", 2)
+    run("function kitpvp:pve/end")
+    print("Grass split, PvP ownership and pig copy passed")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lowmem", action="store_true")
     parser.add_argument("--core-only", action="store_true")
+    parser.add_argument("--earth-only", action="store_true")
     args = parser.parse_args()
     out = smoke.ROOT / "out"
     scratch = out / "tmp"
@@ -330,6 +403,8 @@ def main():
             shutil.copy2(out / "kitpvp-lowmem.zip", target)
         else:
             shutil.copytree(smoke.SRC, d / "world/datapacks/kitpvp")
+        if args.earth_only:
+            (d/"world/datapacks/waves.zip").write_bytes(earth_pack())
         with socket.socket() as sock:
             sock.bind(("127.0.0.1",0))
             port=sock.getsockname()[1]
@@ -352,13 +427,16 @@ def main():
                         time.sleep(1)
                 else:
                     raise RuntimeError("startup timeout")
-                check_tick_dispatch(run)
-                check_cleanup(run)
-                check_pet_owners(run)
-                check_shared_cooldown(run)
-                check_core(run)
-                check_round(run)
-                if not args.core_only:
+                if args.earth_only:
+                    check_earth(run)
+                else:
+                    check_tick_dispatch(run)
+                    check_cleanup(run)
+                    check_pet_owners(run)
+                    check_shared_cooldown(run)
+                    check_core(run)
+                    check_round(run)
+                if not args.core_only and not args.earth_only:
                     benchmark(run,lambda: sample(java,proc.pid))
                 errors = [line for line in (d/"run.log").read_text("utf8", errors="replace").splitlines()
                           if "Failed to load function" in line or "Whilst parsing" in line or "Hanging entity at invalid position" in line]

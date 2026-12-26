@@ -117,16 +117,14 @@ def compile_pack(waves):
             spot = f"positioned {x+.5} 50 {z+.5}"
             fn = ("summon/" if key.startswith("earth_") else "pve/mob/")+key
             path = "unit/"+key+("_goal" if g["target"] else "")
-            # Snapshot only the spawn cell. Existing units must not acquire the new goal.
-            near = "@e[type=!minecraft:player,distance=..2]"
-            fresh = "@e[type=!minecraft:player,distance=..2,tag=!kitpvp.was_here]"
-            unit = [f"tag {near} add kitpvp.was_here", "function kitpvp:"+fn,
-                    f"tag {fresh} add kitpvp.wave_unit",
-                    f"tag {fresh} remove kitpvp.earth_minion_new",
-                    "tag @e[tag=kitpvp.wave_unit,tag=!kitpvp.was_here,distance=..2,tag=kitpvp.earth_minion] add kitpvp.pve_mob"]
+            unit = ["function kitpvp:"+fn]
+            if key.startswith("earth_"):
+                unit = ["function kitpvp:pve/earth/before", *unit, "function kitpvp:pve/earth/after"]
             if g["target"]:
-                unit.append("tag @e[tag=kitpvp.pve_mob,tag=!kitpvp.was_here,distance=..2] add kitpvp.wave_goal")
-            put(path, unit+[f"tag {near} remove kitpvp.was_here"])
+                unit.insert(0, "tag @e[tag=kitpvp.pve_mob] add kitpvp.was_here")
+                unit += ["tag @e[tag=kitpvp.pve_mob,tag=!kitpvp.was_here,distance=..4] add kitpvp.wave_goal",
+                         "tag @e[tag=kitpvp.was_here] remove kitpvp.was_here"]
+            put(path, unit)
             for j in range(g["count"]):
                 t = g["delay"]+j*g["gap"]
                 last = max(last,t)
@@ -154,7 +152,6 @@ def compile_pack(waves):
     lines = [s for s in tick.splitlines() if "pve/wave_clear" not in s and not s.startswith("#")]
     defeat = next(s for s in lines if "pve/lose" in s)
     put("tick",[defeat]+[s for s in lines if s != defeat])
-    put("end",["kill @e[tag=kitpvp.wave_unit,tag=!kitpvp.pve_mob,type=!minecraft:player]"]+read("end").splitlines())
     put("lose", [s for s in read("lose").splitlines() if "subtitle" not in s and "pve/end" not in s]+[
         'title @a[tag=kitpvp.in_pve] subtitle [{"text":"止步第 "},{"score":{"name":"#pve_wave","objective":"kitpvp.game"}},{"text":" 波"}]',
         "function kitpvp:pve/end"])
