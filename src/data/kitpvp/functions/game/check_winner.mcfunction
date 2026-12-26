@@ -5,5 +5,5 @@
 scoreboard players set #survivors kitpvp.game 0
 execute as @a[tag=kitpvp.selected,tag=!kitpvp.spectator,gamemode=!spectator] run scoreboard players add #survivors kitpvp.game 1
 
-execute if score #debug kitpvp.game matches 0 if score #state kitpvp.game matches 1 if score #survivors kitpvp.game matches 1 run function kitpvp:game/end
-execute if score #debug kitpvp.game matches 0 if score #state kitpvp.game matches 1 if score #survivors kitpvp.game matches 0 if entity @a[tag=kitpvp.spectator] run function kitpvp:game/end
+execute unless entity @a[tag=kitpvp.downed] if score #debug kitpvp.game matches 0 if score #state kitpvp.game matches 1 if score #survivors kitpvp.game matches 1 run function kitpvp:game/end
+execute unless entity @a[tag=kitpvp.downed] if score #debug kitpvp.game matches 0 if score #state kitpvp.game matches 1 if score #survivors kitpvp.game matches 0 if entity @a[tag=kitpvp.spectator] run function kitpvp:game/end

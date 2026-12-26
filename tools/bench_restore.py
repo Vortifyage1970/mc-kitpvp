@@ -160,6 +160,53 @@ def check_core(run):
     print("Toronto cooldown checks passed")
 
 
+def check_legacy(run):
+    def actor(tag, kit):
+        run(f'summon armor_stand 0 80 0 {{Tags:["{tag}"],NoGravity:1b}}')
+        target = f"@e[tag={tag},limit=1]"
+        run(f"execute as {target} at @s run function kitpvp:kit/{kit}")
+        return target
+
+    def expect(target, key, value):
+        if "passed" not in run(f"execute if score {target} kitpvp.{key} matches {value}").lower():
+            raise RuntimeError(run(f"scoreboard players get {target} kitpvp.{key}"))
+
+    a = actor("bench_a", "charger")
+    b = actor("bench_b", "charger")
+    run(f"execute as {a} at @s run function kitpvp:skill/charger/cow")
+    for _ in range(3):
+        for target in (a, b):
+            run(f"execute as {target} at @s run function kitpvp:skill/charger/tick")
+    expect(a, "momentum", 1)
+    expect(b, "momentum", 0)
+    run("kill @e[tag=kitpvp.charge_cow]")
+    f = actor("bench_f", "fighter")
+    run(f"scoreboard players set {f} kitpvp.growth 4")
+    run(f"scoreboard players set {f} kitpvp.fistBank 1")
+    run(f"execute as {f} run function kitpvp:skill/fighter/spend")
+    expect(f, "growth", 5)
+    for i in range(4):
+        run(f"execute as {f} run function kitpvp:skill/fighter/hit")
+        expect(f, "empowered", int(i == 3))
+    o = actor("bench_o", "otto")
+    run(f"scoreboard players set {o} kitpvp.momentum 399")
+    run(f"execute as {o} run function kitpvp:skill/otto/charge")
+    expect(o, "momentum", 400)
+    run(f"execute as {o} run function kitpvp:skill/otto/release")
+    expect(o, "momentum", 0)
+    p = actor("bench_p", "puppeteer")
+    run(f"execute as {p} at @s run function kitpvp:bench_puppet")
+    expect("#twins", "game", 2)
+    expect("#saved", "game", 3)
+    expect(p, "lives", 2)
+    expect(p, "deaths", 1)
+    expect(p, "waitSoul", 0)
+    print("Puppet twins, boosted health, revival and failure passed")
+    for target in (a, b, f, o, p):
+        run(f"kill {target}")
+    print("Cow ownership, fighter growth and otto release passed")
+
+
 def check_round(run):
     def expect(state):
         if "passed" not in run(f"execute if score #state kitpvp.game matches {state}").lower():
@@ -427,6 +474,26 @@ def main():
             shutil.copy2(out / "kitpvp-lowmem.zip", target)
         else:
             shutil.copytree(smoke.SRC, d / "world/datapacks/kitpvp")
+        # Run the simulated last tick atomically, before orphan cleanup sees the stand.
+        fixture = d / "world/datapacks/bench"
+        fixture.mkdir()
+        (fixture / "pack.mcmeta").write_text('{"pack":{"pack_format":15,"description":"bench"}}')
+        functions = fixture / "data/kitpvp/functions"
+        functions.mkdir(parents=True)
+        (functions / "bench_puppet.mcfunction").write_text("""tag @s add kitpvp.downed
+tag @s add kitpvp.double_soul
+scoreboard players set @s kitpvp.deaths 0
+scoreboard players set @s kitpvp.boost 1
+scoreboard players set @s kitpvp.waitSoul 1
+function kitpvp:skill/puppeteer/manifest
+scoreboard players set #twins kitpvp.game 0
+execute as @e[tag=kitpvp.puppet,nbt={Health:40.0f}] run scoreboard players add #twins kitpvp.game 1
+function kitpvp:skill/puppeteer/watch
+scoreboard players operation #saved kitpvp.game = @s kitpvp.lives
+tag @s add kitpvp.downed
+scoreboard players set @s kitpvp.waitSoul 1
+function kitpvp:skill/puppeteer/watch
+""", encoding="utf8")
         if args.earth_only:
             (d/"world/datapacks/waves.zip").write_bytes(earth_pack())
         with socket.socket() as sock:
@@ -459,6 +526,7 @@ def main():
                     check_pet_owners(run)
                     check_shared_cooldown(run)
                     check_core(run)
+                    check_legacy(run)
                     check_round(run)
                 if not args.core_only and not args.earth_only:
                     benchmark(run,lambda: sample(java,proc.pid))

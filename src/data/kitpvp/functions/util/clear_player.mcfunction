@@ -10,6 +10,8 @@ execute unless score #state kitpvp.game matches 1 run gamemode adventure @s
 
 ride @s dismount
 
+tag @s remove kitpvp.downed
+tag @s remove kitpvp.double_soul
 tag @s remove kitpvp.selected
 tag @s remove kitpvp.invincible
 tag @s remove kitpvp.sudden_death

@@ -44,3 +44,5 @@ execute if score @s kitpvp.kit matches 77 run function kitpvp:skill/zhanshishi/r
 
 # 试炼场地：原地复活（不扣命、不回大厅）
 execute if entity @s[tag=kitpvp.in_trial] run function kitpvp:trial/respawn
+execute if score @s kitpvp.kit matches 78 run scoreboard players set @s kitpvp.empowered 0
+execute if score @s kitpvp.kit matches 90 run scoreboard players set @s kitpvp.momentum 0

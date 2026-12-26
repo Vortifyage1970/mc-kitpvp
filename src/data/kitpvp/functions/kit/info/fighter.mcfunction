@@ -1,0 +1,8 @@
+tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"斗士","color":"aqua","bold":true}]
+tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"职业","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"右键切换架势，攒拳后潜行右键发动我无","color":"white"}]
+tellraw @s [{"text":"│ 装备 / 技能：","color":"gray"},{"text":"常态力量 I、抗性 I。横扫提高攻速移速。每 8 次命中攒一招，潜行右键强化下一击。用满 5 次后每 4 次自动强化。","color":"white"}]
+tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
+tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/fighter"},"hoverEvent":{"action":"show_text","contents":[{"text":"以斗士参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:kit/list/operator"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到分类列表","color":"gray"}]}}]

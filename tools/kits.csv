@@ -46,3 +46,7 @@ id,key,category,slot,global_slot
 77,zhanshishi,career,,40
 15,enchanter,classic,16,41
 99,tainted_enchanter,tainted,12,42
+78,fighter,career,,47
+79,charger,career,,48
+80,puppeteer,career,,49
+90,otto,abstract,,50

@@ -15,6 +15,7 @@ tag @a[tag=kitpvp.selected] remove kitpvp.in_lobby
 tag @a[tag=kitpvp.selected] remove kitpvp.sudden_death
 tag @a[tag=kitpvp.selected] remove kitpvp.respawn_pending
 
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.cast4 0
 gamemode survival @a[tag=kitpvp.selected]
 
 function kitpvp:map/distribute

@@ -1,0 +1,8 @@
+tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"电棍","color":"light_purple","bold":true}]
+tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"抽象","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"潜行蓄速，高速潜行冲撞，满蓄命中奖励三狼","color":"white"}]
+tellraw @s [{"text":"│ 装备 / 技能：","color":"gray"},{"text":"潜行持续加速，松开立即失速。8 秒后移动撞人，20 秒满蓄命中后右键召三狼。","color":"white"}]
+tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
+tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/otto"},"hoverEvent":{"action":"show_text","contents":[{"text":"以电棍参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:kit/list/meme"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到分类列表","color":"gray"}]}}]

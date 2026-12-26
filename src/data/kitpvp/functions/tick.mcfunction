@@ -7,6 +7,7 @@ function kitpvp:tick/kits_c
 function kitpvp:tick/kits_d
 function kitpvp:tick/kits_e
 function kitpvp:tick/kits_f
+function kitpvp:tick/legacy
 function kitpvp:tick/player
 execute if entity @a[scores={kitpvp.kit=89}] run function kitpvp:tick/burger
 function kitpvp:tick/ench

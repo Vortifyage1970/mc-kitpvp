@@ -387,6 +387,9 @@ team modify carson_4 friendlyFire false
 team modify carson_5 friendlyFire false
 team modify carson_6 friendlyFire false
 
+gamemode adventure @a[tag=kitpvp.downed]
+tag @a remove kitpvp.downed
+tag @a remove kitpvp.double_soul
 tag @a remove kitpvp.selected
 tag @a remove kitpvp.invincible
 tag @a remove kitpvp.spawn_sel
@@ -577,6 +580,26 @@ scoreboard players add @a kitpvp.btid 0
 scoreboard players set #global kitpvp.map 0
 scoreboard players set #global kitpvp.map_random 0
 scoreboard players set #global kitpvp.timer 0
+scoreboard objectives add kitpvp.bond dummy
+scoreboard objectives add kitpvp.stance dummy
+scoreboard objectives add kitpvp.fist dummy
+scoreboard objectives add kitpvp.growth dummy
+scoreboard objectives add kitpvp.blows minecraft.custom:minecraft.damage_dealt
+scoreboard objectives add kitpvp.fistBank dummy
+scoreboard objectives add kitpvp.empowered dummy
+scoreboard objectives add kitpvp.cast4 minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add kitpvp.momentum dummy
+scoreboard objectives add kitpvp.walk4 minecraft.custom:minecraft.walk_one_cm
+scoreboard objectives add kitpvp.sprint4 minecraft.custom:minecraft.sprint_one_cm
+scoreboard objectives add kitpvp.milk dummy
+scoreboard objectives add kitpvp.burst minecraft.custom:minecraft.damage_dealt
+scoreboard objectives add kitpvp.souls dummy
+scoreboard objectives add kitpvp.boost dummy
+scoreboard objectives add kitpvp.waitSoul dummy
+scoreboard objectives add kitpvp.sneak4 minecraft.custom:minecraft.crouch_one_cm
+scoreboard objectives add kitpvp.wolves dummy
+scoreboard objectives add kitpvp.bump dummy
+scoreboard objectives add kitpvp.breach dummy
 function kitpvp:game/cancel_pending
 scoreboard players set #state kitpvp.game 0
 scoreboard players set #survivors kitpvp.game 0

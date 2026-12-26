@@ -1,0 +1,9 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {"entity":{"type":"minecraft:skeleton","nbt":"{Tags:[\"kitpvp.puppet\"]}"}}
+    }
+  },
+  "rewards": {"function":"kitpvp:skill/puppeteer/credit"}
+}

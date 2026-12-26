@@ -1,0 +1,8 @@
+tellraw @s [{"text":"┌──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"冲锋手","color":"aqua","bold":true}]
+tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"职业","color":"white"}]
+tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"潜行蓄力，造成伤害召牛为自己回充","color":"white"}]
+tellraw @s [{"text":"│ 装备 / 技能：","color":"gray"},{"text":"金斧。移动耗能，潜行和自己的牛回能。每造成 17 点伤害召牛，超过 200 能量获得力量，打出 6 点伤害后泄力。","color":"white"}]
+tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
+tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
+tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/charger"},"hoverEvent":{"action":"show_text","contents":[{"text":"以冲锋手参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:kit/list/operator"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到分类列表","color":"gray"}]}}]

@@ -1,0 +1,23 @@
+function kitpvp:util/clear_player
+scoreboard players set @s kitpvp.kit 78
+tag @s add kitpvp.selected
+scoreboard players set @s kitpvp.alive 1
+scoreboard players set @s kitpvp.lives 3
+
+item replace entity @s armor.head with minecraft:air
+item replace entity @s armor.chest with minecraft:air
+item replace entity @s armor.legs with minecraft:air
+item replace entity @s armor.feet with minecraft:air
+item replace entity @s weapon.mainhand with minecraft:carrot_on_a_stick{Unbreakable:1b,display:{Name:'{"text":"横扫架势 · 潜行我无","italic":false}'},fistRod:1b}
+give @s minecraft:cooked_porkchop 18
+scoreboard players set @s kitpvp.stance 0
+scoreboard players set @s kitpvp.fist 0
+scoreboard players set @s kitpvp.growth 0
+scoreboard players set @s kitpvp.blows 0
+scoreboard players set @s kitpvp.fistBank 0
+scoreboard players set @s kitpvp.empowered 0
+scoreboard players set @s kitpvp.cast4 0
+function kitpvp:skill/fighter/gear
+
+tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"斗士","color":"aqua","bold":true}]
+playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
