@@ -1,0 +1,2 @@
+# 沿用里农夫装备，独立于 PVP 队槽。
+summon minecraft:zombie ~ ~ ~ {Tags:["kitpvp.pve_mob","kitpvp.arena_farmer","kitpvp.arena_wood"],CustomName:'{"text":"农民","color":"yellow"}',CustomNameVisible:0b,PersistenceRequired:1b,CanPickUpLoot:0b,HandItems:[{id:"minecraft:wooden_hoe",Count:1b},{}],ArmorItems:[{},{},{id:"minecraft:leather_chestplate",Count:1b},{id:"minecraft:player_head",Count:1b}],Health:12f,Attributes:[{Name:"minecraft:generic.max_health",Base:12.0}]}

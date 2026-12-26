@@ -16,6 +16,57 @@ def read(name):
     return (PVE / (name + ".mcfunction")).read_text(encoding="utf8")
 
 
+EXTRA = {
+    "stone": ("石锄农民", "第一名石锄出场约 6 秒后召木锄，之后每 12 秒随机一名石锄带兵。"),
+    "wood": ("木锄农民", "12 血，木锄和皮革胸甲。"),
+    "ghost_minion": ("幽灵 · 阴兵", "5 血阴兵，不加入玩家队伍。"),
+    "turret": ("里弓箭手 · 炮台", "原地射击，注意视线。"),
+    "trap_worm": ("陷阱虫", "直接召唤蠹虫，不需要陷阱触发。"),
+    "zombie_iron_armor": ("铁套僵尸", "全套铁甲。"),
+    "zombie_iron_helmet": ("铁头盔僵尸", "仅戴铁头盔。"),
+    "burger_beast": ("汉堡兽 · 20 秒", "抗性 V，20 秒后自动退场。适合生存波。"),
+    "bomber_small": ("小炸弹", "半径 1，瞬爆。建议先预警。"),
+    "bomber_big": ("炸弹兵 · 大炸弹", "半径 2，10 刻引信。"),
+    "bomber_track": ("炸弹兵 · 跟踪炸弹", "120 刻引信，只统计炸弹，骑手到期清理。"),
+    "bomber_fake": ("假核弹", "100 刻引信，爆炸半径 0，仅向参赛者预警。"),
+    "venus_bomb": ("金星 · 自爆模块", "半径 3，瞬爆。建议先预警。"),
+}
+for kind, label in zip("zombie skeleton creeper vindicator witch vex blaze".split(),
+                       "僵尸 骷髅 苦力怕 卫道士 女巫 恼鬼 烈焰人".split()):
+    EXTRA["tainted_tamer_"+kind] = ("里驯兽师 · "+label, "沿用里驯兽师的仆从配置，作为敌方独立单位出场。")
+
+
+def extra_commands(key):
+    """Copy only the original summon NBT. Never run player/team callbacks."""
+    if key in ("stone", "wood"):
+        return ["function kitpvp:pve/mob/"+key]
+    source = read("../summon/"+key)
+    summon, = [s for s in source.splitlines() if s.startswith("summon ")]
+    tags = ['Tags:["kitpvp.pve_mob"]']
+    ttl = 0
+    if key == "burger_beast":
+        tags = ['Tags:["kitpvp.pve_mob","kitpvp.arena_timed","kitpvp.arena_new"]']
+        ttl = 400
+    elif key == "bomber_track":
+        tags.append('Tags:["kitpvp.wave_unit","kitpvp.arena_timed","kitpvp.arena_new"]')
+        ttl = 120
+    pattern = r"Tags:\[[^\]]+\]"
+    if len(re.findall(pattern, summon)) != len(tags):
+        raise ValueError("召唤物结构变化，请检查 "+key)
+    cmds = [re.sub(pattern, lambda _: tags.pop(0), summon)]
+    if key == "burger_beast":
+        cmds.extend(s.replace("tag=kitpvp.burger_beast", "tag=kitpvp.arena_new")
+                    for s in source.splitlines() if s.startswith("effect give "))
+    if ttl:
+        cmds += [f"scoreboard players set @e[tag=kitpvp.arena_new] kitpvp.game {ttl}",
+                 "tag @e[tag=kitpvp.arena_new] remove kitpvp.arena_new"]
+    if key == "bomber_fake":
+        cmds.extend(s.replace("@a", "@a[tag=kitpvp.in_pve]")
+                    for s in read("../summon/bomber_nuke_warn").splitlines()
+                    if s.startswith(("tellraw ", "execute ")))
+    return cmds
+
+
 def catalog():
     mobs = {}
     names = "僵尸 骷髅 板砖哥 大炸弹 斧头哥 发射器 可疑草丛 起义领袖·小 首领·起义领袖".split()
@@ -25,6 +76,8 @@ def catalog():
     for i, name, key, desc, note in re.findall(r"\|(\d+)\|\[(.*?)\]\(.*?/summon/(\w+).mcfunction\)\|([^|]+)\|([^|]+)\|", guide):
         mobs[key] = [f"{i} · {name}", desc+"。"+note]
     assert len(mobs) == 44
+    for key, info in EXTRA.items():
+        mobs[key] = info
     return mobs
 
 
@@ -117,7 +170,7 @@ def compile_pack(waves):
             spot = f"positioned {x+.5} 50 {z+.5}"
             fn = ("summon/" if key.startswith("earth_") else "pve/mob/")+key
             path = "unit/"+key+("_goal" if g["target"] else "")
-            unit = ["function kitpvp:"+fn]
+            unit = extra_commands(key) if key in EXTRA else ["function kitpvp:"+fn]
             if key.startswith("earth_"):
                 unit = ["function kitpvp:pve/earth/before", *unit, "function kitpvp:pve/earth/after"]
             if g["target"]:

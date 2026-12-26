@@ -67,9 +67,13 @@ function row(parent,txt,end,active,click){
  const b=document.createElement('button'),s=document.createElement('span')
  s.textContent=txt;b.append(s,end);b.classList.toggle('active',active);b.onclick=click;$(parent).append(b)
 }
-for(const [title,earth] of [['尸潮 · 原有单位',false],['地球 · 35 种生灵',true]]){
+const family=k=>k.startsWith('earth_')?'地球':k.startsWith('tainted_tamer_')?'里驯兽师':
+ ['boss','leader_small','stone','wood'].includes(k)?'起义军':
+ k.startsWith('bomber_')||k==='venus_bomb'?'爆破与陷阱':
+ ['burger_beast','ghost_minion','turret','trap_worm','zombie_iron_armor','zombie_iron_helmet'].includes(k)?'特殊单位':'尸潮'
+for(const title of ['尸潮','起义军','特殊单位','里驯兽师','爆破与陷阱','地球']){
  const opt=document.createElement('optgroup');opt.label=title
- for(const [k,[name]] of Object.entries(mobs))if(k.startsWith('earth_')===earth)opt.append(new Option(name,k))
+ for(const [k,[name]] of Object.entries(mobs))if(family(k)===title)opt.append(new Option(name,k))
  $('mob').append(opt)
 }
 for(const [pos,[floor,open]] of Object.entries(cells)){

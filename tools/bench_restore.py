@@ -316,8 +316,8 @@ def earth_pack():
     import zipfile
     import io
     waves = editor.original()
-    mobs = [k for k in editor.MOBS if k.startswith("earth_")]
-    assert len(mobs) == 35
+    mobs = list(editor.MOBS)
+    assert len(mobs) == 64
     waves[0]["groups"] = [dict(waves[0]["groups"][0], mob=k) for k in mobs]
     waves[1]["groups"][0].update(mob="earth_grass", target=True)
     buf = io.BytesIO(editor.compile_pack(waves))
@@ -334,6 +334,8 @@ def earth_pack():
                 "function kitpvp:pve/end",
                 "execute if entity @e[tag=kitpvp.wave_unit] run scoreboard players add #leaks kitpvp.game 1",
                 "execute if entity @e[tag=kitpvp.earth_minion] run scoreboard players add #leaks kitpvp.game 1",
+                "execute if entity @e[tag=kitpvp.pve_mob] run scoreboard players add #leaks kitpvp.game 1",
+                "execute if entity @e[tag=kitpvp.arena_timed] run scoreboard players add #leaks kitpvp.game 1",
             ]
         archive.writestr("data/kitpvp/functions/earth_test.mcfunction", "\n".join(lines))
     return buf.getvalue()
@@ -349,9 +351,31 @@ def check_earth(run):
     run("time set midnight")
     run("fill 992 49 992 1008 49 1008 stone")
     run("function kitpvp:earth_test")
-    expect("#passed", 35)
+    expect("#passed", 64)
     expect("#leaks", 0)
-    print("35 Earth spawns passed")
+    print("64 arena spawns passed")
+    for leader in ("leader_small", "boss"):
+        run(f"execute positioned 1000 50 1000 run function kitpvp:pve/unit/{leader}")
+        run("scoreboard players set @e[tag=kitpvp.arena_leader] kitpvp.game 1")
+        run("function kitpvp:pve/reinforce")
+        run("function kitpvp:pve/count")
+        expect("#pve_left", 2)
+        run("scoreboard players set #arena_wood kitpvp.game 1")
+        run("function kitpvp:pve/reinforce")
+        run("function kitpvp:pve/count")
+        expect("#pve_left", 3)
+        for tag in ("tf_leader", "tf_stone", "tf_wood", "team_new"):
+            if "passed" in run(f"execute if entity @e[tag=kitpvp.{tag}]").lower():
+                raise RuntimeError("PvP tag leaked: "+tag)
+        run("function kitpvp:pve/end")
+    for mob in ("burger_beast", "bomber_track"):
+        run(f"execute positioned 1000 50 1000 run function kitpvp:pve/unit/{mob}")
+        run("scoreboard players set @e[tag=kitpvp.arena_timed] kitpvp.game 1")
+        run("function kitpvp:pve/timed")
+        run("function kitpvp:pve/count")
+        expect("#pve_left", int(mob == "bomber_track"))
+        run("function kitpvp:pve/end")
+    print("Both leaders, farmer waves and timed units passed")
     run("execute positioned 1000 50 1000 run function kitpvp:pve/unit/earth_grass_goal")
     check = "execute at @e[tag=kitpvp.wave_goal,limit=1] run function kitpvp:pve/earth/probe"
     run(check)
