@@ -8,4 +8,5 @@ execute unless entity @a[scores={kitpvp.kit=99,kitpvp.ench_slot=5},tag=!kitpvp.s
 execute unless entity @a[scores={kitpvp.kit=99,kitpvp.ench_slot=6},tag=!kitpvp.spectator] run bossbar set kitpvp:li_s6 players
 execute unless entity @a[scores={kitpvp.kit=99,kitpvp.ench_slot=7},tag=!kitpvp.spectator] run bossbar set kitpvp:li_s7 players
 execute unless entity @a[scores={kitpvp.kit=99,kitpvp.ench_slot=8},tag=!kitpvp.spectator] run bossbar set kitpvp:li_s8 players
-execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=99},tag=!kitpvp.spectator] at @s run function kitpvp:skill/tainted_enchanter/hud_show
+execute if score #state kitpvp.game matches 1 as @a[tag=!kitpvp.in_pve,scores={kitpvp.kit=99},tag=!kitpvp.spectator] at @s run function kitpvp:skill/tainted_enchanter/hud_show
+execute as @a[tag=kitpvp.pve_fighting,tag=!kitpvp.spectator,scores={kitpvp.kit=99,kitpvp.alive=1}] at @s run function kitpvp:skill/tainted_enchanter/hud_show

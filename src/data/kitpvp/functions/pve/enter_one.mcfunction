@@ -6,6 +6,9 @@ tag @s add kitpvp.pve_fighting
 tag @s remove kitpvp.pve_dead
 tag @s remove kitpvp.pve_queued
 tag @s remove kitpvp.in_lobby
+# 只清掉大厅菜单道具，保留同类职业装备。
+clear @s minecraft:carrot_on_a_stick{KitLobbyRod:1b}
+clear @s minecraft:stone_sword{KitLobbySword:1b}
 tag @s remove kitpvp.ready
 tag @s remove kitpvp.ready_pending
 tag @s remove kitpvp.spectator
