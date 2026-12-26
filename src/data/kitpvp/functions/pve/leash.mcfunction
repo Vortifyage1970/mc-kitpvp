@@ -1,2 +1,2 @@
-# 把跑到场外的怪拉回中央空地（每次进这里都是一只，@s 是那只怪）
-tp @s 1001.5 50 1000.5
+# 仅清除越界的波次怪，下一刻重新统计剩余数。
+kill @s[type=!minecraft:player,tag=kitpvp.pve_mob]

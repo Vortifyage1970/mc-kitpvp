@@ -12,7 +12,7 @@ execute if score #pve kitpvp.game matches 1 if score #pve_left kitpvp.game match
 # 全员阵亡 → 失败（战斗与准备阶段都算）
 execute if score #pve kitpvp.game matches 1..2 if score #pve_top kitpvp.game matches 1.. unless entity @a[tag=kitpvp.pve_fighting] run function kitpvp:pve/lose
 
-# 跑出竞技场 / 掉下去的怪拉回来，避免它们卡在墙里或虚空里让这一波永远清不掉
-execute as @e[tag=kitpvp.pve_mob] unless entity @s[x=993,y=46,z=993,dx=18,dy=14,dz=16] run function kitpvp:pve/leash
+# 手建场地 X 992–1015、Z 992–1009，四周各留 8 格；给跳跃、击飞留足高度。
+execute as @e[tag=kitpvp.pve_mob] unless entity @s[x=984,y=39,z=984,dx=39,dy=31,dz=33] run function kitpvp:pve/leash
 
 function kitpvp:pve/hud
