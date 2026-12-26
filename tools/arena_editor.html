@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞技场 I · 波次工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101718;color:#ebefe8;font:14px/1.6 "Microsoft Yahei",sans-serif;--mint:#87e0bf;--line:#314344}
+header,footer,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,footer{padding:18px 3vw;border-bottom:1px solid var(--line)}
+footer{border:0;padding-top:0}main{display:grid;grid-template-columns:210px minmax(420px,1fr) 308px;gap:16px;padding:20px 3vw}
+section{background:#172122;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:16px;margin-bottom:12px}small,.hint,label{color:#a6bcb8;font-size:12px}
+b,.accent{color:var(--mint)}button,input,select{background:#233031;color:inherit;border:1px solid #394d4c;border-radius:7px;padding:8px 10px;font:inherit;min-width:0}
+button{cursor:pointer}button:hover{border-color:var(--mint)}button.active,.primary{background:var(--mint);color:#102823;border-color:transparent}
+input,select{width:100%;margin:3px 0 9px;color:white}input[type=checkbox]{width:auto;accent-color:var(--mint)}
+.spacer{flex:1}.row>label{flex:1}.logo{background:#976c46;color:#fff0ce;font:bold 22px Georgia;padding:6px 12px;border-radius:6px;margin-right:5px}
+#list button,#groups button{text-align:left;width:100%;margin:3px 0;display:flex;gap:9px;align-items:center}
+#list button span,#groups button span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#list,#groups{overflow:auto;max-height:46vh}#groups{max-height:218px}
+#board{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:14px auto;max-width:780px;user-select:none}
+#board button{position:relative;padding:0;aspect-ratio:1;border:0;border-radius:2px;background:#263333;cursor:default;font:bold 12px monospace}
+#board .open{background:#466360;cursor:crosshair;box-shadow:inset 0 -3px #0002}
+#board .copper{background:#856049}#board .empty{background:#121b1d}#board .open:hover{outline:2px solid white}
+#board .used{background:#f1b671;color:#302416}#board .chosen{outline:2px solid white;z-index:2;background:var(--mint);color:#192724}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+#desc{min-height:50px;line-height:1.6}#msg{color:#fac488}#status{font:13px monospace;color:#bcd6cf}
+@media(max-width:1040px){main{grid-template-columns:1fr 280px}main section:first-child{grid-column:1/-1}#list{display:flex}#list button{min-width:145px}}
+@media(max-width:730px){main{display:block}section{margin-bottom:10px}}
+</style>
+<header><div class="logo">Ⅰ</div><div><h1>竞技场 · 波次工坊</h1><small>职业战争　 /　手建竞技场 I　 /　1.20.1</small></div>
+<div class="spacer"></div><span id="msg"></span><button id="undo">撤销</button><button id="load">导入</button><input id="file" type="file" accept=".json" hidden><button id="save">保存 JSON</button><button class="primary" id="pack">导出数据包 ↓</button></header>
+<main><section><div class="row"><h2>波次顺序</h2><div class="spacer"></div><b id="total"></b></div>
+<div id="list"></div><hr><div class="row"><button id="add">＋ 新波</button><button id="copy">复制</button></div>
+<div class="row" style="margin-top:8px"><button id="up">↑</button><button id="down">↓</button><button id="del">删除</button></div>
+<hr><button id="reset">恢复原八波</button><p class="hint">初始方案将墙内点位向西移一格。关闭前请保存 JSON。</p></section>
+<section><div class="row"><b id="wave"></b><div class="spacer"></div><span id="status">北 ↑　Y 50</span></div>
+<div id="board"></div>
+<div class="row"><span class="hint">浅色可放置　橙色已占用　数字为总数量</span><div class="spacer"></div><button id="move">移动选中组</button></div>
+<hr><div class="row"><h2>出场编排</h2><div class="spacer"></div><small id="summary"></small></div>
+<div id="groups"></div><p class="hint">点击地图添加一组，点列表修改已有组。相同点可以叠加。</p>
+</section>
+<section><h2>波次设置</h2>
+<label>名称<input id="name" maxlength="40"></label>
+<label>进入下一波的条件<select id="rule"><option value="clear">场上敌人全部清空</option><option value="left">场上剩余 ≤ 指定数量</option><option value="time">坚持指定时间</option><option value="target">本波目标组全部消失</option></select></label>
+<label id="threshold"><span id="unit"></span><input type="number" min="0" id="value"></label>
+<div class="row"><label>出怪预警 · 刻<input id="warn" type="number" min="0" max="600"></label><label>波后休息 · 刻<input id="rest" type="number" min="0"></label></div>
+<p class="hint">20 刻 = 1 秒。最后一组出完才判定。提前过波保留余怪，全清模式波间回血。</p>
+<hr><div class="row"><h2 id="edit">出场组</h2><div class="spacer"></div><button id="remove">移除</button></div>
+<label>生灵<select id="mob"></select></label><p class="hint" id="desc"></p>
+<div class="row"><label>数量<input id="count" type="number" min="1" max="64"></label><label>延迟 · 刻<input id="delay" type="number" min="0"></label><label>间隔 · 刻<input id="gap" type="number" min="0"></label></div>
+<label><input type="checkbox" id="target"> 作为本波目标组</label>
+</section></main>
+<footer><small>本地编辑 · 导出 ZIP 依赖 pve/arena1，置于基础包之上。地球生灵为实验选项，坐骑、衍生物和地形效果需实测。保存文件不会修改服务器。</small></footer>
+<script>
+const [mobs,cells,initial]=/*DATA*/;
+const $=id=>document.getElementById(id), clone=structuredClone
+let data=clone(initial),i=0,j=0,moving=false,historyStack=[]
+const current=()=>data[i], group=()=>current().groups[j]
+const props=['name','rule','value','warn','rest'], fields=['mob','count','delay','gap','target']
+const draft={mob:'zombie',count:1,delay:0,gap:0,target:false}
+function record(){
+ historyStack.push(clone({data,i,j}))
+ if(historyStack.length>50)historyStack.shift()
+ $('msg').textContent='尚未保存'
+}
+function change(fn){record();fn();moving=false;render()}
+function row(parent,txt,end,active,click){
+ const b=document.createElement('button'),s=document.createElement('span')
+ s.textContent=txt;b.append(s,end);b.classList.toggle('active',active);b.onclick=click;$(parent).append(b)
+}
+for(const [title,earth] of [['尸潮 · 原有单位',false],['地球 · 实验生灵',true]]){
+ const opt=document.createElement('optgroup');opt.label=title
+ for(const [k,[name]] of Object.entries(mobs))if(k.startsWith('earth_')===earth)opt.append(new Option(name,k))
+ $('mob').append(opt)
+}
+for(const [pos,[floor,open]] of Object.entries(cells)){
+ const b=document.createElement('button')
+ b.className=open?'open'+(floor.includes('copper')?' copper':''):floor==='air'?'empty':''
+ b.title=pos+' · '+floor;b.dataset.pos=pos
+ b.onmouseenter=()=>$('status').textContent='X '+pos.replace(',','　Z ')+'　Y 50'
+ if(open)b.onclick=()=>change(()=>{
+   if(moving&&group())group().pos=pos
+   else j=current().groups.push({...group()||draft,pos})-1
+ })
+ $('board').append(b)
+}
+function render(){
+ const w=current(),g=group()||draft
+ $('list').replaceChildren();$('groups').replaceChildren()
+ $('total').textContent=data.length+' 波'
+ const sum=w=>w.groups.reduce((n,v)=>n+v.count,0)
+ data.forEach((v,k)=>row('list',String(k+1).padStart(2,'0')+'  '+v.name,String(sum(v)),i===k,()=>{i=k;j=0;moving=false;render()}))
+ $('wave').textContent='第 '+(i+1)+' 波　/　'+w.name
+ $('summary').textContent=w.groups.length+' 组　'+sum(w)+' 只'
+ $('move').disabled=$('remove').disabled=!group()
+ $('move').classList.toggle('active',moving)
+ $('move').textContent=moving?'选择新位置…':'移动选中组'
+ const counts={}
+ w.groups.forEach((v,k)=>{
+  counts[v.pos]=(counts[v.pos]||0)+v.count
+  row('groups',(v.target?'◆ ':'')+mobs[v.mob][0]+' × '+v.count+'　('+v.pos+')',(w.warn+v.delay)/20+' s',k===j,()=>{j=k;moving=false;render()})
+ })
+ for(const b of $('board').children){
+  const pos=b.dataset.pos;b.textContent=counts[pos]||''
+  b.classList.toggle('used',!!counts[pos]);b.classList.toggle('chosen',pos===g.pos)
+ }
+ $('threshold').hidden=!['left','time'].includes(w.rule)
+ $('unit').textContent=w.rule==='left'?'剩余数量':'坚持时长 · 刻（从首个可出怪时刻起）'
+ $('edit').textContent=group()?'第 '+(j+1)+' 组':'点击地图放置'
+ $('desc').textContent=mobs[g.mob][1]
+ for(const key of [...props,...fields]){
+  const el=$(key),v=props.includes(key)?w[key]:g[key]
+  if(key==='target')el.checked=v
+  else if(document.activeElement!==el)el.value=v
+ }
+}
+for(const key of [...props,...fields]){
+ const el=$(key)
+ el.oninput=()=>change(()=>{
+  const obj=props.includes(key)?current():group()||draft
+  obj[key]=key==='target'?el.checked:el.type==='number'?Number(el.value):el.value
+ })
+}
+$('move').onclick=()=>{moving=!moving;render()}
+$('undo').onclick=()=>{if(historyStack.length){({data,i,j}=historyStack.pop());moving=false;render();$('msg').textContent='已撤销'}}
+$('remove').onclick=()=>change(()=>{current().groups.splice(j,1);j=Math.max(0,j-1)})
+$('add').onclick=()=>change(()=>{data.splice(++i,0,{name:'新波次',groups:[],rule:'clear',rest:300,warn:20,value:0});j=0})
+$('copy').onclick=()=>change(()=>{const v=clone(current());data.splice(++i,0,v);j=0})
+$('del').onclick=()=>{if(data.length>1)change(()=>{data.splice(i,1);i=Math.max(0,i-1);j=0})}
+for(const [k,d] of [['up',-1],['down',1]])$(k).onclick=()=>{if(data[i+d])change(()=>{const w=current();data[i]=data[i+d];data[i+=d]=w})}
+$('reset').onclick=()=>change(()=>{data=clone(initial);i=j=0})
+async function post(path,obj){
+ const r=await fetch(path,{method:'POST',body:JSON.stringify(obj)})
+ if(!r.ok)throw Error(await r.text())
+ return r.blob()
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{const v=JSON.parse(await e.target.files[0].text());await post('/validate',v);change(()=>{data=v;i=j=0})}
+ catch(err){alert(err.message)}finally{e.target.value=''}
+}
+$('save').onclick=()=>{download(new Blob([JSON.stringify(data,null,2)]),'waves.json');$('msg').textContent='已导出 JSON'}
+$('pack').onclick=async()=>{try{download(await post('/pack',data),'arena-waves.zip')}catch(err){alert(err.message)}}
+render()
+</script></html>
