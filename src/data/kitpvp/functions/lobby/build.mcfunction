@@ -1,4 +1,7 @@
-# 本文件由 tools/gen_lobby.py 生成，别手改（改生成器里的 ROWS / POSE 后重跑）
+# 由 tools/gen_lobby.py 生成。仅在区块已加载时手动布展。
+scoreboard players set #placed kitpvp.game 0
+function kitpvp:lobby/build_decor
 function kitpvp:lobby/build_pads
 function kitpvp:lobby/build_stands
-say [大厅] 职业展示已重建（25 个架子 / 25 块压力板）
+function kitpvp:lobby/build_frames
+tellraw @s {"text":"已补齐加载区内的职业展位。两翼与中央大厅需分别到场布展。","color":"aqua"}

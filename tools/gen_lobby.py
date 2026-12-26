@@ -6,20 +6,21 @@
 
 生成（直接写进 src/data/kitpvp/functions/lobby/）：
     build_pads.mcfunction    压力板 setblock
-    build_stands.mcfunction  展示架 summon（先清 kitpvp.kit_stand）
-    build.mcfunction         先铺板再摆架（进游戏跑这一条）
+    build_stands.mcfunction  仅补空展台，保留已有架子
+    build.mcfunction         补齐加载区内的展台、板、灯饰和物品框
+    unbuild.mcfunction       撤销加载区内本工具新增的内容
     pad_enter.mcfunction     踩板弹职业卡的坐标表
 
-为什么生成而不是手摆：31 个职业的装备里带 display.color / Enchantments / Kit* 私有 tag /
-AttributeModifiers（会显示在悬停提示里），手抄一次就会和 kit/ 漂移。这里把 kit/ 当唯一数据源。
-新增职业时：在 ROWS 里加一行、在 POSES 里补一个姿势，重跑本脚本。
+坐标按 1.20.1 职业战争存档定位。新增职业需补 ROWS、ICON 和 POSE。
 """
 from __future__ import annotations
 
 import json
 import os
 import re
-import struct
+import csv
+import math
+from pathlib import Path
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,10 +30,10 @@ OUT_DIR = os.path.join(ROOT, "src", "data", "kitpvp", "functions", "lobby")
 # ---------------------------------------------------------------- 装备解析
 
 SLOT_TO_ARMOR = {"armor.feet": 0, "armor.legs": 1, "armor.chest": 2, "armor.head": 3}
-GEAR = re.compile(r"item replace entity @s (armor\.[a-z]+|weapon\.(?:mainhand|offhand)|hotbar\.(\d+)) with (\S+)")
+GEAR = re.compile(r"item replace entity @s (armor\.[a-z]+|weapon\.(?:mainhand|offhand)|hotbar\.(\d+)) with ([^\s{]+(?:\{.*\})?)")
 # 有些职业的"手上那把"是 give 出去的（弓 / 钓竿 / 金苹果 / 金斧），盔甲也有 give 头盔的：
 # 按 id 后缀认一下，只取第一个空槽，避免把牛排、箭、刷怪蛋塞进架子手里。
-GIVE = re.compile(r"^give @s (\S+)", re.M)
+GIVE = re.compile(r"^give @s ([^\s{]+(?:\{.*\})?)", re.M)
 HELD_SUFFIX = ("_sword", "_axe", "_pickaxe", "_shovel", "_hoe", "bow", "crossbow", "trident",
                "fishing_rod", "shield", "golden_apple", "potion")
 ARMOR_SUFFIX = ("helmet", "chestplate", "leggings", "boots", "_head", "_skull")
@@ -93,6 +94,16 @@ def kit_gear(name: str) -> dict:
                 hands[0] = item
             elif hands[1] is None:
                 hands[1] = item
+    if name == "tainted_bomber":
+        hands = [("minecraft:tnt", None), ("minecraft:flint_and_steel", None)]
+    if name == "chaos":
+        hands = [("minecraft:netherite_sword", None), ("minecraft:shield", None)]
+    if name == "fighter":
+        armor[2] = ("minecraft:iron_chestplate", None)
+        armor[0] = ("minecraft:leather_boots", None)
+        hands = [None, None]
+    if name == "puppeteer":
+        hands[1] = ("minecraft:shears", None)
     return {"armor": armor, "hands": hands}
 
 
@@ -107,53 +118,30 @@ def item_nbt(item) -> str:
 
 # ---------------------------------------------------------------- 布点表
 # kit 名 → (压力板 x, 压力板 y, 压力板 z, 架子 x, 架子 y, 架子 z, 朝向, DisabledSlots)
-# 架子统一放在板正后方半格：表 A 排朝北(180)、表 B 排与里翼朝南(0)。
+# 架子位于板后方相邻方块的中心，朝向过道。
 
-ROWS = [
-    {
-        "name": "经典 A 排",
-        "pads": [(-226 - 4 * i, 71, 98) for i in range(9)],
-        "stand_dz": 1.5,
-        "rot": 180.0,
-        "slots": 0,
-        "kits": ["warrior", "archer", "tank", "assassin", "arsonist",
-                 "ghost", "pirate", "enderman", "slime"],
-    },
-    {
-        "name": "经典 B 排",
-        "pads": [(-226 - 4 * i, 71, 90) for i in range(6)],
-        "stand_dz": -0.5,
-        "rot": 0.0,
-        "slots": 0,
-        "kits": ["alchemist", "tamer", "fisher", "zombie", "bomber", "werewolf"],
-    },
-    {
-        "name": "里翼 1 排",
-        "pads": [(227 + 4 * i, 68, 93) for i in range(8)],
-        "stand_dz": -0.5,
-        "rot": 0.0,
-        "slots": 2039552,
-        "kits": ["tainted_warrior", "tainted_archer", "tainted_tank", "tainted_arsonist",
-                 "tainted_ghost", "tainted_slime", "tainted_tamer", "tainted_fisher"],
-    },
-    {
-        "name": "里翼 2 排",
-        "pads": [(227 + 4 * i, 68, 101) for i in range(2)],
-        "stand_dz": 0.5,
-        "rot": 180.0,
-        "slots": 2039552,
-        "kits": ["tainted_bomber", "tainted_enderman"],
-    },
-]
+# 左右以从入口向走廊深处看的方向为准。1.12.2 每排 11 格，新里翼只有 8 格。
+LEFT = "warrior archer tank assassin arsonist ghost tamer enderman pirate".split()
+RIGHT = "enchanter alchemist fisher bomber zombie farmer werewolf slime".split()
 
-# 重建前先清掉这四排壁龛里的旧架子（含手动摆的、只带 kitpvp.displayitem 的那批）。
-# 盒子精确框在壁龛里，别扩到别处去。
-SWEEP = [
-    ("x=-259,y=71,z=99,dx=35,dy=3,dz=1", "经典 A 排壁龛"),
-    ("x=-259,y=71,z=88,dx=35,dy=3,dz=1", "经典 B 排壁龛"),
-    ("x=226,y=68,z=92,dx=30,dy=3,dz=1", "里翼 1 排壁龛"),
-    ("x=226,y=68,z=101,dx=30,dy=3,dz=1", "里翼 2 排壁龛"),
-]
+
+def wing(side, tainted):
+    keys = (LEFT, RIGHT)[side]
+    slots = [(i, k) for i,k in enumerate(keys)
+             if not tainted or "tainted_"+k in TAINTED]
+    if tainted:
+        pads = [(227+4*i,68,(93,101)[side]) for i,_ in slots]
+    else:
+        pads = [(-226-4*i,71,(98,90)[side]) for i,_ in slots]
+    assert all(i<8 for i,_ in slots) or not tainted
+    return dict(name=("经典","里")[tainted]+("左","右")[side], pads=pads,
+                rot=180 if side==tainted else 0,
+                kits=[("tainted_" if tainted else "")+k for _,k in slots])
+
+
+with open(Path(ROOT)/"tools/kits.csv",encoding="utf8") as registry_file:
+    TAINTED = {row["key"] for row in csv.DictReader(registry_file) if row["category"]=="tainted"}
+ROWS = [wing(side,t) for t in (False,True) for side in (0,1)]
 
 # ---------------------------------------------------------------- 姿势表
 # 每个职业一套 Pose（度）。已有 11 个照抄存档里的原值，其余按职业气质新写。
@@ -213,54 +201,186 @@ def pose_nbt(kit: str) -> str:
 
 # ---------------------------------------------------------------- 生成
 
-def main() -> int:
-    stands, pads, enters = [], [], []
+
+# 中央两排留出入口和起跳柱的中轴。星象面向内圈，背后是原存档的行星。
+ROWS.extend([
+    dict(name="北廊", pads=[(x,63,87) for x in (-12,-9,-6,-3,4,8,12)],
+         rot=0, kits="chaos chaos_archer chaos_arsonist chaos_alchemist li_general zhuzhiwu zhanshishi".split()),
+    dict(name="南廊", pads=[(x,63,109) for x in (-12,-8,-4,3,6,9,12)],
+         rot=180, kits="fighter charger puppeteer civil li_zhujunze burger otto".split()),
+])
+STARS = {
+    # x, z, 朝向, 镶边
+    "sun": (-20,99,-90,"orange"),
+    "mercury": (-18,88,-90,"light_gray"),
+    "venus": (-10,80,0,"yellow"),
+    "earth": (1,118,180,"blue"),
+    "mars": (13,114,180,"red"),
+    "halley": (4,78,0,"light_blue"),
+    "pluto": (-13,114,180,"purple"),
+}
+
+ICON = dict(zip(LEFT+RIGHT, (
+    "iron_sword bow diamond_chestplate diamond_sword flint_and_steel golden_axe bone ender_pearl diamond_axe "
+    "enchanting_table splash_potion fishing_rod tnt rotten_flesh wheat stone_axe slime_ball").split()))
+ICON.update({k:ICON[k[8:]] for k in TAINTED})
+ICON.update(tainted_bomber="tnt_minecart", tainted_farmer="golden_carrot",
+            tainted_fisher="pufferfish", tainted_tamer="lead", tainted_alchemist="brewing_stand",
+            tainted_enchanter="enchanted_book", tainted_arsonist="fire_charge", tainted_ghost="phantom_membrane")
+for row, icons in zip(ROWS[4:], [
+    "netherite_sword crossbow soul_campfire dragon_breath golden_helmet oak_boat tripwire_hook",
+    "rabbit_hide golden_axe shears emerald name_tag cooked_chicken blaze_rod",
+]):
+    assert len(icons.split()) == len(row["kits"])
+    ICON.update(zip(row["kits"], icons.split()))
+ICON.update(sun="sunflower", mercury="iron_nugget", venus="gold_ingot", earth="grass_block",
+            mars="red_sand", halley="ice", pluto="echo_shard")
+
+# 头、躯干、右臂、左臂、右腿、左腿。斗士收拳护脸，傀儡师提线，电棍压低重心。
+def pose(head, body, right, left, stride=0):
+    return dict(Head=head, Body=body, RightArm=right, LeftArm=left,
+                RightLeg=(stride,0,5), LeftLeg=(-stride,0,-5))
+
+
+POSE.update({
+    "farmer": pose((18,-15,0),(14,8,0),(-64,10,18),(-30,0,-12),12),
+    "enchanter": pose((25,0,0),(5,0,0),(-75,0,30),(-75,0,-30)),
+    "tainted_farmer": pose((-8,15,12),(-8,20,3),(-150,0,22),(-40,5,-50),22),
+    "tainted_alchemist": pose((5,-20,-10),(7,10,0),(-115,10,10),(-45,0,-38),8),
+    "tainted_enchanter": pose((-25,5,10),(-15,0,5),(-150,0,35),(-95,0,-70)),
+    "chaos": pose((0,20,8),(12,-18,0),(-130,5,32),(-70,12,-20),28),
+    "chaos_archer": pose((5,-25,0),(0,25,0),(-92,0,-18),(-88,0,-52),15),
+    "chaos_arsonist": pose((-18,0,-10),(-8,0,0),(-155,0,35),(-115,0,-60),13),
+    "chaos_alchemist": pose((15,15,5),(10,-15,0),(-80,10,35),(-140,5,-20)),
+    "li_general": pose((-6,20,0),(0,-15,0),(-140,0,15),(-25,0,-15),18),
+    "zhuzhiwu": pose((6,-15,2),(10,10,0),(-58,0,28),(-82,0,-42),6),
+    "zhanshishi": pose((28,15,0),(23,-10,0),(-45,0,15),(-60,0,-24),22),
+    "fighter": pose((7,16,0),(11,-22,0),(-123,0,24),(-104,0,-16),28),
+    "charger": pose((0,15,0),(28,-12,0),(-110,0,18),(48,0,-20),38),
+    "puppeteer": pose((18,0,9),(6,0,0),(-106,0,32),(-121,0,-35),6),
+    "civil": pose((0,10,8),(0,0,0),(-24,0,9),(-14,0,-12)),
+    "li_zhujunze": pose((-20,-18,20),(-14,22,-10),(-160,0,55),(-45,0,-40),18),
+    "burger": pose((22,0,0),(8,0,0),(-112,0,26),(-105,0,-27),8),
+    "otto": pose((12,0,0),(32,0,0),(-85,0,10),(58,0,-12),43),
+    "sun": pose((-26,0,0),(-8,0,0),(-145,0,52),(-145,0,-52)),
+    "mercury": pose((5,20,0),(20,-18,0),(55,0,25),(-80,0,-22),36),
+    "venus": pose((15,22,6),(5,-18,0),(-32,0,8),(-65,0,-30),8),
+    "earth": pose((12,0,0),(0,0,0),(-75,0,18),(-75,0,-18)),
+    "mars": pose((-6,-20,0),(10,20,0),(-155,0,15),(-80,0,-25),30),
+    "halley": pose((-12,25,8),(18,-20,10),(48,0,40),(-155,0,-28),35),
+    "pluto": pose((20,-10,-8),(4,10,0),(-85,0,55),(-20,0,-22)),
+})
+
+
+def sites():
     for row in ROWS:
-        kits = row["kits"]
-        assert len(kits) == len(row["pads"]), row["name"]
-        for kit, (px, py, pz) in zip(kits, row["pads"]):
-            gear = kit_gear(kit)
-            sx, sy, sz = px + 0.5, py, pz + row["stand_dz"]
-            armor = ",".join(item_nbt(i) for i in gear["armor"])
-            hands = ",".join(item_nbt(i) for i in gear["hands"])
-            stands.append(
-                "# %s  板(%d,%d,%d)" % (kit, px, py, pz)
-                + "\nsummon minecraft:armor_stand %s %s %s {Tags:[\"kitpvp.kit_stand\"],Rotation:[%.1ff,0.0f],"
-                  "ShowArms:1b,Invulnerable:1b,DisabledSlots:%d,"
-                  "Attributes:[{Name:\"minecraft:generic.knockback_resistance\",Base:1.0}],"
-                  "ArmorItems:[%s],HandItems:[%s],Pose:%s}"
-                % (sx, sy, sz, row["rot"], row["slots"], armor, hands, pose_nbt(kit))
-            )
-            pads.append("setblock %d %d %d minecraft:light_weighted_pressure_plate" % (px, py, pz))
-            enters.append("execute if entity @s[x=%d,y=%d,z=%d,dx=1,dy=1,dz=1] run function kitpvp:kit/info/%s"
-                          % (px, py, pz, kit))
+        assert len(row["pads"]) == len(row["kits"])
+        for kit, pad in zip(row["kits"], row["pads"]):
+            yield kit, pad, row["rot"]
+    for kit, (x,z,yaw,_) in STARS.items():
+        yield kit, (x,200,z), yaw
 
-    head = "# 本文件由 tools/gen_lobby.py 生成，别手改（改生成器里的 ROWS / POSE 后重跑）\n"
-    sweep = "".join(
-        "# %s\nkill @e[type=minecraft:armor_stand,%s]\n" % (why, box)
-        for box, why in SWEEP
-    )
-    open(os.path.join(OUT_DIR, "build_stands.mcfunction"), "w", encoding="utf-8", newline="\n").write(
-        head + "# 清掉上一版（只清自己这套，别碰地图里的装饰架子）\n"
-        "kill @e[tag=kitpvp.kit_stand]\n"
-        "# 再清掉四排壁龛里手动摆的旧架子（框死在壁龛里）\n"
-        + sweep
-        + "\n" + "\n".join(stands) + "\n")
-    open(os.path.join(OUT_DIR, "build_pads.mcfunction"), "w", encoding="utf-8", newline="\n").write(
-        head + "\n".join(pads) + "\n")
-    open(os.path.join(OUT_DIR, "build.mcfunction"), "w", encoding="utf-8", newline="\n").write(
-        head + "function kitpvp:lobby/build_pads\n"
-        "function kitpvp:lobby/build_stands\n"
-        "say [大厅] 职业展示已重建（%d 个架子 / %d 块压力板）\n" % (len(stands), len(pads)))
-    open(os.path.join(OUT_DIR, "pad_enter.mcfunction"), "w", encoding="utf-8", newline="\n").write(
-        "# 压力板 → 职业介绍分流：x/y/z 是压力板方块自身的坐标，dx=dy=dz=1 恰好覆盖该方块。\n"
-        "# 本文件由 tools/gen_lobby.py 生成：坐标表来自生成器的 ROWS，别再手抄（会和压力板漂移）。\n"
-        "tag @s add kitpvp.on_pad\n\n" + "\n".join(enters) + "\n")
 
-    print("架子 %d / 压力板 %d / pad_enter %d 行" % (len(stands), len(pads), len(enters)))
-    missing = [kit for row in ROWS for kit in row["kits"] if kit not in POSE]
-    if missing:
-        print("!! 没写姿势，用默认：", ", ".join(missing))
+def main():
+    out = Path(OUT_DIR)
+    header = "# 由 tools/gen_lobby.py 生成。仅在区块已加载时手动布展。\n"
+    def write(key, lines):
+        (out/(key+".mcfunction")).write_bytes((header+"\n".join(lines)+"\n").encode())
+
+    pads, stands, frames, decor, enters = [], [], [], [], ["tag @s add kitpvp.on_pad"]
+    used = set()
+    restore = []
+    def replace_existing(lines, at, selector, slot, updates):
+        # 只对旧展台做原位换装。每个展位首次保存一份快照，重复布展不能覆盖备份。
+        target = f"{at} as @e[{selector},limit=1,sort=nearest]"
+        saved = f"storage kitpvp:hall {slot}"
+        lines.append(f"{target} unless data {saved} run data modify {saved} set from entity @s")
+        for field,value in updates.items():
+            lines.append(f"{target} if data {saved} run data modify entity @s {field} set value {value}")
+            restore.append(f"{target} if data {saved} if data {saved}.{field} run data modify entity @s {field} set from {saved}.{field}")
+            restore.append(f"{target} if data {saved} unless data {saved}.{field} run data remove entity @s {field}")
+        restore.append(f"{target} if data {saved} run data remove {saved}")
+
+    def block(lines,x,y,z,material):
+        # 仅记录本次成功放入空气的方块，撤展时不会清掉原有金板或建筑。
+        assert (x,y,z) not in used, (x,y,z)
+        used.add((x,y,z))
+        lines.append(f"execute if loaded {x} {y} {z} if block {x} {y} {z} minecraft:air store success score #placed kitpvp.game run setblock {x} {y} {z} minecraft:{material} keep")
+        lines.append(f'execute if loaded {x} {y} {z} if score #placed kitpvp.game matches 1 if block {x} {y} {z} minecraft:{material} run summon minecraft:marker {x+.5} {y} {z+.5} {{Tags:["kitpvp.hall_block"],data:{{placed:"{material}"}}}}')
+        lines.append("scoreboard players set #placed kitpvp.game 0")
+
+    # 旧生成器把里纵火狂放在第 4 格，第二排两架压在板上。仅隐藏带旧标签的架子。
+    for x,z in [(239,92),(227,101),(231,101)]:
+        replace_existing(stands, f"execute if loaded {x} 68 {z} positioned {x+.5} 68 {z+.5}",
+                         "type=armor_stand,tag=kitpvp.kit_stand,distance=..0.35",f"old_{x}_{z}",
+                         dict(Invisible="1b", Marker="1b", ArmorItems="[{},{},{},{}]", HandItems="[{},{}]"))
+
+    positions = list(sites())
+    with open(Path(ROOT)/"tools/kits.csv",encoding="utf8") as f:
+        registry = {row["key"] for row in csv.DictReader(f)}
+    assert len(positions)==len(registry) and registry=={k for k,_,_ in positions}==set(ICON)
+    assert registry <= POSE.keys(), registry-POSE.keys()
+    for kit,(x,y,z),yaw in positions:
+        dx,dz,facing = {0:(0,-1,3),180:(0,1,2),-90:(-1,0,5)}[yaw]
+        a,b = x+dx,z+dz
+        gear = kit_gear(kit)
+        def items(which):
+            return ",".join(item_nbt(i) for i in gear[which])
+        title=json.loads((Path(KIT_DIR)/"info"/(kit+".mcfunction")).read_text(encoding="utf8").splitlines()[1].split("tellraw @s ")[1])[1]["text"]
+        block(pads,x,y,z,"light_weighted_pressure_plate")
+        enters.append(f"execute if entity @s[x={x},y={y},z={z},dx=0,dy=0,dz=0] run function kitpvp:kit/info/{kit}")
+        if y in (68,71):
+            spot=f"execute if loaded {a} {y} {b} positioned {a+.5} {y} {b+.5}"
+            replace_existing(stands,spot,"type=armor_stand,tag=kitpvp.kit_stand,distance=..0.35",
+                             f"stand_{x}_{z}",dict(ArmorItems="["+items("armor")+"]",
+                             HandItems="["+items("hands")+"]",Pose=pose_nbt(kit),DisabledSlots="4144959"))
+        stands.append(f'execute if loaded {a} {y} {b} positioned {a+.5} {y} {b+.5} unless entity @e[type=armor_stand,distance=..0.35] run summon minecraft:armor_stand ~ ~ ~ {{Tags:["kitpvp.hall_stand"],NoGravity:1b,NoBasePlate:1b,ShowArms:1b,Invulnerable:1b,DisabledSlots:4144959,Rotation:[{yaw}f,0f],ArmorItems:[{items("armor")}],HandItems:[{items("hands")}],Pose:{pose_nbt(kit)}}}')
+        if y in (63,200):
+            block(decor,a,y+2,b,"sea_lantern")
+        if y==200:
+            color=STARS[kit][3]
+            for side in (-1,1):
+                block(decor,a+dz*side,y,b+dx*side,color+"_stained_glass")
+                block(decor,a+dz*side,y+1,b+dx*side,"end_rod")
+        icon = '{id:"minecraft:'+ICON[kit]+'",Count:1b,tag:{display:{Name:\''+json.dumps({"text":title,"italic":False},ensure_ascii=False)+'\'}}}'
+        at=f"execute if loaded {x} {y+2} {z} positioned {x+.5} {y+2.5} {z+.5}"
+        frames.append(f'{at} unless entity @e[type=item_frame,distance=..0.6] unless entity @e[type=glow_item_frame,distance=..0.6] run summon minecraft:glow_item_frame ~ ~ ~ {{Tags:["kitpvp.hall_frame"],Pos:[{x+.5}d,{y+2.5}d,{z+.5}d],Fixed:1b,Invulnerable:1b,Facing:{facing}b,TileX:{x},TileY:{y+2},TileZ:{z},ItemDropChance:0f,Item:{icon}}}')
+        if y in (68,71):
+            for frame in ("item_frame","glow_item_frame"):
+                replace_existing(frames,at,f"type={frame},tag=!kitpvp.hall_frame,distance=..0.6",
+                                 f"{frame}_{x}_{z}",dict(Item=icon,Fixed="1b"))
+    for i in range(32):
+        t=math.tau*i/32
+        x,z=round(11*math.cos(t)),98+round(11*math.sin(t))
+        block(decor,x,206,z,"sea_lantern" if i%4==0 else "light_blue_stained_glass")
+    for key,lines in [("pads",pads),("stands",stands),("frames",frames),("decor",decor)]:
+        write("build_"+key,lines)
+    write("pad_enter",enters)
+    write("build",["scoreboard players set #placed kitpvp.game 0"]+
+          ["function kitpvp:lobby/build_"+key for key in ("decor","pads","stands","frames")]+
+          ['tellraw @s {"text":"已补齐加载区内的职业展位。两翼与中央大厅需分别到场布展。","color":"aqua"}'])
+    materials=sorted({line.split('placed:"')[1].split('"')[0] for line in pads+decor if 'placed:"' in line})
+    undo=restore+["kill @e[type=armor_stand,tag=kitpvp.hall_stand]",
+                  "kill @e[type=glow_item_frame,tag=kitpvp.hall_frame]"]
+    for m in materials:
+        undo.append('execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"'+m+'"}}] at @s if block ~ ~ ~ minecraft:'+m+' run setblock ~ ~ ~ minecraft:air')
+    write("unbuild",undo+["kill @e[type=marker,tag=kitpvp.hall_block]"])
+    # 菜单复用原有文案和点击事件，只重排职业行。随机入口和返回键不动。
+    for suffix, rows in [("", ROWS[:2]), ("_tainted", ROWS[2:4])]:
+        menu = Path(KIT_DIR)/"list"/("classic"+suffix+".mcfunction")
+        lines = menu.read_text(encoding="utf8").splitlines()
+        cards = {}
+        for i,line in enumerate(lines):
+            match = re.search(r"kitpvp:kit/info/([a-z_]+)", line)
+            if match:
+                cards[match[1]] = i
+        order = [k for row in rows for k in row["kits"]]
+        assert set(cards)==set(order), menu
+        ordered = [lines[cards[k]] for k in order]
+        for i,line in zip(sorted(cards.values()),ordered):
+            lines[i]=line
+        menu.write_bytes(("\n".join(lines)+"\n").encode())
+    print(f"{len(positions)} 个展位，{len(used)} 个布点")
     return 0
 
 

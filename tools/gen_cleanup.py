@@ -27,7 +27,7 @@ TAGADD_RE = re.compile(r"^\s*(?:execute[^\n]*?)\btag\s+@e\S*\s+add\s+(kitpvp\.[a
 #   displayitem 是装饰实体的保护标记（load 打上），清掉它等于删掉地图装饰
 #   kit_stand 是大厅职业展台（build 模式手搭），跨局保留
 EXEMPT_SUFFIX = ("_new",)
-EXEMPT = {"kitpvp.displayitem", "kitpvp.kit_stand"}
+EXEMPT = {"kitpvp.displayitem", "kitpvp.kit_stand", "kitpvp.hall_stand", "kitpvp.hall_block", "kitpvp.hall_frame"}
 
 # 必须先删的：守卫 / 时钟要排在本体前面，本体一消失守卫会走"战死"分支
 ORDER_FIRST = [
