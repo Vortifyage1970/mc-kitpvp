@@ -4,8 +4,6 @@ scoreboard players set @s kitpvp.tainted_fisher_cang_timer 30
 tag @s remove kitpvp.tainted_fisher_cang
 tag @s add kitpvp.tainted_fisher_cang
 
-# 清掉刷怪蛋刷出的那只发光鱿鱼
-execute at @s run kill @e[type=minecraft:glow_squid,tag=kitpvp.tainted_fisher_blue_token,distance=..16]
 
 # 收走另一个技能的令牌：两技能冷却共享，冷却期间背包里不该留着一枚用不了的蛋
 # （clear 清不到掉在地上那份，属已知小缺口）

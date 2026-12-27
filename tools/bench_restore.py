@@ -128,6 +128,14 @@ def check_shared_cooldown(run):
     run(f"execute as {actor} run function kitpvp:skill/tainted_fisher/check_cast")
     if "passed" not in run(f"execute if score {actor} kitpvp.tmp matches -1").lower():
         raise RuntimeError("windup mistaken for cooldown")
+    # Same tick as life decrementing both cooldowns to zero.
+    for key in ("cd", "cd2"):
+        run(f"scoreboard players set {actor} kitpvp.{key} 0")
+    run(f"scoreboard players set {actor} kitpvp.tainted_fisher_domain_timer 1201")
+    run(f"execute as {actor} at @s run function kitpvp:skill/tainted_fisher/domain_tick")
+    for key in ("cd", "cd2"):
+        if "passed" not in run(f"execute if score {actor} kitpvp.{key} matches 4800").lower():
+            raise RuntimeError("domain windup exposed a zero-cooldown tick")
     run(f"kill {actor}")
     print("Shared cooldown checks passed")
 

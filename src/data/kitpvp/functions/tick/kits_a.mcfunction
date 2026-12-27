@@ -41,3 +41,7 @@ execute as @a[scores={kitpvp.kit=5,kitpvp.alive=1},tag=!kitpvp.spectator] if sco
 execute as @e[type=minecraft:potion,nbt={Item:{tag:{KitFireBomb:1b}}},tag=!kitpvp.arsonist_burst] at @s unless block ~ ~-0.5 ~ air unless block ~ ~-0.5 ~ cave_air unless block ~ ~-0.5 ~ void_air run function kitpvp:skill/arsonist/burst
 kill @e[type=minecraft:potion,nbt={Item:{tag:{KitFireBomb:1b}}},y=-100,dy=100]
 function kitpvp:skill/arsonist/flame_tick
+
+# 里渔夫的令牌不参与选目标。即使冷却拒绝、同时用蛋或施法者离场也回收，只认专属标签。
+kill @e[type=minecraft:glow_squid,tag=kitpvp.tainted_fisher_blue_token]
+kill @e[type=minecraft:squid,tag=kitpvp.tainted_fisher_domain_token]

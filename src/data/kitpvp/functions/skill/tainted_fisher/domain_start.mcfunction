@@ -6,8 +6,6 @@ scoreboard players set @s kitpvp.tainted_fisher_domain_timer 1220
 tag @s remove kitpvp.tainted_fisher_domain
 tag @s add kitpvp.tainted_fisher_domain
 
-# 清掉刷怪蛋刷出的那只鱿鱼
-execute at @s run kill @e[type=minecraft:squid,tag=kitpvp.tainted_fisher_domain_token,distance=..16]
 
 # 收走另一个技能的令牌（同 blue_start）
 clear @s minecraft:glow_squid_spawn_egg{KitTaintedFisherBlue:1b}
