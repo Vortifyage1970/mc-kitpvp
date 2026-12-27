@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": [
+                "minecraft:stone_sword"
+              ],
+              "nbt": "{KitNeptuneSword:1b}"
+            }
+          }
+        },
+        "damage": {
+          "blocked": false,
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:player"
+            },
+            "tags": [
+              {
+                "id": "minecraft:is_projectile",
+                "expected": false
+              },
+              {
+                "id": "minecraft:is_explosion",
+                "expected": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:skill/neptune/hit"
+  }
+}

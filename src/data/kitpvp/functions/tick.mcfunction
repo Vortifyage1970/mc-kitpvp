@@ -11,6 +11,7 @@ function kitpvp:tick/legacy
 function kitpvp:tick/player
 execute if entity @a[scores={kitpvp.kit=89}] run function kitpvp:tick/burger
 function kitpvp:tick/ench
+execute if entity @a[scores={kitpvp.kit=72}] run function kitpvp:tick/neptune
 function kitpvp:music/winning/tick
 function kitpvp:music/all_my_people/tick
 function kitpvp:tick/world

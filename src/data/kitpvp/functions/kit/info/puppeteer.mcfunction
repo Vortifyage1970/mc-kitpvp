@@ -2,7 +2,7 @@ tellraw @s [{"text":"┌──────────────────�
 tellraw @s [{"text":"│ 职业名：","color":"gray"},{"text":"傀儡师","color":"aqua","bold":true}]
 tellraw @s [{"text":"│ 分类：","color":"gray"},{"text":"职业","color":"white"}]
 tellraw @s [{"text":"│ 简介：","color":"gray"},{"text":"死后傀儡撑过八秒即可免扣命，主动献祭召出两只","color":"white"}]
-tellraw @s [{"text":"│ 装备 / 技能：","color":"gray"},{"text":"石剑、半血加速剪刀。右键灵魂贮存立即死亡（两次）。傀儡击杀玩家后本局强化。对手在 4 格内连续潜行 2 秒可破魂。","color":"white"}]
+tellraw @s [{"text":"│ 装备 / 技能：","color":"gray"},{"text":"石剑、半血加速剪刀。右键灵魂贮存立即死亡（两次）。傀儡击杀玩家后本局强化。","color":"white"}]
 tellraw @s [{"text":"│ 命数：","color":"gray"},{"text":"3","color":"gold"}]
 tellraw @s [{"text":"└──────────────────────────────","color":"dark_gray"}]
 tellraw @s [{"text":"[ 确认选择 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/puppeteer"},"hoverEvent":{"action":"show_text","contents":[{"text":"以傀儡师参战","color":"gray"}]}},{"text":"  "},{"text":"[ 返回 ]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:kit/list/operator"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到分类列表","color":"gray"}]}}]

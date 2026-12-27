@@ -11,7 +11,7 @@ tag @s add kitpvp.tainted_fisher_domain
 clear @s minecraft:glow_squid_spawn_egg{KitTaintedFisherBlue:1b}
 
 # 转雨：激流在雨里全图可用；doWeatherCycle 已关，雨得自己停（domain_end 与 game/reset）
-weather rain 60
+weather rain 61
 
 tellraw @a [{"text":"◆　","color":"dark_aqua"},{"text":"领","color":"dark_blue","bold":true},{"text":"域","color":"blue","bold":true},{"text":"展","color":"dark_aqua","bold":true},{"text":"开","color":"aqua","bold":true},{"text":"　◆","color":"dark_aqua"}]
 execute as @a at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.6 0.8

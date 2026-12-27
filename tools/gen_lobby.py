@@ -217,6 +217,7 @@ STARS = {
     "earth": (1,118,180,"blue"),
     "mars": (13,114,180,"red"),
     "halley": (4,78,0,"light_blue"),
+    "neptune": (20,98,90,"cyan"),
     "pluto": (-13,114,180,"purple"),
 }
 
@@ -234,7 +235,7 @@ for row, icons in zip(ROWS[4:], [
     assert len(icons.split()) == len(row["kits"])
     ICON.update(zip(row["kits"], icons.split()))
 ICON.update(sun="sunflower", mercury="iron_nugget", venus="gold_ingot", earth="grass_block",
-            mars="red_sand", halley="ice", pluto="echo_shard")
+            mars="red_sand", halley="ice", pluto="echo_shard", neptune="crossbow")
 
 # 头、躯干、右臂、左臂、右腿、左腿。斗士收拳护脸，傀儡师提线，电棍压低重心。
 def pose(head, body, right, left, stride=0):
@@ -268,6 +269,7 @@ POSE.update({
     "earth": pose((12,0,0),(0,0,0),(-75,0,18),(-75,0,-18)),
     "mars": pose((-6,-20,0),(10,20,0),(-155,0,15),(-80,0,-25),30),
     "halley": pose((-12,25,8),(18,-20,10),(48,0,40),(-155,0,-28),35),
+    "neptune": pose((-18,12,0),(0,-10,0),(-122,0,12),(-90,0,-38),18),
     "pluto": pose((20,-10,-8),(4,10,0),(-85,0,55),(-20,0,-22)),
 })
 
@@ -321,7 +323,7 @@ def main():
     assert len(positions)==len(registry) and registry=={k for k,_,_ in positions}==set(ICON)
     assert registry <= POSE.keys(), registry-POSE.keys()
     for kit,(x,y,z),yaw in positions:
-        dx,dz,facing = {0:(0,-1,3),180:(0,1,2),-90:(-1,0,5)}[yaw]
+        dx,dz,facing = {0:(0,-1,3),180:(0,1,2),-90:(-1,0,5),90:(1,0,4)}[yaw]
         a,b = x+dx,z+dz
         gear = kit_gear(kit)
         def items(which):

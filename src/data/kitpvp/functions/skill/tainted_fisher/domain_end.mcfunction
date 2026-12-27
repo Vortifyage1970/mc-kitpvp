@@ -1,5 +1,5 @@
-# 领域收束（起手后第 1220 刻）。停雨不判主人：本局可能中途重置，雨不会自己停（见 04 §五）
-weather clear
+# 最后一名施法者收束后才停雨。
+execute unless entity @a[tag=kitpvp.tainted_fisher_domain,scores={kitpvp.tainted_fisher_domain_timer=1..}] run weather clear
 
 tellraw @a [{"text":"◆　","color":"dark_aqua"},{"text":"无量空渔 ","color":"gray","bold":true},{"text":"已收束","color":"dark_aqua","bold":true},{"text":"　◆","color":"dark_aqua"}]
 execute as @a at @s run playsound minecraft:block.beacon.deactivate master @s ~ ~ ~ 0.6 1.2

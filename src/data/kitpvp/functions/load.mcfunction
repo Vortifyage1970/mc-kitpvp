@@ -599,7 +599,6 @@ scoreboard objectives add kitpvp.waitSoul dummy
 scoreboard objectives add kitpvp.sneak4 minecraft.custom:minecraft.crouch_one_cm
 scoreboard objectives add kitpvp.wolves dummy
 scoreboard objectives add kitpvp.bump dummy
-scoreboard objectives add kitpvp.breach dummy
 function kitpvp:game/cancel_pending
 scoreboard players set #state kitpvp.game 0
 scoreboard players set #survivors kitpvp.game 0
@@ -925,3 +924,13 @@ bossbar set kitpvp:bk_s8 max 100
 bossbar set kitpvp:bk_s8 value 0
 scoreboard players set #li_ninety kitpvp.game 90
 scoreboard players set #li_hundred kitpvp.game 100
+
+# 海王星
+scoreboard objectives add kitpvp.np_cd dummy
+scoreboard objectives add kitpvp.np_hit dummy
+scoreboard objectives add kitpvp.np_wave dummy
+scoreboard objectives add kitpvp.np_need dummy
+scoreboard objectives add kitpvp.np_time dummy
+scoreboard objectives add kitpvp.np_load dummy
+scoreboard objectives add kitpvp.np_count dummy
+scoreboard objectives add kitpvp.np_use minecraft.used:minecraft.carrot_on_a_stick

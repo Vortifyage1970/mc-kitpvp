@@ -599,6 +599,7 @@ execute if loaded 255 70 101 positioned 255.5 70.5 101.5 as @e[type=glow_item_fr
 kill @e[type=armor_stand,tag=kitpvp.hall_stand]
 kill @e[type=glow_item_frame,tag=kitpvp.hall_frame]
 execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"blue_stained_glass"}}] at @s if block ~ ~ ~ minecraft:blue_stained_glass run setblock ~ ~ ~ minecraft:air
+execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"cyan_stained_glass"}}] at @s if block ~ ~ ~ minecraft:cyan_stained_glass run setblock ~ ~ ~ minecraft:air
 execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"end_rod"}}] at @s if block ~ ~ ~ minecraft:end_rod run setblock ~ ~ ~ minecraft:air
 execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"light_blue_stained_glass"}}] at @s if block ~ ~ ~ minecraft:light_blue_stained_glass run setblock ~ ~ ~ minecraft:air
 execute as @e[type=marker,tag=kitpvp.hall_block,nbt={data:{placed:"light_gray_stained_glass"}}] at @s if block ~ ~ ~ minecraft:light_gray_stained_glass run setblock ~ ~ ~ minecraft:air

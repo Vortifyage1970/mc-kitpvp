@@ -131,6 +131,21 @@ scoreboard players set #placed kitpvp.game 0
 execute if loaded 3 201 77 if block 3 201 77 minecraft:air store success score #placed kitpvp.game run setblock 3 201 77 minecraft:end_rod keep
 execute if loaded 3 201 77 if score #placed kitpvp.game matches 1 if block 3 201 77 minecraft:end_rod run summon minecraft:marker 3.5 201 77.5 {Tags:["kitpvp.hall_block"],data:{placed:"end_rod"}}
 scoreboard players set #placed kitpvp.game 0
+execute if loaded 21 202 98 if block 21 202 98 minecraft:air store success score #placed kitpvp.game run setblock 21 202 98 minecraft:sea_lantern keep
+execute if loaded 21 202 98 if score #placed kitpvp.game matches 1 if block 21 202 98 minecraft:sea_lantern run summon minecraft:marker 21.5 202 98.5 {Tags:["kitpvp.hall_block"],data:{placed:"sea_lantern"}}
+scoreboard players set #placed kitpvp.game 0
+execute if loaded 21 200 97 if block 21 200 97 minecraft:air store success score #placed kitpvp.game run setblock 21 200 97 minecraft:cyan_stained_glass keep
+execute if loaded 21 200 97 if score #placed kitpvp.game matches 1 if block 21 200 97 minecraft:cyan_stained_glass run summon minecraft:marker 21.5 200 97.5 {Tags:["kitpvp.hall_block"],data:{placed:"cyan_stained_glass"}}
+scoreboard players set #placed kitpvp.game 0
+execute if loaded 21 201 97 if block 21 201 97 minecraft:air store success score #placed kitpvp.game run setblock 21 201 97 minecraft:end_rod keep
+execute if loaded 21 201 97 if score #placed kitpvp.game matches 1 if block 21 201 97 minecraft:end_rod run summon minecraft:marker 21.5 201 97.5 {Tags:["kitpvp.hall_block"],data:{placed:"end_rod"}}
+scoreboard players set #placed kitpvp.game 0
+execute if loaded 21 200 99 if block 21 200 99 minecraft:air store success score #placed kitpvp.game run setblock 21 200 99 minecraft:cyan_stained_glass keep
+execute if loaded 21 200 99 if score #placed kitpvp.game matches 1 if block 21 200 99 minecraft:cyan_stained_glass run summon minecraft:marker 21.5 200 99.5 {Tags:["kitpvp.hall_block"],data:{placed:"cyan_stained_glass"}}
+scoreboard players set #placed kitpvp.game 0
+execute if loaded 21 201 99 if block 21 201 99 minecraft:air store success score #placed kitpvp.game run setblock 21 201 99 minecraft:end_rod keep
+execute if loaded 21 201 99 if score #placed kitpvp.game matches 1 if block 21 201 99 minecraft:end_rod run summon minecraft:marker 21.5 201 99.5 {Tags:["kitpvp.hall_block"],data:{placed:"end_rod"}}
+scoreboard players set #placed kitpvp.game 0
 execute if loaded -13 202 115 if block -13 202 115 minecraft:air store success score #placed kitpvp.game run setblock -13 202 115 minecraft:sea_lantern keep
 execute if loaded -13 202 115 if score #placed kitpvp.game matches 1 if block -13 202 115 minecraft:sea_lantern run summon minecraft:marker -12.5 202 115.5 {Tags:["kitpvp.hall_block"],data:{placed:"sea_lantern"}}
 scoreboard players set #placed kitpvp.game 0
