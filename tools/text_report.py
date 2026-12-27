@@ -28,7 +28,7 @@ FUNC = ROOT / "src/data/kitpvp/functions"
 TEXT_RE = re.compile(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)"')
 LORES = re.compile(r"Lore:\[(.*?)\]\}", re.S)
 WORDY = re.compile(r"[A-Za-z\u3400-\u9fff]")
-GEN = re.compile(r"(name_refresh|pity_name_\d+|^kit/info/|^skill/sun/noise/|^music/|^debug/)")
+GEN = re.compile(r"(name_refresh|pity_name_\d+|^kit/(info|details)/|^skill/sun/noise/|^music/|^debug/)")
 NAME_RE = re.compile(r"(?:display:\{[^}]*?)?(?:Name|CustomName):('(?:[^']*)'|\"(?:[^\"]*)\")")
 
 
@@ -45,7 +45,7 @@ def texts(s):
 
 def sub(rel):
     p = rel.split("/")
-    if rel.startswith("kit/info/"):
+    if rel.startswith(("kit/info/", "kit/details/")):
         return "职业卡片"
     if rel.startswith("kit/list/"):
         return "职业列表菜单"
@@ -120,8 +120,8 @@ for t, u in sorted(uniq.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
     md.append("| %s | %d | %s |" % (t.replace("|", "\\|"), u["n"], "<br>".join(u["loc"][:3])))
 md += ["\n## 3. 生成文案改这里（直接改 .mcfunction 会被覆盖）\n",
        "| 位置 | 内容 |\n|---|---|",
-       "| `tools/gen_cards.py` 第 141 行 `KITS = [` | 43 张职业卡的简介/技能/概率等文案 |",
-       "| `kit/info/chaos`、`kit/info/enchanter`、`kit/info/tainted_enchanter` | 手维护卡片，直接改 |",
+       "| `tools/cards.psv` | 职业简介、星级依据和数值详情 |",
+       "| `kit/info/chaos` 和其他职业 | 由 gen_cards.py 生成 |",
        "| `skill/*/name_refresh`、`skill/tainted_enchanter/pity_name_*` | bossbar 标题大表 |",
        "| `skill/sun/noise/*`、`music/*` | 素材/歌词 |",
        "\n## 4. 逐文件明细\n"]
