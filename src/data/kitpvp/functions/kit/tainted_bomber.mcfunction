@@ -11,8 +11,7 @@ give @s minecraft:cooked_beef 12
 
 scoreboard players set @s kitpvp.lives 3
 
-# 令牌开局发满：大炸弹 4 / 跟踪炸弹 2 / 核弹 5（里不再发小炸弹）
-function kitpvp:skill/bomber/give_big
+# 令牌开局发满：大炸弹 3 / 跟踪炸弹 2 / 核弹 5（里不再发小炸弹）
 function kitpvp:skill/bomber/give_big
 function kitpvp:skill/bomber/give_big
 function kitpvp:skill/bomber/give_big

@@ -634,7 +634,25 @@ def check_hud_release():
     return "淘汰和换职业时按旧槽解绑 HUD", bad, True
 
 
+def check_bomb_stock():
+    """只检查开局发满且会补给的炸弹。表职业的一次性核弹除外。"""
+    bad = []
+    for key, types in (("bomber", ("small", "big", "track", "fake")),
+                       ("tainted_bomber", ("big", "track", "nuke"))):
+        kit = (FUNCS / "kit" / (key + ".mcfunction")).read_text(encoding="utf8")
+        for kind in types:
+            path = FUNCS / "skill" / key / f"refill_{kind}.mcfunction"
+            give = f"function kitpvp:skill/bomber/give_{kind}"
+            count = kit.splitlines().count(give)
+            match = re.search(r"kitpvp\.tmp matches \.\.(\d+) run " + re.escape(give),
+                              path.read_text(encoding="utf8"))
+            if not match or count != int(match[1]) + 1:
+                bad.append(f"{key}/{kind} 开局 {count} 枚，请核对 {path.name}")
+    return "表里炸弹兵开局数量与补给上限一致", bad, True
+
+
 ALL_FATAL = [
+    check_bomb_stock,
     check_hud_release,
     check_usage_sync,
     check_registry,
