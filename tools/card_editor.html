@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><title>职业卡编辑器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101519;color:#e6ebef;font:15px/1.65 "Microsoft YaHei",sans-serif;display:grid;grid-template-columns:204px 1fr}aside{height:100vh;position:sticky;top:0;padding:16px;background:#192126;overflow:auto}main{padding:20px 3vw}h2,h3{margin:8px 0}small,label{color:#a6b7bf}input,textarea,select,button{background:#242e35;color:inherit;border:1px solid #39474f;border-radius:6px;padding:8px;font:inherit}input,textarea,select{width:100%;margin:3px 0 9px}textarea{resize:vertical}button{cursor:pointer;padding:6px 12px}button:hover,button.on{background:#32534d}nav button{text-align:left;width:100%;border:0;background:none}header,.row{display:flex;align-items:center;gap:10px}header{flex-wrap:wrap}header h2,.row>*{flex:1;min-width:0}.save{background:#81e3b6;color:#122a26;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}section{background:#1c252b;border-radius:12px;padding:18px;margin:14px 0}.view{position:sticky;top:10px;align-self:start}.preview{background:#090d11;padding:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#ecf3fa;border-left:3px solid #5dbda0}.gold{color:#ffcf71}#status{color:#93ebc5}#stars{color:#82ddeb;letter-spacing:1px}@media(max-width:980px){.grid{display:block}.view{position:static}}
+</style>
+<aside><h3>职业战争 · 编辑器</h3><input id="find" placeholder="搜索职业"><nav></nav></aside>
+<main><header><h2 id="title"></h2><button id="prev">上一位</button><button id="next">下一位</button><button id="reset">撤销修改</button><button class="save" id="save">保存并生成</button></header>
+<div id="status"></div><div class="grid"><div><section><h3>职业文案</h3><label>列表短评<input id="blurb"></label><label>怎么玩<textarea rows="2" id="lead"></textarea></label><label>提示<textarea rows="2" id="tip"></textarea></label><label>数值详情 · 每行一条<textarea rows="7" id="notes"></textarea></label></section>
+<section><h3>数值与评级</h3><small>只改介绍，不改游戏属性。伤害可填「异」或「拳」隐藏输出。</small>
+<div class="row"><label>单击伤害<input id="damage"></label><label>每秒攻击次数<input id="speed" type="number" step=".1" min="0"></label><label>护甲点数<input id="armor" type="number"></label></div>
+<div class="row"><label>输出<select id="atk"></select></label><label>护甲<select id="def"></select></label><label>难度<select id="difficulty"></select></label></div>
+<div class="row"><label>特色名称<input id="trait" placeholder="如 轰炸"></label><label>特色星级<select id="value"></select></label></div></section></div>
+<div class="view"><section><h3>聊天预览</h3><small>职业列表</small><div class="preview" id="list"></div><small>职业介绍</small><div class="preview"><b class="gold" id="name"></b><div id="stars"></div><div id="play"></div><div class="gold" id="info"></div><span style="color:#91e2c4">[确认选择]  [查看数值详情]  [返回]</span></div><small>数值详情</small><div class="preview" id="details"></div>
+<small>输出按单击伤害 × 攻速计算。1 星起步，6 / 8 / 9.5 / 11 DPS 分别升星。无武器 0 星。护甲从 1 / 6 / 10 / 13 / 17 点起升星。星级可手动覆盖。</small></section>
+<small>Ctrl + S 保存当前职业。保存到本地文件，不会部署。</small></div></div></main>
+<script>
+const $=id=>document.getElementById(id),fields={damage:3,armor:4,difficulty:5,lead:6,tip:7,blurb:8,speed:9,trait:10,value:11,atk:12,def:13}
+let rows=[],i=0,dirty=false,busy=false
+for(const id of ['atk','def','difficulty','value']){
+ if(id!='difficulty')$(id).add(new Option(id=='value'?'无':'自动',''))
+ for(let n=id=='difficulty'?1:0;n<=5;n++)$(id).add(new Option(n+' 星',n))
+}
+function nav(){
+ const box=document.querySelector('nav');box.replaceChildren()
+ rows.forEach(([key,name],n)=>{if(!(name+key).includes($('find').value))return
+ const b=document.createElement('button');b.textContent=name;b.className=n==i?'on':'';b.onclick=()=>openCard(n);box.append(b)})
+}
+function openCard(n){
+ if(busy||n<0||n>=rows.length||dirty&&!confirm('放弃当前未保存的修改？'))return
+ i=n;dirty=false;const r=rows[i];$('title').textContent=r[1]+'  ·  '+(i+1)+' / '+rows.length
+ for(const [id,j] of Object.entries(fields))$(id).value=r[j]
+ $('notes').value=r.slice(14).join('\n');$('status').textContent='';nav();preview()
+ document.querySelector('nav .on')?.scrollIntoView({block:'nearest'});window.scrollTo(0,0)
+}
+function row(){let a=rows[i].slice(0,14);for(const [id,j] of Object.entries(fields))a[j]=$(id).value.trim();return a.concat($('notes').value.split('\n').map(s=>s.trim()).filter(Boolean))}
+function preview(){
+ const [key,name,,d,a,level,lead,tip,blurb,speed,t,v,atk,def,...notes]=row(),dps=+(d*speed).toFixed(3)
+ const star=(s,n)=>s+' '+'★'.repeat(+n)+'☆'.repeat(5-n)+'  '
+ $('list').textContent='['+name+'] '+blurb
+ $('name').textContent='◆ '+name+(key.endsWith('ghost')?'   仅一条命':'')
+ $('stars').textContent=(atk||isFinite(dps)?star('输出',atk||[.01,6,8,9.5,11].filter(x=>dps>=x).length):'')+star('护甲',def||[1,6,10,13,17].filter(x=>a>=x).length)+star('难度',level)+(t&&v?'\n'+star(t,v):'')
+ $('play').textContent=lead;$('info').textContent=tip
+ $('details').textContent=(dps?d+' × '+speed+' 次/秒 = '+dps+' DPS · ':d=='0'?'无近战武器 · ':'')+'护甲 '+a+' 点\n› '+notes.join('\n› ')
+}
+$('find').oninput=nav;$('prev').onclick=()=>openCard(i-1);$('next').onclick=()=>openCard(i+1);$('reset').onclick=()=>openCard(i)
+document.querySelector('main').oninput=()=>{dirty=true;$('status').textContent='有未保存的修改';preview()}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+$('save').onclick=async()=>{
+ if(busy||!rows.length)return;busy=true
+ const r=row()
+ try{
+ const res=await fetch('/save',{method:'POST',headers:{'X-Token':'__TOKEN__'},body:JSON.stringify({old:rows[i],row:r})})
+ const msg=await res.json();if(!res.ok)throw Error(msg)
+ rows[i]=r;dirty=JSON.stringify(r)!=JSON.stringify(row());$('status').textContent=dirty?'仍有未保存的修改':'已保存，并生成列表、介绍和详情'
+ }catch(e){$('status').textContent='保存失败 · '+e.message}finally{busy=false}
+}
+window.onkeydown=e=>{if(e.ctrlKey&&e.key=='s'){e.preventDefault();$('save').click()}}
+fetch('/cards').then(r=>r.json()).then(data=>{rows=data;openCard(0)})
+</script></html>
