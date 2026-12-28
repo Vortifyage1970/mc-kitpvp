@@ -588,16 +588,10 @@ scoreboard objectives add kitpvp.blows minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add kitpvp.fistBank dummy
 scoreboard objectives add kitpvp.empowered dummy
 scoreboard objectives add kitpvp.momentum dummy
-scoreboard objectives add kitpvp.walk4 minecraft.custom:minecraft.walk_one_cm
-scoreboard objectives add kitpvp.sprint4 minecraft.custom:minecraft.sprint_one_cm
-scoreboard objectives add kitpvp.milk dummy
-scoreboard objectives add kitpvp.burst minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add kitpvp.souls dummy
 scoreboard objectives add kitpvp.boost dummy
 scoreboard objectives add kitpvp.waitSoul dummy
-scoreboard objectives add kitpvp.sneak4 minecraft.custom:minecraft.crouch_one_cm
 scoreboard objectives add kitpvp.wolves dummy
-scoreboard objectives add kitpvp.bump dummy
 function kitpvp:game/cancel_pending
 scoreboard players set #state kitpvp.game 0
 scoreboard players set #survivors kitpvp.game 0
@@ -652,7 +646,7 @@ scoreboard objectives add kitpvp.trap_float_pick_last dummy "陷阱师：漂浮�
 scoreboard objectives add kitpvp.trap_worm_pick_last dummy "陷阱师：蠹虫陷阱 捡起快照"
 scoreboard objectives add kitpvp.trap_poison_pick_last dummy "陷阱师：猛毒陷阱 捡起快照"
 scoreboard objectives add kitpvp.trap_boom_pick_last dummy "陷阱师：爆炸陷阱 捡起快照"
-scoreboard players set #soul_count kitpvp.game 23
+scoreboard players set #soul_count kitpvp.game 25
 scoreboard players set #cz20 kitpvp.game 20
 scoreboard players set #cz10 kitpvp.game 10
 scoreboard players set #ghost_tid kitpvp.game 0
@@ -928,6 +922,7 @@ scoreboard players set #li_hundred kitpvp.game 100
 scoreboard objectives add kitpvp.frost dummy
 scoreboard objectives add kitpvp.thaw dummy
 scoreboard players set @a kitpvp.frost 0
+tag @a remove kitpvp.frozen
 scoreboard players set @a kitpvp.thaw 0
 scoreboard objectives add kitpvp.np_cd dummy
 scoreboard objectives add kitpvp.np_hit dummy
@@ -939,6 +934,15 @@ scoreboard objectives add kitpvp.ur_snow dummy
 scoreboard objectives add kitpvp.ur_bee dummy
 scoreboard objectives add kitpvp.ur_sound dummy
 scoreboard objectives add kitpvp.ft_use minecraft.used:minecraft.fox_spawn_egg
+scoreboard objectives add kitpvp.ft_power minecraft.used:minecraft.salmon_spawn_egg
 scoreboard objectives add kitpvp.ot_use minecraft.used:minecraft.donkey_spawn_egg
 scoreboard objectives add kitpvp.pp_use minecraft.used:minecraft.ghast_spawn_egg
 scoreboard objectives add kitpvp.np_egg minecraft.used:minecraft.guardian_spawn_egg
+scoreboard objectives add kitpvp.soul_neptune_used minecraft.used:minecraft.axolotl_spawn_egg
+scoreboard objectives add kitpvp.soul_neptune_last dummy
+scoreboard objectives add kitpvp.soul_uranus_used minecraft.used:minecraft.parrot_spawn_egg
+scoreboard objectives add kitpvp.soul_uranus_last dummy
+scoreboard objectives add kitpvp.ur_life dummy
+scoreboard objectives add kitpvp.ot_hit minecraft.custom:minecraft.damage_dealt
+scoreboard objectives add kitpvp.ot_hurt minecraft.custom:minecraft.damage_taken
+scoreboard objectives add kitpvp.ot_kill minecraft.custom:minecraft.player_kills

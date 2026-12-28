@@ -17,6 +17,8 @@ execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator]
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_potion_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_carson_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_carson_last = @s kitpvp.soul_carson_used
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_halley_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_halley_last = @s kitpvp.soul_halley_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_uranus_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_uranus_last = @s kitpvp.soul_uranus_used
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_neptune_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_neptune_last = @s kitpvp.soul_neptune_used
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_cizhi_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_cizhi_last = @s kitpvp.soul_cizhi_used
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] unless score @s kitpvp.soul_bomb_last matches -2147483648.. run scoreboard players operation @s kitpvp.soul_bomb_last = @s kitpvp.soul_bomb_used
 # 驯兽师 / 金星：落点 marker 与舔狗的每刻推进（太阳魂石不用 marker：标记在人身上）

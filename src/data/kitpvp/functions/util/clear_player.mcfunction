@@ -1,4 +1,5 @@
 scoreboard players set @s kitpvp.frost 0
+tag @s remove kitpvp.frozen
 scoreboard players set @s kitpvp.thaw 0
 # 把 @s 清到干净初始状态：背包 / 效果 / 经验 / tag / 分数 / 属性，最后回冒险模式。
 # 会清掉 kitpvp.kit——调用方（kit/*）清完立刻写回本职业编号，不是 bug。

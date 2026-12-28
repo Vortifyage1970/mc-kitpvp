@@ -12,3 +12,4 @@ execute if score #pve_wave kitpvp.game matches 6 run function kitpvp:pve/wave/6
 execute if score #pve_wave kitpvp.game matches 7 run function kitpvp:pve/wave/7
 execute if score #pve_wave kitpvp.game matches 8 run function kitpvp:pve/wave/8
 execute if score #pve_wave kitpvp.game matches ..8 run function kitpvp:pve/count
+scoreboard players set #wave_left kitpvp.game 3600

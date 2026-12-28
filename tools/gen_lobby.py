@@ -206,8 +206,8 @@ def pose_nbt(kit: str) -> str:
 ROWS.extend([
     dict(name="北廊", pads=[(x,63,87) for x in (-12,-9,-6,-3,4,8,12)],
          rot=0, kits="chaos chaos_archer chaos_arsonist chaos_alchemist li_general zhuzhiwu zhanshishi".split()),
-    dict(name="南廊", pads=[(x,63,109) for x in (-12,-8,-4,3,6,9,12)],
-         rot=180, kits="fighter charger puppeteer civil li_zhujunze burger otto".split()),
+    dict(name="南廊", pads=[(x,63,109) for x in (-12,-4,3,6,9,12)],
+         rot=180, kits="fighter puppeteer civil li_zhujunze burger otto".split()),
 ])
 STARS = {
     # x, z, 朝向, 镶边
@@ -231,7 +231,7 @@ ICON.update(tainted_bomber="tnt_minecart", tainted_farmer="golden_carrot",
             tainted_enchanter="enchanted_book", tainted_arsonist="fire_charge", tainted_ghost="phantom_membrane")
 for row, icons in zip(ROWS[4:], [
     "netherite_sword crossbow soul_campfire dragon_breath golden_helmet oak_boat tripwire_hook",
-    "rabbit_hide golden_axe shears emerald name_tag cooked_chicken blaze_rod",
+    "rabbit_hide shears emerald name_tag cooked_chicken blaze_rod",
 ]):
     assert len(icons.split()) == len(row["kits"])
     ICON.update(zip(row["kits"], icons.split()))
@@ -258,7 +258,6 @@ POSE.update({
     "zhuzhiwu": pose((6,-15,2),(10,10,0),(-58,0,28),(-82,0,-42),6),
     "zhanshishi": pose((28,15,0),(23,-10,0),(-45,0,15),(-60,0,-24),22),
     "fighter": pose((7,16,0),(11,-22,0),(-123,0,24),(-104,0,-16),28),
-    "charger": pose((0,15,0),(28,-12,0),(-110,0,18),(48,0,-20),38),
     "puppeteer": pose((18,0,9),(6,0,0),(-106,0,32),(-121,0,-35),6),
     "civil": pose((0,10,8),(0,0,0),(-24,0,9),(-14,0,-12)),
     "li_zhujunze": pose((-20,-18,20),(-14,22,-10),(-160,0,55),(-45,0,-40),18),

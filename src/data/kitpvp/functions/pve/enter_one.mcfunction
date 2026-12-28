@@ -13,7 +13,7 @@ tag @s remove kitpvp.ready
 tag @s remove kitpvp.ready_pending
 tag @s remove kitpvp.spectator
 
-gamemode adventure @s
+gamemode survival @s
 effect clear @s
 effect give @s minecraft:instant_health 1 5 true
 effect give @s minecraft:saturation 1 5 true
@@ -24,6 +24,8 @@ scoreboard players set @s kitpvp.inv 100
 
 tp @s 995.5 50 994.5 0 0
 scoreboard players set @s kitpvp.ft_use 0
+scoreboard players set @s kitpvp.ft_power 0
 scoreboard players set @s kitpvp.ot_use 0
 scoreboard players set @s kitpvp.pp_use 0
 scoreboard players set @s kitpvp.np_egg 0
+execute if score #arena_dirty kitpvp.game matches 1 in minecraft:overworld run function kitpvp:pve/restore

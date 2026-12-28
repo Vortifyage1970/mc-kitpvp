@@ -11,8 +11,8 @@ execute if score @s kitpvp.rng matches 2 run scoreboard players set @s kitpvp.ki
 execute if score @s kitpvp.rng matches 3 run scoreboard players set @s kitpvp.kit 68
 execute if score @s kitpvp.rng matches 4 run scoreboard players set @s kitpvp.kit 69
 execute if score @s kitpvp.rng matches 5 run scoreboard players set @s kitpvp.kit 70
-execute if score @s kitpvp.rng matches 6 run scoreboard players set @s kitpvp.kit 71
-execute if score @s kitpvp.rng matches 7 run scoreboard players set @s kitpvp.kit 72
-execute if score @s kitpvp.rng matches 8 run scoreboard players set @s kitpvp.kit 73
+execute if score @s kitpvp.rng matches 6 run scoreboard players set @s kitpvp.kit 72
+execute if score @s kitpvp.rng matches 7 run scoreboard players set @s kitpvp.kit 73
+execute if score @s kitpvp.rng matches 8 run scoreboard players set @s kitpvp.kit 71
 
 function kitpvp:util/give_kit

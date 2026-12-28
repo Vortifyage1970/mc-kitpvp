@@ -72,7 +72,7 @@ execute as @a[tag=!kitpvp.in_trial,tag=!kitpvp.in_pve] run function kitpvp:lobby
 # 试炼场地里的玩家不参与结算：不拉回大厅，保持创造模式留在原地（上面 clear_player 会把他们切成冒险）
 execute as @a[tag=kitpvp.in_trial] run gamemode creative @s
 # PVE 中的玩家不参与结算：活着保持冒险，出局的保持旁观
-execute as @a[tag=kitpvp.in_pve,tag=kitpvp.pve_fighting] run gamemode adventure @s
+execute as @a[tag=kitpvp.in_pve,tag=kitpvp.pve_fighting] run gamemode survival @s
 execute as @a[tag=kitpvp.in_pve,tag=kitpvp.pve_dead] run gamemode spectator @s
 
 function kitpvp:map/restore

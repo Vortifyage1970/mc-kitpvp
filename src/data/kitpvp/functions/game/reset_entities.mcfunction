@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（146 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（145 个；来源写在每行上面的注释里）----
 # kitpvp.arena_farmer  <- boss, leader_small, stone, wood
 kill @e[tag=kitpvp.arena_farmer]
 # kitpvp.arena_leader  <- boss, leader_small
@@ -58,8 +58,6 @@ kill @e[tag=kitpvp.carson_exp]
 kill @e[tag=kitpvp.carson_thug]
 # kitpvp.carson_token  <- give_egg
 kill @e[tag=kitpvp.carson_token]
-# kitpvp.charge_cow  <- cow
-kill @e[tag=kitpvp.charge_cow]
 # kitpvp.civil_token  <- give_demon_token
 kill @e[tag=kitpvp.civil_token]
 # kitpvp.cizhi_token  <- give_token
@@ -146,7 +144,7 @@ kill @e[tag=kitpvp.ench_bench]
 kill @e[tag=kitpvp.fisher_token]
 # kitpvp.fresh_wolf  <- wolves
 kill @e[tag=kitpvp.fresh_wolf]
-# kitpvp.frost_drone  <- refill_ur_bee, uranus
+# kitpvp.frost_drone  <- refill_ur_bee, uranus, uranus_spawn
 kill @e[tag=kitpvp.frost_drone]
 # kitpvp.gatherer_self  <- earth_gatherer
 kill @e[tag=kitpvp.gatherer_self]
@@ -166,8 +164,6 @@ kill @e[tag=kitpvp.mars_giant]
 kill @e[tag=kitpvp.mars_token]
 # kitpvp.mars_wild  <- wild_random, wild_spawn
 kill @e[tag=kitpvp.mars_wild]
-# kitpvp.new_cow  <- cow
-kill @e[tag=kitpvp.new_cow]
 # kitpvp.new_puppet  <- spawn
 kill @e[tag=kitpvp.new_puppet]
 # kitpvp.otto_wolf  <- wolves
@@ -186,6 +182,8 @@ kill @e[tag=kitpvp.soul_bomb_token]
 kill @e[tag=kitpvp.soul_carson_token]
 # kitpvp.soul_cizhi_token  <- give
 kill @e[tag=kitpvp.soul_cizhi_token]
+# kitpvp.soul_drone  <- uranus_spawn
+kill @e[tag=kitpvp.soul_drone]
 # kitpvp.soul_earth_marker  <- earth_apply
 kill @e[tag=kitpvp.soul_earth_marker]
 # kitpvp.soul_ep_token  <- give

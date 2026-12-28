@@ -66,6 +66,8 @@ execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator]
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_potion_used > @s kitpvp.soul_potion_last run function kitpvp:skill/soul/use_potion
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_carson_used > @s kitpvp.soul_carson_last run function kitpvp:skill/soul/use_carson
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_halley_used > @s kitpvp.soul_halley_last run function kitpvp:skill/soul/use_halley
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_uranus_used > @s kitpvp.soul_uranus_last run function kitpvp:skill/soul/use_uranus
+execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_neptune_used > @s kitpvp.soul_neptune_last run function kitpvp:skill/soul/use_neptune
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_cizhi_used > @s kitpvp.soul_cizhi_last run function kitpvp:skill/soul/use_cizhi
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] at @s if score @s kitpvp.soul_bomb_used > @s kitpvp.soul_bomb_last run function kitpvp:skill/soul/use_bomb
 execute as @a[tag=kitpvp.selected,scores={kitpvp.alive=1,kitpvp.kit=70},tag=!kitpvp.spectator] if score @s kitpvp.mars_domain_used > @s kitpvp.mars_domain_last run function kitpvp:skill/mars/dispatch

@@ -38,7 +38,6 @@ execute if entity @s[x=4,y=63,z=87,dx=0,dy=0,dz=0] run function kitpvp:kit/info/
 execute if entity @s[x=8,y=63,z=87,dx=0,dy=0,dz=0] run function kitpvp:kit/info/zhuzhiwu
 execute if entity @s[x=12,y=63,z=87,dx=0,dy=0,dz=0] run function kitpvp:kit/info/zhanshishi
 execute if entity @s[x=-12,y=63,z=109,dx=0,dy=0,dz=0] run function kitpvp:kit/info/fighter
-execute if entity @s[x=-8,y=63,z=109,dx=0,dy=0,dz=0] run function kitpvp:kit/info/charger
 execute if entity @s[x=-4,y=63,z=109,dx=0,dy=0,dz=0] run function kitpvp:kit/info/puppeteer
 execute if entity @s[x=3,y=63,z=109,dx=0,dy=0,dz=0] run function kitpvp:kit/info/civil
 execute if entity @s[x=6,y=63,z=109,dx=0,dy=0,dz=0] run function kitpvp:kit/info/li_zhujunze

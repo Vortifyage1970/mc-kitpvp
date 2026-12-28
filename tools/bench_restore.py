@@ -179,15 +179,6 @@ def check_legacy(run):
         if "passed" not in run(f"execute if score {target} kitpvp.{key} matches {value}").lower():
             raise RuntimeError(run(f"scoreboard players get {target} kitpvp.{key}"))
 
-    a = actor("bench_a", "charger")
-    b = actor("bench_b", "charger")
-    run(f"execute as {a} at @s run function kitpvp:skill/charger/cow")
-    for _ in range(3):
-        for target in (a, b):
-            run(f"execute as {target} at @s run function kitpvp:skill/charger/tick")
-    expect(a, "momentum", 1)
-    expect(b, "momentum", 0)
-    run("kill @e[tag=kitpvp.charge_cow]")
     f = actor("bench_f", "fighter")
     run(f"scoreboard players set {f} kitpvp.growth 4")
     run(f"scoreboard players set {f} kitpvp.fistBank 1")
@@ -210,9 +201,9 @@ def check_legacy(run):
     expect(p, "deaths", 1)
     expect(p, "waitSoul", 0)
     print("Puppet twins, boosted health, revival and failure passed")
-    for target in (a, b, f, o, p):
+    for target in (f, o, p):
         run(f"kill {target}")
-    print("Cow ownership, fighter growth and otto release passed")
+    print("Fighter growth and otto release passed")
 
 
 def check_round(run):
@@ -495,7 +486,7 @@ scoreboard players set @s kitpvp.boost 1
 scoreboard players set @s kitpvp.waitSoul 1
 function kitpvp:skill/puppeteer/manifest
 scoreboard players set #twins kitpvp.game 0
-execute as @e[tag=kitpvp.puppet,nbt={Health:40.0f}] run scoreboard players add #twins kitpvp.game 1
+execute as @e[tag=kitpvp.puppet,nbt={Health:36.0f}] run scoreboard players add #twins kitpvp.game 1
 function kitpvp:skill/puppeteer/watch
 scoreboard players operation #saved kitpvp.game = @s kitpvp.lives
 tag @s add kitpvp.downed

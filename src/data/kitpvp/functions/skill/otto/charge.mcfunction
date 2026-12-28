@@ -1,3 +1,5 @@
+execute if score @s kitpvp.momentum matches 159 run tellraw @a[tag=kitpvp.selected] [{"selector":"@s"},{"text":"：冲刺！"}]
+execute if score @s kitpvp.momentum matches 399 run tellraw @a[tag=kitpvp.selected] [{"selector":"@s"},{"text":"：冲刺！冲刺！冲！"}]
 execute if score @s kitpvp.momentum matches ..399 run scoreboard players add @s kitpvp.momentum 1
 execute if score @s kitpvp.momentum matches 40..79 run effect give @s minecraft:speed 1 2 true
 execute if score @s kitpvp.momentum matches 80..119 run effect give @s minecraft:speed 1 8 true
@@ -11,5 +13,3 @@ execute if score @s kitpvp.momentum matches 360..399 run effect give @s minecraf
 execute if score @s kitpvp.momentum matches 400.. run effect give @s minecraft:speed 1 47 true
 execute if score @s kitpvp.momentum matches 160.. run effect give @s minecraft:weakness 1 0 true
 execute if score @s kitpvp.momentum matches 400 run effect give @s minecraft:glowing 1 0 true
-execute if score @s kitpvp.momentum matches 160.. if score @s kitpvp.sneak4 matches 1.. if score @s kitpvp.bump matches 0 if entity @s[tag=kitpvp.selected] if entity @a[gamemode=survival,tag=kitpvp.selected,tag=!kitpvp.invincible,distance=0.01..4] run function kitpvp:skill/otto/hit
-execute if entity @s[tag=kitpvp.pve_fighting] if score @s kitpvp.momentum matches 160.. if score @s kitpvp.sneak4 matches 1.. if score @s kitpvp.bump matches 0 if entity @e[tag=kitpvp.pve_mob,distance=..4] run function kitpvp:skill/otto/hit_pve

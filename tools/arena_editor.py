@@ -67,6 +67,47 @@ def extra_commands(key):
     return cmds
 
 
+VANILLA = dict(zip(
+    "husk stray drowned wither_skeleton spider cave_spider slime magma_cube silverfish endermite creeper witch blaze guardian pillager vindicator ravager vex piglin_brute hoglin shulker".split(),
+    "尸壳 流浪者 溺尸 凋灵骷髅 蜘蛛 洞穴蜘蛛 史莱姆 岩浆怪 蠹虫 末影螨 苦力怕 女巫 烈焰人 守卫者 掠夺者 卫道士 劫掠兽 恼鬼 猪灵蛮兵 疣猪兽 潜影贝".split()))
+EFFECTS = "speed slowness strength weakness resistance regeneration poison wither glowing invisibility fire_resistance absorption".split()
+SPECIAL = {
+    "dry_hydrator": ("姆巴佩 · 不放水", "保留法国队装备和速度 II，死亡不生成水源。"),
+    "test_bee": ("大蜜蜂", "测试分支变体。10 血，抗性 I，10 格内的参赛者受到缓慢 II 和挖掘疲劳 III。"),
+    "test_campfire": ("篝火", "测试分支变体。菌光体骷髅，抗性 II，受击时燃烧 5 秒。"),
+}
+
+
+def custom_unit(key):
+    if key == "dry_hydrator":
+        source = read("../summon/earth_hydrator")
+        line = next(s for s in source.splitlines() if s.startswith("summon minecraft:zombie "))
+        line = re.sub(r"Tags:\[[^\]]+\]", 'Tags:["kitpvp.pve_mob","kitpvp.dry_new"]', line, count=1)
+        return [line, "effect give @e[tag=kitpvp.dry_new] minecraft:speed infinite 1 true",
+                "tag @e[tag=kitpvp.dry_new] remove kitpvp.dry_new"]
+    if key in SPECIAL:
+        bee = key == "test_bee"
+        kind = "bee" if bee else "skeleton"
+        props = ('CannotEnterHiveTicks:999999' if bee else
+                 'ArmorItems:[{},{},{},{id:"minecraft:shroomlight",Count:1b}],HandItems:[{id:"minecraft:bow",Count:1b},{}]')
+        return [f'summon minecraft:{kind} ~ ~ ~ {{Tags:["kitpvp.pve_mob","kitpvp.{key}","kitpvp.special_new"],PersistenceRequired:1b,{props}}}',
+                f'effect give @e[tag=kitpvp.special_new] minecraft:resistance infinite {0 if bee else 1} true',
+                "tag @e[tag=kitpvp.special_new] remove kitpvp.special_new"]
+    kind = key[8:]
+    gear = dict(stray="bow", wither_skeleton="stone_sword", pillager="crossbow", piglin_brute="golden_axe", vindicator="iron_axe")
+    props = ',IsImmuneToZombification:1b' if kind in ("hoglin","piglin_brute") else ""
+    if kind in ("slime", "magma_cube"):
+        props += ",Size:0"
+    if kind in gear:
+        props += ',HandItems:[{id:"minecraft:'+gear[kind]+'",Count:1b},{}]'
+    return ['summon minecraft:'+kind+' ~ ~ ~ {Tags:["kitpvp.pve_mob"],PersistenceRequired:1b'+props+'}']
+
+
+def limit_seconds(w):
+    last = max((g["delay"] + (g["count"]-1)*g["gap"] for g in w["groups"]), default=0)
+    return w.get("limit", max(180, (max(last, w["value"] if w["rule"]=="time" else 0)+19)//20+30))
+
+
 def catalog():
     mobs = {}
     names = "僵尸 骷髅 板砖哥 大炸弹 斧头哥 发射器 可疑草丛 起义领袖·小 首领·起义领袖".split()
@@ -78,6 +119,8 @@ def catalog():
     assert len(mobs) == 44
     for key, info in EXTRA.items():
         mobs[key] = info
+    mobs.update(SPECIAL)
+    mobs.update({"vanilla_"+k: (name, "原版生物，可单独调整生命值和效果。") for k, name in VANILLA.items()})
     return mobs
 
 
@@ -138,10 +181,21 @@ def validate(waves, draft=False):
             number(g["count"], 1, 64)
             number(g["delay"])
             number(g["gap"])
+            number(g.get("hp", 0), 0, 1024)
+            effects = g.get("effects", [])
+            check(type(effects) is list and len(effects) <= len(EFFECTS), "效果列表无效")
+            seen = set()
+            for e in effects:
+                check(e["id"] in EFFECTS and e["id"] not in seen, f"第 {i} 波效果无效或重复")
+                seen.add(e["id"])
+                number(e["level"], 1, 10)
+                number(e["seconds"], 0, 7200)
             total += g["count"]
             last = max(last, g["delay"] + g["gap"]*(g["count"]-1))
+        number(limit_seconds(w), 1, 7200)
         if draft:
             continue
+        check(limit_seconds(w)*20 > last and (w["rule"] != "time" or limit_seconds(w)*20 >= w["value"]), f"第 {i} 波限时不足")
         check(total <= 256, f"第 {i} 波超过 256 只")
         check(w["rule"] != "time" or w["value"] > last, f"第 {i} 波计时须晚于最后一次出怪")
         check(w["rule"] != "target" or any(g["target"] for g in groups), f"请标记第 {i} 波的目标组")
@@ -161,22 +215,35 @@ def compile_pack(waves):
         match = f"execute if score #pve_wave kitpvp.game matches {i} run "
         text = json.dumps({"text":f"第 {i} 波 · "+w["name"], "color":"gold"}, ensure_ascii=False)
         start.append(match+"tellraw @a[tag=kitpvp.in_pve] "+text)
+        start.append(match+f"scoreboard players set #wave_limit kitpvp.game {limit_seconds(w)*20+w['warn']}")
         dispatch.append(match+f"function kitpvp:pve/script/{i}")
         events = []
         last = 0
-        for g in w["groups"]:
+        for idx, g in enumerate(w["groups"]):
             x,z = map(int, g["pos"].split(","))
             key = g["mob"]
             spot = f"positioned {x+.5} 50 {z+.5}"
             fn = ("summon/" if key.startswith("earth_") else "pve/mob/")+key
             path = "unit/"+key+("_goal" if g["target"] else "")
             unit = extra_commands(key) if key in EXTRA else ["function kitpvp:"+fn]
+            if key in SPECIAL or key.startswith("vanilla_"):
+                unit = custom_unit(key)
             if key.startswith("earth_"):
                 unit = ["function kitpvp:pve/earth/before", *unit, "function kitpvp:pve/earth/after"]
-            if g["target"]:
+            if g.get("hp") or g.get("effects") or g["target"]:
+                path = f"custom/{i}_{idx}"
                 unit.insert(0, "tag @e[tag=kitpvp.pve_mob] add kitpvp.was_here")
-                unit += ["tag @e[tag=kitpvp.pve_mob,tag=!kitpvp.was_here,distance=..4] add kitpvp.wave_goal",
-                         "tag @e[tag=kitpvp.was_here] remove kitpvp.was_here"]
+                new = "@e[tag=kitpvp.pve_mob,tag=!kitpvp.was_here]"
+                if g["target"]:
+                    unit.append(f"tag {new} add kitpvp.wave_goal")
+                if g.get("hp"):
+                    hp = g["hp"]
+                    unit += [f"execute as {new} run attribute @s minecraft:generic.max_health base set {hp}",
+                             f"execute as {new} run data merge entity @s {{Health:{hp}f}}"]
+                for effect in g.get("effects", []):
+                    duration = effect["seconds"] or "infinite"
+                    unit.append(f"effect give {new} minecraft:{effect['id']} {duration} {effect['level']-1} true")
+                unit.append("tag @e[tag=kitpvp.was_here] remove kitpvp.was_here")
             put(path, unit)
             for j in range(g["count"]):
                 t = g["delay"]+j*g["gap"]
@@ -200,9 +267,14 @@ def compile_pack(waves):
             finish += ["execute as "+line.split(" as ",1)[1] for line in read("wave_clear").splitlines() if " as @a" in line]
         put(f"finish/{i}", finish)
     put("wave_start", start+["execute as @a[tag=kitpvp.in_pve] at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.5 1.6"])
-    put("advance",dispatch+["scoreboard players add #elapsed kitpvp.game 1"])
+    put("advance",dispatch+[
+        "execute if score #pve kitpvp.game matches 1 if score #elapsed kitpvp.game >= #wave_limit kitpvp.game run function kitpvp:pve/timeout",
+        "scoreboard players operation #seconds kitpvp.game = #wave_limit kitpvp.game",
+        "scoreboard players operation #seconds kitpvp.game -= #elapsed kitpvp.game",
+        "function kitpvp:pve/seconds",
+        "scoreboard players add #elapsed kitpvp.game 1"])
     tick = read("tick").replace("run function kitpvp:pve/count","run function kitpvp:pve/advance")
-    lines = [s for s in tick.splitlines() if "pve/wave_clear" not in s and not s.startswith("#")]
+    lines = [s for s in tick.splitlines() if "pve/wave_clear" not in s and "pve/base_clock" not in s and not s.startswith("#")]
     defeat = next(s for s in lines if "pve/lose" in s)
     put("tick",[defeat]+[s for s in lines if s != defeat])
     put("lose", [s for s in read("lose").splitlines() if "subtitle" not in s and "pve/end" not in s]+[
@@ -221,6 +293,45 @@ def compile_pack(waves):
     return data.getvalue()
 
 
+def icons():
+    """Use item sprites from an installed Java 1.20 client, without a network request."""
+    cached = Path(__file__).with_name("arena_icons.json")
+    if cached.exists():
+        return json.loads(cached.read_text(encoding="utf8"))
+    import base64
+    import os
+    names = """rotten_flesh bone brick gunpowder iron_axe dispenser wheat wooden_hoe golden_hoe
+    iron_sword bow enchanted_book white_dye brick fire_charge diamond_axe oak_sapling leather_helmet
+    tnt compass flint arrow stone_hoe feather golden_sword ender_eye fishing_rod trident oak_boat
+    redstone repeater grass_block crossbow target clock ender_pearl water_bucket minecart potion
+    glass_bottle leather_boots blaze_rod book saddle stone_hoe wooden_hoe iron_sword bow flint
+    iron_chestplate iron_helmet cooked_beef firework_star fire_charge compass paper gunpowder
+    rotten_flesh bone gunpowder iron_axe glass_bottle iron_sword blaze_rod
+    leather_boots honeycomb campfire sand tipped_arrow trident stone_sword spider_eye fermented_spider_eye
+    slime_ball magma_cream flint ender_pearl gunpowder potion blaze_powder prismarine_shard crossbow
+    iron_axe saddle iron_sword golden_axe porkchop shulker_shell""".split()
+    assert len(names) == len(MOBS)
+    roots = [Path(os.environ.get("MC_HOME", Path.home()/".minecraft")),
+             Path(os.getenv("APPDATA", "."))/".minecraft", Path("D:/Minecraft/.minecraft")]
+    jars = [p for root in roots for p in (root/"versions").glob("1.20.1*/*.jar")]
+    result = {}
+    for jar in jars:
+        if not zipfile.is_zipfile(jar):
+            continue
+        with zipfile.ZipFile(jar) as z:
+            assets = set(z.namelist())
+            for key, name in zip(MOBS, names):
+                for folder, texture in (("item",name),("block",name),("block",name+"_front"),
+                                        ("block",name+"_side"),("item","emerald")):
+                    path = f"assets/minecraft/textures/{folder}/{texture}.png"
+                    if path in assets:
+                        result[key] = "data:image/png;base64,"+base64.b64encode(z.read(path)).decode()
+                        break
+        if result:
+            break
+    return result
+
+
 class Editor(BaseHTTPRequestHandler):
     def send(self, content, mime, code=200):
         self.send_response(code)
@@ -234,7 +345,7 @@ class Editor(BaseHTTPRequestHandler):
         if self.path != "/":
             return self.send_error(404)
         page = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
-        payload = json.dumps([MOBS,cells,original()],ensure_ascii=False).replace("</","<\\/")
+        payload = json.dumps([MOBS,cells,original(),icons(),EFFECTS],ensure_ascii=False).replace("</","<\\/")
         self.send(page.replace("/*DATA*/",payload).encode(),"text/html;charset=utf-8")
 
     def do_POST(self):

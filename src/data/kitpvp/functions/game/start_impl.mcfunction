@@ -68,6 +68,7 @@ playsound minecraft:entity.ender_dragon.growl master @a[tag=kitpvp.selected] ~ ~
 # 启动全局计时器循环（8 分钟后进入突然死亡）
 schedule function kitpvp:game/timer_tick 20t replace
 scoreboard players set @a[tag=kitpvp.selected] kitpvp.ft_use 0
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.ft_power 0
 scoreboard players set @a[tag=kitpvp.selected] kitpvp.ot_use 0
 scoreboard players set @a[tag=kitpvp.selected] kitpvp.pp_use 0
 scoreboard players set @a[tag=kitpvp.selected] kitpvp.np_egg 0

@@ -23,9 +23,6 @@ scoreboard players set #placed kitpvp.game 0
 execute if loaded -12 65 110 if block -12 65 110 minecraft:air store success score #placed kitpvp.game run setblock -12 65 110 minecraft:sea_lantern keep
 execute if loaded -12 65 110 if score #placed kitpvp.game matches 1 if block -12 65 110 minecraft:sea_lantern run summon minecraft:marker -11.5 65 110.5 {Tags:["kitpvp.hall_block"],data:{placed:"sea_lantern"}}
 scoreboard players set #placed kitpvp.game 0
-execute if loaded -8 65 110 if block -8 65 110 minecraft:air store success score #placed kitpvp.game run setblock -8 65 110 minecraft:sea_lantern keep
-execute if loaded -8 65 110 if score #placed kitpvp.game matches 1 if block -8 65 110 minecraft:sea_lantern run summon minecraft:marker -7.5 65 110.5 {Tags:["kitpvp.hall_block"],data:{placed:"sea_lantern"}}
-scoreboard players set #placed kitpvp.game 0
 execute if loaded -4 65 110 if block -4 65 110 minecraft:air store success score #placed kitpvp.game run setblock -4 65 110 minecraft:sea_lantern keep
 execute if loaded -4 65 110 if score #placed kitpvp.game matches 1 if block -4 65 110 minecraft:sea_lantern run summon minecraft:marker -3.5 65 110.5 {Tags:["kitpvp.hall_block"],data:{placed:"sea_lantern"}}
 scoreboard players set #placed kitpvp.game 0

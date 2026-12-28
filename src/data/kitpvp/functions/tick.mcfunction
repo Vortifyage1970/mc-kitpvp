@@ -27,5 +27,7 @@ scoreboard players add #tick_slow4 kitpvp.game 1
 execute if score #tick_slow4 kitpvp.game matches 4.. run scoreboard players set #tick_slow4 kitpvp.game 0
 execute if score #tick_slow4 kitpvp.game matches 0 run function kitpvp:tick/slow4
 execute if entity @a[scores={kitpvp.kit=73}] run function kitpvp:tick/uranus
+scoreboard players remove @a[scores={kitpvp.ur_sound=1..}] kitpvp.ur_sound 1
+execute as @e[type=minecraft:bee,tag=kitpvp.frost_drone] at @s run function kitpvp:skill/uranus/drone
 execute as @a[scores={kitpvp.thaw=1..}] at @s run function kitpvp:skill/uranus/chill
 execute as @e[tag=kitpvp.pve_mob,scores={kitpvp.thaw=1..}] at @s run function kitpvp:skill/uranus/chill

@@ -113,9 +113,6 @@ scoreboard players set #placed kitpvp.game 0
 execute if loaded -12 63 109 if block -12 63 109 minecraft:air store success score #placed kitpvp.game run setblock -12 63 109 minecraft:light_weighted_pressure_plate keep
 execute if loaded -12 63 109 if score #placed kitpvp.game matches 1 if block -12 63 109 minecraft:light_weighted_pressure_plate run summon minecraft:marker -11.5 63 109.5 {Tags:["kitpvp.hall_block"],data:{placed:"light_weighted_pressure_plate"}}
 scoreboard players set #placed kitpvp.game 0
-execute if loaded -8 63 109 if block -8 63 109 minecraft:air store success score #placed kitpvp.game run setblock -8 63 109 minecraft:light_weighted_pressure_plate keep
-execute if loaded -8 63 109 if score #placed kitpvp.game matches 1 if block -8 63 109 minecraft:light_weighted_pressure_plate run summon minecraft:marker -7.5 63 109.5 {Tags:["kitpvp.hall_block"],data:{placed:"light_weighted_pressure_plate"}}
-scoreboard players set #placed kitpvp.game 0
 execute if loaded -4 63 109 if block -4 63 109 minecraft:air store success score #placed kitpvp.game run setblock -4 63 109 minecraft:light_weighted_pressure_plate keep
 execute if loaded -4 63 109 if score #placed kitpvp.game matches 1 if block -4 63 109 minecraft:light_weighted_pressure_plate run summon minecraft:marker -3.5 63 109.5 {Tags:["kitpvp.hall_block"],data:{placed:"light_weighted_pressure_plate"}}
 scoreboard players set #placed kitpvp.game 0
