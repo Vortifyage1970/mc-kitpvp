@@ -71,11 +71,14 @@ def render(row, category):
     if damage not in ("异","拳"):
         dps = round(float(speed)*float(damage), 3)
         points = sum(dps >= x for x in (0.01,6,8,9.5,11))
-        stats.append(f"近战 {damage} × {speed} 次/秒 = {dps:g} DPS" if dps else "无近战武器")
     else:
         points = None
-        if damage == "拳":
-            stats.append("空手基础 1 点")
+    if damage == "异":
+        stats.append("单次伤害和攻击速度随武器变化")
+    elif damage in ("拳", "0"):
+        stats.extend(["空手单次伤害 1 点", "攻击速度 4 次/秒"])
+    else:
+        stats.extend([f"单次伤害 {damage} 点", f"攻击速度 {speed} 次/秒"])
     if attack_override or points is not None:
         rank += stars("输出", int(attack_override) if attack_override else points,"gold",
                       "手动评分" if attack_override else "开局近战理论秒伤，含锋利，不计技能、暴击、受伤无敌时间。\n有伤害起 1 星，6、8、9.5、11 点起各升一星。")
@@ -93,8 +96,12 @@ def render(row, category):
     detail = [head,line(*title,text("   数值详情","gray")),
               line(text("   ·   ".join(stats),"gold")),equipment(key)]
     for note in notes:
+        label, sep, body = note.partition("：")
+        prefix = "› "
+        if sep and re.match(r"^(武器|装备|被动|技能[一二三四五六七八九十]+|大奖)·", label):
+            prefix, note = label + sep, body
         parts = re.split(r"(\d+(?:\.\d+)?%?)",note)
-        detail.append(line(text("› ","aqua"),*[text(t,"gold" if i%2 else "white")
+        detail.append(line(text(prefix,"aqua"),*[text(t,"gold" if i%2 else "white")
                            for i,t in enumerate(parts) if t]))
     detail.append(line(button("返回介绍","info/"+key,"aqua"),choose))
     assert ("仅一条命" in summary[1]) == ("kitpvp.lives 1" in (KIT/(key+".mcfunction")).read_text(encoding="utf8"))
