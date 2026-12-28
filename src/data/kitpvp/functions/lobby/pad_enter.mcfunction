@@ -50,5 +50,6 @@ execute if entity @s[x=-10,y=200,z=80,dx=0,dy=0,dz=0] run function kitpvp:kit/in
 execute if entity @s[x=1,y=200,z=118,dx=0,dy=0,dz=0] run function kitpvp:kit/info/earth
 execute if entity @s[x=13,y=200,z=114,dx=0,dy=0,dz=0] run function kitpvp:kit/info/mars
 execute if entity @s[x=4,y=200,z=78,dx=0,dy=0,dz=0] run function kitpvp:kit/info/halley
+execute if entity @s[x=17,y=200,z=86,dx=0,dy=0,dz=0] run function kitpvp:kit/info/uranus
 execute if entity @s[x=20,y=200,z=98,dx=0,dy=0,dz=0] run function kitpvp:kit/info/neptune
 execute if entity @s[x=-13,y=200,z=114,dx=0,dy=0,dz=0] run function kitpvp:kit/info/pluto

@@ -1,3 +1,4 @@
+kill @e[type=minecraft:bee,tag=kitpvp.frost_drone,tag=kitpvp.frost_pve]
 # 收场：清怪、收 HUD、把所有人送回大厅
 scoreboard players set #pve kitpvp.game 0
 scoreboard players set #pve_timer kitpvp.game 0

@@ -26,3 +26,6 @@ execute if score #tick_slow2 kitpvp.game matches 0 if entity @a[limit=1] run fun
 scoreboard players add #tick_slow4 kitpvp.game 1
 execute if score #tick_slow4 kitpvp.game matches 4.. run scoreboard players set #tick_slow4 kitpvp.game 0
 execute if score #tick_slow4 kitpvp.game matches 0 run function kitpvp:tick/slow4
+execute if entity @a[scores={kitpvp.kit=73}] run function kitpvp:tick/uranus
+execute as @a[scores={kitpvp.thaw=1..}] at @s run function kitpvp:skill/uranus/chill
+execute as @e[tag=kitpvp.pve_mob,scores={kitpvp.thaw=1..}] at @s run function kitpvp:skill/uranus/chill

@@ -1,0 +1,2 @@
+execute if score #state kitpvp.game matches 1 as @a[distance=..10,gamemode=survival,tag=kitpvp.selected,tag=!kitpvp.in_pve,tag=!kitpvp.respawn_pending,tag=!kitpvp.invincible,scores={kitpvp.alive=1}] unless score @s kitpvp.kit matches 73 run function kitpvp:skill/uranus/aura_apply
+execute as @e[tag=kitpvp.pve_mob,distance=..10] unless score @s kitpvp.kit matches 73 run function kitpvp:skill/uranus/aura_apply

@@ -1,3 +1,5 @@
+scoreboard players set @s kitpvp.frost 0
+scoreboard players set @s kitpvp.thaw 0
 # 把 @s 清到干净初始状态：背包 / 效果 / 经验 / tag / 分数 / 属性，最后回冒险模式。
 # 会清掉 kitpvp.kit——调用方（kit/*）清完立刻写回本职业编号，不是 bug。
 # 刻意不清 kitpvp.joined（清了 join 会重复触发）与 kitpvp.in_lobby（on_death 的位置判定依赖它）。

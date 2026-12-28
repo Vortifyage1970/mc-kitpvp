@@ -926,6 +926,10 @@ scoreboard players set #li_ninety kitpvp.game 90
 scoreboard players set #li_hundred kitpvp.game 100
 
 # 海王星
+scoreboard objectives add kitpvp.frost dummy
+scoreboard objectives add kitpvp.thaw dummy
+scoreboard players set @a kitpvp.frost 0
+scoreboard players set @a kitpvp.thaw 0
 scoreboard objectives add kitpvp.np_cd dummy
 scoreboard objectives add kitpvp.np_hit dummy
 scoreboard objectives add kitpvp.np_wave dummy

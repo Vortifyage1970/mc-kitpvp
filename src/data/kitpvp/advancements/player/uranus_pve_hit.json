@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": [
+                "minecraft:iron_axe"
+              ],
+              "nbt": "{KitIcebreaker:1b}"
+            }
+          }
+        },
+        "damage": {
+          "blocked": false,
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:player"
+            },
+            "tags": [
+              {
+                "id": "minecraft:is_projectile",
+                "expected": false
+              },
+              {
+                "id": "minecraft:is_explosion",
+                "expected": false
+              },
+              {
+                "id": "minecraft:bypasses_cooldown",
+                "expected": false
+              }
+            ]
+          }
+        },
+        "entity": {
+          "nbt": "{Tags:[\"kitpvp.pve_mob\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:skill/uranus/pve_hit"
+  }
+}

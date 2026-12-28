@@ -1,3 +1,5 @@
+scoreboard players set @s kitpvp.frost 0
+scoreboard players set @s kitpvp.thaw 0
 # 玩家生命周期起点：由 tick 通过 [tag=!kitpvp.joined] 触发
 tag @s add kitpvp.joined
 

@@ -52,3 +52,4 @@ execute if score @s kitpvp.kit matches 79 run function kitpvp:kit/charger
 execute if score @s kitpvp.kit matches 80 run function kitpvp:kit/puppeteer
 execute if score @s kitpvp.kit matches 90 run function kitpvp:kit/otto
 execute if score @s kitpvp.kit matches 72 run function kitpvp:kit/neptune
+execute if score @s kitpvp.kit matches 73 run function kitpvp:kit/uranus

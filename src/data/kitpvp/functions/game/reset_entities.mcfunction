@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（145 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（146 个；来源写在每行上面的注释里）----
 # kitpvp.arena_farmer  <- boss, leader_small, stone, wood
 kill @e[tag=kitpvp.arena_farmer]
 # kitpvp.arena_leader  <- boss, leader_small
@@ -146,6 +146,8 @@ kill @e[tag=kitpvp.ench_bench]
 kill @e[tag=kitpvp.fisher_token]
 # kitpvp.fresh_wolf  <- wolves
 kill @e[tag=kitpvp.fresh_wolf]
+# kitpvp.frost_drone  <- uranus
+kill @e[tag=kitpvp.frost_drone]
 # kitpvp.gatherer_self  <- earth_gatherer
 kill @e[tag=kitpvp.gatherer_self]
 # kitpvp.ghost_minion  <- ghost_minion

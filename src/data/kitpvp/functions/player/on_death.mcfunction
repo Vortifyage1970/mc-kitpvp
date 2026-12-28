@@ -1,3 +1,5 @@
+scoreboard players set @s kitpvp.frost 0
+scoreboard players set @s kitpvp.thaw 0
 # 死亡入口。大厅 / 试炼场地内死亡不计（判据 tag=kitpvp.in_lobby / kitpvp.in_trial）：不计数、不扣命、不淘汰
 execute unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_trial] unless entity @s[tag=kitpvp.in_pve] run scoreboard players add @s kitpvp.deaths 1
 
