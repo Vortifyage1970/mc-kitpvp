@@ -15,7 +15,6 @@ tag @a[tag=kitpvp.selected] remove kitpvp.in_lobby
 tag @a[tag=kitpvp.selected] remove kitpvp.sudden_death
 tag @a[tag=kitpvp.selected] remove kitpvp.respawn_pending
 
-scoreboard players set @a[tag=kitpvp.selected] kitpvp.cast4 0
 gamemode survival @a[tag=kitpvp.selected]
 
 function kitpvp:map/distribute
@@ -68,4 +67,7 @@ playsound minecraft:entity.ender_dragon.growl master @a[tag=kitpvp.selected] ~ ~
 
 # 启动全局计时器循环（8 分钟后进入突然死亡）
 schedule function kitpvp:game/timer_tick 20t replace
-scoreboard players set @a[scores={kitpvp.kit=72}] kitpvp.np_use 0
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.ft_use 0
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.ot_use 0
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.pp_use 0
+scoreboard players set @a[tag=kitpvp.selected] kitpvp.np_egg 0

@@ -1,4 +1,4 @@
-execute if score @s kitpvp.blows matches 170.. run function kitpvp:skill/charger/cow
+execute if score @s kitpvp.blows matches 200.. run function kitpvp:skill/charger/cow
 execute if score @s kitpvp.walk4 matches 5.. run scoreboard players remove @s kitpvp.momentum 1
 execute if score @s kitpvp.sprint4 matches 5.. run scoreboard players remove @s kitpvp.momentum 1
 execute if score @s kitpvp.walk4 matches 5.. run scoreboard players set @s kitpvp.walk4 0
@@ -19,4 +19,3 @@ execute if score @s kitpvp.momentum matches 41..80 run effect give @s minecraft:
 execute if score @s kitpvp.momentum matches 81..160 run effect give @s minecraft:speed 1 1 true
 execute if score @s kitpvp.momentum matches 161..200 run effect give @s minecraft:speed 1 2 true
 execute if score @s kitpvp.momentum matches 201.. run effect give @s minecraft:speed 1 3 true
-title @s actionbar [{"text": "动能 "}, {"score": {"name": "@s", "objective": "kitpvp.momentum"}}, {"text": "/400"}]

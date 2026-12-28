@@ -8,7 +8,7 @@ item replace entity @s armor.head with minecraft:air
 item replace entity @s armor.chest with minecraft:air
 item replace entity @s armor.legs with minecraft:air
 item replace entity @s armor.feet with minecraft:air
-item replace entity @s weapon.mainhand with minecraft:carrot_on_a_stick{Unbreakable:1b,display:{Name:'{"text":"横扫架势 · 潜行我无","italic":false}'},fistRod:1b}
+item replace entity @s weapon.mainhand with minecraft:fox_spawn_egg{EntityTag:{id:"minecraft:area_effect_cloud",Duration:1,WaitTime:0,Radius:0f},display:{Name:'{"text":"横扫架势 · 潜行我无","italic":false}'},KitSkillFighter:1b}
 give @s minecraft:cooked_porkchop 18
 scoreboard players set @s kitpvp.stance 0
 scoreboard players set @s kitpvp.fist 0
@@ -16,7 +16,7 @@ scoreboard players set @s kitpvp.growth 0
 scoreboard players set @s kitpvp.blows 0
 scoreboard players set @s kitpvp.fistBank 0
 scoreboard players set @s kitpvp.empowered 0
-scoreboard players set @s kitpvp.cast4 0
+scoreboard players set @s kitpvp.ft_use 0
 function kitpvp:skill/fighter/gear
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"斗士","color":"aqua","bold":true}]

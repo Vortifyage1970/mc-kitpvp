@@ -8,8 +8,10 @@ item replace entity @s armor.chest with minecraft:diamond_chestplate{Unbreakable
 item replace entity @s armor.legs with minecraft:leather_leggings{Unbreakable:1b,display:{color:255}}
 item replace entity @s armor.feet with minecraft:leather_boots{Unbreakable:1b,display:{color:255}}
 item replace entity @s weapon.mainhand with minecraft:iron_axe{KitIcebreaker:1b,Unbreakable:1b,display:{Name:'{"text":"破冰斧","italic":false,"color":"aqua"}'},AttributeModifiers:[{AttributeName:"generic.attack_damage",Name:"attack_damage",Amount:6d,Operation:0,UUID:[I;231,730,8,0],Slot:"mainhand"},{AttributeName:"generic.attack_speed",Name:"attack_speed",Amount:-3.1d,Operation:0,UUID:[I;231,730,8,1],Slot:"mainhand"}]}
-give @s minecraft:snowball{KitFrost:1b,display:{Name:'{"text":"寒霜雪球","italic":false,"color":"aqua"}'}} 128
-give @s minecraft:bee_spawn_egg{display:{Name:'{"text":"寒霜无人机","italic":false,"color":"aqua"}'},EntityTag:{id:"minecraft:bee",Tags:["kitpvp.frost_drone","kitpvp.frost_new"],CustomName:'{"text":"寒霜无人机","color":"aqua"}',CustomNameVisible:1b,PersistenceRequired:1b,Health:10f,CannotEnterHiveTicks:999999}} 6
+give @s minecraft:snowball{KitFrost:1b} 16
+scoreboard players set @s kitpvp.ur_snow 0
+give @s minecraft:bee_spawn_egg{KitDrone:1b,display:{Name:'{"text":"寒霜无人机","italic":false,"color":"aqua"}'},EntityTag:{id:"minecraft:bee",Tags:["kitpvp.frost_drone","kitpvp.frost_new"],CustomName:'{"text":"寒霜无人机","color":"aqua"}',CustomNameVisible:1b,PersistenceRequired:1b,Health:10f,CannotEnterHiveTicks:999999}} 2
+scoreboard players set @s kitpvp.ur_bee 0
 give @s minecraft:cooked_cod 32
 tellraw @s [{"text":"已选择 天王星","color":"aqua"},{"text":"  用雪球和无人机积攒寒冷，看到雪花就用破冰斧！","color":"gray"}]
 playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2

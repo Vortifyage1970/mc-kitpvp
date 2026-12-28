@@ -587,7 +587,6 @@ scoreboard objectives add kitpvp.growth dummy
 scoreboard objectives add kitpvp.blows minecraft.custom:minecraft.damage_dealt
 scoreboard objectives add kitpvp.fistBank dummy
 scoreboard objectives add kitpvp.empowered dummy
-scoreboard objectives add kitpvp.cast4 minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add kitpvp.momentum dummy
 scoreboard objectives add kitpvp.walk4 minecraft.custom:minecraft.walk_one_cm
 scoreboard objectives add kitpvp.sprint4 minecraft.custom:minecraft.sprint_one_cm
@@ -935,6 +934,11 @@ scoreboard objectives add kitpvp.np_hit dummy
 scoreboard objectives add kitpvp.np_wave dummy
 scoreboard objectives add kitpvp.np_need dummy
 scoreboard objectives add kitpvp.np_time dummy
-scoreboard objectives add kitpvp.np_load dummy
 scoreboard objectives add kitpvp.np_count dummy
-scoreboard objectives add kitpvp.np_use minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add kitpvp.ur_snow dummy
+scoreboard objectives add kitpvp.ur_bee dummy
+scoreboard objectives add kitpvp.ur_sound dummy
+scoreboard objectives add kitpvp.ft_use minecraft.used:minecraft.fox_spawn_egg
+scoreboard objectives add kitpvp.ot_use minecraft.used:minecraft.donkey_spawn_egg
+scoreboard objectives add kitpvp.pp_use minecraft.used:minecraft.ghast_spawn_egg
+scoreboard objectives add kitpvp.np_egg minecraft.used:minecraft.guardian_spawn_egg

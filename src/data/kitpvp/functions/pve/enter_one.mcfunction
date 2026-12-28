@@ -23,4 +23,7 @@ tag @s add kitpvp.invincible
 scoreboard players set @s kitpvp.inv 100
 
 tp @s 995.5 50 994.5 0 0
-execute if score @s kitpvp.kit matches 72 run scoreboard players set @s kitpvp.np_use 0
+scoreboard players set @s kitpvp.ft_use 0
+scoreboard players set @s kitpvp.ot_use 0
+scoreboard players set @s kitpvp.pp_use 0
+scoreboard players set @s kitpvp.np_egg 0

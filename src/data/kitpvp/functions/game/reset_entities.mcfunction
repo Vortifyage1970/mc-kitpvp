@@ -146,7 +146,7 @@ kill @e[tag=kitpvp.ench_bench]
 kill @e[tag=kitpvp.fisher_token]
 # kitpvp.fresh_wolf  <- wolves
 kill @e[tag=kitpvp.fresh_wolf]
-# kitpvp.frost_drone  <- uranus
+# kitpvp.frost_drone  <- refill_ur_bee, uranus
 kill @e[tag=kitpvp.frost_drone]
 # kitpvp.gatherer_self  <- earth_gatherer
 kill @e[tag=kitpvp.gatherer_self]
