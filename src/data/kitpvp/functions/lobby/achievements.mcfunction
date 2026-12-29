@@ -1,0 +1,10 @@
+scoreboard players add @s kitpvp.pvp_wins 0
+tellraw @s [{"text":"对战成就   ","color":"gold","bold":true},{"score":{"name":"@s","objective":"kitpvp.pvp_wins"},"color":"white"},{"text":" 胜","color":"gray"}]
+tellraw @s [{"text":"从本功能上线时开始记录，平局和 PVE 不计入。","color":"gray"}]
+execute if score @s kitpvp.pvp_wins matches 1.. run tellraw @s [{"text":"✓  初战告捷","color":"green"},{"text":"   赢得 1 场对战","color":"gray"}]
+execute unless score @s kitpvp.pvp_wins matches 1.. run tellraw @s [{"text":"○  初战告捷","color":"gray"},{"text":"   赢得 1 场对战","color":"gray"}]
+execute if score @s kitpvp.pvp_wins matches 10.. run tellraw @s [{"text":"✓  十胜","color":"green"},{"text":"   赢得 10 场对战","color":"gray"}]
+execute unless score @s kitpvp.pvp_wins matches 10.. run tellraw @s [{"text":"○  十胜","color":"gray"},{"text":"   赢得 10 场对战","color":"gray"}]
+execute if score @s kitpvp.pvp_wins matches 50.. run tellraw @s [{"text":"✓  五十胜","color":"green"},{"text":"   赢得 50 场对战","color":"gray"}]
+execute unless score @s kitpvp.pvp_wins matches 50.. run tellraw @s [{"text":"○  五十胜","color":"gray"},{"text":"   赢得 50 场对战","color":"gray"}]
+tellraw @s [{"text":"[返回个性化]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/personal"}}]

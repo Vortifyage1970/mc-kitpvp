@@ -952,3 +952,6 @@ scoreboard objectives add kitpvp.uid0 dummy
 scoreboard objectives add kitpvp.uid1 dummy
 scoreboard objectives add kitpvp.uid2 dummy
 scoreboard objectives add kitpvp.uid3 dummy
+
+scoreboard objectives add kitpvp.w_skin dummy
+scoreboard objectives add kitpvp.pvp_wins dummy

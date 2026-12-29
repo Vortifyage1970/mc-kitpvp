@@ -1,0 +1,6 @@
+tellraw @s [{"text":"解锁方式","color":"gold","bold":true}]
+tellraw @s [{"text":"Winning 和战士的金色纹饰向所有人开放。","color":"white"}]
+tellraw @s [{"text":"其他音乐盒由服主管理授权，未解锁也能试听。","color":"gray"}]
+tellraw @s [{"text":"StatTrak 版只统计选用该版本时的胜利。","color":"gray"}]
+tellraw @s [{"text":"成就记录对战胜场，目前没有附加奖励。","color":"gray"}]
+tellraw @s [{"text":"[返回个性化]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/personal"}}]
