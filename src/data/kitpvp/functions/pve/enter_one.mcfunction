@@ -15,6 +15,7 @@ tag @s remove kitpvp.spectator
 
 gamemode survival @s
 effect clear @s
+function kitpvp:player/restore_passives
 effect give @s minecraft:instant_health 1 5 true
 effect give @s minecraft:saturation 1 5 true
 scoreboard players set @s kitpvp.lives 1
@@ -23,6 +24,8 @@ tag @s add kitpvp.invincible
 scoreboard players set @s kitpvp.inv 100
 
 tp @s 995.5 50 994.5 0 0
+execute if score @s kitpvp.kit matches 67 at @s run function kitpvp:skill/venus/dog_follow
+execute if score @s kitpvp.kit matches 71 at @s run function kitpvp:skill/pluto/enter_map
 scoreboard players set @s kitpvp.ft_use 0
 scoreboard players set @s kitpvp.ft_power 0
 scoreboard players set @s kitpvp.ot_use 0

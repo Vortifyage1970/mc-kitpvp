@@ -1,0 +1,4 @@
+name: KitSummonAI
+main: kitpvp.SummonAI
+version: 1.0.0
+api-version: '1.20'

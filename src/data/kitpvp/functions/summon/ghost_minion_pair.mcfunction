@@ -19,6 +19,8 @@ execute if score #steam kitpvp.game matches 6 run team join ghost_6 @s
 
 # 阴兵跟着同一个编号入队（util/team_join 按 tag kitpvp.team_new 找目标）
 function kitpvp:util/team_join
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.ghost_minion_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 tag @e remove kitpvp.ghost_minion_new
 
 # 5 秒召唤冷却

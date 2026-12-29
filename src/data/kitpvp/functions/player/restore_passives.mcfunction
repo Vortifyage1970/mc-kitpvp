@@ -1,0 +1,9 @@
+execute if score @s kitpvp.kit matches 3 run function kitpvp:skill/tank/passive
+execute if score @s kitpvp.kit matches 4 run function kitpvp:skill/assassin/passive
+execute if score @s kitpvp.kit matches 6 run function kitpvp:skill/ghost/passive
+execute if score @s kitpvp.kit matches 10 run function kitpvp:skill/slime/passive
+execute if score @s kitpvp.kit matches 66 run function kitpvp:skill/mercury/passive
+execute if score @s kitpvp.kit matches 25 run function kitpvp:skill/tainted_tank/passive
+execute if score @s kitpvp.kit matches 28 run function kitpvp:skill/tainted_ghost/passive
+execute if score @s kitpvp.kit matches 14 run function kitpvp:skill/zombie/passive
+execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/passive

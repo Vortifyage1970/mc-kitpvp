@@ -34,4 +34,6 @@ execute if score @s kitpvp.etid matches 6 run team join earth_6 @e[tag=kitpvp.ea
 # 记下"这是谁的召唤物"：队伍没法在命令里互相比较，可疑草丛要靠这个分数区分主人与敌人
 scoreboard players operation @e[tag=kitpvp.earth_minion_new,distance=..4] kitpvp.earth_owner = @s kitpvp.etid
 
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.earth_minion_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..4] run function kitpvp:util/bind_owner
 tag @e remove kitpvp.earth_minion_new

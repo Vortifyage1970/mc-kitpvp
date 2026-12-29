@@ -11,6 +11,8 @@ execute if entity @s[team=earth_4] run team join earth_4 @e[tag=kitpvp.earth_gra
 execute if entity @s[team=earth_5] run team join earth_5 @e[tag=kitpvp.earth_grass_new]
 execute if entity @s[team=earth_6] run team join earth_6 @e[tag=kitpvp.earth_grass_new]
 execute if entity @s[tag=kitpvp.pve_mob] as @e[tag=kitpvp.earth_grass_new,distance=..2] run function kitpvp:pve/earth/child
+execute if entity @s[tag=kitpvp.owned] run function kitpvp:util/inherit_owner
+execute if entity @s[tag=kitpvp.owned] as @e[tag=kitpvp.earth_grass_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 tag @e[tag=kitpvp.earth_grass_new] remove kitpvp.earth_grass_new
 
 particle minecraft:composter ~ ~1 ~ 0.4 0.4 0.4 0.05 12

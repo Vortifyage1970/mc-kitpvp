@@ -15,4 +15,6 @@ execute if score #tf_all kitpvp.game matches ..254 store result score #tf_own ki
 execute if score #tf_all kitpvp.game matches ..254 run scoreboard players operation #steam kitpvp.game = #tf_own kitpvp.game
 execute if score #tf_all kitpvp.game matches ..254 at @s run function kitpvp:summon/tainted_farmer_wood
 execute if score #tf_all kitpvp.game matches ..254 run scoreboard players operation @e[tag=kitpvp.team_new] kitpvp.tf_owner = #tf_own kitpvp.game
+execute if entity @s[tag=kitpvp.owned] run function kitpvp:util/inherit_owner
+execute if entity @s[tag=kitpvp.owned] as @e[tag=kitpvp.team_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 execute if score #tf_all kitpvp.game matches ..254 run function kitpvp:util/team_join

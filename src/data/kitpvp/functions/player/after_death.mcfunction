@@ -15,20 +15,7 @@ function kitpvp:player/invincible
 scoreboard players set @s kitpvp.rocket_charge 0
 tag @s remove kitpvp.rocket_full
 
-# 死亡清空了药水效果，重生后重挂职业被动（新增被动职业在此追加一行）
-execute if score @s kitpvp.kit matches 3 run function kitpvp:skill/tank/passive
-execute if score @s kitpvp.kit matches 4 run function kitpvp:skill/assassin/passive
-execute if score @s kitpvp.kit matches 6 run function kitpvp:skill/ghost/passive
-execute if score @s kitpvp.kit matches 10 run function kitpvp:skill/slime/passive
-execute if score @s kitpvp.kit matches 66 run function kitpvp:skill/mercury/passive
-execute if score @s kitpvp.kit matches 25 run function kitpvp:skill/tainted_tank/passive
-execute if score @s kitpvp.kit matches 28 run function kitpvp:skill/tainted_ghost/passive
-
-# 僵尸：重生后把"多一条血条"补回来（上限 40 + 5 秒生命恢复 V 填满第二条）
-execute if score @s kitpvp.kit matches 14 run function kitpvp:skill/zombie/passive
-
-# 冥王星：隐身 / 抗性 V 重生后被清掉了，重挂；鹦鹉没了就在身边补一只
-execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/passive
+function kitpvp:player/restore_passives
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/respawn
 
 # 药剂师的四条秘药是"每条命一套"：重生解锁并补满

@@ -38,9 +38,18 @@
             ]
           }
         },
-        "entity": {
-          "nbt": "{Tags:[\"kitpvp.pve_mob\"]}"
-        }
+        "entity": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type": "minecraft:player"
+              }
+            }
+          }
+        ]
       }
     }
   },

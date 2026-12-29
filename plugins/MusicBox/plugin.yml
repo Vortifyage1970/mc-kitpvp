@@ -1,0 +1,16 @@
+name: KitMusicBox
+version: 1.0.0
+main: kitpvp.MusicBox
+api-version: '1.20'
+softdepend: [LuckPerms]
+commands:
+  musicbox:
+    description: 选择获胜时播放的 MVP 凯歌
+    usage: /musicbox
+permissions:
+  kitpvp.music.inhuman:
+    default: false
+  kitpvp.music.izanagi:
+    default: false
+  kitpvp.music.stattrak:
+    default: false

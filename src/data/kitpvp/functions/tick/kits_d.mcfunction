@@ -20,7 +20,8 @@ execute as @a[scores={kitpvp.kit=87,kitpvp.alive=1},tag=!kitpvp.spectator] at @s
 execute as @a[tag=kitpvp.civil_demon,scores={kitpvp.civil_demon_timer=1..}] run scoreboard players remove @s kitpvp.civil_demon_timer 1
 execute as @a[tag=kitpvp.civil_demon,scores={kitpvp.civil_demon_timer=..0}] at @s run function kitpvp:skill/civil/demon_end
 # 恶魔形态令牌补货（cd2 走完才发）
-execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=87,kitpvp.alive=1,kitpvp.cd2=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/civil/refill_demon
+execute if score #state kitpvp.game matches 1 as @a[tag=!kitpvp.in_pve,scores={kitpvp.kit=87,kitpvp.alive=1,kitpvp.cd2=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/civil/refill_demon
+execute if score #pve kitpvp.game matches 1.. as @a[tag=kitpvp.pve_fighting,scores={kitpvp.kit=87,kitpvp.alive=1,kitpvp.cd2=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/civil/refill_demon
 
 # 令牌刷出来的基础生物兜底清
 kill @e[tag=kitpvp.civil_token]
@@ -78,7 +79,8 @@ execute if score #state kitpvp.game matches 1 if score #hacker_count kitpvp.game
 scoreboard players operation #hacker_prev kitpvp.game = #hacker_count kitpvp.game
 
 # 召唤蛋补货（自愈口径，同太阳）
-execute if score #state kitpvp.game matches 1 as @a[scores={kitpvp.kit=68,kitpvp.alive=1,kitpvp.cd=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/earth/auto
+execute if score #state kitpvp.game matches 1 as @a[tag=!kitpvp.in_pve,scores={kitpvp.kit=68,kitpvp.alive=1,kitpvp.cd=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/earth/auto
+execute if score #pve kitpvp.game matches 1.. as @a[tag=kitpvp.pve_fighting,scores={kitpvp.kit=68,kitpvp.alive=1,kitpvp.cd=..0},tag=!kitpvp.spectator] at @s run function kitpvp:skill/earth/auto
 # 山羊载体兜底清
 kill @e[tag=kitpvp.earth_token]
 

@@ -18,4 +18,6 @@ execute if score @s kitpvp.ttamer_tid matches 4 run team join ttamer_4 @e[tag=ki
 execute if score @s kitpvp.ttamer_tid matches 5 run team join ttamer_5 @e[tag=kitpvp.tt_minion_new]
 execute if score @s kitpvp.ttamer_tid matches 6 run team join ttamer_6 @e[tag=kitpvp.tt_minion_new]
 
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.tt_minion_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 tag @e remove kitpvp.tt_minion_new

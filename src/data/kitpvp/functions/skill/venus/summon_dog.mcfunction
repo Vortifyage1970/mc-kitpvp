@@ -7,4 +7,6 @@ execute at @s run function kitpvp:summon/venus_dog
 execute as @s run data modify entity @e[type=minecraft:wolf,tag=kitpvp.venus_dog_new,sort=nearest,limit=1] Owner set from entity @s UUID
 execute as @s run scoreboard players operation @e[type=minecraft:wolf,tag=kitpvp.venus_dog_new,sort=nearest,limit=1] kitpvp.dog_owner = @s kitpvp.vtid
 
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.venus_dog_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 tag @e[type=minecraft:wolf,tag=kitpvp.venus_dog_new] remove kitpvp.venus_dog_new

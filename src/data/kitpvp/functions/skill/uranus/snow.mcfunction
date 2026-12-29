@@ -1,2 +1,4 @@
 execute if score #state kitpvp.game matches 1 as @a[distance=..2.5,gamemode=survival,tag=kitpvp.selected,tag=!kitpvp.in_pve,tag=!kitpvp.respawn_pending,tag=!kitpvp.invincible,scores={kitpvp.alive=1}] unless score @s kitpvp.kit matches 73 run function kitpvp:skill/uranus/snow_apply
 execute as @e[tag=kitpvp.pve_mob,distance=..2.5] unless score @s kitpvp.kit matches 73 run function kitpvp:skill/uranus/snow_apply
+execute if score #state kitpvp.game matches 1 as @e[type=wolf,tag=!kitpvp.pve_mob,tag=!kitpvp.wave_unit,tag=!kitpvp.invincible,distance=..2.5] if data entity @s Health unless predicate kitpvp:combat_summon if data entity @s Owner run function kitpvp:skill/uranus/snow_apply
+execute if score #state kitpvp.game matches 1 as @e[type=!player,type=!armor_stand,tag=!kitpvp.pve_mob,tag=!kitpvp.wave_unit,tag=!kitpvp.invincible,distance=..2.5] if data entity @s Health if predicate kitpvp:combat_summon run function kitpvp:skill/uranus/snow_apply

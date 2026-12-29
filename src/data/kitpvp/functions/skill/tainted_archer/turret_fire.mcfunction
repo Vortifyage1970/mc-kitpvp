@@ -18,6 +18,8 @@ function kitpvp:util/team_index
 tag @e[tag=kitpvp.turret_new] add kitpvp.team_new
 function kitpvp:util/team_join
 
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.turret_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 tag @e remove kitpvp.turret_new
 
 # 存在上限 3：超过就杀掉自己序号最小（最早）的那个；新炮台序号最大，不会被自己杀掉

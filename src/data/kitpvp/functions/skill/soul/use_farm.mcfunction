@@ -11,6 +11,8 @@ execute unless entity @e[type=minecraft:zombie_villager,tag=kitpvp.soul_farm_tok
 execute at @s run kill @e[type=minecraft:zombie_villager,tag=kitpvp.soul_farm_token,distance=..16]
 
 scoreboard players operation @e[tag=kitpvp.team_new] kitpvp.tf_owner = #steam kitpvp.game
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.team_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 function kitpvp:util/team_join
 
 # 兵源节奏与里农夫一致：两条 12 秒的波次（错开 6 秒）
