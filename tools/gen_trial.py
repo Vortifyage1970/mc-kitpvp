@@ -639,7 +639,7 @@ SCENES = [
     dict(key="cavern", name="地下洞穴", desc="封闭洞窟 + 钟乳石 + 中央竞技圈，测近身与视野",
          x=680, z=160, spawn=(19.5, 4, 19.5), yaw=0, build=build_cavern),
     dict(key="hall", name="试炼大厅", desc="室内大厅：柱廊、吊灯、阶梯看台、中央试炼台",
-         x=600, z=240, spawn=(19.5, 3, 20.0), yaw=0, build=build_hall),
+         x=600, z=240, spawn=(19.5, 5, 20.0), yaw=0, build=build_hall),
     dict(key="valley", name="四面环山", desc="山坳、瀑布、湖心，测高地与远射",
          x=680, z=240, spawn=(19.5, 3, 24.5), yaw=0, build=build_valley),
     dict(key="arena1", name="竞技场 I", desc="方形沙场雏形：低墙 + 四柱 + 两个门洞",
@@ -658,13 +658,21 @@ SCENES = [
 
 
 # ---- 生成 mcfunction ------------------------------------------------------
-def w(path: Path, lines: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
+def gen_functions(check=False) -> bool:
+    ok = True
 
+    def w(path: Path, lines: list[str]) -> None:
+        nonlocal ok
+        body = "\n".join(lines) + "\n"
+        if path.is_file() and path.read_text(encoding="utf-8") == body:
+            return
+        if check:
+            print("[FAIL] " + path.name)
+            ok = False
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body.encode("utf-8"))
 
-def gen_functions() -> None:
     place = [
         "# 由 tools/gen_trial.py 生成 —— 不要手改，改完跑一次工具。",
         "# 按 #trial 清空体积并重放模板（统一 %d×%d×%d，放之前先 forceload）" % (SX, SY, SZ),
@@ -720,12 +728,17 @@ def gen_functions() -> None:
     # 清掉表里已经没有的场景包装函数
     for p in (FUNCS / "trial").glob("enter_*.mcfunction"):
         key = p.stem[len("enter_"):]
-        if key not in wrappers:
-            p.unlink()
-    # 旧的 trial/menu 已由 debug/trial 取代
-    old_menu = FUNCS / "trial/menu.mcfunction"
-    if old_menu.exists():
-        old_menu.unlink()
+        header = p.read_text(encoding="utf-8").split("\n", 1)[0]
+        if key not in wrappers and "由 tools/gen_trial.py 生成" in header:
+            if check:
+                print("[FAIL] obsolete " + p.name)
+                ok = False
+            else:
+                p.unlink()
+    if not (FUNCS / "trial/enter_go.mcfunction").is_file():
+        print("[FAIL] missing manual entry trial/enter_go.mcfunction")
+        ok = False
+    return ok
 
 
 def main(argv):
@@ -742,13 +755,16 @@ def main(argv):
                 ok = False
             continue
         import gzip
-        with gzip.open(path, "wb", compresslevel=6) as fh:
-            fh.write(data)
+        if path.exists() and gzip.decompress(path.read_bytes()) == data:
+            continue
+        path.write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
         print(f"写入 {path.name}: {len(root['blocks'][1].items)} 方块, {len(data)//1024} KiB")
+    ok = gen_functions(check) and ok
     if check:
-        print("[OK] 全部结构与生成器一致" if ok else "[FAIL] 有不一致的结构")
+        print("[OK] 全部结构和场景函数与生成器一致" if ok else "[FAIL] 有不一致的结构或函数")
         return 0 if ok else 1
-    gen_functions()
+    if not ok:
+        return 1
     print(f"写入 {len(SCENES)} 个场景的 place / spawn / leave / 菜单函数")
     return 0
 

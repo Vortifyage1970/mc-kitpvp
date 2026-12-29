@@ -5,7 +5,7 @@ execute if score @s kitpvp.trial matches 3 run tp @s 619.5 67 99.5 0 0
 execute if score @s kitpvp.trial matches 4 run tp @s 699.5 67 110.5 180 0
 execute if score @s kitpvp.trial matches 5 run tp @s 619.5 67 174.5 0 0
 execute if score @s kitpvp.trial matches 6 run tp @s 699.5 68 179.5 0 0
-execute if score @s kitpvp.trial matches 7 run tp @s 619.5 67 260.0 0 0
+execute if score @s kitpvp.trial matches 7 run tp @s 619.5 69 260.0 0 0
 execute if score @s kitpvp.trial matches 8 run tp @s 699.5 67 264.5 0 0
 execute if score @s kitpvp.trial matches 9 run tp @s 619.5 67 339.5 0 0
 execute if score @s kitpvp.trial matches 10 run tp @s 699.5 67 339.5 0 0
