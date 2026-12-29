@@ -1,0 +1,12 @@
+name: CoverDrill
+version: 0.1.0
+main: kitpvp.CoverDrill
+api-version: '1.20'
+commands:
+  cover:
+    description: 在七号试炼大厅练习躲核弹
+    usage: /cover [stop]
+    permission: kitpvp.lab.cover
+permissions:
+  kitpvp.lab.cover:
+    default: op
