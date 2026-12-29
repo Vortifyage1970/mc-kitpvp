@@ -598,6 +598,7 @@ function kitpvp:game/cancel_pending
 scoreboard players set #state kitpvp.game 0
 scoreboard players set #survivors kitpvp.game 0
 scoreboard players set #debug kitpvp.game 0
+tag @a remove kitpvp.custom_test
 scoreboard objectives add kitpvp.burger_charge dummy "汉堡小子蓄力进度（1000 = 50 秒）"
 scoreboard objectives add kitpvp.burger_snd dummy "汉堡小子提示音计时"
 scoreboard objectives add kitpvp.burger_slot dummy "汉堡小子 bossbar 槽位（1..8）"

@@ -1,4 +1,5 @@
 scoreboard players set #debug kitpvp.game 0
+tag @a remove kitpvp.custom_test
 gamerule sendCommandFeedback false
 
 # 关闭时把 notch_mode 留下的无限效果收干净（只动挂过 tag 的人，不误伤别的来源）

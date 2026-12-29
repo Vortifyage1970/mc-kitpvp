@@ -19,3 +19,4 @@ tellraw @a [{"text":"▶ trial","color":"aqua","clickEvent":{"action":"run_comma
 tellraw @s {"text":"▶ 防爆课 · 仅调试","color":"gold","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/cover"},"hoverEvent":{"action":"show_text","contents":"进入七号大厅会清空背包并切到创造模式。请先收好物品。"}}
 tellraw @a [{"text":"▶ pve","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/pve"},"hoverEvent":{"action":"show_text","contents":"试炼：尸潮（8 波防守，需先选职业）"}}]
 tellraw @a [{"text":"▶ off","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/off"},"hoverEvent":{"action":"show_text","contents":"关闭 debug 模式"}}]
+tellraw @s [{"text":"▶ 个性化预览  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/custom/personal"}},{"text":"▶ 职业列表配色预览","color":"gold","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/custom/list"}}]

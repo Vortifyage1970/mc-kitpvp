@@ -1,0 +1,6 @@
+execute if score #debug kitpvp.game matches 1 run tellraw @s [{"text":"战士  /  胸甲纹饰","color":"gold","bold":true}]
+execute if score #debug kitpvp.game matches 1 run execute unless score @s kitpvp.w_skin matches 1 run tellraw @s [{"text":"已选  原版","color":"white"}]
+execute if score #debug kitpvp.game matches 1 run execute if score @s kitpvp.w_skin matches 1 run tellraw @s [{"text":"已选  金色哨兵","color":"white"}]
+execute if score #debug kitpvp.game matches 1 run tellraw @s [{"text":"[原版]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/custom/skin_default"}},{"text":"[金色哨兵]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/custom/skin_sentry"}}]
+execute if score #debug kitpvp.game matches 1 run tellraw @s [{"text":"下次选择战士时生效。仅改变铁胸甲外观。","color":"gray"}]
+execute if score #debug kitpvp.game matches 1 run tellraw @s [{"text":"[返回个性化]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:debug/custom/personal"}}]

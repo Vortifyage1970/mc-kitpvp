@@ -1,6 +1,0 @@
-tellraw @s [{"text":"个性化","color":"gold","bold":true}]
-tellraw @s [{"text":"[音乐盒]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/musicbox"}},{"text":"试听或选择获胜时的凯歌","color":"gray"}]
-tellraw @s [{"text":"[职业皮肤]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/skins"}},{"text":"战士 · 胸甲纹饰","color":"gray"}]
-tellraw @s [{"text":"[成就]  ","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/achievements"}},{"text":"查看对战胜场","color":"gray"}]
-tellraw @s [{"text":"[解锁方式]  ","color":"white","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/unlocks"}},{"text":"[逛职业展厅]  ","color":"white","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/visit/hall"}}]
-tellraw @s [{"text":"[返回大厅菜单]  ","color":"gray","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"}}]
