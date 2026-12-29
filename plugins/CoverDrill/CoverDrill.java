@@ -92,6 +92,11 @@ public final class CoverDrill extends JavaPlugin implements Listener {
             return true;
         }
         if (args.length != 0) return false;
+        var game = Bukkit.getScoreboardManager().getMainScoreboard().getObjective("kitpvp.game");
+        if (game == null || game.getScore("#debug").getScore() != 1 || game.getScore("#state").getScore() != 0) {
+            say(p,"防爆课仅在未开局的 debug 模式开放。",GRAY);
+            return true;
+        }
         if (!inHall(p)) {
             say(p,"请先进入七号试炼大厅。",GRAY);
             return true;
