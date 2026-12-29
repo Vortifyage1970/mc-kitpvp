@@ -1,6 +1,9 @@
 package kitpvp;
 
 import java.util.List;
+import java.util.UUID;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.Locale;
 import org.bukkit.*;
 import org.bukkit.command.*;
@@ -29,6 +32,43 @@ public final class MusicBox extends JavaPlugin implements Listener {
             this.title = title;
             this.key = name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    private final Map<UUID,Long> cooldown = new HashMap<>();
+
+    @EventHandler public void quit(org.bukkit.event.player.PlayerQuitEvent e) {
+        cooldown.remove(e.getPlayer().getUniqueId());
+        stopPreview(e.getPlayer());
+    }
+
+    private void stopPreview(Player p) {
+        if (p.getScoreboardTags().contains("kitpvp.preview")) dispatch(p, "stop");
+    }
+
+    private void dispatch(Player p, String function) {
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:execute as " + p.getUniqueId()
+            + " run function kitpvp:music/preview/" + function);
+    }
+
+    private void preview(Player p, Track t) {
+        var out = (net.kyori.adventure.audience.Audience) p;
+        Objective game = box.getScoreboard().getObjective("kitpvp.game");
+        if (!p.getScoreboardTags().contains("kitpvp.in_lobby") || game == null
+                || game.getScore("#state").getScore() != 0) {
+            out.sendMessage(Component.text("请在开局前回到大厅试听。", NamedTextColor.YELLOW));
+            return;
+        }
+        long now = System.nanoTime();
+        if (now - cooldown.getOrDefault(p.getUniqueId(), now) < 0) return;
+        cooldown.put(p.getUniqueId(), now + 500_000_000L);
+        dispatch(p, t == Track.STATTRAK ? "inhuman" : t.key);
+        if (!p.getScoreboardTags().contains("kitpvp.preview")) {
+            out.sendMessage(Component.text("试听暂不可用，请检查音乐包。", NamedTextColor.RED));
+            return;
+        }
+        out.sendMessage(Component.text("♫ 仅自己可听  " + t.title, NamedTextColor.AQUA)
+            .append(Component.text("  [停止]", NamedTextColor.GRAY)
+            .clickEvent(ClickEvent.runCommand("/musicbox stop"))));
     }
 
     private NamespacedKey choice;
@@ -72,6 +112,18 @@ public final class MusicBox extends JavaPlugin implements Listener {
 
     @Override public boolean onCommand(CommandSender sender, Command cmd, String alias, String[] args) {
         if (!(sender instanceof Player p)) return true;
+        if (args.length == 1 && args[0].equalsIgnoreCase("stop")) {
+            stopPreview(p);
+            return true;
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("preview")) {
+            for (Track t : Track.values()) {
+                if (t.key.equalsIgnoreCase(args[1])) {
+                    preview(p, t);
+                    return true;
+                }
+            }
+        }
         if (args.length > 0) {
             for (Track t : Track.values()) {
                 if (args.length == 1 && t.key.equalsIgnoreCase(args[0]) && allowed(p,t)) {
@@ -90,7 +142,8 @@ public final class MusicBox extends JavaPlugin implements Listener {
             Component row = Component.text((current == t ? "✓ 已选  " : open ? "  选用  " : "  未解锁  ") + t.title,
                 current == t ? NamedTextColor.GREEN : open ? NamedTextColor.AQUA : NamedTextColor.GRAY);
             if (open) row = row.clickEvent(ClickEvent.runCommand("/musicbox " + t.key));
-            ((net.kyori.adventure.audience.Audience) p).sendMessage(row);
+            ((net.kyori.adventure.audience.Audience) p).sendMessage(row.append(Component.text("  [试听]", NamedTextColor.YELLOW)
+                .clickEvent(ClickEvent.runCommand("/musicbox preview " + t.key))));
         }
         return true;
     }

@@ -1,3 +1,4 @@
+execute as @a[tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 开局实现（人数检查在 game/start）；subtitle 必须在 title 之前设
 clear @a minecraft:carrot_on_a_stick{KitLobbyRod:1b}
 clear @a minecraft:stone_sword{KitLobbySword:1b}

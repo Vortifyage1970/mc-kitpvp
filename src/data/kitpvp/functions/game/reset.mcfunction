@@ -1,3 +1,4 @@
+execute as @a[tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 手动和定时重置共用入口。先取消旧回调，再安排本次复原的补扫。
 function kitpvp:game/cancel_pending
 execute as @a run function kitpvp:util/clear_player

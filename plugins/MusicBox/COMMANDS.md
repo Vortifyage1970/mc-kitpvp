@@ -50,3 +50,15 @@ Queen、Vortifyage1970、X__Aether 分别拥有 inhuman、izanagi、stattrak 的
 ## 维护
 
 用 `/version KitMusicBox` 和 `/version KitSummonAI` 检查插件。音乐盒回滚见 [插件说明](README.md)。插件安装或移除后须重启服务器，数据包 reload 无法替代重启。
+
+
+## 沙盒功能 · 私人试听
+
+在开局前的大厅打开 `/musicbox`，点曲目后面的「试听」。未解锁也可试听，试听不会选用曲目或增加计数。StatTrak 与普通版共用音轨。
+
+    /musicbox preview winning
+    /musicbox preview inhuman
+    /musicbox preview izanagi
+    /musicbox stop
+
+同时只能试听一首。重新点另一首会切歌，两次点播间隔至少半秒。离开大厅、开局和结算都会结束试听。试听需要本分支的数据包和装有对应音符函数的 mvpmusic 数据包。

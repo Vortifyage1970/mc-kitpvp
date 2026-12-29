@@ -1,3 +1,4 @@
+execute as @a[tag=kitpvp.preview] run function kitpvp:music/preview/stop
 gamerule keepInventory true
 gamerule doMobSpawning false
 gamerule mobGriefing false
