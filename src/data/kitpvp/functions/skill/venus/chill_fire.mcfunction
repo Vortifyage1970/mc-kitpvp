@@ -3,7 +3,7 @@ scoreboard players operation #vtid kitpvp.game = @s kitpvp.vtid
 scoreboard players set #vdog kitpvp.game 0
 execute as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run scoreboard players set #vdog kitpvp.game 1
 
-execute if score #vdog kitpvp.game matches 1 run scoreboard players set @s kitpvp.cd 600
+execute if score #vdog kitpvp.game matches 1 run scoreboard players set @s kitpvp.cd 500
 execute if score #vdog kitpvp.game matches 1 as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run scoreboard players set @s kitpvp.venus_chill_timer 200
 execute if score #vdog kitpvp.game matches 1 as @e[type=minecraft:wolf,tag=kitpvp.venus_dog] if score @s kitpvp.dog_owner = #vtid kitpvp.game run tag @s add kitpvp.venus_chill
 

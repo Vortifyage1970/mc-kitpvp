@@ -1,6 +1,6 @@
 tellraw @s [{"text":"═══ 抽象 ═══","color":"light_purple","bold":true}]
 tellraw @s [{"text":"[文明小子] ","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/info/civil"},"hoverEvent":{"action":"show_text","contents":{"text":"查看玩法与数值"}}},{"text":"用口水扰乱对手，舍弃护甲换取恶魔之力。","color":"gray"}]
-tellraw @s [{"text":"[李朱俊泽] ","color":"dark_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/info/li_zhujunze"},"hoverEvent":{"action":"show_text","contents":{"text":"查看玩法与数值"}}},{"text":"放出不断分裂的猪群，等待连环爆炸。","color":"gray"}]
+tellraw @s [{"text":"[李朱俊泽] ","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/info/li_zhujunze"},"hoverEvent":{"action":"show_text","contents":{"text":"查看玩法与数值"}}},{"text":"放出不断分裂的猪群，等待连环爆炸。","color":"gray"}]
 tellraw @s [{"text":"[汉堡小子] ","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/info/burger"},"hoverEvent":{"action":"show_text","contents":{"text":"查看玩法与数值"}}},{"text":"在暗处耐心等待，放出不分敌我的汉堡兽。","color":"gray"}]
 tellraw @s [{"text":"[电棍] ","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:kit/info/otto"},"hoverEvent":{"action":"show_text","contents":{"text":"查看玩法与数值"}}},{"text":"越蹲越快，贴地飞驰撞翻对手。","color":"gray"}]
 tellraw @s [{"text":"[返回]","color":"yellow","clickEvent":{"action":"run_command","value":"/function kitpvp:kit/list"},"hoverEvent":{"action":"show_text","contents":[{"text":"回到分类列表","color":"gray"}]}}]
