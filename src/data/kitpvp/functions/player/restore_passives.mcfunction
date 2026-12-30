@@ -7,3 +7,4 @@ execute if score @s kitpvp.kit matches 25 run function kitpvp:skill/tainted_tank
 execute if score @s kitpvp.kit matches 28 run function kitpvp:skill/tainted_ghost/passive
 execute if score @s kitpvp.kit matches 14 run function kitpvp:skill/zombie/passive
 execute if score @s kitpvp.kit matches 71 run function kitpvp:skill/pluto/passive
+execute if score @s kitpvp.kit matches 78 run function kitpvp:skill/fighter/attributes
