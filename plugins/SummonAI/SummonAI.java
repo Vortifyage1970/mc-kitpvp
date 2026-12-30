@@ -13,7 +13,7 @@ public final class SummonAI extends JavaPlugin implements Listener {
         "kitpvp.earth_minion", "kitpvp.ghost_minion", "kitpvp.tf_leader",
         "kitpvp.tf_stone", "kitpvp.tf_wood", "kitpvp.venus_dog", "kitpvp.otto_wolf",
         "kitpvp.puppet", "kitpvp.carson_thug", "kitpvp.bomb_track",
-        "kitpvp.bomb_rider", "kitpvp.tamer_wolf", "kitpvp.soul_venus_dog");
+        "kitpvp.bomb_rider", "kitpvp.tamer_wolf", "kitpvp.soul_tamer_wolf", "kitpvp.soul_venus_dog");
     private boolean pvp;
     private boolean markers;
     private static final Particle.DustOptions FRIEND = new Particle.DustOptions(Color.fromRGB(32,255,201), 1.1f);

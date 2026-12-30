@@ -9,7 +9,7 @@ kill @e[tag=kitpvp.earth_hydrator_guard]
 # 时钟：先删时钟，本体消失后不再续播报
 kill @e[tag=kitpvp.earth_leaker_clock]
 
-# ---- 其余按 tag 清（147 个；来源写在每行上面的注释里）----
+# ---- 其余按 tag 清（148 个；来源写在每行上面的注释里）----
 # kitpvp.arena_farmer  <- boss, leader_small, stone, wood
 kill @e[tag=kitpvp.arena_farmer]
 # kitpvp.arena_leader  <- boss, leader_small
@@ -182,6 +182,8 @@ kill @e[tag=kitpvp.pve_mob]
 kill @e[tag=kitpvp.pve_wild]
 # kitpvp.soul_bomb_token  <- give
 kill @e[tag=kitpvp.soul_bomb_token]
+# kitpvp.soul_carson_marker  <- carson_place
+kill @e[tag=kitpvp.soul_carson_marker]
 # kitpvp.soul_carson_token  <- give
 kill @e[tag=kitpvp.soul_carson_token]
 # kitpvp.soul_cizhi_token  <- give

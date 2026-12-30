@@ -1,4 +1,4 @@
-# 召一只随机形态暴徒（四种形态等概率，同混沌纵火狂）—— @s = 使用者，执行位置 = 召唤点
+# 召一只随机形态暴徒（四种形态等概率，同混沌纵火狂）—— @s = 落点标记，执行位置 = 召唤点
 scoreboard players set @s kitpvp.rng 0
 execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 1
 execute if predicate kitpvp:random/1in2 run scoreboard players add @s kitpvp.rng 2

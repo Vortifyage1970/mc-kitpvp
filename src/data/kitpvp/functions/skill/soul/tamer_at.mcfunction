@@ -2,5 +2,5 @@
 execute at @e[tag=kitpvp.soul_tamer_token,distance=..8,sort=nearest,limit=1] run function kitpvp:skill/soul/tamer_apply
 execute unless entity @e[tag=kitpvp.soul_tamer_token,distance=..8] at @e[type=minecraft:cat,name="驯兽师魂石",distance=..8,sort=nearest,limit=1] run function kitpvp:skill/soul/tamer_apply
 
-execute at @s run kill @e[tag=kitpvp.soul_tamer_token]
-execute at @s run kill @e[type=minecraft:cat,name="驯兽师魂石",distance=..8]
+execute unless entity @e[tag=kitpvp.soul_tamer_token,distance=..8] run kill @e[type=cat,name="驯兽师魂石",distance=..8,sort=nearest,limit=1]
+kill @e[tag=kitpvp.soul_tamer_token,distance=..8,sort=nearest,limit=1]

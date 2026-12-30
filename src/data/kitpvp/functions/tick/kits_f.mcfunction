@@ -58,7 +58,7 @@ execute as @a[tag=kitpvp.soul_fisher_active] at @s run function kitpvp:skill/sou
 execute as @a[tag=kitpvp.soul_mars_active] at @s run function kitpvp:skill/soul/mars_tick
 # 新增魂石计时（药剂师 20s 药水消失 / 纵火狂 1s 召 5 暴徒 / 哈雷 20s 五段「天堂制造」/ 烛之武 20s / 炸弹兵 10s 第二波）
 execute as @a[tag=kitpvp.soul_potion_active] run function kitpvp:skill/soul/potion_tick
-execute as @a[tag=kitpvp.soul_carson_active] at @s run function kitpvp:skill/soul/carson_tick
+execute as @e[type=marker,tag=kitpvp.soul_carson_marker] at @s run function kitpvp:skill/soul/carson_tick
 execute as @a[tag=kitpvp.soul_halley_active] at @s run function kitpvp:skill/soul/halley_tick
 execute as @a[tag=kitpvp.soul_cizhi_active] run function kitpvp:skill/soul/cizhi_tick
 execute as @a[tag=kitpvp.soul_bomb_active] run function kitpvp:skill/soul/bomb_tick
