@@ -137,6 +137,7 @@ scoreboard players set @s kitpvp.tainted_fisher_cang_timer 0
 scoreboard players set @s kitpvp.tainted_fisher_domain_timer 0
 scoreboard players set @s kitpvp.sun_flare_timer 0
 scoreboard players set @s kitpvp.sun_reload 0
+scoreboard players set @s kitpvp.li_reload 0
 # ctid 用补零保留：重载后队还在，编号必须和玩家所在队一致（同 etid / vtid）
 scoreboard players add @s kitpvp.ctid 0
 scoreboard players set @s kitpvp.pa_type 0

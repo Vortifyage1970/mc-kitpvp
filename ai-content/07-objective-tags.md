@@ -140,7 +140,8 @@
 | `kitpvp.sun_flare_last` | 太阳耀斑令牌快照 | join / clear_player | tick |
 | `kitpvp.sun_spot_last` | 太阳黑子令牌快照 | join / clear_player | tick |
 | `kitpvp.sun_flare_timer` | 短波通信干扰剩余刻数（100 = 5 秒；挂中招者，归零由 `flare_end` 收束） | flare_hit（100）/ clear_player（0） | tick → skill/sun/flare_tick |
-| `kitpvp.sun_reload` | 太阳「日冕物质抛射」的换弹冷却剩余刻（200 = 10 秒） | load / join / clear_player（0） | tick 读秒；skill/sun/pickup 当闸门、skill/sun/refill 写回 200 |
+| `kitpvp.sun_reload` | 太阳「日冕物质抛射」的换弹冷却剩余刻（600 = 30 秒） | load / join / clear_player（0） | tick 读秒；skill/sun/pickup 当闸门、skill/sun/refill 写回 200 |
+| `kitpvp.li_reload` | 李将军「AWP」的换弹冷却剩余刻（600 = 30 秒，同太阳的 sun_reload 写法） | load / join / clear_player（0） | tick/life 读秒；skill/li_general/pickup 当闸门、refill 写 600 |
 | `kitpvp.alchemist_last` | 药剂师喷溅药剂投掷快照 | join / clear_player | tick → skill/alchemist/cast |
 | `kitpvp.alchemist_drink_last` | 药剂师秘药饮用快照 | join / clear_player | tick → skill/alchemist/elixir_cast |
 | `kitpvp.pa_type` | 药剂师当前主手药剂类型（0 无 / 1 迅捷 / 2 再生 / 3 跳跃 / 4 隐匿；tick 每刻重建） | join / clear_player / load（0） | tick 写入，skill/alchemist/fire 读上一刻值 |

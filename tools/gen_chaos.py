@@ -77,7 +77,7 @@ WEAPONS = [
          ench=[("minecraft:loyalty", 2)],
          lore=["淳朴的他们大多不理解现状。",
                "但当那长度与他们不相称的兵器飞回时，他们都熟习地接在手中。"]),
-    dict(item="minecraft:trident", uses=3, kind="tri", dmg=4, spd=-3.1,
+    dict(item="minecraft:trident", uses=3, kind="tri", dmg=4.5, spd=-3.1,
          ench=[("minecraft:riptide", 1)],
          lore=["“我的学生们还在看着我呢，再让我耍会帅吧”"]),
     dict(item="minecraft:iron_shovel", uses=3, kind="melee", dmg=3.5, spd=-3.0,

@@ -192,6 +192,8 @@ scoreboard objectives add kitpvp.sun_spot_used minecraft.used:minecraft.bat_spaw
 scoreboard objectives add kitpvp.sun_spot_last dummy "太阳黑子快照"
 scoreboard objectives add kitpvp.sun_flare_timer dummy "太阳耀斑干扰计时"
 scoreboard objectives add kitpvp.sun_reload dummy "太阳换弹冷却"
+# 李将军（kit 98）：AWP 换弹冷却（同太阳的 sun_reload）
+scoreboard objectives add kitpvp.li_reload dummy "李将军换弹冷却"
 
 # 药剂师（kit 12）：技能组 1 与纵火狂共用 splash_potion 统计，只能当粗筛；技能组 2 用 potion 统计
 scoreboard objectives add kitpvp.alchemist_used minecraft.used:minecraft.splash_potion
@@ -476,6 +478,7 @@ scoreboard players set #tick_slow4 kitpvp.game 0
 scoreboard players set @a kitpvp.turret_heal_cd 0
 scoreboard players set @a kitpvp.werewolf_hit_cd 0
 scoreboard players set @a kitpvp.sun_reload 0
+scoreboard players set @a kitpvp.li_reload 0
 scoreboard players set @a kitpvp.pa_type 0
 scoreboard players set @a kitpvp.pa_type_prev 0
 scoreboard players set @a kitpvp.pa_drink_type 0

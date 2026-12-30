@@ -36,6 +36,7 @@ tag @s remove kitpvp.soul_ep_active
 scoreboard players set @s kitpvp.tep_ready 0
 scoreboard players set @s kitpvp.ender_ammo 0
 scoreboard players set @s kitpvp.sun_reload 0
+scoreboard players set @s kitpvp.li_reload 0
 scoreboard players set @s kitpvp.pa_type 0
 scoreboard players set @s kitpvp.pa_type_prev 0
 scoreboard players set @s kitpvp.pa_drink_type 0
