@@ -1,4 +1,8 @@
 execute as @a[tag=!kitpvp.joined] run function kitpvp:player/join
+# 重载或离线错过结算的玩家也必须退场。
+execute if score #pve kitpvp.game matches 0 as @a[tag=kitpvp.in_pve] run function kitpvp:pve/exit_one
+execute as @a[tag=kitpvp.pve_exit_pending] unless entity @s[nbt={Health:0.0f}] run function kitpvp:pve/return_lobby
+execute as @a[tag=kitpvp.pve_watch_pending,tag=kitpvp.in_pve,tag=kitpvp.pve_dead] unless entity @s[nbt={Health:0.0f}] run function kitpvp:pve/spectate
 
 execute as @a[scores={kitpvp.cd=1..}] run scoreboard players remove @s kitpvp.cd 1
 execute as @a[scores={kitpvp.cd2=1..}] run scoreboard players remove @s kitpvp.cd2 1

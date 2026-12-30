@@ -1,10 +1,6 @@
-tag @s remove kitpvp.downed
-tag @s remove kitpvp.double_soul
-scoreboard players set @s kitpvp.waitSoul 0
-# 退出 PVE 队列
+# 退出队列不能把正在参战的玩家留在场内。
+execute if entity @s[tag=kitpvp.in_pve] run function kitpvp:pve/exit_one
+
 scoreboard players set @s kitpvp.pve 0
 tag @s remove kitpvp.pve_queued
-tag @s remove kitpvp.in_pve
-tag @s remove kitpvp.pve_fighting
-tag @s remove kitpvp.pve_dead
 tellraw @s [{"text":"[尸潮] ","color":"red","bold":true},{"text":"已退出队列。","color":"gray"}]
