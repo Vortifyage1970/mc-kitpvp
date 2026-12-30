@@ -1,3 +1,4 @@
+function kitpvp:skill/neptune/voice
 scoreboard players set @s kitpvp.np_need 24
 scoreboard players set @s kitpvp.np_time 240
 tag @s add kitpvp.np_source
