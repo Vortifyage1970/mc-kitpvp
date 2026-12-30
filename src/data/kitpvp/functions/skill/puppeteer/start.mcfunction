@@ -1,6 +1,6 @@
 gamemode spectator @s
 execute if entity @s[tag=kitpvp.double_soul] run effect give @s minecraft:mining_fatigue 8 2 true
-# 重生后读取原版最后死亡坐标。只在同维度 PVP 使用。
+# 重生后读取原版最后死亡坐标。仅用于同维度战斗。
 data modify storage kitpvp:puppet pos set value [0d,0d,0d]
 summon minecraft:marker ~ ~ ~ {Tags:["kitpvp.soul_pos"]}
 execute store result storage kitpvp:puppet pos[0] double 1 run data get entity @s LastDeathLocation.pos[0]

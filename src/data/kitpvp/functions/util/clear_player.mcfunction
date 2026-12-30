@@ -209,3 +209,5 @@ tag @s remove kitpvp.tank_tok
 tag @s remove kitpvp.tome_armed
 attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000-0000-00000000c701
 attribute @s minecraft:generic.attack_damage modifier remove 00000000-0000-0000-0000-00000000c702
+scoreboard players reset @s kitpvp.bow_back
+scoreboard players reset @s kitpvp.gun_back

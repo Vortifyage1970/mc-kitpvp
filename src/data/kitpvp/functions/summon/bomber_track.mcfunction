@@ -23,4 +23,6 @@ execute if score @s kitpvp.btid matches 6 run team join bomb_6 @e[tag=kitpvp.bom
 
 execute as @e[tag=kitpvp.bomb_rider_new] run scoreboard players set @s kitpvp.bomb_life 120
 tag @e[tag=kitpvp.bomb_rider_new] remove kitpvp.bomb_rider_new
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.bomb_track_new,tag=!kitpvp.owned,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..4] run function kitpvp:util/bind_owner
 tag @e[tag=kitpvp.bomb_track_new] remove kitpvp.bomb_track_new

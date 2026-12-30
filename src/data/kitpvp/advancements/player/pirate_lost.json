@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "pickup": {
+      "trigger": "minecraft:thrown_item_picked_up_by_entity",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:crossbow"
+          ],
+          "nbt": "{KitCrossbow:1b}"
+        },
+        "entity": {
+          "type": "minecraft:player"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickup"
+    ]
+  ],
+  "rewards": {
+    "function": "kitpvp:skill/pirate/lost"
+  }
+}

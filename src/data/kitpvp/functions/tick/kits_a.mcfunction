@@ -45,3 +45,7 @@ function kitpvp:skill/arsonist/flame_tick
 # 里渔夫的令牌不参与选目标。即使冷却拒绝、同时用蛋或施法者离场也回收，只认专属标签。
 kill @e[type=minecraft:glow_squid,tag=kitpvp.tainted_fisher_blue_token]
 kill @e[type=minecraft:squid,tag=kitpvp.tainted_fisher_domain_token]
+execute as @a[scores={kitpvp.bow_back=1,kitpvp.kit=2,kitpvp.alive=1},tag=!kitpvp.spectator] run function kitpvp:skill/archer/return
+scoreboard players remove @a[scores={kitpvp.bow_back=1..}] kitpvp.bow_back 1
+execute as @a[scores={kitpvp.gun_back=1,kitpvp.kit=9,kitpvp.alive=1},tag=!kitpvp.spectator] run function kitpvp:skill/pirate/return
+scoreboard players remove @a[scores={kitpvp.gun_back=1..}] kitpvp.gun_back 1

@@ -6,6 +6,8 @@ summon minecraft:marker ~ ~ ~ {Tags:["kitpvp.soul_earth_marker","kitpvp.soul_ear
 scoreboard players operation @e[tag=kitpvp.soul_earth_new] kitpvp.soul_earth_team = #steam kitpvp.game
 scoreboard players set @e[tag=kitpvp.soul_earth_new] kitpvp.earth_life 40
 scoreboard players set @e[tag=kitpvp.soul_earth_new] kitpvp.earth_cd_a 0
+function kitpvp:util/read_owner
+execute as @e[tag=kitpvp.soul_earth_new,distance=..4] run function kitpvp:util/bind_owner
 tag @e[tag=kitpvp.soul_earth_new] remove kitpvp.soul_earth_new
 
 title @s actionbar {"text":"魂石·万物：4 只生灵将在此集结（2 秒）","color":"blue"}

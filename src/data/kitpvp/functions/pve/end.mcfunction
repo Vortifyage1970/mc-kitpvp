@@ -10,4 +10,5 @@ kill @e[tag=kitpvp.pve_mob]
 bossbar set kitpvp:pve players
 bossbar set kitpvp:pve visible false
 execute as @a[tag=kitpvp.in_pve] run function kitpvp:pve/exit_one
+execute unless score #arena_dirty kitpvp.game matches 1 run function kitpvp:pve/cleanup_allies
 execute if score #arena_dirty kitpvp.game matches 1 in minecraft:overworld run function kitpvp:pve/restore

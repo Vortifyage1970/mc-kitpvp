@@ -32,4 +32,6 @@ execute if score @s kitpvp.ctid matches 4 run team join carson_4 @e[tag=kitpvp.c
 execute if score @s kitpvp.ctid matches 5 run team join carson_5 @e[tag=kitpvp.carson_thug_new,distance=..4]
 execute if score @s kitpvp.ctid matches 6 run team join carson_6 @e[tag=kitpvp.carson_thug_new,distance=..4]
 
+execute if entity @s[type=player] run function kitpvp:util/read_owner
+execute if entity @s[type=player] as @e[tag=kitpvp.carson_thug_new,tag=!kitpvp.owned,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..4] run function kitpvp:util/bind_owner
 tag @e[tag=kitpvp.carson_thug_new] remove kitpvp.carson_thug_new

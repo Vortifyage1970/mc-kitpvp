@@ -31,4 +31,5 @@ scoreboard players set @s kitpvp.ft_power 0
 scoreboard players set @s kitpvp.ot_use 0
 scoreboard players set @s kitpvp.pp_use 0
 scoreboard players set @s kitpvp.np_egg 0
-execute if score #arena_dirty kitpvp.game matches 1 in minecraft:overworld run function kitpvp:pve/restore
+function kitpvp:util/read_owner
+execute at @s as @e[tag=kitpvp.owned,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..24] if score @s kitpvp.uid0 = #owner kitpvp.uid0 if score @s kitpvp.uid1 = #owner kitpvp.uid1 if score @s kitpvp.uid2 = #owner kitpvp.uid2 if score @s kitpvp.uid3 = #owner kitpvp.uid3 run tag @s add kitpvp.pve_ally
