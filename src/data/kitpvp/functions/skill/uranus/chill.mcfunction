@@ -1,5 +1,5 @@
 # A full stack has a fixed window. Neither aura nor snow refreshes the decay clock.
-execute if score @s kitpvp.frost matches 40.. unless entity @s[tag=kitpvp.frozen] run scoreboard players set @s kitpvp.thaw 40
+execute if score @s kitpvp.frost matches 40.. unless entity @s[tag=kitpvp.frozen] run scoreboard players set @s kitpvp.thaw 60
 execute if score @s kitpvp.frost matches 40.. run tag @s add kitpvp.frozen
 execute if score @s kitpvp.frost matches 41.. run scoreboard players set @s kitpvp.frost 40
 execute if score @s kitpvp.frost matches 8..15 run effect give @s minecraft:slowness 1 0 true
@@ -11,5 +11,5 @@ execute if score @s kitpvp.frost matches 40 run particle minecraft:snowflake ~ ~
 scoreboard players remove @s kitpvp.thaw 1
 execute if score @s kitpvp.thaw matches 0 if score @s kitpvp.frost matches 40 run scoreboard players set @s kitpvp.frost 0
 execute if score @s kitpvp.thaw matches 0 if score @s kitpvp.frost matches 1.. run scoreboard players remove @s kitpvp.frost 1
-execute if score @s kitpvp.thaw matches 0 if score @s kitpvp.frost matches 1.. run scoreboard players set @s kitpvp.thaw 5
+execute if score @s kitpvp.thaw matches 0 if score @s kitpvp.frost matches 1.. run scoreboard players set @s kitpvp.thaw 7
 execute if score @s kitpvp.frost matches 0 run tag @s remove kitpvp.frozen
