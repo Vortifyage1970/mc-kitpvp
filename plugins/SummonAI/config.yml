@@ -1,2 +1,4 @@
 # Enable owner defense, retaliation and player-first targeting in PvP.
 pvp: false
+# Private particles above nearby allies and hazards in the arena.
+pve-markers: true

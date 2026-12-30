@@ -15,6 +15,9 @@ public final class SummonAI extends JavaPlugin implements Listener {
         "kitpvp.puppet", "kitpvp.carson_thug", "kitpvp.bomb_track",
         "kitpvp.bomb_rider", "kitpvp.tamer_wolf", "kitpvp.soul_venus_dog");
     private boolean pvp;
+    private boolean markers;
+    private static final Particle.DustOptions FRIEND = new Particle.DustOptions(Color.fromRGB(32,255,201), 1.1f);
+    private static final Particle.DustOptions DANGER = new Particle.DustOptions(Color.fromRGB(255,165,24), 1.1f);
     private Scoreboard board;
     private final Map<Mob, UUID> bindings = new WeakHashMap<>();
 
@@ -49,6 +52,7 @@ public final class SummonAI extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         pvp = getConfig().getBoolean("pvp", false);
+        markers = getConfig().getBoolean("pve-markers", true);
         board = Bukkit.getScoreboardManager().getMainScoreboard();
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getScheduler().runTaskTimer(this, this::update, 10L, 10L);
@@ -229,12 +233,49 @@ public final class SummonAI extends JavaPlugin implements Listener {
             m.getPathfinder().moveTo(p,1.0);
     }
 
+    private record Mark(Location head, double distance, boolean danger) {}
+
+    private void mark(Player viewer, List<Mark> marks) {
+        marks.sort(Comparator.comparingDouble(Mark::distance));
+        double yaw = Math.toRadians(viewer.getLocation().getYaw());
+        double x = Math.cos(yaw)*.14, z = Math.sin(yaw)*.14;
+        int shown = 0;
+        for (Mark mark : marks) {
+            Location h = mark.head();
+            if (mark.danger()) {
+                dot(viewer,h,0,-.18,0,DANGER);
+                dot(viewer,h,0,.06,0,DANGER);
+                dot(viewer,h,0,.18,0,DANGER);
+            } else {
+                dot(viewer,h,x,0,z,FRIEND);
+                dot(viewer,h,-x,0,-z,FRIEND);
+                dot(viewer,h,0,.14,0,FRIEND);
+                dot(viewer,h,0,-.14,0,FRIEND);
+            }
+            if (++shown == 12) break;
+        }
+    }
+
+    private void dot(Player p, Location h, double x, double y, double z, Particle.DustOptions color) {
+        p.spawnParticle(Particle.REDSTONE,h.getX()+x,h.getY()+y,h.getZ()+z,1,0,0,0,0,color);
+    }
+
     private void update() {
         threats.values().removeIf(t -> Bukkit.getCurrentTick()-t.tick() >= 60);
         Set<UUID> seen = new HashSet<>();
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (!active(p)) continue;
+            List<Mark> marks = markers && tag(p,"pve_fighting") && tag(p,"in_pve") ? new ArrayList<>() : null;
+            Location here = p.getLocation();
             for (Entity e : p.getNearbyEntities(36,20,36)) {
+                // AI runs once per mob, but each nearby participant needs their own particles.
+                if (marks != null && e instanceof Mob mob && !mob.isDead() && !mob.isInvisible()
+                        && (ally(mob) || beast(mob) || pig(mob))) {
+                    Location pos = mob.getLocation();
+                    double d = pos.distanceSquared(here);
+                    if (d <= 16*16 && p.canSee(mob) && p.hasLineOfSight(mob))
+                        marks.add(new Mark(pos.add(0,mob.getHeight()+.65,0),d,!ally(mob)));
+                }
                 if (!(e instanceof Mob m) || !seen.add(e.getUniqueId()) || !m.hasAI()) continue;
                 if (pig(m)) continue;
                 if (beast(m)) {
@@ -249,6 +290,7 @@ public final class SummonAI extends JavaPlugin implements Listener {
                     hunt(m,false);
                 } else guard(m,master);
             }
+            if (marks != null && !marks.isEmpty()) mark(p,marks);
         }
     }
 
