@@ -16,4 +16,4 @@ item replace entity @s hotbar.1 with minecraft:cooked_beef 8
 item replace entity @s hotbar.2 with minecraft:crafting_table 2
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"农夫","color":"yellow","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.crop.plant master @s ~ ~ ~ 0.55 1.1

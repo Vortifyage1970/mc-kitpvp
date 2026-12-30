@@ -24,4 +24,4 @@ function kitpvp:skill/sun/give_flare
 function kitpvp:skill/sun/give_spot
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"太阳","color":"yellow","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.beacon.power_select master @s ~ ~ ~ 0.55 1.65

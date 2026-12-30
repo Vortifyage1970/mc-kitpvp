@@ -15,7 +15,9 @@ scoreboard players set @s kitpvp.wolves 0
 scoreboard players set @s kitpvp.ot_use 0
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"电棍","color":"light_purple","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.note_block.bit master @s ~ ~ ~ 0.55 0.89
+tag @s add kitpvp.otto_chime
+schedule function kitpvp:skill/otto/chime 3t append
 scoreboard players set @s kitpvp.ot_hit 0
 scoreboard players set @s kitpvp.ot_hurt 0
 scoreboard players set @s kitpvp.ot_kill 0

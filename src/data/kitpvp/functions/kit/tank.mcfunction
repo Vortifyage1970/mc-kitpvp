@@ -22,4 +22,4 @@ scoreboard players set @s kitpvp.lives 3
 function kitpvp:skill/tank/give_egg
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"坦克","color":"yellow","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.shield.block master @s ~ ~ ~ 0.55 0.85

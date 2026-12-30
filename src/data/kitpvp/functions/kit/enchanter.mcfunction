@@ -39,3 +39,4 @@ function kitpvp:skill/book15/name_refresh
 function kitpvp:skill/book15/hud_show
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"附魔师","color":"light_purple","bold":true}]
+execute at @s run playsound minecraft:block.enchantment_table.use master @s ~ ~ ~ 0.55 1.6

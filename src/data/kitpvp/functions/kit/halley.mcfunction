@@ -28,4 +28,4 @@ scoreboard players set @s kitpvp.halley_heat 0
 scoreboard players set @s kitpvp.halley_pending -1
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"哈雷彗星","color":"gold","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.firework_rocket.twinkle master @s ~ ~ ~ 0.55 1.6

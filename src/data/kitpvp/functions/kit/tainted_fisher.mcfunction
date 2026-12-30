@@ -22,4 +22,4 @@ function kitpvp:skill/tainted_fisher/give_domain
 scoreboard players set @s kitpvp.lives 3
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·渔夫","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.trident.riptide_1 master @s ~ ~ ~ 0.55 1.6

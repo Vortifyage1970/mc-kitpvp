@@ -23,4 +23,4 @@ give @s minecraft:husk_spawn_egg{KitTaintedRally:1b,display:{Name:'{"text":"召�
 function kitpvp:skill/tainted_farmer/team_slot
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·农夫","color":"dark_green","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.composter.ready master @s ~ ~ ~ 0.55 1.25

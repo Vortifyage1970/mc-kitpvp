@@ -19,3 +19,4 @@ function kitpvp:skill/alchemist/give_splash
 function kitpvp:skill/alchemist/give_elixir
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"药剂师","color":"dark_green","bold":true}]
+execute at @s run playsound minecraft:block.brewing_stand.brew master @s ~ ~ ~ 0.55 1.7

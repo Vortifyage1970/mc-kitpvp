@@ -24,4 +24,4 @@ function kitpvp:skill/bomber/give_nuke
 function kitpvp:skill/bomber/give_nuke
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·炸弹兵","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.tnt.primed master @s ~ ~ ~ 0.55 1.55

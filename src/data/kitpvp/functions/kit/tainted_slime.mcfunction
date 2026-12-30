@@ -17,4 +17,4 @@ function kitpvp:skill/tainted_slime/passive
 scoreboard players set @s kitpvp.lives 3
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·史莱姆","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.magma_cube.jump master @s ~ ~ ~ 0.55 1.5

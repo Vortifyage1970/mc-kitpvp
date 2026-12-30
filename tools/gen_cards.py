@@ -127,7 +127,14 @@ def render(row, category):
                            for i,t in enumerate(parts) if t]))
     detail.append(line(button("返回介绍","info/"+key,"white"),choose))
     assert ("仅一条命" in summary[1]) == ("kitpvp.lives 1" in (KIT/(key+".mcfunction")).read_text(encoding="utf8"))
-    return summary, detail
+    # Reuse the exact ratings, without nesting hover events inside a tooltip.
+    preview = [text(name+extra+"\n", color, bold=True)]
+    for i, component in enumerate(rank):
+        if i and i % 4 == 0:
+            preview.append(text("\n"))
+        preview.append(text(component["text"],component["color"]))
+    preview.extend([text("\n\n"+lead), text("\n点击查看完整介绍","yellow")])
+    return summary, detail, preview
 
 
 def generate(rows=None):
@@ -141,8 +148,9 @@ def generate(rows=None):
     summaries = {}
     for row in rows:
         key = row[0]
-        summaries[key] = row[8]
-        for folder, lines in zip(("info","details"),render(row,categories[key])):
+        summary, detail, preview = render(row,categories[key])
+        summaries[key] = row[8], preview
+        for folder, lines in zip(("info","details"),(summary,detail)):
             outputs[KIT/folder/(key+".mcfunction")] = lines
     for menu in MENU.values():
         path = KIT/"list"/(menu+".mcfunction")
@@ -152,8 +160,8 @@ def generate(rows=None):
             if match:
                 parts = json.loads(s[len("tellraw @s "):])
                 label = next(p for p in parts if "clickEvent" in p)
-                lead = summaries[match[1]]
-                label["hoverEvent"]={"action":"show_text","contents":{"text":"查看玩法与数值"}}
+                lead, preview = summaries[match[1]]
+                label["hoverEvent"]={"action":"show_text","contents":{"text":"","extra":preview}}
                 lines[i] = line(label,text(lead,"gray"))
         outputs[path]=lines
     return outputs

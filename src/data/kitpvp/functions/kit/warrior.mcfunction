@@ -18,3 +18,4 @@ item replace entity @s hotbar.0 with minecraft:iron_sword{Unbreakable:1b}
 item replace entity @s hotbar.1 with minecraft:cooked_beef 24
 give @s minecraft:golden_apple 1
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"战士","color":"red","bold":true}]
+execute at @s run playsound minecraft:item.armor.equip_iron master @s ~ ~ ~ 0.55 1.2

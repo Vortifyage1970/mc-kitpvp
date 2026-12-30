@@ -14,3 +14,4 @@ function kitpvp:skill/ghost/passive
 
 tag @s add kitpvp.selected
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"幽灵","color":"dark_aqua","bold":true}]
+execute at @s run playsound minecraft:block.soul_sand.step master @s ~ ~ ~ 0.55 0.8

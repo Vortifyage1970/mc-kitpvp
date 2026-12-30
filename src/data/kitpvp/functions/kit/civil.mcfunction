@@ -30,4 +30,4 @@ function kitpvp:skill/civil/give_spit
 function kitpvp:skill/civil/give_demon_token
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"文明小子","color":"green","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.note_block.banjo master @s ~ ~ ~ 0.55 1.12

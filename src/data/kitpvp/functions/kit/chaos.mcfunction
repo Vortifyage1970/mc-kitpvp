@@ -17,4 +17,4 @@ function kitpvp:skill/chaos/start
 give @s minecraft:cooked_beef 18
 give @s minecraft:spyglass{ChaosToken:1b,Unbreakable:1b,display:{Name:'{"text":"混沌重铸","color":"dark_purple","italic":false}'}} 1
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌战士","color":"dark_purple","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.respawn_anchor.charge master @s ~ ~ ~ 0.55 1.9

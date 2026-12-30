@@ -19,3 +19,4 @@ function kitpvp:skill/chaos_alchemist/give_splash
 function kitpvp:skill/chaos_alchemist/give_elixir
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌药剂师","color":"dark_purple","bold":true}]
+execute at @s run playsound minecraft:entity.witch.throw master @s ~ ~ ~ 0.55 1.2

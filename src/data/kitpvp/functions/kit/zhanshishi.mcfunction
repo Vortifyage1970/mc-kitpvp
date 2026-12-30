@@ -36,4 +36,4 @@ function kitpvp:skill/zhanshishi/give_poison
 function kitpvp:skill/zhanshishi/give_poison
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"陷阱师","color":"aqua","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.tripwire.click_on master @s ~ ~ ~ 0.55 0.88

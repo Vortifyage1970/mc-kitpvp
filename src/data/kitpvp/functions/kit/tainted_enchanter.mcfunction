@@ -51,3 +51,4 @@ function kitpvp:skill/tainted_enchanter/assign_slot
 function kitpvp:skill/tainted_enchanter/hud_show
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·附魔师","color":"dark_red","bold":true}]
+execute at @s run playsound minecraft:item.book.page_turn master @s ~ ~ ~ 0.55 0.85

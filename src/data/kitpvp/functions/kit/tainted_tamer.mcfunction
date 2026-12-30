@@ -21,4 +21,4 @@ function kitpvp:skill/tainted_tamer/give1
 function kitpvp:skill/tainted_tamer/give2
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·驯兽师","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.evoker.cast_spell master @s ~ ~ ~ 0.55 1.95

@@ -19,4 +19,4 @@ give @s minecraft:vex_spawn_egg{KitMarsEgg:1b,EntityTag:{Tags:["kitpvp.mars_toke
 scoreboard players set @s kitpvp.mars_curse 0
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"火星","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.iron_golem.attack master @s ~ ~ ~ 0.55 0.92

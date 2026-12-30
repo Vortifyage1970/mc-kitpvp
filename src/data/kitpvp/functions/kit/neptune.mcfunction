@@ -18,4 +18,4 @@ scoreboard players set @s kitpvp.np_need 8
 scoreboard players set @s kitpvp.np_time 0
 scoreboard players set @s kitpvp.np_egg 0
 tellraw @s [{"text":"已选择 海王星","color":"aqua"},{"text":"  石剑每三击浮空，八击获得首次集体失重。","color":"gray"}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.trident.return master @s ~ ~ ~ 0.55 1.35

@@ -17,4 +17,4 @@ item replace entity @s hotbar.1 with minecraft:cooked_beef 10
 function kitpvp:skill/tainted_ghost/passive
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·幽灵","color":"dark_red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.vex.charge master @s ~ ~ ~ 0.55 1.55

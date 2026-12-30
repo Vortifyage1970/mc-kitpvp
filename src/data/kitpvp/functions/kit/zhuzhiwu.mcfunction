@@ -25,4 +25,4 @@ clear @s minecraft:sniffer_spawn_egg{KitCizhi:1b}
 function kitpvp:skill/zhuzhiwu/give_token
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"烛之武","color":"gold","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.note_block.flute master @s ~ ~ ~ 0.55 1.12

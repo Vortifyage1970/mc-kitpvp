@@ -35,4 +35,4 @@ function kitpvp:skill/venus/give_arm
 function kitpvp:skill/venus/give_bomb
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"金星","color":"gold","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.wolf.pant master @s ~ ~ ~ 0.55 1.25

@@ -20,4 +20,4 @@ scoreboard players set @s kitpvp.pp_use 0
 scoreboard players set @s kitpvp.waitSoul 0
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"傀儡师","color":"aqua","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:particle.soul_escape master @s ~ ~ ~ 0.55 1.1

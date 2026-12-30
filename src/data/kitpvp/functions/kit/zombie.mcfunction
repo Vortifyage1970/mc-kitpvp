@@ -18,4 +18,4 @@ item replace entity @s hotbar.1 with minecraft:cooked_beef 24
 function kitpvp:skill/zombie/passive
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"僵尸","color":"dark_green","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.zombie.ambient master @s ~ ~ ~ 0.55 1.65

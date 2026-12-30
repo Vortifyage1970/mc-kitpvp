@@ -24,4 +24,4 @@ give @s minecraft:cooked_cod 16
 function kitpvp:skill/mercury/passive
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"水星","color":"aqua","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.dolphin.jump master @s ~ ~ ~ 0.55 1.45

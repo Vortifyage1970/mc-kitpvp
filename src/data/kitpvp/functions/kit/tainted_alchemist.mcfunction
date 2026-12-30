@@ -20,3 +20,4 @@ function kitpvp:skill/tainted_alchemist/give_elixir
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·药剂师","color":"dark_red","bold":true}]
 tellraw @s [{"text":"右键「药剂」投出三瓶之一，冷却 50 秒后补满；「秘药」每条命一次","color":"dark_gray"}]
+execute at @s run playsound minecraft:entity.splash_potion.break master @s ~ ~ ~ 0.55 1.25

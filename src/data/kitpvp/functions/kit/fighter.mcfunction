@@ -21,4 +21,4 @@ scoreboard players set @s kitpvp.ft_power 0
 function kitpvp:skill/fighter/gear
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"斗士","color":"aqua","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.player.attack.knockback master @s ~ ~ ~ 0.55 1.15

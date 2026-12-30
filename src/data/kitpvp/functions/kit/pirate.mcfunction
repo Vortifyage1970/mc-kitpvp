@@ -24,4 +24,4 @@ give @s minecraft:cooked_beef 24
 scoreboard players set @s kitpvp.lives 3
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"海盗","color":"dark_blue","bold":true}]
-playsound minecraft:item.armor.equip_leather master @s ~ ~ ~ 0.8 1.0
+execute at @s run playsound minecraft:item.crossbow.shoot master @s ~ ~ ~ 0.55 0.8

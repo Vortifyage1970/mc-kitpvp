@@ -22,3 +22,4 @@ function kitpvp:skill/chaos_arsonist/give_egg
 function kitpvp:skill/chaos_arsonist/give_egg
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌纵火狂","color":"dark_purple","bold":true}]
+execute at @s run playsound minecraft:entity.blaze.shoot master @s ~ ~ ~ 0.55 1.6

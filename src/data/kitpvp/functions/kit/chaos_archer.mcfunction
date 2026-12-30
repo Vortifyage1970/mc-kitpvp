@@ -19,4 +19,4 @@ give @s minecraft:carrot 32
 function kitpvp:skill/chaos_archer/arrow
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"混沌弓箭手","color":"light_purple","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.crossbow.quick_charge_3 master @s ~ ~ ~ 0.55 1.2

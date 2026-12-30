@@ -22,4 +22,4 @@ function kitpvp:skill/earth/give_egg
 function kitpvp:skill/earth/give_egg
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"地球","color":"blue","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.grass.place master @s ~ ~ ~ 0.55 0.85

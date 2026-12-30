@@ -22,4 +22,4 @@ function kitpvp:skill/werewolf/give_egg
 function kitpvp:skill/werewolf/give_egg
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"狼人","color":"gray","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.wolf.growl master @s ~ ~ ~ 0.55 1.3

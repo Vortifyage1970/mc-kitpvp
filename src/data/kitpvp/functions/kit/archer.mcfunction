@@ -17,3 +17,4 @@ give @s minecraft:arrow 16
 
 tag @s add kitpvp.selected
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"弓箭手","color":"aqua","bold":true}]
+execute at @s run playsound minecraft:item.crossbow.loading_end master @s ~ ~ ~ 0.55 1.35

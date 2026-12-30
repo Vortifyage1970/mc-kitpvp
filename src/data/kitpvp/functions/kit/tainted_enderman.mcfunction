@@ -19,4 +19,4 @@ scoreboard players set @s kitpvp.tep_cd 0
 scoreboard players set @s kitpvp.tep_ready 0
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"里·末影人","color":"dark_purple","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.chorus_fruit.teleport master @s ~ ~ ~ 0.55 2

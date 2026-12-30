@@ -20,4 +20,4 @@ scoreboard players set @s kitpvp.burger_announced 0
 function kitpvp:skill/burger/assign_slot
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"汉堡小子","color":"light_purple","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:entity.player.burp master @s ~ ~ ~ 0.55 1.3

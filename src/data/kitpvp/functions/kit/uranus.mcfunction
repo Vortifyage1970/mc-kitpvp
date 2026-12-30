@@ -14,4 +14,5 @@ give @s minecraft:bee_spawn_egg{KitDrone:1b,display:{Name:'{"text":"寒霜无人
 scoreboard players set @s kitpvp.ur_bee 0
 give @s minecraft:cooked_cod 32
 tellraw @s [{"text":"已选择 天王星","color":"aqua"},{"text":"  用雪球和无人机积攒寒冷，看到雪花就用破冰斧！","color":"gray"}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 0.55 1.4
+execute at @s run playsound minecraft:block.glass.break master @s ~ ~ ~ 0.22 1.75

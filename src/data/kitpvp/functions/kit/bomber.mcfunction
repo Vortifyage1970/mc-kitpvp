@@ -30,4 +30,4 @@ function kitpvp:skill/bomber/give_fake
 function kitpvp:skill/bomber/give_track
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"炸弹兵","color":"red","bold":true}]
-playsound minecraft:ui.button.click master @s ~ ~ ~ 1 1.2
+execute at @s run playsound minecraft:item.firecharge.use master @s ~ ~ ~ 0.55 1.35
