@@ -1,5 +1,5 @@
 gamemode spectator @s
-execute if entity @s[tag=kitpvp.double_soul] run effect give @s minecraft:mining_fatigue 8 2 true
+execute if entity @s[tag=kitpvp.double_soul] run effect give @s minecraft:mining_fatigue 6 2 true
 # 重生后读取原版最后死亡坐标。仅用于同维度战斗。
 data modify storage kitpvp:puppet pos set value [0d,0d,0d]
 summon minecraft:marker ~ ~ ~ {Tags:["kitpvp.soul_pos"]}
@@ -10,4 +10,5 @@ data modify entity @e[type=marker,tag=kitpvp.soul_pos,limit=1] Pos set from stor
 execute at @e[type=marker,tag=kitpvp.soul_pos,limit=1] positioned ~0.5 ~ ~0.5 run function kitpvp:skill/puppeteer/manifest
 kill @e[type=marker,tag=kitpvp.soul_pos]
 tag @s remove kitpvp.double_soul
-scoreboard players set @s kitpvp.waitSoul 161
+# watch 在启动当刻也会减 1，剩余 120 刻。
+scoreboard players set @s kitpvp.waitSoul 121

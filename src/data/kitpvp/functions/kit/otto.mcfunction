@@ -5,10 +5,10 @@ scoreboard players set @s kitpvp.alive 1
 scoreboard players set @s kitpvp.lives 3
 
 item replace entity @s armor.head with minecraft:chainmail_helmet{Unbreakable:1b}
-item replace entity @s armor.chest with minecraft:leather_chestplate{Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"armor",Amount:5d,Operation:0,UUID:[I;231,785,5,0],Slot:"chest"}]}
+item replace entity @s armor.chest with minecraft:leather_chestplate{Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"armor",Amount:4d,Operation:0,UUID:[I;231,785,5,0],Slot:"chest"}]}
 item replace entity @s armor.legs with minecraft:leather_leggings{Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.armor",Name:"armor",Amount:4d,Operation:0,UUID:[I;231,784,4,0],Slot:"legs"}]}
 item replace entity @s armor.feet with minecraft:chainmail_boots{Unbreakable:1b}
-item replace entity @s weapon.mainhand with minecraft:blaze_rod{Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.attack_damage",Name:"attack_damage",Amount:5d,Operation:0,UUID:[I;231,782,8,0],Slot:"mainhand"},{AttributeName:"generic.attack_speed",Name:"attack_speed",Amount:-2.5d,Operation:0,UUID:[I;231,782,8,1],Slot:"mainhand"}],display:{Name:'{"text":"电棍","italic":false}'}}
+item replace entity @s weapon.mainhand with minecraft:blaze_rod{Unbreakable:1b,AttributeModifiers:[{AttributeName:"generic.attack_damage",Name:"attack_damage",Amount:4d,Operation:0,UUID:[I;231,782,8,0],Slot:"mainhand"},{AttributeName:"generic.attack_speed",Name:"attack_speed",Amount:-2.5d,Operation:0,UUID:[I;231,782,8,1],Slot:"mainhand"}],display:{Name:'{"text":"电棍","italic":false}'}}
 give @s minecraft:baked_potato{display:{Name:'{"text":"韭菜盒子","italic":false}'}} 16
 scoreboard players set @s kitpvp.momentum 0
 scoreboard players set @s kitpvp.wolves 0
