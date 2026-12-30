@@ -9,6 +9,7 @@ tellraw @s [{"text":"[ 多伦多 ]","color":"white","bold":true,"clickEvent":{"a
 tellraw @s [{"text":"[ 海洋 ]","color":"blue","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_ocean"},"hoverEvent":{"action":"show_text","contents":[{"text":"充满水与桥的优美岛屿群","color":"gray"}]}}]
 tellraw @s [{"text":"[ 矿井 ]","color":"dark_aqua","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_mineshaft"},"hoverEvent":{"action":"show_text","contents":[{"text":"逐层深入的地底战场","color":"gray"}]}}]
 tellraw @s [{"text":"[ 祭坛 ]","color":"dark_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_duality"},"hoverEvent":{"action":"show_text","contents":[{"text":"对称的二元祭祀竞技场","color":"gray"}]}}]
+tellraw @s [{"text":"[ 平顶山 ]","color":"gold","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_whalefall"},"hoverEvent":{"action":"show_text","contents":[{"text":"化石盘踞的陶瓦考古圣地","color":"gray"}]}}]
 tellraw @s [{"text":"[ 随机 ]","color":"light_purple","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:map/select_random"},"hoverEvent":{"action":"show_text","contents":[{"text":"随机地图","color":"gray"}]}}]
 tellraw @s [{"text":"[ 返回 ]","color":"gray","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"},"hoverEvent":{"action":"show_text","contents":[{"text":"返回主菜单","color":"gray"}]}}]
 tellraw @s [{"text":"═════════════════════","color":"gold","bold":true}]

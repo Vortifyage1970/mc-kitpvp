@@ -10,3 +10,4 @@ execute if score #restored_map kitpvp.game matches 11 run kill @e[type=#kitpvp:r
 execute if score #restored_map kitpvp.game matches 12 run kill @e[type=#kitpvp:round_drops,x=-7033,y=-64,z=-7076,dx=99,dy=383,dz=147]
 execute if score #restored_map kitpvp.game matches 13 run kill @e[type=#kitpvp:round_drops,x=4951,y=-64,z=4976,dx=99,dy=383,dz=99]
 execute if score #restored_map kitpvp.game matches 14 run kill @e[type=#kitpvp:round_drops,x=1998,y=-64,z=0,dx=99,dy=383,dz=99]
+execute if score #restored_map kitpvp.game matches 16 run kill @e[type=#kitpvp:round_drops,x=7998,y=-64,z=-4002,dx=99,dy=383,dz=99]

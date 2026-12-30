@@ -10,3 +10,4 @@ execute if score #global kitpvp.map matches 11 run function kitpvp:map/toronto/r
 execute if score #global kitpvp.map matches 12 run function kitpvp:map/ocean/restore
 execute if score #global kitpvp.map matches 13 run function kitpvp:map/mineshaft/restore
 execute if score #global kitpvp.map matches 14 run function kitpvp:map/duality/restore
+execute if score #global kitpvp.map matches 16 run function kitpvp:map/whalefall/restore
