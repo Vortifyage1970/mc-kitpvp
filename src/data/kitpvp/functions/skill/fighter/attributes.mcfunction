@@ -6,4 +6,4 @@ execute if score @s kitpvp.stance matches 1 run attribute @s minecraft:generic.a
 attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000-0000-000000007801
 execute if score @s kitpvp.stance matches 1 run attribute @s minecraft:generic.movement_speed modifier add 00000000-0000-0000-0000-000000007801 fighter_sweep 0.15 multiply_base
 execute if score @s kitpvp.stance matches 0 run attribute @s minecraft:generic.knockback_resistance base set 0
-execute if score @s kitpvp.stance matches 1 run attribute @s minecraft:generic.knockback_resistance base set 0.1
+execute if score @s kitpvp.stance matches 1 run attribute @s minecraft:generic.knockback_resistance base set 0.5
