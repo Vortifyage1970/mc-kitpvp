@@ -1,7 +1,10 @@
 clear @s minecraft:arrow
 
-# 清掉地上的箭物品，防"丢一支→换弹→捡回"刷过上限（会一并清掉地图上其它来源的箭）
-kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:arrow"}}]
+# Only reclaim loose arrows thrown by this archer, never another player's stack.
+data modify storage kitpvp:archer owner set from entity @s UUID
+execute as @e[type=item,nbt={Item:{id:"minecraft:arrow"}}] if data entity @s Thrower run function kitpvp:skill/archer/reclaim
+data remove storage kitpvp:archer owner
+data remove storage kitpvp:archer candidate
 
 give @s minecraft:arrow 16
 

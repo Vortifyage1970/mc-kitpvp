@@ -9,3 +9,4 @@ effect give @e[tag=kitpvp.burger_beast] minecraft:resistance infinite 4 true
 effect give @e[tag=kitpvp.burger_beast] minecraft:jump_boost infinite 5 true
 # 海豚的恩惠（游泳提速）
 effect give @e[tag=kitpvp.burger_beast] minecraft:dolphins_grace infinite 0 true
+execute if entity @s[type=player,tag=kitpvp.pve_fighting] run tag @e[tag=kitpvp.burger_beast,tag=!kitpvp.wave_unit,distance=..2] add kitpvp.pve_wild

@@ -44,8 +44,8 @@ execute if score @s kitpvp.soul_earth_team matches 39 run team join trap_3 @e[ta
 execute if score @s kitpvp.soul_earth_team matches 40 run team join trap_4 @e[tag=kitpvp.earth_minion_new,distance=..4]
 execute if score @s kitpvp.soul_earth_team matches 41 run team join trap_5 @e[tag=kitpvp.earth_minion_new,distance=..4]
 execute if score @s kitpvp.soul_earth_team matches 42 run team join trap_6 @e[tag=kitpvp.earth_minion_new,distance=..4]
-execute if entity @s[type=player] run function kitpvp:util/read_owner
-execute if entity @s[type=player] as @e[tag=kitpvp.earth_minion_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..4] run function kitpvp:util/bind_owner
+execute if entity @s[tag=kitpvp.owned] run function kitpvp:util/inherit_owner
+execute if entity @s[tag=kitpvp.owned] as @e[tag=kitpvp.earth_minion_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob,distance=..4] run function kitpvp:util/bind_owner
 tag @e[tag=kitpvp.earth_minion_new,distance=..4] remove kitpvp.earth_minion_new
 
 # 下一只 10 刻后；4 只发完就把标记清掉

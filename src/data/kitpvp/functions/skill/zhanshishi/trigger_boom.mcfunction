@@ -5,6 +5,6 @@ execute unless score @s kitpvp.trap_id matches 3 run clear @s minecraft:poppy{Ki
 execute unless score @s kitpvp.trap_id matches 4 run clear @s minecraft:poppy{KitTrapBoom:1b,KitTrapOwner:4b}
 execute unless score @s kitpvp.trap_id matches 5 run clear @s minecraft:poppy{KitTrapBoom:1b,KitTrapOwner:5b}
 execute unless score @s kitpvp.trap_id matches 6 run clear @s minecraft:poppy{KitTrapBoom:1b,KitTrapOwner:6b}
-summon minecraft:creeper ~ ~ ~ {Fuse:1,ignited:1b,ExplosionRadius:2b,Tags:["kitpvp.trap_boom_mob"]}
+summon minecraft:creeper ~ ~ ~ {CustomName:'{"text":"爆炸陷阱"}',CustomNameVisible:0b,Fuse:1,ignited:1b,ExplosionRadius:2b,Tags:["kitpvp.trap_boom_mob"]}
 title @s actionbar {"text":"轰！","color":"dark_red"}
 playsound minecraft:entity.tnt.primed master @s ~ ~ ~ 1 0.8

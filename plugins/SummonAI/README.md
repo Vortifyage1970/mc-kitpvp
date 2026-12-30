@@ -12,3 +12,9 @@
 
     javac --release 17 -proc:none -cp "lib/*" -d classes SummonAI.java
     jar cf SummonAI.jar -C classes . plugin.yml config.yml
+
+## 竞技场阵营与回滚
+
+数据包在绑定时记录 kitpvp.pve_ally，子代和瞬爆实体继承阵营。主人死亡或离场后仍保留友伤保护，地图还原时清理。波次怪优先按敌方处理。iLscauL 不参加插件索敌，也不会被插件选为目标。汉堡兽是例外，能攻击召唤者和队友。
+
+更新时成对替换数据包和插件，再重启。回滚时同样恢复两者的上一版，保留原有 config.yml。验收时用两人组队，检查跟踪炸弹在主人阵亡前后能伤怪、不伤队友，傀儡师能复活，重开后没有上局召唤物。
