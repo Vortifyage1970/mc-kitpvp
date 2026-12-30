@@ -3,4 +3,4 @@ scoreboard players operation @s kitpvp.soul_slime_last = @s kitpvp.soul_slime_us
 
 execute at @s if entity @e[tag=kitpvp.soul_slime_token,distance=..8] run function kitpvp:skill/soul/slime_apply
 
-execute at @s run kill @e[tag=kitpvp.soul_slime_token]
+execute at @s run kill @e[tag=kitpvp.soul_slime_token,distance=..8,sort=nearest,limit=1]

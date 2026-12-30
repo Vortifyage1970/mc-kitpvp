@@ -6,4 +6,4 @@ scoreboard players operation @s kitpvp.soul_earth_last = @s kitpvp.soul_earth_us
 # 先把自己定位到使用者，再选他 8 格内那只「地球魂石」，最后以载体的位置调用
 execute at @s at @e[type=minecraft:villager,name="地球魂石",distance=..8,sort=nearest,limit=1] run function kitpvp:skill/soul/earth_apply
 
-execute at @s run kill @e[type=minecraft:villager,name="地球魂石"]
+execute at @s run kill @e[type=minecraft:villager,name="地球魂石",distance=..8,sort=nearest,limit=1]

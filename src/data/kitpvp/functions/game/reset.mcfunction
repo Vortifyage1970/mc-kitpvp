@@ -34,7 +34,6 @@ kill @e[type=minecraft:drowned,tag=!kitpvp.displayitem]
 scoreboard players set #mars_active kitpvp.game 0
 scoreboard players set #tf_wave kitpvp.game 0
 scoreboard players set #tf_wave2 kitpvp.game 0
-scoreboard players set #soul_mars_wild_timer kitpvp.game 0
 tag @a remove kitpvp.soul_venus_owner
 tag @a remove kitpvp.sun_hit
 # 汉堡小子：收起 bossbar 与蓄力状态

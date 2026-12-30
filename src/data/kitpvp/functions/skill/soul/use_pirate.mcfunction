@@ -1,7 +1,7 @@
 # 首行推进快照；发 1 把未装填的大型手炮（多重射击）+ 3 发炮弹，20 秒后由 pirate_expire 收回
 scoreboard players operation @s kitpvp.soul_pirate_last = @s kitpvp.soul_pirate_used
 
-execute at @s run kill @e[type=minecraft:pillager,name="海盗魂石"]
+execute at @s run kill @e[type=minecraft:pillager,name="海盗魂石",distance=..8,sort=nearest,limit=1]
 
 # 重复触发只保留一批：魂石手炮先清再发；散装炮弹与 kit/pirate 是同一种东西（同 NBT），；所以这里清掉的是"全部炮弹"，发完正好 3 发，不会随着每次魂石累积
 clear @s minecraft:crossbow{KitSoulPirateCrossbow:1b}

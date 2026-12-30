@@ -1,11 +1,8 @@
-# 20 秒到 / 巨人被打死：清巨人、停歌、摘标记
-kill @e[tag=kitpvp.soul_mars_giant]
-kill @e[tag=kitpvp.soul_mars_controller]
-execute as @a run function kitpvp:music/rumbling/stop
-function kitpvp:music/rumbling_lyric/stop
-
+scoreboard players operation #cast kitpvp.mars_link = @s kitpvp.mars_link
+execute as @e[tag=kitpvp.soul_mars_giant] if score @s kitpvp.mars_link = #cast kitpvp.mars_link run kill @s
+execute as @e[tag=kitpvp.soul_mars_controller] if score @s kitpvp.mars_link = #cast kitpvp.mars_link run kill @s
 tag @s remove kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 0
-
-tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"地鸣已停止","color":"gray","italic":true}]
+scoreboard players set @s kitpvp.mars_spawn_cd 0
+execute unless entity @a[tag=kitpvp.soul_mars_active] unless score #mars_active kitpvp.game matches 1 run function kitpvp:skill/soul/mars_stop
 title @s actionbar {"text":"魂石·地鸣已结束","color":"gray"}

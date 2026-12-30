@@ -1,7 +1,7 @@
 # 首行推进快照，漏写会每刻重复触发
 scoreboard players operation @s kitpvp.soul_warrior_last = @s kitpvp.soul_warrior_used
 
-execute at @s run kill @e[type=minecraft:blaze,name="战士魂石"]
+execute at @s run kill @e[type=minecraft:blaze,name="战士魂石",distance=..8,sort=nearest,limit=1]
 
 effect give @s minecraft:strength 20 0 true
 

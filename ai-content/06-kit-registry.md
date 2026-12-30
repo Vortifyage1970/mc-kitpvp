@@ -1554,9 +1554,9 @@
 
 ---
 
-## 五、魂石（23 种）
+## 五、魂石（25 种）
 
-魂石是突然死亡阶段发给所有人的一次性主动道具（`skill/soul/give` 随机发一枚，`#soul_count = 23`）。
+魂石是突然死亡阶段发给所有人的一次性主动道具（`skill/soul/give` 随机发一枚，`#soul_count = 25`）。
 触发方式统一是"spawn egg 的 `minecraft.used` 计数 > `*_last` 快照"（见 `07-objective-tags.md`），
 `use_*` 里**首行无条件推进快照**，再用"`at @s at @e[名字]`"定位落点、立刻 `kill` 掉那只载体蛋生物。
 
@@ -1566,13 +1566,13 @@
 | 1 | 弓箭手 | skeleton | 发一把特殊弓（`use_archer`，`bow_expire` 收回） |
 | 2 | 坦克 | iron_golem | 高耐久护盾（`use_tank`） |
 | 3 | 刺客 | enderman | 潜行突袭装（`use_assassin`） |
-| 4 | 幽灵 | vex | 隐身 + 阴兵（`ghost_apply` / `ghost_expire`） |
+| 4 | 幽灵 | vex | 隐身，8 格内实际攻击玩家时在受击者身边召唤阴兵（`ghost_hurt`） |
 | 5 | 海盗 | pillager | 手炮（`use_pirate` / `pirate_expire`） |
 | 6 | 渔夫 | cod | 打开「无量空渔」（`fisher_open` / `fisher_tick`） |
 | 7 | 僵尸 | husk | 20 秒 +20 生命上限（`zombie_apply` / `zombie_expire`） |
 | 8 | 地球 | villager | 落点 marker 每 0.5 秒召一只生灵，共 4 只（`earth_apply` / `earth_step`） |
 | 9 | 李朱俊泽 | pig | 召一只常驻的抗性 V 种子 iLsacuL，驱动 12 秒循环（`li_apply`） |
-| 10 | **驯兽师** | cat | 落点 marker 20 秒，每 5 秒一波：1 只已驯服的狗（速度 I + 生命恢复 I）+ 4 只随机动物（狗以外，9 选 1），共 4 狗 + 16 兽（`tamer_apply` / `tamer_wave` / `tamer_animal`） |
+| 10 | **驯兽师** | cat | 落点 marker 20 秒，每 5 秒一波：1 只认施放者为主的狗（速度 I + 生命恢复 I）+ 4 只随机动物（狗以外，9 选 1），共 4 狗 + 16 兽（`tamer_apply` / `tamer_wave` / `tamer_animal`） |
 | 11 | **太阳** | allay（载体带 `soul_sun_token`） | 一次性「魂石·日蚀」：**施放瞬间**锁定落点 10 格内**除使用者以外**的参战玩家，每人一次性 **10 秒失明**（2026-11-30 由 20 秒下调）；标记仍挂 20 秒，期间**即使跑出范围也持续**每 2 秒收到一条「短波通信干扰」噪音（128 选 1）。`soul/sun_apply`（施放）/ `sun_mark`（逐人上标记）/ `sun_hit`（逐人走倒计时） |
 | 12 | **水星** | dolphin | 20 秒速度 +200%（速度等级 X，`effect give speed 20 9`）；一次性 buff，没有后续计时 |
 | 13 | **金星** | ocelot | 召一只 20 秒的舔狗：全程带武装模块（速度 II / 力量 II / 跳跃提升 V）与制冷模块（10 格内非主人玩家缓慢 I），到点原地自爆并死亡（`venus_apply` / `venus_tick` / `venus_buff` / `venus_end`） |
@@ -1583,8 +1583,12 @@
 | 18 | **药剂师** | pufferfish（载体带 `soul_potion_token`） | 一次性：从 **表 / 里 / 混沌** 三位药剂师的全部药水池（**20 瓶**：8 喷溅 + 12 秘药，见 `skill/soul/potion_roll`）随机抽 **2 瓶**（每次独立，可重复，且剥掉职业标记 → 就是普通药水）；**20 秒后**从背包消失（`soul/use_potion` 抽两次 / `potion_tick` / `potion_expire` 按 `KitSoulPotion` 清包，喷溅 + 饮用两种物品都清） |
 | 19 | **纵火狂** | wither_skeleton（载体带 `soul_carson_token`） | 一次性：**1 秒内随机召唤 5 只暴徒**（四种形态等概率，同混沌纵火狂；**自爆属性不变**，复用全局 boom 时钟，暴徒仍会按 3-6 秒节拍自爆）；归属走「主人有队沿用 / 无队才开 carson 槽」，绝不改主人的队（`soul/use_carson` / `carson_tick` / `carson_summon_once` / `carson_link`） |
 | 20 | **哈雷彗星** | phantom（载体带 `soul_halley_token`） | 一次性获得 **20 秒**：在第 **3 / 7 / 13 / 17 / 19 秒**各触发一次「天堂制造」——所有参战玩家速度 80、1 秒（同本体 `skill/halley/cast`，`soul/use_halley` / `halley_tick` / `halley_boom`） |
-| 21 | **烛之武** | rabbit（载体带 `soul_cizhi_token`） | 一次性获得 **20 秒**：每次攻击有 **20%** 几率把被攻击的玩家传送到另一名随机玩家处（同烛之武「辞锋」，但**只认玩家**；命中钩子复用 `skill/zhuzhiwu/hit`，`soul/use_cizhi` / `cizhi_hit_roll` / `cizhi_pull`） |
+| 21 | **烛之武** | rabbit | 20 秒内击中 4 格内玩家有 20% 几率将其传送到第三名参战玩家身旁。受击事件通过 `execute on attacker` 核对攻击者，命中生物不触发。 |
 | 22 | **炸弹兵** | hoglin（载体带 `soul_bomb_token`） | 一次性：**放下时** 与 **放下 10 秒后**，在**除使用者外**的每名参战玩家处各落一枚核弹（同炸弹兵核弹：半径 63、40 血、Fuse 5 秒）（`soul/use_bomb` / `bomb_tick` / `bomb_delayed`） |
+| 23 | **海王星** | axolotl | 所有存活的 PVP 参战玩家（含自己）获得漂浮 I，持续 20 秒。 |
+| 24 | **天王星** | parrot | 在每位存活的 PVP 参战玩家（含自己）附近生成一架寒霜无人机，持续 20 秒。 |
+
+落点类魂石使用 `player/soul_placed` 在方块交互结束时处理，原统计轮询兜底。每次只消耗一个载体。火星的巨人和驾驶员按 `kitpvp.mars_link` 配对，各自计时，最后一组结束时才停止共用音乐。
 
 > 新增魂石的固定流程：`load` 加 `soul_X_used`（选一个没被占用的 spawn egg）与 `soul_X_last`；`skill/soul/give` 末尾加一行 `matches N`；
 > `#soul_count` 加一；写 `use_X`（首行推进快照 + 定位落点 + kill 载体）；`tick` 里加分发；`game/reset` 加清理；最后同步本表与 `07`。

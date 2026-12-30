@@ -197,6 +197,8 @@
 | `kitpvp.soul_ep_last` | 末影人魂石快照 | load / join / clear_player | skill/soul/use_ep |
 | `kitpvp.soul_ep_timer` | 魂石传送枪剩余刻数（400 = 20 秒） | skill/soul/use_ep | tick 递减、归零走 soul_ep_expire |
 | `kitpvp.soul_mars_last` | 火星魂石快照 | load / join / clear_player | skill/soul/use_mars |
+| `kitpvp.mars_link` | dummy | 火星魂石施放编号，绑定使用者、巨人和驾驶员 |
+| `kitpvp.mars_spawn_cd` | dummy | 每名火星魂石使用者独立的刷怪间隔（40 刻） |
 | `kitpvp.soul_mars_timer` | 火星魂石倒计时（400 = 20 秒） | load（0）/ join（0）/ clear_player（0）/ use_mars（400） | tick → skill/soul/mars_tick（巨人死了也提前收场） |
 | `kitpvp.soul_farm_last` | 农夫魂石快照 | load / join / clear_player | skill/soul/use_farm |
 | `kitpvp.soul_potion_used` | `minecraft.used:minecraft.pufferfish_spawn_egg`（河豚蛋；本服只有药剂师魂石发它） | load | tick/slow2 → skill/soul/use_potion |
@@ -213,7 +215,6 @@
 | `kitpvp.soul_cizhi_used` | `minecraft.used:minecraft.rabbit_spawn_egg`（兔子蛋；唯一来源） | load | tick/slow2 → skill/soul/use_cizhi |
 | `kitpvp.soul_cizhi_last` | 烛之武魂石快照 | load / clear_player | skill/soul/use_cizhi |
 | `kitpvp.soul_cizhi_timer` | 烛之武魂石倒计时（400 = 20 秒） | skill/soul/use_cizhi（400）/ clear_player（0） | tick/kits_f → cizhi_tick → cizhi_expire |
-| `kitpvp.soul_cz_rng` | 烛之武魂石 20% 掷数（0..19，余 0..3 触发） | skill/soul/cizhi_hit_roll | skill/soul/cizhi_hit_roll |
 | `kitpvp.soul_bomb_used` | `minecraft.used:minecraft.hoglin_spawn_egg`（疣猪兽蛋；唯一来源） | load | tick/slow2 → skill/soul/use_bomb |
 | `kitpvp.soul_bomb_last` | 炸弹兵魂石快照 | load / clear_player | skill/soul/use_bomb |
 | `kitpvp.soul_bomb_timer` | 炸弹兵魂石第二波倒计时（200 = 10 秒） | skill/soul/use_bomb（200）/ clear_player（0） | tick/kits_f → bomb_tick → bomb_delayed |
@@ -321,7 +322,7 @@
 | `#survivors` | 幸存者计数（check_winner） |
 | `#debug` | debug 模式开关（1=自动判定胜利关闭；菜单入口 `debug/on`） |
 | `#notch` | debug 的 Notch 模式开关（0/1 交替，`%2` 翻转） |
-| `#soul_count` | 魂石种类数（当前 23） |
+| `#soul_count` | 魂石种类数（当前 25） |
 | `#steam` | 玩家当前所在的队槽编号（1..6 幽灵 / 7..12 炮台 / 13..18 里·驯兽师 / 19..24 地球 / 25..30 炸弹兵 / 31..36 里·农夫 / 0 = 不在任何队；`util/team_index` 写入，`util/team_join` 消费） |
 | `#li_soul` | **已停用**（2026-11-10 魂石改成常驻种子、没有时限；load 仍置 -1 只为清残留） |
 | `#steam` | 地球魂石识别队伍用的临时编号（skill/soul/earth_team_id：0=不在任何队，写完立刻落在 1..24） |
@@ -358,7 +359,6 @@
 | `#pparrot` | 本刻是否找到了自己的鹦鹉（0/1；skill/pluto/check 与 respawn） |
 | `#hacker_count` / `#hacker_prev` | 本刻 / 上一刻场上还剩几只地球黑客（tick 每刻重算；`count < prev` 即视为刚死了一只并播报） |
 | `#gowner` | 草丛贴身判定时的临时值：当前玩家（`@a` 循环里的那一位）的 `etid`（skill/earth/grass_probe） |
-| `#soul_mars_wild_timer` | 火星魂石巨人的生灵刷新计时（24；skill/soul/mars_wild_tick，game/reset 归零） |
 | `#soul_mars_wild` | 火星魂石刷出的生灵数量（计数用，skill/soul/mars_wild_spawn） |
 | `#tfid` | 里·农夫农民队槽的分配游标（game/start_impl 归零，skill/tainted_farmer/team_slot） |
 | `#tf_wave` | 里·农夫：领袖召石锄农民的 12 秒计时（240；rise_summon 起、wave_stone 重置） |

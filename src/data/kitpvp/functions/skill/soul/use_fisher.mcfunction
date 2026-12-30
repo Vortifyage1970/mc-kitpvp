@@ -2,7 +2,7 @@
 scoreboard players operation @s kitpvp.soul_fisher_last = @s kitpvp.soul_fisher_used
 
 # 清掉刷怪蛋刷出的那条鳕鱼
-execute at @s run kill @e[type=minecraft:cod,tag=kitpvp.soul_fisher_token,distance=..16]
+execute at @s run kill @e[type=minecraft:cod,tag=kitpvp.soul_fisher_token,distance=..16,sort=nearest,limit=1]
 
 # 发一把与里·渔夫逐字一致的激流三叉戟（实际伤害 5 / 攻速 0.9，见 04 §九），多一个结束回收的标记；先清再发。鳕鱼蛋在本服只有这里发，used 统计不会被污染
 clear @s minecraft:trident{KitSoulFisherTrident:1b}

@@ -168,8 +168,7 @@ attribute @s minecraft:generic.armor_toughness base set 0
 # 1.20.1 无 /heal
 effect give @s minecraft:instant_health 1 5 true
 # 火星魂石的歌与歌词都是逐玩家的播放链：清场时必须替这名玩家停掉，否则会一直放下去
-execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:music/rumbling/stop
-execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:music/rumbling_lyric/stop
+execute if entity @s[tag=kitpvp.soul_mars_active] run function kitpvp:skill/soul/mars_expire
 tag @s remove kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 0
 scoreboard players set @s kitpvp.mars_curse 0

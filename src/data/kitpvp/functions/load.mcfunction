@@ -90,6 +90,8 @@ scoreboard objectives add kitpvp.soul_ep_last dummy "末影人魂石快照"
 scoreboard objectives add kitpvp.soul_ep_timer dummy "末影人魂石传送枪剩余刻数（400 = 20 秒）"
 scoreboard objectives add kitpvp.soul_mars_used minecraft.used:minecraft.ravager_spawn_egg
 scoreboard objectives add kitpvp.soul_mars_last dummy "火星魂石快照"
+scoreboard objectives add kitpvp.mars_link dummy "火星魂石施放编号"
+scoreboard objectives add kitpvp.mars_spawn_cd dummy "火星魂石生灵间隔"
 scoreboard objectives add kitpvp.soul_mars_timer dummy "火星魂石倒计时"
 scoreboard objectives add kitpvp.tf_rise_used minecraft.used:minecraft.mooshroom_spawn_egg
 scoreboard objectives add kitpvp.tf_rise_last dummy "里·农夫起义快照"
@@ -114,7 +116,6 @@ scoreboard objectives add kitpvp.soul_halley_timer dummy "哈雷彗星魂石倒�
 scoreboard objectives add kitpvp.soul_cizhi_used minecraft.used:minecraft.rabbit_spawn_egg
 scoreboard objectives add kitpvp.soul_cizhi_last dummy "烛之武魂石快照"
 scoreboard objectives add kitpvp.soul_cizhi_timer dummy "烛之武魂石倒计时（400 = 20 秒）"
-scoreboard objectives add kitpvp.soul_cz_rng dummy "烛之武魂石 20% 掷数"
 scoreboard objectives add kitpvp.soul_bomb_used minecraft.used:minecraft.hoglin_spawn_egg
 scoreboard objectives add kitpvp.soul_bomb_last dummy "炸弹兵魂石快照"
 scoreboard objectives add kitpvp.soul_bomb_timer dummy "炸弹兵魂石第二波倒计时（200 = 10 秒）"

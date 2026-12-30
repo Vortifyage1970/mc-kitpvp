@@ -3,7 +3,7 @@
 scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used
 
 # 清掉载体（河豚蛋刷出的那只，只认专属 tag，不碰野生的）
-execute at @s run kill @e[type=minecraft:pufferfish,tag=kitpvp.soul_potion_token,distance=..16]
+execute at @s run kill @e[type=minecraft:pufferfish,tag=kitpvp.soul_potion_token,distance=..16,sort=nearest,limit=1]
 
 # 抽两次（potion_roll 里 8 位随机 → 0..255 对 20 取模 → 0..19 分支 give）
 function kitpvp:skill/soul/potion_roll
