@@ -1,6 +1,6 @@
-# 补发 1 瓶并重置 45 秒补货节流（set cd 在最后一行：补货成功才罚冷却）；投出不碰 cd（见 03 §2.13）
+# 补发 1 瓶并重置 40 秒补货节流（set cd 在最后一行：补货成功才罚冷却）；投出不碰 cd（见 03 §2.13）
 give @s minecraft:splash_potion{KitFireBomb:1b,CustomPotionColor:16750848,display:{Name:'{"text":"燃烧瓶","color":"gold"}'}} 1
-scoreboard players set @s kitpvp.cd 900
+scoreboard players set @s kitpvp.cd 800
 
 title @s actionbar {"text":"+1 燃烧瓶","color":"gold"}
 playsound minecraft:entity.arrow.hit_player master @s ~ ~ ~ 0.7 1.4

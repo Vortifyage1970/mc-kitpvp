@@ -3,4 +3,4 @@ execute as @a[scores={kitpvp.kit=9}] run clear @s minecraft:crossbow{KitCrossbow
 
 execute as @a[scores={kitpvp.kit=9,kitpvp.alive=1},tag=!kitpvp.spectator] run function kitpvp:skill/pirate/give_crossbow
 
-tellraw @a [{"text":"[!] ","color":"green","bold":true},{"text":"海盗的手炮已归还","color":"gray"}]
+tellraw @a [{"text":"[!] ","color":"green","bold":true},{"text":"海盗的大型手炮已归还","color":"gray"}]

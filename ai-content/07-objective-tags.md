@@ -585,7 +585,7 @@
 | `KitBombNuke:1b` | `minecraft:mooshroom_spawn_egg`（同上） | 炸弹兵核弹 | skill/bomber/give_nuke | 使用即消耗；表一次性 4 枚不补货 / 里 15 秒补 1 |
 | `KitSoulEarth:1b` | `minecraft:villager_spawn_egg`（村民蛋在本服只有这一处发，是唯一来源） | 魂石·地球 | skill/soul/give | 一次性蛋，用后消失 |
 | `KitSoulLi:1b` | `minecraft:pig_spawn_egg`（与李朱俊泽自己的 `KitLiPig` 共用同种蛋，靠生成生物名字「李朱俊泽魂石」分流） | 魂石·李朱俊泽 | skill/soul/give | 一次性蛋，用后消失 |
-| `KitSoulFisherTrident:1b` | `minecraft:trident`（与里·渔夫那把逐字一致：激流 I、实际伤害 5） | 魂石·渔夫（效果物） | skill/soul/use_fisher | skill/soul/fisher_expire |
+| `KitSoulFisherTrident:1b` | `minecraft:trident`（与里·渔夫那把同款：激流 I、实际伤害 5.5） | 魂石·渔夫（效果物） | skill/soul/use_fisher | skill/soul/fisher_expire |
 | `KitTaintedAxe:1b` | `minecraft:stone_axe` | 里·弓箭手（小锤40） | kit/tainted_archer | clear_player |
 | `KitTaintedBow:1b` | `minecraft:bow` | 里·弓箭手 | kit/tainted_archer、skill/tainted_archer/give_bow | skill/tainted_archer/steal_bow、return_bow |
 | `KitTaintedTurretEgg:1b` | `minecraft:stray_spawn_egg` | 里·弓箭手（炮台令牌） | skill/tainted_archer/give_token_turret | clear_player |

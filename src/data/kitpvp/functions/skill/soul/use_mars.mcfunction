@@ -12,8 +12,8 @@ execute as @a at @s run playsound minecraft:entity.warden.roar master @s ~ ~ ~ 0
 execute as @a at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.8 0.6
 
 execute at @s run function kitpvp:skill/soul/mars_spawn
-# 生灵节奏与火星地鸣完全一致：每 24 刻在巨人处刷一只地球生灵
-scoreboard players set #soul_mars_wild_timer kitpvp.game 24
+# 生灵节奏与火星地鸣完全一致：每 40 刻（2 秒）在巨人处刷一只地球生灵
+scoreboard players set #soul_mars_wild_timer kitpvp.game 40
 
 tag @s add kitpvp.soul_mars_active
 scoreboard players set @s kitpvp.soul_mars_timer 400

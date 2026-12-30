@@ -1,5 +1,5 @@
-# 照 skill/mars/wild_spawn：在巨人处召一只「地球职业同款」生灵（33 种随机），打 soul_mars_wild 便于收尾
-scoreboard players set #soul_mars_wild_timer kitpvp.game 24
+# 照 skill/mars/wild_spawn：在巨人处召一只「地球职业同款」生灵，打 soul_mars_wild 便于收尾
+scoreboard players set #soul_mars_wild_timer kitpvp.game 40
 scoreboard players set #soul_mars_wild kitpvp.game 0
 execute store result score #soul_mars_wild kitpvp.game if entity @e[tag=kitpvp.soul_mars_wild]
 # 上限 256 兜底（20 秒最多刷 16 只，这里只是防手滑）

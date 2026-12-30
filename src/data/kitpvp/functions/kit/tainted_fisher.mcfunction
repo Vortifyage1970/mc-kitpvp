@@ -10,7 +10,7 @@ item replace entity @s armor.chest with minecraft:elytra{Unbreakable:1b,Enchantm
 item replace entity @s armor.feet with minecraft:leather_boots{Unbreakable:1b,Enchantments:[{id:"minecraft:depth_strider",lvl:10}],AttributeModifiers:[{AttributeName:"generic.armor",Name:"generic.armor",Amount:2,Operation:0,UUID:[I;29,0,0,4],Slot:"feet"}]} 1
 
 # 三叉戟只带激流 I（不带忠诚）
-item replace entity @s weapon.mainhand with minecraft:trident{Unbreakable:1b,Enchantments:[{id:"minecraft:riptide",lvl:1}],AttributeModifiers:[{AttributeName:"generic.attack_damage",Name:"generic.attack_damage",Amount:4,Operation:0,UUID:[I;29,0,0,5],Slot:"mainhand"},{AttributeName:"generic.attack_speed",Name:"generic.attack_speed",Amount:-3.0,Operation:0,UUID:[I;29,0,0,6],Slot:"mainhand"}]} 1
+item replace entity @s weapon.mainhand with minecraft:trident{Unbreakable:1b,Enchantments:[{id:"minecraft:riptide",lvl:1}],AttributeModifiers:[{AttributeName:"generic.attack_damage",Name:"generic.attack_damage",Amount:4.5,Operation:0,UUID:[I;29,0,0,5],Slot:"mainhand"},{AttributeName:"generic.attack_speed",Name:"generic.attack_speed",Amount:-3.0,Operation:0,UUID:[I;29,0,0,6],Slot:"mainhand"}]} 1
 
 give @s minecraft:fishing_rod{Unbreakable:1b,Enchantments:[{id:"minecraft:knockback",lvl:1}]} 1
 give @s minecraft:cooked_cod 24
