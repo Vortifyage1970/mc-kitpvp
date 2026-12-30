@@ -102,8 +102,6 @@ def kit_gear(name: str) -> dict:
         armor[2] = ("minecraft:iron_chestplate", None)
         armor[0] = ("minecraft:leather_boots", None)
         hands = [None, None]
-    if name == "puppeteer":
-        hands[1] = ("minecraft:shears", None)
     return {"armor": armor, "hands": hands}
 
 
@@ -231,7 +229,7 @@ ICON.update(tainted_bomber="tnt_minecart", tainted_farmer="golden_carrot",
             tainted_enchanter="enchanted_book", tainted_arsonist="fire_charge", tainted_ghost="phantom_membrane")
 for row, icons in zip(ROWS[4:], [
     "netherite_sword crossbow soul_campfire dragon_breath golden_helmet oak_boat tripwire_hook",
-    "rabbit_hide shears emerald name_tag cooked_chicken blaze_rod",
+    "rabbit_hide ghast_spawn_egg emerald name_tag cooked_chicken blaze_rod",
 ]):
     assert len(icons.split()) == len(row["kits"])
     ICON.update(zip(row["kits"], icons.split()))

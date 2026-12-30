@@ -595,7 +595,7 @@ def check_map_registry():
 def check_usage_sync():
     load = _body("kitpvp:load")
     expected = set(re.findall(r"objectives add kitpvp\.(\w+)_last\b", load))
-    sources = {"archer_shot": "archer_shot", "trap_float": "trap_jump_used"}
+    sources = {"archer_shot": "archer_shot", "trap_float": "trap_jump_used", "rocket": "trap_jump_used"}
     commands = [line.strip() for line in _body("kitpvp:player/sync_usage").splitlines()
                 if line.strip() and not line.startswith("#")]
     wanted = {f"scoreboard players operation @s kitpvp.{name}_last = @s kitpvp.{sources.get(name, name+'_used')}"

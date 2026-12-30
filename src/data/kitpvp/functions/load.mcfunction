@@ -140,7 +140,8 @@ scoreboard objectives add kitpvp.chaos_tri_pending dummy "混沌·三叉戟待�
 scoreboard objectives add kitpvp.chaos_tri_wait dummy "混沌·三叉戟飞行计时"
 scoreboard objectives add kitpvp.chaos_tri_used minecraft.used:minecraft.trident
 scoreboard objectives add kitpvp.chaos_tri_last dummy "混沌·三叉戟使用快照"
-scoreboard objectives add kitpvp.rocket_charge dummy "蓄力火箭跳的蓄力刻数（0..60）"
+scoreboard objectives add kitpvp.rocket_charge dummy "蓄力火箭跳的蓄力刻数（0..40）"
+scoreboard objectives add kitpvp.rocket_last dummy "里史莱姆上次跳跃统计"
 scoreboard objectives add kitpvp.soul_timer dummy "魂石倒计时（marker / 实体：400 = 20 秒）"
 scoreboard objectives add kitpvp.soul_next dummy "魂石间隔（marker / 实体：到 0 触发下一步）"
 # 大厅起跳按钮的 advancement：加载失败过一次（blocks 写成了标签），万一有谁被旧版本授过奖就永远不再触发 —— 每次 reload 清一遍

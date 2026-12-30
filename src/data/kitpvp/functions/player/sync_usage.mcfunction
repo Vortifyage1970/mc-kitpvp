@@ -67,6 +67,7 @@ scoreboard players operation @s kitpvp.tep_last = @s kitpvp.tep_used
 scoreboard players operation @s kitpvp.tf_rally_last = @s kitpvp.tf_rally_used
 scoreboard players operation @s kitpvp.tf_rise_last = @s kitpvp.tf_rise_used
 scoreboard players operation @s kitpvp.trap_boom_pick_last = @s kitpvp.trap_boom_pick_used
+scoreboard players operation @s kitpvp.rocket_last = @s kitpvp.trap_jump_used
 scoreboard players operation @s kitpvp.trap_float_last = @s kitpvp.trap_jump_used
 scoreboard players operation @s kitpvp.trap_float_pick_last = @s kitpvp.trap_float_pick_used
 scoreboard players operation @s kitpvp.trap_hook_drop_last = @s kitpvp.trap_hook_drop_used
