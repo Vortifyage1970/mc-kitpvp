@@ -1,0 +1,3 @@
+scoreboard objectives add nbs_badap_ekf1 dummy
+scoreboard objectives add nbs_badap_ekf1_t dummy
+scoreboard objectives add nbs_badap_ekf1_s dummy

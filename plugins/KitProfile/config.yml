@@ -90,6 +90,9 @@ achievements:
     scope: lifetime
     target: 10
     rewards: [title.versatile]
+    commands:
+      - "lp user %player% permission set kitpvp.music.bad_apple true"
+    reward_name: "音乐盒 · Bad Apple!!"
   a06_forty_kits:
     name: 职业战争
     description: 使用 40 个不同职业获胜

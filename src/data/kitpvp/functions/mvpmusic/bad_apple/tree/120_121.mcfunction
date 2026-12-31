@@ -1,0 +1,1 @@
+execute as @s[scores={nbs_badap_ekf1=9600..,nbs_badap_ekf1_t=..119}] run function kitpvp:mvpmusic/bad_apple/notes/120

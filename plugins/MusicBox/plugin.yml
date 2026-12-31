@@ -16,3 +16,5 @@ permissions:
     default: false
   kitpvp.music.hana_bourei:
     default: false
+  kitpvp.music.bad_apple:
+    default: false
