@@ -4,7 +4,7 @@ attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000
 attribute @s minecraft:generic.attack_damage modifier remove 00000000-0000-0000-0000-00000000b002
 execute if data entity @s SelectedItem{id:"minecraft:book"} run attribute @s minecraft:generic.movement_speed modifier add 00000000-0000-0000-0000-00000000b001 "kitpvp.book_main_slow" -0.35 multiply_base
 execute if data entity @s SelectedItem{id:"minecraft:book"} run attribute @s minecraft:generic.attack_damage modifier add 00000000-0000-0000-0000-00000000b002 "kitpvp.book_main_dmg" 1 add
-execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] run attribute @s minecraft:generic.movement_speed modifier add 00000000-0000-0000-0000-00000000b003 "kitpvp.book_off_slow" -0.35 multiply_base
+execute unless data entity @s SelectedItem{id:"minecraft:book"} if data entity @s Inventory[{Slot:-106b,id:"minecraft:book"}] run attribute @s minecraft:generic.movement_speed modifier add 00000000-0000-0000-0000-00000000b003 "kitpvp.book_off_slow" -0.175 multiply_base
 
 # 充能周期按敌人距离分档。PVE 队友不提供加速，副手周期翻倍。
 scoreboard players set @s kitpvp.bk_th 800
