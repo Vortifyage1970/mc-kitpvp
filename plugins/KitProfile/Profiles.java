@@ -9,7 +9,7 @@ final class Profiles implements AutoCloseable {
     private final Set<String> items;
     private final List<Goal> goals;
     private final Map<UUID,String> rounds = new HashMap<>();
-    private final java.util.function.Consumer<String> runner;
+    private final java.util.function.BiConsumer<UUID,Goal> runner;
 
     static String slot(String item) {
         if (!item.matches("(skin[.][a-z0-9_]+|title|effect)[.][a-z0-9_]+"))
@@ -17,7 +17,7 @@ final class Profiles implements AutoCloseable {
         return item.substring(0, item.lastIndexOf('.'));
     }
 
-    Profiles(String url, Set<String> items, List<Goal> goals, java.util.function.Consumer<String> runner) throws SQLException {
+    Profiles(String url, Set<String> items, List<Goal> goals, java.util.function.BiConsumer<UUID,Goal> runner) throws SQLException {
         this.items = Set.copyOf(items);
         this.goals = List.copyOf(goals);
         this.runner = runner;
@@ -65,13 +65,16 @@ final class Profiles implements AutoCloseable {
         return Map.copyOf(result);
     }
     /* 发奖：物品进 grants 表；命令型奖励（如 LuckPerms 权限）下一刻以控制台执行 */
+    private final List<Goal> pending = new ArrayList<>();
+    private void commit(UUID u) throws SQLException {
+        db.commit();
+        for (Goal g : pending) runner.accept(u,g);
+        pending.clear();
+    }
+
     private void award(UUID u, Goal g) throws SQLException {
         for (String item : g.rewards()) update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
-        if (g.commands().isEmpty()) return;
-        String name = org.bukkit.Bukkit.getOfflinePlayer(u).getName();
-        if (name == null) return;
-        for (String raw : g.commands())
-            runner.accept(raw.replace("%player%", name).replace("%uuid%", u.toString()));
+        pending.add(g);
     }
 
     private void reset(UUID u,boolean lifeOnly) throws SQLException {
@@ -82,7 +85,7 @@ final class Profiles implements AutoCloseable {
     private void event(UUID u,String event) throws SQLException {
         if (!rounds.containsKey(u)) throw new IllegalArgumentException("No active match");
         for (Goal g : goals) {
-            if (!event.equals(g.event)) continue;
+            if (!event.equals(g.event) || progress(u,g.id())>=g.target()) continue;
             String epoch = g.scope.equals("lifetime") ? "all" : rounds.get(u);
             update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=CASE WHEN epoch=excluded.epoch THEN n+1 ELSE 1 END,epoch=excluded.epoch WHERE n<?",
                 u,g.id,epoch,g.target);
@@ -96,15 +99,17 @@ final class Profiles implements AutoCloseable {
         Goal g = null;
         for (Goal x : goals) if (x.id().equals(goalId)) { g = x; break; }
         if (g == null) throw new IllegalArgumentException("Unknown goal: " + goalId);
-        int value = Math.max(0, n);
+        int value = Math.min(g.target(), Math.max(0, n));
+        boolean wasComplete = progress(u,g.id()) >= g.target();
         db.setAutoCommit(false);
         try {
             String epoch = g.scope().equals("lifetime") ? "all" : "manual";
             update("INSERT INTO progress VALUES(?,?,?,?) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), epoch, value);
-            if (value >= g.target()) award(u, g);
-            db.commit();
+            if (!wasComplete && value >= g.target()) award(u, g);
+            commit(u);
             return "OK " + g.id() + " = " + value + "/" + g.target();
         } catch (SQLException | RuntimeException e) {
+            pending.clear();
             db.rollback();
             throw e;
         } finally { db.setAutoCommit(true); }
@@ -121,12 +126,13 @@ final class Profiles implements AutoCloseable {
                 if (r.next()) n = r.getInt(1);
             }
             for (Goal g : goals) {
-                if (!"win_kit".equals(g.event())) continue;
-                update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), "all", n);
+                if (!"win_kit".equals(g.event()) || progress(u,g.id()) >= g.target()) continue;
+                update("INSERT INTO progress VALUES(?,?,?,?) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), "all", Math.min(g.target(),n));
                 if (n >= g.target()) award(u, g);
             }
-            db.commit();
+            commit(u);
         } catch (SQLException | RuntimeException e) {
+            pending.clear();
             db.rollback();
             throw e;
         } finally { db.setAutoCommit(true); }
@@ -156,11 +162,12 @@ final class Profiles implements AutoCloseable {
                 case "event" -> event(u,arg);
                 default -> throw new IllegalArgumentException("Unknown action");
             }
-            db.commit();
+            commit(u);
             if (op.equals("begin")) rounds.put(u,UUID.randomUUID().toString());
             if (op.equals("end")) rounds.remove(u);
             return "OK";
         } catch (SQLException | RuntimeException e) {
+            pending.clear();
             db.rollback();
             throw e;
         } finally { db.setAutoCommit(true); }

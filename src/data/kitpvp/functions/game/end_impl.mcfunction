@@ -1,3 +1,4 @@
+tag @a[tag=kitpvp.titled] remove kitpvp.titled
 execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 结算入口：锁状态 → 宣布胜者（或平局/管理员终止）→ 10 秒后 reset。..0 与 2.. 两个分支只供手动调用 end 时使用；自动路径恒为 matches 1。
 scoreboard players set #state kitpvp.game 2
@@ -21,7 +22,8 @@ gamerule doDaylightCycle true
 execute if score #survivors kitpvp.game matches 1 run title @a[tag=!kitpvp.in_pve] times 10 60 20
 execute if score #survivors kitpvp.game matches 1 run title @a[tag=!kitpvp.in_pve] title {"text":"游戏结束","color":"gold","bold":true}
 execute if score #survivors kitpvp.game matches 1 run title @a[tag=!kitpvp.in_pve] subtitle [{"text":"胜者：","color":"yellow"},{"selector":"@a[tag=!kitpvp.in_pve,tag=kitpvp.selected,tag=!kitpvp.spectator]","color":"white","bold":true}]
-execute if score #survivors kitpvp.game matches 1 run tellraw @a[tag=!kitpvp.in_pve] [{"text":"[胜利]","color":"gold","bold":true},{"selector":"@a[tag=!kitpvp.in_pve,tag=kitpvp.selected,tag=!kitpvp.spectator]","color":"yellow"},{"text":" 赢了！","color":"yellow"}]
+execute if score #survivors kitpvp.game matches 1 unless entity @a[tag=kitpvp.selected,tag=!kitpvp.in_pve,tag=!kitpvp.spectator,tag=kitpvp.titled] run tellraw @a[tag=!kitpvp.in_pve] [{"text":"[胜利]","color":"gold","bold":true},{"selector":"@a[tag=!kitpvp.in_pve,tag=kitpvp.selected,tag=!kitpvp.spectator]","color":"yellow"},{"text":" 赢了！","color":"yellow"}]
+tag @a[tag=kitpvp.titled] remove kitpvp.titled
 execute if score #survivors kitpvp.game matches 1 as @a[tag=!kitpvp.in_pve,tag=kitpvp.selected,tag=!kitpvp.spectator] run playsound minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 1
 
 execute if score #debug kitpvp.game matches 1 if score #survivors kitpvp.game matches 1 as @a[tag=!kitpvp.in_pve,tag=kitpvp.selected,tag=!kitpvp.spectator,limit=1] if entity @s[tag=kitpvp.custom_test] run scoreboard players add @s kitpvp.pvp_wins 1

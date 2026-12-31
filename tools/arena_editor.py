@@ -252,7 +252,11 @@ def compile_pack(waves):
                 if w["warn"]:
                     events.append(f"{at}{t} {spot} run particle minecraft:flame ~ ~0.2 ~ 0.35 0.1 0.35 0.01 20 force @a[tag=kitpvp.in_pve]")
                 events.append(f"{at}{t+w['warn']} {spot} run function kitpvp:pve/{path}")
-        events.append("function kitpvp:pve/count")
+        if w["rule"] == "target":
+            events += ["scoreboard players set #pve_left kitpvp.game 0",
+                       "execute as @e[tag=kitpvp.wave_goal] run scoreboard players add #pve_left kitpvp.game 1"]
+        else:
+            events.append("function kitpvp:pve/count")
         ready = f"execute if score #elapsed kitpvp.game matches {last+w['warn']}.. "
         if w["rule"] == "time":
             ready = f"execute if score #elapsed kitpvp.game matches {w['value']+w['warn']}.. "
@@ -263,8 +267,11 @@ def compile_pack(waves):
         put(f"script/{i}", events+[ready+f"run function kitpvp:pve/finish/{i}"])
         finish = ["function kitpvp:pve/win"] if i == n else [
             "scoreboard players set #pve kitpvp.game 2", f"scoreboard players set #pve_timer kitpvp.game {w['rest']}"]
+        if i == 1:
+            finish.insert(0, "execute as @a[tag=kitpvp.in_pve] run advancement grant @s only kitpvp:profile/ev/pve_wave1")
         if i < n and w["rule"] == "clear":
-            finish += ["execute as "+line.split(" as ",1)[1] for line in read("wave_clear").splitlines() if " as @a" in line]
+            finish.extend("execute as "+line.split(" as ",1)[1] for line in read("wave_clear").splitlines()
+                          if "run playsound " in line and " as @a" in line)
         put(f"finish/{i}", finish)
     put("wave_start", start+["execute as @a[tag=kitpvp.in_pve] at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.5 1.6"])
     put("advance",dispatch+[

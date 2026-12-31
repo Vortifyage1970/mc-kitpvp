@@ -1,3 +1,4 @@
+execute if entity @s[type=player,tag=kitpvp.skin.burger.gold_manager] run particle minecraft:item minecraft:gold_nugget ~ ~1.4 ~ 0.38 0.45 0.38 0.15 15 normal
 particle minecraft:item minecraft:bread ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal
 particle minecraft:item minecraft:cooked_beef ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal
 particle minecraft:item minecraft:kelp ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal

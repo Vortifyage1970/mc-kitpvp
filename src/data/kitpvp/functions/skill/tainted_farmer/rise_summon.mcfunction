@@ -10,6 +10,7 @@ execute at @s run kill @e[type=minecraft:mooshroom,name="开始一场起义"]
 
 # 领袖记住主人的队编号（1..36），后续石锄 / 木锄农民靠它归队
 scoreboard players operation @e[tag=kitpvp.team_new] kitpvp.tf_owner = #steam kitpvp.game
+execute if entity @s[tag=kitpvp.skin.tainted_farmer.zhaoan] as @e[tag=kitpvp.team_new,tag=kitpvp.tf_leader,tag=!kitpvp.pve_mob,tag=!kitpvp.wave_unit] at @s run function kitpvp:skill/tainted_farmer/zhaoan
 execute if entity @s[type=player] run function kitpvp:util/read_owner
 execute if entity @s[type=player] as @e[tag=kitpvp.team_new,tag=!kitpvp.wave_unit,tag=!kitpvp.pve_mob] run function kitpvp:util/bind_owner
 function kitpvp:util/team_join

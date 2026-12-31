@@ -1,3 +1,4 @@
+execute if entity @s[tag=kitpvp.skin.tainted_farmer.zhaoan] at @e[type=minecraft:husk,name="召集农民",limit=1] run particle minecraft:dust 1 0.76 0.21 1.3 ~ ~0.35 ~ 0.7 0.15 0.7 0 18 normal
 # 在载体的落点集合：随机最多 10 只「农民」传送到落点（地球召唤的同名农民一并算进来）
 execute as @e[type=minecraft:husk,name="召集农民",limit=1] at @s run tp @e[type=minecraft:zombie,name="农民",sort=random,limit=10] ~ ~ ~
 execute at @s run kill @e[type=minecraft:husk,name="召集农民"]

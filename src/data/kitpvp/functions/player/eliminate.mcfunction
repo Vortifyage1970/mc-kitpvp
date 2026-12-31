@@ -1,3 +1,5 @@
+execute if entity @s[tag=kitpvp.selected,tag=!kitpvp.in_pve] run advancement grant @s only kitpvp:profile/ev/match_played
+execute if entity @s[tag=kitpvp.selected,tag=!kitpvp.in_pve] run advancement grant @s only kitpvp:profile/end
 # 命数归 0 → 旁观：清职业 tag、清背包与效果，最后触发胜负判定
 tag @s remove kitpvp.respawn_pending
 tag @s remove kitpvp.invincible
