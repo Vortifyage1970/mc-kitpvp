@@ -78,8 +78,9 @@ public final class KitProfile extends JavaPlugin {
         if (title.isEmpty()) {
             p.sendMessage(Component.text("═══════ 个性化 ═══════",GOLD));
             p.sendMessage(link("音乐盒","/musicbox").append(Component.text("  试听或选择胜利音乐",GRAY)));
-            p.sendMessage(link("职业皮肤","/personal skin").append(Component.text("  ")).append(link("称号","/personal title"))
-                .append(Component.text("  ")).append(link("大厅特效","/personal effect")));
+            p.sendMessage(link("职业皮肤","/personal skin"));
+            p.sendMessage(link("称号","/personal title"));
+            p.sendMessage(link("大厅特效","/personal effect"));
             p.sendMessage(link("成就","/personal goals").append(Component.text("  查看进度和解锁条件",GRAY)));
             p.sendMessage(link("返回大厅菜单","/function kitpvp:lobby/menu"));
             return;
