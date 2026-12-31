@@ -49,7 +49,11 @@ public final class KitProfile extends JavaPlugin {
             if (f.length == 2) try { kitIds.put(f[0], Integer.parseInt(f[1].trim())); } catch (NumberFormatException ignored) {}
         }
         budget = 0;
+        getLogger().info("个性化目录：外观 " + items.size() + " 件，成就 " + goals.size()
+            + " 条，皮肤纹饰 " + skins.size() + " 套，职业映射 " + kitIds.size() + " 个");
         getServer().getScheduler().runTaskTimer(this, this::poll, 20L, 10L);
+        // 甲胄可能在对局里被重新发放，定期复核一次皮肤
+        getServer().getScheduler().runTaskTimer(this, this::refreshSkins, 100L, 40L);
     }
 
 
@@ -156,6 +160,10 @@ public final class KitProfile extends JavaPlugin {
         return null;
     }
 
+    private void refreshSkins() {
+        for (Player p : getServer().getOnlinePlayers()) applySkin(p);
+    }
+
     // ---------- 职业皮肤：按 盔甲纹饰 套用 ----------
     record Skin(String material, String pattern, String head) {}
 
@@ -165,18 +173,28 @@ public final class KitProfile extends JavaPlugin {
     }
 
     /* 只给「当前职业」对应的那套皮肤上纹饰；纹饰由 config 的 trims 表指定 */
+    private final Map<UUID,String> skinState = new HashMap<>();
+
     void applySkin(Player p) {
         try {
             var selected = profiles.selected(p.getUniqueId());
             int kit = kitScore(p);
+            StringBuilder state = new StringBuilder("kit=" + kit);
             for (var entry : selected.entrySet()) {
                 String slot = entry.getKey();
                 if (!slot.startsWith("skin.")) continue;
-                Integer id = kitIds.get(slot.substring("skin.".length()));
-                if (id == null || id != kit) continue;
+                String kitKey = slot.substring("skin.".length());
+                Integer id = kitIds.get(kitKey);
+                state.append(" ").append(kitKey).append("->").append(entry.getValue())
+                     .append(id == null ? "(无职业映射)" : (id.intValue() == kit ? "(匹配)" : "(id=" + id + ")"));
+                if (id == null || id.intValue() != kit) continue;
                 Skin s = skins.get(entry.getValue());
-                if (s != null) applyTrim(p, s);
+                if (s == null) { state.append("(无纹饰配置)"); continue; }
+                applyTrim(p, s);
             }
+            String now = state.toString();
+            if (!now.equals(skinState.put(p.getUniqueId(), now)))
+                getLogger().info("皮肤判定 " + p.getName() + ": " + now);
         } catch (SQLException e) {
             getLogger().log(Level.WARNING, "applySkin " + p.getName(), e);
         }
