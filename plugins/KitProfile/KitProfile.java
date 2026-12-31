@@ -90,6 +90,10 @@ public final class KitProfile extends JavaPlugin {
                     if (p != null) applySkin(p);
                 }
                 case "life" -> profiles.run(u, "life", "");
+                case "refresh" -> {
+                    Player p = getServer().getPlayer(u);
+                    if (p != null) applySkin(p);
+                }
                 case "end" -> { if (profiles.active(u)) profiles.run(u, "end", ""); }
                 default -> {
                     if (!rest.startsWith("ev/")) return;
@@ -122,6 +126,15 @@ public final class KitProfile extends JavaPlugin {
         }
         if (!sender.hasPermission("kitprofile.admin")) return true;
         if (args.length == 0) return false;
+        // /kitprofile apply <玩家>：手动重套一次皮肤（排查用）
+        if (args[0].equals("apply")) {
+            if (args.length != 2) return false;
+            Player target = getServer().getPlayerExact(args[1]);
+            if (target == null) { sender.sendMessage("玩家不在线"); return true; }
+            applySkin(target);
+            sender.sendMessage("已重套皮肤：" + target.getName());
+            return true;
+        }
         // /kitprofile progress <玩家> <成就id> <数值>：直接把某条成就的进度写到指定值（够了就发奖）
         if (args[0].equals("progress")) {
             if (args.length != 4) return false;

@@ -52,3 +52,5 @@ execute if score @s kitpvp.kit matches 80 run function kitpvp:kit/puppeteer
 execute if score @s kitpvp.kit matches 90 run function kitpvp:kit/otto
 execute if score @s kitpvp.kit matches 72 run function kitpvp:kit/neptune
 execute if score @s kitpvp.kit matches 73 run function kitpvp:kit/uranus
+# 个性化：装备刚发完，让插件重新套一次皮肤
+advancement grant @s only kitpvp:profile/refresh
