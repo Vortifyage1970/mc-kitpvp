@@ -80,3 +80,33 @@ P08 就是靠它执行 `lp user %player% permission set kitpvp.music.inhuman tru
 /kitprofile grant <玩家> <物品id>            # 直接发外观
 /kitprofile show <玩家>                      # 查进度/解锁/穿戴
 ```
+
+
+## 隐藏成就（管理员手动发放）
+
+| id | 名称 | 条件（描述） | 奖励 | only |
+|---|---|---|---|---|
+| h01_game_author | 游戏作者 | 不断完善职业战争数据包 | 音乐盒·伊弉諾物質 + 称号「1⑨70」 | Vortifyage1970 |
+| h02_test_branch | 测试分支 | 设计出地球生灵讲解石 | 音乐盒·花に亡霊 + 称号「鸡兄弟」 | Chicken_brothers |
+
+`hidden: true` 的成就不出现在 `/personal goals`、各分类列表和总数里，不出现在外观的"解锁来源"里；
+`only: [名字]` 是硬限制，`event` / `winKit` / `/kitprofile progress` 对名单外的玩家一律拒绝。
+`event` 用的是 `manual_game_author` / `manual_test_branch`，没有任何数据包事件会触发，只能由管理员：
+
+```
+/kitprofile progress <玩家> h01_game_author 1
+/kitprofile progress <玩家> h02_test_branch 1
+```
+
+## 音乐盒曲目（`kitpvp.box` 分数 = 曲目 id）
+
+| id | key | 曲名 | 解锁 |
+|---|---|---|---|
+| 1 | winning | Laura Shigihara - Winning | 默认 |
+| 2 | inhuman | ISOxo - 非人类 | `kitpvp.music.inhuman`（P08 非人类） |
+| 3 | izanagi | 上海アリス幻楽団 - 伊弉諾物質 | `kitpvp.music.izanagi`（legacy / h01） |
+| 4 | stattrak | 非人类（StatTrak™） | `kitpvp.music.stattrak`（legacy） |
+| 5 | hana_bourei | ヨルシカ - 花に亡霊 | `kitpvp.music.hana_bourei`（h02 测试分支） |
+
+花に亡霊的音源来自 `out/Hana_Bourei` 的 NBS 导出，函数放在主包的 `mvpmusic/hana_bourei/`
+（namespace `kitpvp`，未改导出里的引用）；`load`/`tick` 由 `kitpvp:load` / `kitpvp:tick` 调用。
