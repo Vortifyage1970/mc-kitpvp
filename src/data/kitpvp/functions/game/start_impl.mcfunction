@@ -21,6 +21,8 @@ tag @a[tag=!kitpvp.in_pve,tag=kitpvp.selected] remove kitpvp.respawn_pending
 gamemode survival @a[tag=!kitpvp.in_pve,tag=kitpvp.selected]
 
 function kitpvp:map/distribute
+# 个性化：开局给每位参赛者开一局（插件 KitProfile 监听这个成就，重连不会重复 begin）
+advancement grant @a[tag=kitpvp.selected,tag=!kitpvp.in_pve] only kitpvp:profile/begin
 function kitpvp:map/prepare_round
 
 # 地图规定的天光：君士坦丁堡正午定格、地球白天定格（结算时 game/end 把 doDaylightCycle 放回 true）

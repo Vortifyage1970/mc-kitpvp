@@ -78,6 +78,7 @@ final class Profiles implements AutoCloseable {
                     update("INSERT OR IGNORE INTO grants VALUES(?,?,?)",u,item,g.id);
         }
     }
+    boolean active(UUID u) { return rounds.containsKey(u); }
     String run(UUID u,String op,String arg) throws SQLException {
         if (op.equals("show")) return "grants=" + rows("SELECT item||'@'||source FROM grants WHERE player=?",u)
             + " equipped=" + selected(u) + " progress=" + rows("SELECT goal||'='||n FROM progress WHERE player=?",u);

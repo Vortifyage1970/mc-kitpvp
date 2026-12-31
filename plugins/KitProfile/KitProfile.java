@@ -6,6 +6,10 @@ import java.util.logging.Level;
 import org.bukkit.command.*;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.entity.Player;
+import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.advancement.Advancement;
+import org.bukkit.advancement.AdvancementProgress;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import static net.kyori.adventure.text.format.NamedTextColor.*;
@@ -29,33 +33,53 @@ public final class KitProfile extends JavaPlugin {
             profiles = new Profiles("jdbc:sqlite:" + getDataFolder().toPath().resolve("profiles.db"),
                 new HashSet<>(items),goals);
         } catch (Exception e) { throw new IllegalStateException("Cannot open profiles",e); }
+        hookKeys.add(NamespacedKey.fromString("kitpvp:profile/begin"));
+        hookKeys.add(NamespacedKey.fromString("kitpvp:profile/life"));
+        hookKeys.add(NamespacedKey.fromString("kitpvp:profile/end"));
+        for (Profiles.Goal g : goals) {
+            NamespacedKey k = NamespacedKey.fromString("kitpvp:profile/ev/" + g.event());
+            if (k != null && !hookKeys.contains(k)) hookKeys.add(k);
+        }
+        hookKeys.removeIf(k -> Bukkit.getAdvancement(k) == null);
+        budget = 0;
+        getServer().getScheduler().runTaskTimer(this, this::poll, 20L, 10L);
     }
-    @Override public void onDisable() {
-        try { if (profiles != null) profiles.close(); }
-        catch (SQLException e) { getLogger().log(Level.SEVERE,"Closing profiles",e); }
-    }
-    @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args) {
-        if (command.getName().equals("personal")) {
-            if (!(sender instanceof Player player)) return true;
-            try { menu(player,args); }
-            catch (SQLException e) {
-                getLogger().log(Level.SEVERE,"Personal menu",e);
-                player.sendMessage("暂时无法读取个性化存档。");
+
+
+    // 数据包用 advancement grant 触发：kitpvp:profile/begin|life|end、kitpvp:profile/ev/<事件>。
+    // 这里轮询检测而不是监听 PlayerAdvancementDoneEvent——没有 display 的成就不会派发那个事件。
+    // 每次处理完都撤销判据，所以同一个成就可以反复触发。
+    private final List<NamespacedKey> hookKeys = new ArrayList<>();
+    private int budget;
+
+    private void poll() {
+        if (hookKeys.isEmpty()) return;
+        for (Player p : getServer().getOnlinePlayers()) {
+            for (NamespacedKey key : hookKeys) {
+                Advancement adv = Bukkit.getAdvancement(key);
+                if (adv == null) continue;
+                AdvancementProgress ap = p.getAdvancementProgress(adv);
+                if (!ap.isDone()) continue;
+                for (String c : new ArrayList<>(ap.getAwardedCriteria())) ap.revokeCriteria(c);
+                handle(p.getUniqueId(), key.getKey());
             }
-            return true;
         }
-        if (!sender.hasPermission("kitprofile.admin")) return true;
-        if (args.length != (Set.of("begin","end","life","show").contains(args[0]) ? 2 : 3)) return false;
+    }
+
+    private void handle(UUID u, String path) {
+        String rest = path.substring("profile/".length());
         try {
-            var online = getServer().getPlayerExact(args[1]);
-            UUID u = online == null ? UUID.fromString(args[1]) : online.getUniqueId();
-            sender.sendMessage(profiles.run(u,args[0],args.length==3 ? args[2] : ""));
-        } catch (IllegalArgumentException e) { sender.sendMessage("KitProfile: " + e.getMessage()); }
-        catch (SQLException e) {
-            getLogger().log(Level.SEVERE,"Profile operation failed",e);
-            sender.sendMessage("KitProfile storage error");
-        }
-        return true;
+            switch (rest) {
+                case "begin" -> { if (!profiles.active(u)) profiles.run(u, "begin", ""); }
+                case "life" -> profiles.run(u, "life", "");
+                case "end" -> { if (profiles.active(u)) profiles.run(u, "end", ""); }
+                default -> {
+                    if (rest.startsWith("ev/") && profiles.active(u)) profiles.run(u, "event", rest.substring(3));
+                }
+            }
+        } catch (SQLException e) {
+            if (budget++ % 20 == 0) getLogger().log(Level.WARNING, "Profile hook " + rest + " " + u, e);
+        } catch (IllegalArgumentException e) { /* 不在对局中或未知事件，忽略 */ }
     }
 
     private Component link(String text,String cmd) {

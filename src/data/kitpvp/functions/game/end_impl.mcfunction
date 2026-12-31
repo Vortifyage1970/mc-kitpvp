@@ -1,6 +1,8 @@
 execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 结算入口：锁状态 → 宣布胜者（或平局/管理员终止）→ 10 秒后 reset。..0 与 2.. 两个分支只供手动调用 end 时使用；自动路径恒为 matches 1。
 scoreboard players set #state kitpvp.game 2
+# 个性化：结算先收尾这一局（必须在 reset 前，玩家还在线才收得到）
+advancement grant @a[tag=kitpvp.selected,tag=!kitpvp.in_pve] only kitpvp:profile/end
 # 结算刚开始就清驯兽师狼，避免 10 秒结算期间主人离开后狼随区块卸载而漏过 reset
 kill @e[tag=kitpvp.tamer_wolf,predicate=!kitpvp:active_arena]
 
