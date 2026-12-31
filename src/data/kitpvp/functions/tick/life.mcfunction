@@ -13,3 +13,4 @@ tag @a[tag=kitpvp.li_reload_cd,scores={kitpvp.li_reload=..0}] remove kitpvp.li_r
 execute as @a[scores={kitpvp.venus_cd3=1..}] run scoreboard players remove @s kitpvp.venus_cd3 1
 execute as @a[tag=kitpvp.pirate_reload_cd,tag=kitpvp.selected,tag=!kitpvp.spectator,scores={kitpvp.kit=9,kitpvp.alive=1,kitpvp.cd=..0}] run title @s actionbar {"text":"手炮换弹已就绪","color":"dark_blue"}
 tag @a[tag=kitpvp.pirate_reload_cd,scores={kitpvp.cd=..0}] remove kitpvp.pirate_reload_cd
+execute if score #pve kitpvp.game matches 1.. as @a[tag=kitpvp.in_pve] unless score @s kitpvp.arena_id = #arena_id kitpvp.game run function kitpvp:pve/exit_one

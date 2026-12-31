@@ -6,6 +6,7 @@ execute as @a[tag=kitpvp.venus_chilled] run scoreboard players add @s kitpvp.col
 execute as @a[tag=!kitpvp.venus_chilled,scores={kitpvp.coldness=1..}] run scoreboard players remove @s kitpvp.coldness 1
 execute as @a[scores={kitpvp.coldness=101..}] run scoreboard players set @s kitpvp.coldness 100
 execute as @a[scores={kitpvp.coldness=1..}] run function kitpvp:skill/venus/chill_apply
+execute if score #pve kitpvp.game matches 1.. as @e[tag=kitpvp.pve_mob] run function kitpvp:skill/venus/chill_mob
 
 # 模块计时（挂在舔狗身上）：制冷 10 秒 / 武装 20 秒
 execute as @e[tag=kitpvp.venus_chill,scores={kitpvp.venus_chill_timer=1..}] run scoreboard players remove @s kitpvp.venus_chill_timer 1

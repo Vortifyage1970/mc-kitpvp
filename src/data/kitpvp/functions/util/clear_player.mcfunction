@@ -1,3 +1,5 @@
+execute if entity @s[tag=kitpvp.pve_queued] run scoreboard players set @s kitpvp.pve 0
+tag @s remove kitpvp.pve_queued
 scoreboard players set @s kitpvp.frost 0
 tag @s remove kitpvp.frozen
 scoreboard players set @s kitpvp.thaw 0

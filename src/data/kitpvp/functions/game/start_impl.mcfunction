@@ -1,3 +1,5 @@
+scoreboard players set @a[tag=kitpvp.pve_queued] kitpvp.pve 0
+tag @a remove kitpvp.pve_queued
 execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 开局实现（人数检查在 game/start）；subtitle 必须在 title 之前设
 clear @a[tag=!kitpvp.in_pve] minecraft:carrot_on_a_stick{KitLobbyRod:1b}

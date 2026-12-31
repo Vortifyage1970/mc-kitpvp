@@ -6,4 +6,4 @@ execute if score #litimer kitpvp.game matches 240.. run function kitpvp:skill/li
 
 # 12 秒判定留下的"每刻半径 8 自爆"开关
 execute if score #liapoc kitpvp.game matches 1 run function kitpvp:skill/li_zhujunze/apocalypse
-execute if score #litimer kitpvp.game matches 100 at @e[tag=kitpvp.li_pig] run particle minecraft:flame ~ ~0.8 ~ 0.36 0.32 0.36 0.05 3 normal
+execute if score #litimer kitpvp.game matches 100 at @e[predicate=!kitpvp:active_arena,tag=kitpvp.li_pig] run particle minecraft:flame ~ ~0.8 ~ 0.36 0.32 0.36 0.05 3 normal
