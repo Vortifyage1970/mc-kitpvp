@@ -30,6 +30,7 @@ final class Profiles implements AutoCloseable {
             s.execute("CREATE TABLE IF NOT EXISTS grants(player TEXT,item TEXT,source TEXT,PRIMARY KEY(player,item,source))");
             s.execute("CREATE TABLE IF NOT EXISTS equipped(player TEXT,slot TEXT,item TEXT,PRIMARY KEY(player,slot))");
             s.execute("CREATE TABLE IF NOT EXISTS progress(player TEXT,goal TEXT,epoch TEXT,n INTEGER,PRIMARY KEY(player,goal))");
+            s.execute("CREATE TABLE IF NOT EXISTS kitwins(player TEXT,kit TEXT,PRIMARY KEY(player,kit))");
         } catch (SQLException e) { db.close(); throw e; }
     }
 
@@ -79,6 +80,29 @@ final class Profiles implements AutoCloseable {
         }
     }
     boolean active(UUID u) { return rounds.containsKey(u); }
+    /* 「用 N 个不同职业获胜」：按去重后的职业数判定，不是按次数。 */
+    void winKit(UUID u, String kit) throws SQLException {
+        if (!rounds.containsKey(u)) throw new IllegalArgumentException("No active match");
+        db.setAutoCommit(false);
+        try {
+            update("INSERT OR IGNORE INTO kitwins VALUES(?,?)", u, kit);
+            int n = 0;
+            try (var s = query("SELECT COUNT(*) FROM kitwins WHERE player=?", u); var r = s.executeQuery()) {
+                if (r.next()) n = r.getInt(1);
+            }
+            for (Goal g : goals) {
+                if (!"win_kit".equals(g.event())) continue;
+                update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), "all", n);
+                if (n >= g.target()) for (String item : g.rewards())
+                    update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
+            }
+            db.commit();
+        } catch (SQLException | RuntimeException e) {
+            db.rollback();
+            throw e;
+        } finally { db.setAutoCommit(true); }
+    }
+
     String run(UUID u,String op,String arg) throws SQLException {
         if (op.equals("show")) return "grants=" + rows("SELECT item||'@'||source FROM grants WHERE player=?",u)
             + " equipped=" + selected(u) + " progress=" + rows("SELECT goal||'='||n FROM progress WHERE player=?",u);

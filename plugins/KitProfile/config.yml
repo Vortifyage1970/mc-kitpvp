@@ -1,3 +1,200 @@
-# Internal IDs only. No public rewards until the catalogue is approved.
-items: []
-achievements: {}
+# KitProfile 个性化目录（成就 / 皮肤 / 称号）
+items:
+  - title.newbie
+  - title.general
+  - title.old_thing
+  - title.versatile
+  - title.perfectionist
+  - title.comeback_judge
+  - title.pengci
+  - title.hungry_wolf
+  - title.wuwo
+  - title.stand_in
+  - skin.warrior.gold_sentry
+  - skin.chaos.war_craft
+  - skin.assassin.nightwalker
+  - skin.burger.gold_manager
+
+names:
+  title:
+    newbie: 新人
+    general: 常胜将军
+    old_thing: 老东西
+    versatile: 多面手
+    perfectionist: 完美主义者
+    comeback_judge: 逆转裁判
+    pengci: 碰瓷
+    hungry_wolf: 饿狼
+    wuwo: 我无
+    stand_in: 替身使者
+  skin:
+    warrior:
+      gold_sentry: 战士 · 金色哨兵
+    chaos:
+      war_craft: 混沌战士 · 职业战争
+    assassin:
+      nightwalker: 刺客 · 夜行者
+    burger:
+      gold_manager: 汉堡小子 · 金牌店长
+
+achievements:
+  a01_first_match:
+    name: 初来乍到
+    description: 完成第一场正式对战
+    event: match_played
+    scope: lifetime
+    target: 1
+    rewards: [title.newbie]
+  a02_first_win:
+    name: 初战告捷
+    description: 获得第一场 PvP 胜利
+    event: match_win
+    scope: lifetime
+    target: 1
+    rewards: [skin.warrior.gold_sentry]
+  a03_ten_wins:
+    name: 渐入佳境
+    description: 累计获得 10 场胜利
+    event: match_win
+    scope: lifetime
+    target: 10
+    rewards: [title.general]
+  a04_hundred_matches:
+    name: 身经百战
+    description: 累计完成 100 场对战
+    event: match_played
+    scope: lifetime
+    target: 100
+    rewards: [title.old_thing]
+  a05_ten_kits:
+    name: 博采众长
+    description: 使用 10 个不同职业获胜
+    event: win_kit
+    scope: lifetime
+    target: 10
+    rewards: [title.versatile]
+  a06_forty_kits:
+    name: 职业战争
+    description: 使用 40 个不同职业获胜
+    event: win_kit
+    scope: lifetime
+    target: 40
+    rewards: [skin.chaos.war_craft]
+  a07_flawless:
+    name: 毫发无损
+    description: 一次死亡都没有并获得胜利
+    event: flawless_win
+    scope: lifetime
+    target: 1
+    rewards: [title.perfectionist]
+  a08_comeback:
+    name: 绝境翻盘
+    description: 仅剩最后一条命、对手仍有至少三条命时最终获胜
+    event: comeback_win
+    scope: lifetime
+    target: 1
+    rewards: [title.comeback_judge]
+  b01_thorns:
+    name: 以牙还牙
+    description: 通过荆棘反伤击杀玩家（任意职业）
+    event: thorns_kill
+    scope: lifetime
+    target: 1
+    rewards: [title.pengci]
+  b02_vanish:
+    name: 一击脱离
+    description: 使用刺客，在隐匿期间击杀玩家
+    event: vanish_kill
+    scope: lifetime
+    target: 1
+    rewards: [skin.assassin.nightwalker]
+  b03_blood:
+    name: 嗜血
+    description: 使用狼人，在一条命内击杀三名玩家
+    event: werewolf_life_kill3
+    scope: life
+    target: 3
+    rewards: [title.hungry_wolf]
+  b04_wuwo:
+    name: 我无
+    description: 使用斗士，在一场比赛中完成五次成长并进入强化状态
+    event: fighter_grow5
+    scope: round
+    target: 1
+    rewards: [title.wuwo]
+  b05_stand_in:
+    name: 替身攻击
+    description: 傀儡在主人倒下期间击杀玩家
+    event: puppet_kill
+    scope: lifetime
+    target: 1
+    rewards: [title.stand_in]
+  b16_mcd:
+    name: 麦门
+    description: 使用汉堡小子，在一局中制造三只汉堡兽
+    event: burger_spawn3
+    scope: round
+    target: 3
+    rewards: [skin.burger.gold_manager]
+
+# 皮肤外观：完整物品 id|纹饰材质|纹饰图案|（可选）替换头盔的玩家头颅名
+trims:
+  - "skin.warrior.gold_sentry|gold|sentry|"
+  - "skin.chaos.war_craft|gold|silence|"
+  - "skin.assassin.nightwalker|netherite|ward|"
+  - "skin.burger.gold_manager|gold|coast|麦当劳"
+
+# 职业 key -> kitpvp.kit 分数
+kits:
+  - "warrior|1"
+  - "archer|2"
+  - "tank|3"
+  - "assassin|4"
+  - "arsonist|5"
+  - "ghost|6"
+  - "fisher|7"
+  - "enderman|8"
+  - "pirate|9"
+  - "slime|10"
+  - "tamer|11"
+  - "alchemist|12"
+  - "tainted_alchemist|35"
+  - "chaos_alchemist|36"
+  - "chaos_arsonist|37"
+  - "li_general|98"
+  - "farmer|13"
+  - "werewolf|18"
+  - "bomber|19"
+  - "tainted_warrior|23"
+  - "tainted_archer|24"
+  - "tainted_tank|25"
+  - "tainted_arsonist|27"
+  - "tainted_ghost|28"
+  - "tainted_fisher|29"
+  - "tainted_tamer|30"
+  - "tainted_slime|31"
+  - "tainted_bomber|32"
+  - "tainted_enderman|33"
+  - "tainted_farmer|34"
+  - "chaos|45"
+  - "halley|69"
+  - "chaos_archer|46"
+  - "mars|70"
+  - "sun|65"
+  - "mercury|66"
+  - "venus|67"
+  - "civil|87"
+  - "li_zhujunze|88"
+  - "earth|68"
+  - "zombie|14"
+  - "pluto|71"
+  - "burger|89"
+  - "zhuzhiwu|97"
+  - "zhanshishi|77"
+  - "enchanter|15"
+  - "tainted_enchanter|99"
+  - "fighter|78"
+  - "puppeteer|80"
+  - "otto|90"
+  - "neptune|72"
+  - "uranus|73"
