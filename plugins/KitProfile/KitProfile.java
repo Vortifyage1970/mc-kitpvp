@@ -49,6 +49,13 @@ public final class KitProfile extends JavaPlugin {
             if (f.length == 2) try { kitIds.put(f[0], Integer.parseInt(f[1].trim())); } catch (NumberFormatException ignored) {}
         }
         budget = 0;
+        for (var e : skins.entrySet()) {
+            var s = e.getValue();
+            boolean ok = org.bukkit.Registry.TRIM_MATERIAL.get(NamespacedKey.minecraft(s.material())) != null
+                      && org.bukkit.Registry.TRIM_PATTERN.get(NamespacedKey.minecraft(s.pattern())) != null;
+            getLogger().info("纹饰检查 " + e.getKey() + " -> " + s.material() + "/" + s.pattern()
+                + (s.head().isEmpty() ? "" : " + 头颅:" + s.head()) + (ok ? " ✓" : " ✗ 解析不了"));
+        }
         getLogger().info("个性化目录：外观 " + items.size() + " 件，成就 " + goals.size()
             + " 条，皮肤纹饰 " + skins.size() + " 套，职业映射 " + kitIds.size() + " 个");
         getServer().getScheduler().runTaskTimer(this, this::poll, 20L, 10L);
