@@ -70,7 +70,8 @@ public final class KitProfile extends JavaPlugin {
         String rest = path.substring("profile/".length());
         try {
             switch (rest) {
-                case "begin" -> { if (!profiles.active(u)) profiles.run(u, "begin", ""); }
+                // 开局总是重开一局：上次结算时玩家若离线，内存里的旧局会残留，这里一并清掉
+                case "begin" -> profiles.run(u, "begin", "");
                 case "life" -> profiles.run(u, "life", "");
                 case "end" -> { if (profiles.active(u)) profiles.run(u, "end", ""); }
                 default -> {

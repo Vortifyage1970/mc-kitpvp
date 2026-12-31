@@ -7,8 +7,8 @@ execute unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_tri
 execute unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_pve] run tag @s add kitpvp.respawn_pending
 
 execute unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_trial] unless entity @s[tag=kitpvp.in_pve] unless entity @s[tag=kitpvp.death_immune] run scoreboard players remove @s kitpvp.lives 1
-# 个性化：真实扣命（傀儡替身会在这之前被拦下，不会走到这里）
-advancement grant @s only kitpvp:profile/life
+# 个性化：只在真正的对局里、真正扣命时上报（大厅 / 试炼 / PVE / 无敌期都不算；傀儡替身不扣命也就不触发）
+execute if score #state kitpvp.game matches 1 unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_trial] unless entity @s[tag=kitpvp.in_pve] unless entity @s[tag=kitpvp.death_immune] run advancement grant @s only kitpvp:profile/life
 
 # alive=1 守卫：防止旁观者被 /kill 时重复淘汰
 execute unless entity @s[tag=kitpvp.in_lobby] unless entity @s[tag=kitpvp.in_trial] unless entity @s[tag=kitpvp.in_pve] if score @s kitpvp.lives matches ..0 if score @s kitpvp.alive matches 1 run function kitpvp:player/eliminate
