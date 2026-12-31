@@ -194,7 +194,7 @@ achievements:
     rewards: [title.chell]
   p08_solo:
     name: 非人类
-    description: 任意职业单人通关竞技场 I
+    description: 任意职业单人通关竞技场 I（冥王星除外）
     event: pve_clear_solo
     scope: lifetime
     target: 1
