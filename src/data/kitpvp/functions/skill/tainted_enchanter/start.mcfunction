@@ -8,3 +8,4 @@ execute as @s run function kitpvp:music/all_my_people/lyric/start
 tellraw @a [{"text":"◤　","color":"light_purple"},{"text":"领域展开 ・ 坐杀博徒","color":"white","bold":true},{"text":"　◢","color":"light_purple"}]
 playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.7 1.0
 particle minecraft:end_rod ~ ~1 ~ 1.4 1.4 1.4 0.05 28
+function kitpvp:fx/jackpot

@@ -726,6 +726,7 @@ scoreboard objectives add kitpvp.li_ten_last dummy "上一刻的十连次数"
 scoreboard objectives add kitpvp.ench_hud_t dummy "HUD 标题自检计时（20 刻一次）"
 scoreboard objectives add kitpvp.ench_pending dummy "排队的剑附魔次数（拿剑时补）"
 scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层 +0.2，12 层封顶）"
+scoreboard objectives add kitpvp.draw_fx dummy
 scoreboard objectives add kitpvp.li_ten_left dummy "十连流水线：剩余拍数"
 scoreboard objectives add kitpvp.li_ten_tick dummy "十连流水线：下一拍倒计时（16=0.8秒）"
 scoreboard objectives add kitpvp.li_cd dummy "里·附魔师：抽卡共享冷却（20/200 刻）"

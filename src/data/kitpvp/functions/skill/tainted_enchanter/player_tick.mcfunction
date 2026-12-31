@@ -1,3 +1,6 @@
+# 单抽用正数记录帧，十连从 -200 递增至 0。每名玩家独立，不抢全局 schedule。
+execute if score @s kitpvp.draw_fx matches 1.. run function kitpvp:skill/tainted_enchanter/fx/single_tick
+execute if score @s kitpvp.draw_fx matches ..-1 run function kitpvp:skill/tainted_enchanter/fx/fx_ten_tick
 # 里·附魔师每刻：冷却、蛋派发、领域、临时强化
 execute if score @s kitpvp.li_cd matches 1.. run scoreboard players remove @s kitpvp.li_cd 1
 execute if score @s kitpvp.li_cd matches ..0 run function kitpvp:skill/tainted_enchanter/give_eggs
