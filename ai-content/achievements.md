@@ -1,0 +1,56 @@
+# 个性化成就系统（KitProfile）
+
+> 2026-12-31 建。数据包成就事件 → 插件计数/发奖；皮肤用「盔甲纹饰」实现。
+
+## 结构
+
+- 目录：`plugins/KitProfile/config.yml`（items / names / achievements / trims / kits）
+- 事件通道：数据包 `advancement grant @s only kitpvp:profile/ev/<事件>`，插件每 10 刻轮询，
+  读到就撤销判据再处理，所以同一个可反复触发。
+- 生命周期：`profile/begin`（开局）、`profile/life`（真实扣命）、`profile/end`（结算）。
+- 加新事件：新建 `advancements/profile/ev/<事件>.json`（impossible 判据）+ 触发点 grant + config 里写 goal。
+  **插件自动发现 `kitpvp:profile/` 下的成就，不用改 Java。**
+
+## 现有成就
+
+| 编号 | 名称 | 事件 | scope | target | 奖励 |
+|---|---|---|---|---|---|
+| A01 | 初来乍到 | match_played | lifetime | 1 | 称号 新人 |
+| A02 | 初战告捷 | match_win | lifetime | 1 | 皮肤 战士·金色哨兵 |
+| A03 | 渐入佳境 | match_win | lifetime | 10 | 称号 常胜将军 |
+| A04 | 身经百战 | match_played | lifetime | 100 | 称号 老东西 |
+| A05 | 博采众长 | win_kit | lifetime | 10 | 称号 多面手 |
+| A06 | 职业战争 | win_kit | lifetime | 40 | 皮肤 混沌战士·职业战争 |
+| A07 | 毫发无损 | flawless_win | lifetime | 1 | 称号 完美主义者 |
+| A08 | 绝境翻盘 | comeback_win | lifetime | 1 | 称号 逆转裁判 |
+| — | 以牙还牙 | thorns_kill | lifetime | 1 | 称号 碰瓷 |
+| — | 一击脱离 | vanish_kill | lifetime | 1 | 皮肤 刺客·夜行者 |
+| — | 嗜血 | werewolf_life_kill3 | life | 3 | 称号 饿狼 |
+| — | 我无 | fighter_grow5 | round | 1 | 称号 我无 |
+| — | 替身攻击 | puppet_kill | lifetime | 1 | 称号 替身使者 |
+| B16 | 麦门 | burger_spawn3 | round | 3 | 皮肤 汉堡小子·金牌店长 |
+
+`win_kit` 是特例：按 **去重后的职业数** 判定（插件 `kitwins` 表），不是按胜场次数。
+
+## 皮肤
+
+插件按 `kitpvp.kit` 分数判断「这套皮肤属于当前职业」，在开局（begin）和换装时给四件护甲写
+`Trim{材质,图案}`。纹饰表在 config 的 `trims`，格式 `物品id|材质|图案|(可选)替换头盔的头颅名`。
+
+## 触发点
+
+| 事件 | 位置 |
+|---|---|
+| match_played / match_win / flawless_win / comeback_win / win_kit | `game/end_impl` → `profile/win` |
+| thorns_kill | `player/on_death` → `profile/thorns`（4 格内有存活的地球 / 里·坦克） |
+| vanish_kill | `player/assassin_kill` 成就 → `skill/assassin/kill`（需 `assassin_hidden`） |
+| werewolf_life_kill3 | `skill/werewolf/feed`（每次击杀 +1，死了清零 = scope life） |
+| fighter_grow5 | `skill/fighter/power`（growth==5 进入强化） |
+| puppet_kill | `skill/puppeteer/credit`（记在倒下的主人头上） |
+| burger_spawn3 | `skill/burger/summon`（每次召出汉堡兽 +1，按局） |
+
+## 已知近似 / 待定
+
+- `thorns_kill` 用「贴身 + 带荆棘职业」判定，不是真正的伤害来源归因（原版不给荆棘击杀归因）。正常近战误判率很低，但理论上存在。
+- A06 的「下界合金黑金」目前只是给现有护甲上 **金色纹饰**；若要把护甲材质也换成下界合金，需要改职业装备，会影响护甲值。
+- 「汉堡兽同步调整」的具体需求待确认（是否让汉堡兽也套同款外观/头顶）。
