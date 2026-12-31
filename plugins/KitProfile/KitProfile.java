@@ -7,6 +7,10 @@ import org.bukkit.command.*;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.Bukkit;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.NamespacedKey;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -131,6 +135,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
                     profiles.run(u, "begin", "");
                     Player p = getServer().getPlayer(u);
                     if (p != null) {
+                        clearOrbit(p);
                         sessions.put(u,new Run(p));
                         applySkin(p);
                     }
@@ -168,6 +173,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
 
     @Override public void onDisable() {
         for (Player p:Bukkit.getOnlinePlayers()) {
+            clearOrbit(p);
             p.removeScoreboardTag("kitpvp.titled");
             for (String item:skins.keySet()) p.removeScoreboardTag("kitpvp."+item);
             if (titles.containsKey(p.getUniqueId())) p.playerListName(null);
@@ -264,6 +270,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
             p.playerListName(badge.append(Component.text(p.getName(),WHITE)));
 
         }
+        syncOrbit(p);
         applySkin(p);
     }
 
@@ -287,6 +294,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
     @org.bukkit.event.EventHandler
     public void quit(org.bukkit.event.player.PlayerQuitEvent e) {
         UUID u=e.getPlayer().getUniqueId();
+        clearOrbit(e.getPlayer());
         cache.remove(u); titles.remove(u); hats.remove(u);
         Run previous=sessions.get(u);
         if (previous!=null) Bukkit.getScheduler().runTaskLater(this,()->{
@@ -646,11 +654,56 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
     private boolean hidden(Player v) {
         return v.getPersistentDataContainer().has(new NamespacedKey(this,"hide_effects"),org.bukkit.persistence.PersistentDataType.BYTE);
     }
+    private static final AttributeModifier ORBIT_GUARD=new AttributeModifier(
+        UUID.fromString("32e23482-a3c2-4769-ac2d-29c400da6327"),"kitprofile.orbit",1.0,AttributeModifier.Operation.ADD_NUMBER);
+    private final Set<UUID> orbitActive=new HashSet<>();
+    private final Set<UUID> orbitPotion=new HashSet<>();
+
+    private boolean inLobby(Player p) {
+        var tags=p.getScoreboardTags();
+        return p.getGameMode()==org.bukkit.GameMode.ADVENTURE && tags.contains("kitpvp.in_lobby")
+            && !tags.contains("kitpvp.in_pve") && !tags.contains("kitpvp.in_trial") && !tags.contains("kitpvp.spectator");
+    }
+    private boolean orbit(Player p) {
+        return "effect.orbit".equals(cache.getOrDefault(p.getUniqueId(),Map.of()).get("effect")) && inLobby(p);
+    }
+    private void syncOrbit(Player p) {
+        if (!orbit(p)) { clearOrbit(p); return; }
+        UUID id=p.getUniqueId();
+        var kb=p.getAttribute(Attribute.GENERIC_KNOCKBACK_RESISTANCE);
+        if (kb!=null && orbitActive.add(id)) kb.addTransientModifier(ORBIT_GUARD);
+        var current=p.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+        if (current!=null && current.getAmplifier()>=4 &&
+                (current.getAmplifier()>4 || current.isInfinite() || current.getDuration()>12)) return;
+        if (p.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE,30,4,true,false,true)))
+            orbitPotion.add(id);
+    }
+    private void clearOrbit(Player p) {
+        UUID id=p.getUniqueId();
+        if (orbitActive.remove(id)) {
+            var kb=p.getAttribute(Attribute.GENERIC_KNOCKBACK_RESISTANCE);
+            if (kb!=null) kb.removeModifier(ORBIT_GUARD);
+        }
+        if (!orbitPotion.remove(id)) return;
+        var effect=p.getPotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+        if (effect!=null && effect.getAmplifier()==4 && !effect.isInfinite() && effect.getDuration()<=30
+                && effect.isAmbient() && !effect.hasParticles())
+            p.removePotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+    }
+    @org.bukkit.event.EventHandler(priority=org.bukkit.event.EventPriority.MONITOR,ignoreCancelled=true)
+    public void leaveLobby(org.bukkit.event.player.PlayerGameModeChangeEvent event) {
+        if (event.getNewGameMode()!=org.bukkit.GameMode.ADVENTURE) clearOrbit(event.getPlayer());
+    }
+    @org.bukkit.event.EventHandler(ignoreCancelled=true)
+    public void stopLobbyKnockback(com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent event) {
+        if (event.getEntity() instanceof Player p && orbit(p)) event.setCancelled(true);
+    }
+
     private int phase;
     private void lobbyParticles() {
         phase++;
-        var lobby=Bukkit.getOnlinePlayers().stream().filter(p->p.getScoreboardTags().contains("kitpvp.in_lobby")
-            && !p.getScoreboardTags().contains("kitpvp.in_pve") && p.getGameMode()==org.bukkit.GameMode.ADVENTURE).toList();
+        for (Player p:Bukkit.getOnlinePlayers()) syncOrbit(p);
+        var lobby=Bukkit.getOnlinePlayers().stream().filter(this::inLobby).toList();
         for (Player p:lobby) {
             String effect=cache.getOrDefault(p.getUniqueId(),Map.of()).get("effect");
             if (effect==null) continue;
@@ -784,6 +837,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
             refresh(p);
         }
         p.sendMessage(Component.text("◇ "+title+"   "+(page+1)+" / "+(last+1),GOLD));
+        if (tab.equals("effect")) p.sendMessage(Component.text("无人之境 · 在大厅获得抗性提升 V 和免击退。",GRAY));
         if (tab.equals("effect")) p.sendMessage(link(hidden(p)?"显示其他人的特效":"隐藏其他人的特效","/personal effect toggle"));
         if (size==0) p.sendMessage(Component.text("暂无"+title+"，敬请期待。",GRAY));
         var selected=profiles.selected(u);
