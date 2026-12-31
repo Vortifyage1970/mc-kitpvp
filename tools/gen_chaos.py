@@ -143,7 +143,7 @@ def item_snbt(index: int, w: dict) -> str:
         display.append("Name:'" + json.dumps({"text": w["name"], "color": w.get("name_color", "dark_purple"), "italic": False}, ensure_ascii=False) + "'")
     if w["lore"]:
         display.append("Lore:[" + ",".join(
-            "'" + json.dumps({"text": line, "color": "dark_purple", "italic": False}, ensure_ascii=False) + "'"
+            "'" + json.dumps({"text": line, "color": "gold" if w.get("gilded") else "dark_purple", "italic": False}, ensure_ascii=False) + "'"
             for line in w["lore"]) + "]")
     if display:
         body.append("display:{" + ",".join(display) + "}")
@@ -159,9 +159,13 @@ def item_snbt(index: int, w: dict) -> str:
 
 def give_block(index: int, w: dict) -> list[str]:
     item = item_snbt(index, w)
+    names = "开锋 终局 候风 水星剑 断阵 旧誓 开山 王冠 满月 大型手炮 新兵 小锤40 嗜血狼牙 风暴 归海 掘墓 授勋 百工 诅咒剑 大将军 丰收 《神学大全》".split()
+    skin = dict(w, name="职业战争 · " + names[index-1], custom=True, name_color="gold", gilded=True)
+    gilded = item_snbt(index, skin)
     # 主手空着才写主手；主手拿着别的东西（牛排、望远镜）就 give，绝不覆盖
     # 只用 give：绝不 item replace（主手可能是牛排/望远镜），也避免"先 replace 后 give"那种一次两把
-    out = ["give @s %s 1" % item,
+    out = ["execute unless entity @s[tag=kitpvp.skin.chaos.war_craft] run give @s %s 1" % item,
+           "execute if entity @s[tag=kitpvp.skin.chaos.war_craft] run give @s %s 1" % gilded,
            "scoreboard players set @s kitpvp.chaos_uses %d" % w["uses"]]
     # 三叉戟扔出去时主手已经空了，只能靠这个 tag 记住"当前这把会飞回来"
     out.append("tag @s add kitpvp.chaos_tri" if w["kind"] == "tri" else "tag @s remove kitpvp.chaos_tri")

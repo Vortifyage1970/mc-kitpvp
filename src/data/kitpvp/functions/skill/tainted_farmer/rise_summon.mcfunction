@@ -18,5 +18,6 @@ function kitpvp:util/team_join
 scoreboard players set #tf_wave kitpvp.game 240
 scoreboard players set #tf_wave2 kitpvp.game 120
 
-tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"开始一场起义","color":"dark_green","bold":true},{"text":" ❖","color":"gold","bold":true}]
+execute if entity @s[tag=kitpvp.skin.tainted_farmer.zhaoan] run tellraw @a [{"text":"✦  ","color":"gold"},{"text":"诏安令下，义军集结！","color":"light_purple","bold":true},{"text":"  ✦","color":"gold"}]
+execute unless entity @s[tag=kitpvp.skin.tainted_farmer.zhaoan] run tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"开始一场起义","color":"dark_green","bold":true},{"text":" ❖","color":"gold","bold":true}]
 execute as @a at @s run playsound minecraft:entity.evoker.prepare_summon master @s ~ ~ ~ 0.8 0.9
