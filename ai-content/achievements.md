@@ -107,6 +107,7 @@ P08 就是靠它执行 `lp user %player% permission set kitpvp.music.inhuman tru
 | 3 | izanagi | 上海アリス幻楽団 - 伊弉諾物質 | `kitpvp.music.izanagi`（legacy / h01） |
 | 4 | stattrak | 非人类（StatTrak™） | `kitpvp.music.stattrak`（legacy） |
 | 5 | hana_bourei | ヨルシカ - 花に亡霊 | `kitpvp.music.hana_bourei`（h02 测试分支） |
+| 6 | bad_apple | Alstroemeria Records - Bad Apple!! | `kitpvp.music.bad_apple`（a05 博采众长） |
 
 花に亡霊的音源来自 `out/Hana_Bourei` 的 NBS 导出，函数放在主包的 `mvpmusic/hana_bourei/`
 （namespace `kitpvp`，未改导出里的引用）；`load`/`tick` 由 `kitpvp:load` / `kitpvp:tick` 调用。
