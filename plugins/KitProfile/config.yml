@@ -6,7 +6,6 @@ items:
   - title.versatile
   - title.perfectionist
   - title.comeback_judge
-  - title.pengci
   - title.hungry_wolf
   - title.wuwo
   - title.stand_in
@@ -23,7 +22,6 @@ names:
     versatile: 多面手
     perfectionist: 完美主义者
     comeback_judge: 逆转裁判
-    pengci: 碰瓷
     hungry_wolf: 饿狼
     wuwo: 我无
     stand_in: 替身使者
@@ -94,13 +92,6 @@ achievements:
     scope: lifetime
     target: 1
     rewards: [title.comeback_judge]
-  b01_thorns:
-    name: 以牙还牙
-    description: 通过荆棘反伤击杀玩家（任意职业）
-    event: thorns_kill
-    scope: lifetime
-    target: 1
-    rewards: [title.pengci]
   b02_vanish:
     name: 一击脱离
     description: 使用刺客，在隐匿期间击杀玩家

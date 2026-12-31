@@ -116,6 +116,23 @@ public final class KitProfile extends JavaPlugin {
         }
         if (!sender.hasPermission("kitprofile.admin")) return true;
         if (args.length == 0) return false;
+        // /kitprofile progress <玩家> <成就id> <数值>：直接把某条成就的进度写到指定值（够了就发奖）
+        if (args[0].equals("progress")) {
+            if (args.length != 4) return false;
+            try {
+                var online = getServer().getPlayerExact(args[1]);
+                UUID u = online == null ? UUID.fromString(args[1]) : online.getUniqueId();
+                sender.sendMessage(profiles.setProgress(u, args[2], Integer.parseInt(args[3])));
+            } catch (NumberFormatException e) {
+                sender.sendMessage("KitProfile: 进度必须是整数");
+            } catch (IllegalArgumentException e) {
+                sender.sendMessage("KitProfile: " + e.getMessage());
+            } catch (SQLException e) {
+                getLogger().log(Level.SEVERE,"Profile progress failed",e);
+                sender.sendMessage("KitProfile storage error");
+            }
+            return true;
+        }
         if (args.length != (Set.of("begin","end","life","show").contains(args[0]) ? 2 : 3)) return false;
         try {
             var online = getServer().getPlayerExact(args[1]);

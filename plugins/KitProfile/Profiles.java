@@ -80,6 +80,26 @@ final class Profiles implements AutoCloseable {
         }
     }
     boolean active(UUID u) { return rounds.containsKey(u); }
+    /* 管理用：把某条成就的进度直接写成 n，够了就发奖 */
+    String setProgress(UUID u, String goalId, int n) throws SQLException {
+        Goal g = null;
+        for (Goal x : goals) if (x.id().equals(goalId)) { g = x; break; }
+        if (g == null) throw new IllegalArgumentException("Unknown goal: " + goalId);
+        int value = Math.max(0, n);
+        db.setAutoCommit(false);
+        try {
+            String epoch = g.scope().equals("lifetime") ? "all" : "manual";
+            update("INSERT INTO progress VALUES(?,?,?,?) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), epoch, value);
+            if (value >= g.target()) for (String item : g.rewards())
+                update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
+            db.commit();
+            return "OK " + g.id() + " = " + value + "/" + g.target();
+        } catch (SQLException | RuntimeException e) {
+            db.rollback();
+            throw e;
+        } finally { db.setAutoCommit(true); }
+    }
+
     /* 「用 N 个不同职业获胜」：按去重后的职业数判定，不是按次数。 */
     void winKit(UUID u, String kit) throws SQLException {
         if (!rounds.containsKey(u)) throw new IllegalArgumentException("No active match");

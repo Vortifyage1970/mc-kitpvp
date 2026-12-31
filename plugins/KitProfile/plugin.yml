@@ -7,7 +7,7 @@ commands:
     description: 个性化与成就
   kitprofile:
     permission: kitprofile.admin
-    usage: /kitprofile <show|grant|revoke|equip|clear|begin|life|end|event> <player|uuid> [id]
+    usage: /kitprofile <show|grant|revoke|equip|clear|begin|life|end|event|progress> <player|uuid> [id] [n]
 permissions:
   kitprofile.admin:
     default: op
