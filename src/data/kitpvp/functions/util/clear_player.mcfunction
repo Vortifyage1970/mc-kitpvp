@@ -158,6 +158,7 @@ attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000
 # Notch 模式的 +10 攻击（不存在时静默失败）
 attribute @s minecraft:generic.attack_damage modifier remove 00000000-0000-0000-0000-000000000077
 
+execute unless entity @s[tag=kitpvp.in_pve] run function kitpvp:pve/bonus_clear
 attribute @s minecraft:generic.max_health base set 20
 attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000-0000-000000007801
 attribute @s minecraft:generic.movement_speed base set 0.1

@@ -19,6 +19,8 @@ tag @s remove kitpvp.spectator
 gamemode survival @s
 effect clear @s
 function kitpvp:player/restore_passives
+function kitpvp:pve/bonus_clear
+execute if entity @s[tag=kitpvp.bonus_on] if score #bonus_count kitpvp.game matches 1..2 run function kitpvp:pve/bonus_give
 effect give @s minecraft:instant_health 1 5 true
 effect give @s minecraft:saturation 1 5 true
 scoreboard players set @s kitpvp.lives 1

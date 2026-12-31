@@ -7,6 +7,7 @@ scoreboard players set #pve_timer kitpvp.game 0
 scoreboard players set #pve_left kitpvp.game 0
 scoreboard players set #pve_top kitpvp.game 0
 kill @e[tag=kitpvp.wave_unit,tag=!kitpvp.pve_mob,type=!minecraft:player]
+kill @e[type=minecraft:item,nbt={Item:{tag:{KitArenaBonus:1b}}}]
 kill @e[tag=kitpvp.pve_mob]
 bossbar set kitpvp:pve players
 bossbar set kitpvp:pve visible false

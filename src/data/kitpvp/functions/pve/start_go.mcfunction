@@ -12,6 +12,8 @@ scoreboard players set #pve_spot kitpvp.game 0
 scoreboard players set #pve_top kitpvp.game 0
 
 # 进场：保留背包（他们在大厅选好的职业装备），摘掉大厅状态
+# 入场会逐人移除排队标记，先快照最终人数。
+execute store result score #bonus_count kitpvp.game if entity @a[tag=kitpvp.pve_queued]
 execute as @a[tag=kitpvp.pve_queued] run function kitpvp:pve/enter_one
 
 tag @a[tag=kitpvp.in_pve] remove kitpvp.retry_solo
