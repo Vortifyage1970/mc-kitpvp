@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>坐杀博徒 · 歌词打轴</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1000px;background:#111018;color:#eeeaf8;font:15px/1.5 'Microsoft YaHei',sans-serif}
+button,input,select{font:inherit;color:inherit;background:#292636;border:1px solid #433e52;border-radius:7px;padding:7px 12px}
+button{cursor:pointer}button:hover{background:#433756}button:disabled{opacity:.5;cursor:wait}
+.primary{background:#d9baff;color:#241739;font-weight:bold}.primary:hover{background:#eddcff}
+h1{margin:0;font-size:22px}header,.bar,.tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+small,#status,.muted{color:#b5abc7;font-size:13px}.spacer{flex:1}
+section{position:sticky;top:0;background:#111018;padding:12px 0;z-index:1}
+.panel{background:#201d2d;border:1px solid #39344b;border-radius:14px;padding:16px}
+#cue{font-size:21px;color:#f1d6ff;text-align:center;min-height:36px;overflow-wrap:anywhere}
+#pos,.time,#next{font:15px Consolas,monospace;color:#9ce3d7}#seek{width:100%;accent-color:#dbadff;margin:10px 0;padding:0}
+.tools{margin:12px 0 0}.row{display:grid;grid-template-columns:42px 92px 1fr 50px 50px 50px 42px;gap:6px;padding:6px;border-left:3px solid transparent}
+.row.active{background:#1d3134}.row.next{border-left-color:#d9baff;background:#342742}
+.row input{width:100%;min-width:0;background:#17151f;padding:6px}.row button{padding:5px}.row .time{text-align:center}
+#status{margin-top:9px;min-height:20px;overflow-wrap:anywhere}#status.error{color:#ffae9b}
+@media(max-width:700px){body{padding:8px}.row{grid-template-columns:30px 80px 1fr 35px 35px 35px 30px;gap:2px}.row button{font-size:12px}button{padding:6px}section{position:static}}
+</style>
+<header><div><h1>坐杀博徒 · 歌词打轴</h1><small>ALL MY PEOPLE　/　音符盒版　·　20 TPS</small></div>
+<span class="spacer"></span><button id="download">导出 LRC</button><button id="save" class="primary">保存到数据包</button></header>
+<section><div class="panel">
+<div id="cue">♪</div>
+<input id="seek" type="range" min="0" step="1" value="0" aria-label="播放位置">
+<div class="bar"><span id="pos"></span><button id="play" disabled>播放</button><button id="back">退 2 秒</button>
+<select id="rate" aria-label="倍速"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option></select>
+<span class="spacer"></span><span id="next"></span><button id="tap" class="primary">打点 ↵</button></div>
+<div id="status">正在读取本机音色…</div></div>
+<div class="tools"><button id="add">＋ 插入一句</button><button id="undo">撤销</button><button id="earlier">全曲 −50 ms</button><button id="later">全曲 +50 ms</button>
+<span class="spacer"></span><small>空格 播放 / 暂停　·　回车 记录并跳到下一句</small></div></section>
+<small>点行号选定下一句，点 ▶ 从这句前 1 秒试听。时间单位为秒，− / + 微调一刻。保存只修改本地文件。</small>
+<div id="rows"></div>
+<script>
+'use strict';
+const data=/*DATA*/, $=id=>document.getElementById(id);
+let rows=data.rows, next=0, historyStack=[], buffer, ctx, source, anchor=0, offset=0, dirty=false;
+const limit=data.limit, duration=limit+750;
+$('seek').max=duration;
+const fmt=ms=>(ms/1000).toFixed(3);
+function status(s,error=false){$('status').textContent=s;$('status').className=error?'error':''}
+function record(){historyStack.push(JSON.stringify([rows,next]));if(historyStack.length>150)historyStack.shift();dirty=true}
+function btn(text,cb,title){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{b.blur();cb()};b.title=title;return b}
+function input(value,cb,cls){const el=document.createElement('input');el.value=value;el.className=cls;el.onchange=()=>cb(el);el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();el.blur()}};return el}
+function draw(){
+ const box=$('rows');box.replaceChildren();
+ rows.forEach(([t,text],i)=>{
+  const r=document.createElement('div');r.className='row';
+  function adjust(delta){record();rows[i][0]=Math.max(0,Math.min(limit,t+delta));draw()}
+  r.append(btn(i+1,()=>{next=i;highlight()},'下一次打点覆盖这句'),
+   input(fmt(t),el=>{const v=Math.round(Number(el.value)*1000);if(!el.value.trim()||!Number.isFinite(v)||v<0||v>limit){el.value=fmt(t);status('时间应在 0 到 '+fmt(limit)+' 秒之间',true);return}adjust(v-t)},'time'),
+   input(text,el=>{record();rows[i][1]=el.value;draw()},'words'),
+   btn('−',()=>adjust(-50),'提前 50 ms'),btn('+',()=>adjust(50),'推迟 50 ms'),
+   btn('▶',()=>{next=i;highlight();start(Math.max(0,t-1000))},'从前一秒试听'),
+   btn('×',()=>{record();rows.splice(i,1);if(i<next)next--;draw()},'删除本句'));
+  box.append(r);
+ });highlight()
+}
+function highlight(){
+ [...$('rows').children].forEach((el,i)=>el.classList.toggle('next',i===next));
+ $('next').textContent=next>=rows.length?'已到末句':'下一句 '+(next+1)+' / '+rows.length;
+}
+function now(){return source?Math.min(duration,offset+(ctx.currentTime-anchor)*1000*source.playbackRate.value):offset}
+function pause(){offset=now();if(source){source.onended=null;source.stop();source=null}$('play').textContent='播放'}
+async function start(ms){
+ if(!buffer)return;
+ pause();await ctx.resume();offset=ms>=duration?0:ms;
+ source=ctx.createBufferSource();source.buffer=buffer;source.playbackRate.value=Number($('rate').value);
+ source.connect(ctx.destination);source.onended=()=>{source=null;offset=duration;$('play').textContent='播放'};
+ anchor=ctx.currentTime;source.start(0,offset/1000);$('play').textContent='暂停'
+}
+function seek(ms){if(source)start(ms);else offset=ms}
+$('play').onclick=()=>source?pause():start(offset);
+$('seek').oninput=e=>seek(Number(e.target.value));
+$('back').onclick=()=>seek(Math.max(0,now()-2000));
+$('rate').onchange=()=>{if(source)start(now())};
+$('tap').onclick=()=>{
+ if(next>=rows.length){status('已到末句，点行号可重新打点');return}
+ record();rows[next++][0]=Math.min(limit,Math.round(now()));draw();
+ const el=$('rows').children[next];if(el&&el.getBoundingClientRect().bottom>innerHeight-40)el.scrollIntoView({block:'center'});
+};
+$('add').onclick=()=>{record();rows.splice(next,0,[Math.min(limit,Math.round(now())), '']);draw();$('rows').children[next].querySelector('.words').focus()};
+$('undo').onclick=()=>{if(historyStack.length){[rows,next]=JSON.parse(historyStack.pop());dirty=true;draw()}};
+function shift(delta){if(rows.some(([t])=>t+delta<0||t+delta>limit))return status('偏移后有歌词超出播放范围',true);record();rows.forEach(row=>row[0]+=delta);draw()}
+$('earlier').onclick=()=>shift(-50);$('later').onclick=()=>shift(50);
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('.time,.words,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ const button={Space:'play',Enter:'tap',ArrowLeft:'back'}[e.code];
+ if(button){e.preventDefault();if(!e.repeat)$(button).click()}
+});
+$('download').onclick=()=>{
+ const text=rows.map(([t,s])=>'[00:'+fmt(t).padStart(6,'0')+'] '+s).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+ a.download='all_my_people.lrc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('save').onclick=async()=>{
+ const snapshot=JSON.stringify(rows);$('save').disabled=true;
+ try{
+  const res=await fetch('/save',{method:'POST',headers:{'X-Lyric-Key':data.token,'Content-Type':'application/json'},body:snapshot});
+  const r=await res.json();if(!res.ok)throw Error(r.error);
+  dirty=snapshot!==JSON.stringify(rows);status('歌词和播报函数已保存，备份在 '+r.backup)
+ }catch(err){status('未保存 · '+err.message,true)}finally{$('save').disabled=false}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+function frame(){
+ const ms=now();$('seek').value=ms;$('pos').textContent=fmt(ms)+' / '+fmt(limit);
+ let at=-1;rows.forEach(([t],i)=>{if(t<=ms)at=i});
+ $('cue').textContent=at<0?'♪':rows[at][1];
+ [...$('rows').children].forEach((el,i)=>el.classList.toggle('active',i===at));
+ requestAnimationFrame(frame)
+}
+async function prepare(){
+ ctx=new AudioContext();
+ const mix=new OfflineAudioContext(1,Math.ceil(duration*44.1),44100);
+ const loaded={};
+ for(const [name,b64] of Object.entries(data.samples)){
+  try{loaded[name]=await mix.decodeAudioData(Uint8Array.from(atob(b64),s=>s.charCodeAt(0)).buffer)}catch{}
+ }
+ const master=mix.createDynamicsCompressor();master.connect(mix.destination);
+ for(const [t,key,vol,pitch] of data.notes){
+  const gain=mix.createGain(),when=t/1000;gain.connect(master);
+  if(loaded[key]){
+   const n=mix.createBufferSource();n.buffer=loaded[key];n.playbackRate.value=pitch;
+   gain.gain.value=vol*.65;n.connect(gain);n.start(when)
+  }else{
+   const n=mix.createOscillator();n.frequency.value=pitch*({basedrum:70,bass:110,didgeridoo:98,flute:740,snare:230,harp:370}[key]||370);
+   gain.gain.setValueAtTime(vol*.18,when);gain.gain.exponentialRampToValueAtTime(.0001,when+.2);
+   n.connect(gain);n.start(when);n.stop(when+.21)
+  }
+ }
+ buffer=await mix.startRendering();$('play').disabled=false;
+ status(Object.keys(loaded).length===6?'已加载六种原版音色 · 播放到唱词开始时按回车，按错可撤销。':'部分音色使用合成音替代，节奏不变。')
+}
+draw();frame();prepare().catch(err=>status('音频初始化失败 · '+err.message,true))
+</script></html>

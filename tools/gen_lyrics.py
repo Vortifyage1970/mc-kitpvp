@@ -55,24 +55,35 @@ def main():
     if a.clip_start < 0:
         ap.error("--clip-start must be non-negative")
     items = parse(p, 0)
-    # 141 score units per server tick. Last note is 2040 * 80.
+    try:
+        result = render(items, a.clip_start, a.offset, a.prefix, a.color)
+    except ValueError as exc:
+        ap.error(str(exc))
+    OUTDIR.mkdir(parents=True, exist_ok=True)
+    wr(OUTDIR / "tick.mcfunction", result)
+    print(result.count("run tellraw"), "cues")
+
+
+SPEED = 141
+LAST = 2040 * 80
+
+
+def render(items, clip_start=0, offset=0, prefix="♪ ", color="light_purple"):
     cues = []
     for sec, text in items:
-        if sec < a.clip_start or not text or text == "-":
+        if sec < clip_start or not text or text == "-":
             continue
-        score = max(1, round((sec - a.clip_start + a.offset) * 2820))
-        if score > 163200:
+        score = max(1, round((sec - clip_start + offset) * SPEED * 20))
+        if score > LAST:
             continue
-        comp = {"text": a.prefix + text + " ♪", "color": a.color, "bold": True}
+        comp = {"text": prefix + text + " ♪", "color": color, "bold": True}
         cues.append(f"execute if score @s nbs_allmypeopl matches {score}.. "
                     f"if score #prev nbs_allmypeopl matches ..{score-1} run tellraw @a "
                     + json.dumps(comp, ensure_ascii=False, separators=(",", ":")))
     if not cues:
-        ap.error("No lyrics in the selected clip")
-    OUTDIR.mkdir(parents=True, exist_ok=True)
+        raise ValueError("No lyrics in the selected clip")
     cues.append("scoreboard players operation #prev nbs_allmypeopl = @s nbs_allmypeopl")
-    wr(OUTDIR / "tick.mcfunction", "\n".join(cues))
-    print(len(cues)-1, "cues")
+    return "\n".join(cues) + "\n"
 
 
 if __name__ == "__main__":
