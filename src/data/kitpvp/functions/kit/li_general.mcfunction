@@ -12,7 +12,7 @@ item replace entity @s armor.feet with minecraft:leather_boots{Unbreakable:1b,di
 item replace entity @s weapon.mainhand with minecraft:iron_sword{Unbreakable:1b,display:{Name:'{"text":"小刀"}'},AttributeModifiers:[{AttributeName:"minecraft:generic.attack_damage",Name:"kitpvp.lg_sword_damage",Amount:3.0,Operation:0,UUID:[I;98,0,0,1],Slot:"mainhand"},{AttributeName:"minecraft:generic.attack_speed",Name:"kitpvp.lg_sword_speed",Amount:-2.8,Operation:0,UUID:[I;98,0,0,2],Slot:"mainhand"},{AttributeName:"minecraft:generic.movement_speed",Name:"kitpvp.lg_sword_move",Amount:0.15,Operation:1,UUID:[I;98,0,0,3],Slot:"mainhand"}]}
 
 give @s minecraft:cooked_mutton 24
-give @s minecraft:arrow 2
+give @s minecraft:arrow 3
 
 tag @s add kitpvp.selected
 function kitpvp:skill/li_general/give_bow
