@@ -26,12 +26,14 @@ public final class KitProfile extends JavaPlugin {
         for (String id : section.getKeys(false)) {
             var g = Objects.requireNonNull(section.getConfigurationSection(id));
             goals.add(new Profiles.Goal(id,g.getString("event",""),g.getString("scope",""),
-                g.getInt("target"),g.getStringList("rewards")));
+                g.getInt("target"),g.getStringList("rewards"),g.getStringList("commands")));
         }
         try {
             Class.forName("org.sqlite.JDBC");
             profiles = new Profiles("jdbc:sqlite:" + getDataFolder().toPath().resolve("profiles.db"),
-                new HashSet<>(items),goals);
+                new HashSet<>(items),goals,
+                cmd -> getServer().getScheduler().runTask(this,
+                    () -> getServer().dispatchCommand(getServer().getConsoleSender(), cmd)));
         } catch (Exception e) { throw new IllegalStateException("Cannot open profiles",e); }
         // 自动发现数据包里所有 kitpvp:profile/* 成就，加事件只改数据包，不用改这里
         for (var it = Bukkit.advancementIterator(); it.hasNext(); ) {

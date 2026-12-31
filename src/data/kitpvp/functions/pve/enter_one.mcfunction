@@ -4,6 +4,7 @@ scoreboard players set @s kitpvp.pve 1
 scoreboard players add #pve_top kitpvp.game 1
 tag @s add kitpvp.in_pve
 tag @s add kitpvp.pve_fighting
+advancement grant @s only kitpvp:profile/begin
 tag @s remove kitpvp.pve_dead
 tag @s remove kitpvp.pve_queued
 tag @s remove kitpvp.in_lobby

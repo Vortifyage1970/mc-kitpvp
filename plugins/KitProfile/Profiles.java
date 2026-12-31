@@ -4,11 +4,12 @@ import java.sql.*;
 import java.util.*;
 
 final class Profiles implements AutoCloseable {
-    record Goal(String id, String event, String scope, int target, List<String> rewards) {}
+    record Goal(String id, String event, String scope, int target, List<String> rewards, List<String> commands) {}
     private final Connection db;
     private final Set<String> items;
     private final List<Goal> goals;
     private final Map<UUID,String> rounds = new HashMap<>();
+    private final java.util.function.Consumer<String> runner;
 
     static String slot(String item) {
         if (!item.matches("(skin[.][a-z0-9_]+|title|effect)[.][a-z0-9_]+"))
@@ -16,14 +17,15 @@ final class Profiles implements AutoCloseable {
         return item.substring(0, item.lastIndexOf('.'));
     }
 
-    Profiles(String url, Set<String> items, List<Goal> goals) throws SQLException {
+    Profiles(String url, Set<String> items, List<Goal> goals, java.util.function.Consumer<String> runner) throws SQLException {
         this.items = Set.copyOf(items);
         this.goals = List.copyOf(goals);
+        this.runner = runner;
         items.forEach(Profiles::slot);
         for (Goal g : goals)
             if (!g.id.matches("[a-z0-9_]+") || !g.event.matches("[a-z0-9_]+")
                 || !Set.of("round","life","lifetime").contains(g.scope) || g.target < 1
-                || g.rewards.isEmpty() || !items.containsAll(g.rewards))
+                || (g.rewards.isEmpty() && g.commands.isEmpty()) || !items.containsAll(g.rewards))
                 throw new IllegalArgumentException("Invalid goal: " + g.id);
         db = DriverManager.getConnection(url);
         try (Statement s = db.createStatement()) {
@@ -62,6 +64,16 @@ final class Profiles implements AutoCloseable {
             if (owns(u,item)) result.put(slot(item),item);
         return Map.copyOf(result);
     }
+    /* 发奖：物品进 grants 表；命令型奖励（如 LuckPerms 权限）下一刻以控制台执行 */
+    private void award(UUID u, Goal g) throws SQLException {
+        for (String item : g.rewards()) update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
+        if (g.commands().isEmpty()) return;
+        String name = org.bukkit.Bukkit.getOfflinePlayer(u).getName();
+        if (name == null) return;
+        for (String raw : g.commands())
+            runner.accept(raw.replace("%player%", name).replace("%uuid%", u.toString()));
+    }
+
     private void reset(UUID u,boolean lifeOnly) throws SQLException {
         for (Goal g : goals)
             if (g.scope.equals("life") || (!lifeOnly && g.scope.equals("round")))
@@ -75,8 +87,7 @@ final class Profiles implements AutoCloseable {
             update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=CASE WHEN epoch=excluded.epoch THEN n+1 ELSE 1 END,epoch=excluded.epoch WHERE n<?",
                 u,g.id,epoch,g.target);
             if (!rows("SELECT goal FROM progress WHERE player=? AND goal=? AND n=?",u,g.id,g.target).isEmpty())
-                for (String item : g.rewards)
-                    update("INSERT OR IGNORE INTO grants VALUES(?,?,?)",u,item,g.id);
+                award(u,g);
         }
     }
     boolean active(UUID u) { return rounds.containsKey(u); }
@@ -90,8 +101,7 @@ final class Profiles implements AutoCloseable {
         try {
             String epoch = g.scope().equals("lifetime") ? "all" : "manual";
             update("INSERT INTO progress VALUES(?,?,?,?) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), epoch, value);
-            if (value >= g.target()) for (String item : g.rewards())
-                update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
+            if (value >= g.target()) award(u, g);
             db.commit();
             return "OK " + g.id() + " = " + value + "/" + g.target();
         } catch (SQLException | RuntimeException e) {
@@ -113,8 +123,7 @@ final class Profiles implements AutoCloseable {
             for (Goal g : goals) {
                 if (!"win_kit".equals(g.event())) continue;
                 update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), "all", n);
-                if (n >= g.target()) for (String item : g.rewards())
-                    update("INSERT OR IGNORE INTO grants VALUES(?,?,?)", u, item, g.id());
+                if (n >= g.target()) award(u, g);
             }
             db.commit();
         } catch (SQLException | RuntimeException e) {

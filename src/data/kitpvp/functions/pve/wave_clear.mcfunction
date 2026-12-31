@@ -1,3 +1,5 @@
+# 个性化成就：通关第一波
+execute if score #pve_wave kitpvp.game matches 1 as @a[tag=kitpvp.in_pve] run advancement grant @s only kitpvp:profile/ev/pve_wave1
 # 一波清干净
 execute if score #pve_wave kitpvp.game matches 8.. run function kitpvp:pve/win
 execute if score #pve_wave kitpvp.game matches ..7 run scoreboard players set #pve kitpvp.game 2

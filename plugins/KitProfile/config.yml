@@ -9,6 +9,13 @@ items:
   - title.hungry_wolf
   - title.wuwo
   - title.stand_in
+  - title.challenger
+  - title.parrotcraft
+  - title.butcher
+  - title.bomber
+  - title.intellectual
+  - title.chell
+  - skin.tainted_farmer.zhaoan
   - skin.warrior.gold_sentry
   - skin.chaos.war_craft
   - skin.assassin.nightwalker
@@ -25,6 +32,12 @@ names:
     hungry_wolf: 饿狼
     wuwo: 我无
     stand_in: 替身使者
+    challenger: 挑战者
+    parrotcraft: 鹦鹉操术
+    butcher: 屠夫
+    bomber: 炸弹人
+    intellectual: 知识分子
+    chell: Chell
   skin:
     warrior:
       gold_sentry: 战士 · 金色哨兵
@@ -34,6 +47,8 @@ names:
       nightwalker: 刺客 · 夜行者
     burger:
       gold_manager: 汉堡小子 · 金牌店长
+    tainted_farmer:
+      zhaoan: 里·农夫 · 诏安
 
 achievements:
   a01_first_match:
@@ -128,12 +143,72 @@ achievements:
     target: 3
     rewards: [skin.burger.gold_manager]
 
+  p01_wave1:
+    name: 挑战者
+    description: 通关竞技场 I 的第一波
+    event: pve_wave1
+    scope: lifetime
+    target: 1
+    rewards: [title.challenger]
+  p02_clear:
+    name: 诏安
+    description: 任意职业通关竞技场 I
+    event: pve_clear
+    scope: lifetime
+    target: 1
+    rewards: [skin.tainted_farmer.zhaoan]
+  p03_pluto:
+    name: 鹦鹉操术
+    description: 用冥王星通关竞技场 I
+    event: pve_clear_pluto
+    scope: lifetime
+    target: 1
+    rewards: [title.parrotcraft]
+  p04_ghost:
+    name: 屠夫
+    description: 用里幽灵通关竞技场 I
+    event: pve_clear_ghost
+    scope: lifetime
+    target: 1
+    rewards: [title.butcher]
+  p05_arsonist:
+    name: 炸弹人
+    description: 用表 / 里炸弹兵通关竞技场 I
+    event: pve_clear_arsonist
+    scope: lifetime
+    target: 1
+    rewards: [title.bomber]
+  p06_enchanter:
+    name: 知识分子
+    description: 用附魔师通关竞技场 I
+    event: pve_clear_enchanter
+    scope: lifetime
+    target: 1
+    rewards: [title.intellectual]
+  p07_enderman:
+    name: Chell
+    description: 用表 / 里末影人通关竞技场 I
+    event: pve_clear_enderman
+    scope: lifetime
+    target: 1
+    rewards: [title.chell]
+  p08_solo:
+    name: 非人类
+    description: 任意职业单人通关竞技场 I
+    event: pve_clear_solo
+    scope: lifetime
+    target: 1
+    rewards: []
+    commands:
+      - "lp user %player% permission set kitpvp.music.inhuman true"
+
 # 皮肤外观：完整物品 id|纹饰材质|纹饰图案|（可选）替换头盔的玩家头颅名
 trims:
   - "skin.warrior.gold_sentry|gold|sentry|"
   - "skin.chaos.war_craft|gold|silence|"
   - "skin.assassin.nightwalker|netherite|ward|"
   - "skin.burger.gold_manager|gold|coast|麦当劳"
+  - "skin.tainted_farmer.zhaoan|amethyst|silence|"
 
 # 职业 key -> kitpvp.kit 分数
 kits:
