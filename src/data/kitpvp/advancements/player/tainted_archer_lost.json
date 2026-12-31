@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "pickup": {
+      "trigger": "minecraft:thrown_item_picked_up_by_entity",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:bow"
+          ],
+          "nbt": "{KitTaintedBow:1b}"
+        },
+        "entity": {
+          "type": "minecraft:player"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pickup"
+    ]
+  ],
+  "rewards": {
+    "function": "kitpvp:skill/tainted_archer/lost"
+  }
+}
