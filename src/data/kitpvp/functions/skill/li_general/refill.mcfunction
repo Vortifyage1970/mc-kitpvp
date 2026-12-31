@@ -13,3 +13,4 @@ playsound minecraft:item.crossbow.loading_end master @s ~ ~ ~ 0.8 1.3
 
 # 冷却 600 刻（30 秒）必须写在最后一行，否则同函数里靠它判定的行全被自己拦死
 scoreboard players set @s kitpvp.li_reload 600
+tag @s add kitpvp.li_reload_cd
