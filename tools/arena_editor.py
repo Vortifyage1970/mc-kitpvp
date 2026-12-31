@@ -267,6 +267,9 @@ def compile_pack(waves):
         put(f"script/{i}", events+[ready+f"run function kitpvp:pve/finish/{i}"])
         finish = ["function kitpvp:pve/win"] if i == n else [
             "scoreboard players set #pve kitpvp.game 2", f"scoreboard players set #pve_timer kitpvp.game {w['rest']}"]
+        # 目标波中的非目标潜影贝只负责本波干扰，过关时连同飞行中的潜影弹一起回收。
+        if w["rule"] == "target" and any(g["mob"] == "vanilla_shulker" and not g["target"] for g in w["groups"]):
+            finish.insert(0, "function kitpvp:pve/clear_shells")
         if i == 1:
             finish.insert(0, "execute as @a[tag=kitpvp.in_pve] run advancement grant @s only kitpvp:profile/ev/pve_wave1")
         if i < n and w["rule"] == "clear":
