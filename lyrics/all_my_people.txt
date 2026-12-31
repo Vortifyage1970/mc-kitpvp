@@ -1,14 +1,24 @@
-# Clip starts around 01:30. Partial chorus cues, not a full transcript.
-# Reference timings https://www.lyricdown.com/lrc/manilla-maniacs-all-my-people-9263919
-# python tools/gen_lyrics.py your-file.lrc --clip-start 90
-[00:01.83] Thank all my people
-[00:03.58] Dancing as I sing
-[00:09.12] All my people
-[00:31.66] All my people
-[00:33.36] All my people
-[00:38.99] All my people
-[00:40.94] All my people
-[00:46.48] All my people
-[00:48.22] All my people
-[00:53.95] All my people
-[00:55.83] All my people
+# 手动打轴，时间相对于领域音乐开始，不再减去原曲片头。
+# python tools/gen_lyrics.py
+[00:00.050] Thank all my people
+[00:01.900] Dancing as I sing
+[00:03.900] Everybody's moving to the rhythm that I bring
+[00:07.300] Sing all my people dancing as I sing
+[00:11.000] Everybody's moving to the rhythm that I bring
+[00:14.500] I'm watching you dancing
+[00:16.000] I'm out of control
+[00:18.000] Cause I see right through me. He's staring into my soul
+[00:21.500] Oh, whoa, oh, whoa, oh~
+[00:24.800] And all the people you knew they didn't know about you
+[00:29.000] All my people
+[00:31.000] All my people
+[00:33.000] Know everything about you
+[00:36.000] But all my people
+[00:38.400] All my people
+[00:40.500] Didn't know that I mean to you
+[00:43.700] All my people
+[00:45.500] All my people
+[00:48.000] Know everything about you
+[00:50.800] But all my people
+[00:53.000] All my people
+[00:55.000] Know everything about you
