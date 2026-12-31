@@ -1,0 +1,12 @@
+tellraw @s {"text": "▶ 冲撞", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/impact"}}
+tellraw @s {"text": "▶ 海潮", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/tide"}}
+tellraw @s {"text": "▶ 制冷范围", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/cold"}}
+tellraw @s {"text": "▶ 大奖", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/jackpot"}}
+tellraw @s {"text": "▶ 耀斑", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/flare"}}
+tellraw @s {"text": "▶ 黑子", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/spot"}}
+tellraw @s {"text": "▶ 失重", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/lift"}}
+tellraw @s {"text": "▶ 跟踪炸弹", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/warning"}}
+tellraw @s {"text": "▶ 魂石", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/soul"}}
+tellraw @s {"text": "▶ 枪口", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/muzzle"}}
+tellraw @s {"text": "▶ 橙门", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/portal_a"}}
+tellraw @s {"text": "▶ 蓝门", "color": "aqua", "clickEvent": {"action": "run_command", "value": "/function kitpvp:debug/fx/portal_b"}}

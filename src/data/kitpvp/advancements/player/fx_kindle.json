@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:player"
+            },
+            "source_entity": {
+              "type": "minecraft:player",
+              "equipment": {
+                "mainhand": {
+                  "items": [
+                    "minecraft:wooden_sword"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/kindle"
+  }
+}

@@ -1,0 +1,16 @@
+particle minecraft:electric_spark ~4.00 ~0.35 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~3.70 ~0.35 ~1.53 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~2.83 ~0.35 ~2.83 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~1.53 ~0.35 ~3.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~0.00 ~0.35 ~4.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-1.53 ~0.35 ~3.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-2.83 ~0.35 ~2.83 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-3.70 ~0.35 ~1.53 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-4.00 ~0.35 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-3.70 ~0.35 ~-1.53 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-2.83 ~0.35 ~-2.83 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-1.53 ~0.35 ~-3.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~-0.00 ~0.35 ~-4.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~1.53 ~0.35 ~-3.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~2.83 ~0.35 ~-2.83 0.04 0.04 0.04 0 1 normal
+particle minecraft:electric_spark ~3.70 ~0.35 ~-1.53 0.04 0.04 0.04 0 1 normal

@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "direct_entity": {
+              "type": "minecraft:trident"
+            },
+            "source_entity": {
+              "type": "minecraft:player",
+              "nbt": "{Tags:[\"kitpvp.selected\"]}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/trident"
+  }
+}

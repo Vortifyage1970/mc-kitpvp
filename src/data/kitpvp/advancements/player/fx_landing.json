@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:fall_from_height",
+      "conditions": {
+        "distance": {
+          "y": {
+            "min": 4
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/landing"
+  }
+}

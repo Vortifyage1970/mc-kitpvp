@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:parrot",
+          "nbt": "{Tags:[\"kitpvp.pluto_parrot\"]}"
+        },
+        "damage": {
+          "taken": {
+            "min": 0.001
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/parrot"
+  }
+}

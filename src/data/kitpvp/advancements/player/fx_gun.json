@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:shot_crossbow",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:crossbow"
+          ],
+          "nbt": "{KitNeptuneGun:1b}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/gun"
+  }
+}

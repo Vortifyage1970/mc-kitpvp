@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "taken": {
+            "min": 0.001
+          },
+          "type": {
+            "tags": [
+              {
+                "id": "kitpvp:thorns",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/thorns"
+  }
+}

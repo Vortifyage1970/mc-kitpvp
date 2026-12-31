@@ -1,0 +1,16 @@
+particle minecraft:flame ~2.80 ~0.15 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~2.59 ~0.15 ~1.07 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~1.98 ~0.15 ~1.98 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~1.07 ~0.15 ~2.59 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~0.00 ~0.15 ~2.80 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-1.07 ~0.15 ~2.59 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-1.98 ~0.15 ~1.98 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-2.59 ~0.15 ~1.07 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-2.80 ~0.15 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-2.59 ~0.15 ~-1.07 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-1.98 ~0.15 ~-1.98 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-1.07 ~0.15 ~-2.59 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~-0.00 ~0.15 ~-2.80 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~1.07 ~0.15 ~-2.59 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~1.98 ~0.15 ~-1.98 0.04 0.04 0.04 0 1 normal
+particle minecraft:flame ~2.59 ~0.15 ~-1.07 0.04 0.04 0.04 0 1 normal

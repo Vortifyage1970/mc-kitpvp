@@ -1,0 +1,12 @@
+particle minecraft:squid_ink ~1.70 ~0.7 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~1.47 ~0.7 ~0.85 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~0.85 ~0.7 ~1.47 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~0.00 ~0.7 ~1.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-0.85 ~0.7 ~1.47 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-1.47 ~0.7 ~0.85 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-1.70 ~0.7 ~0.00 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-1.47 ~0.7 ~-0.85 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-0.85 ~0.7 ~-1.47 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~-0.00 ~0.7 ~-1.70 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~0.85 ~0.7 ~-1.47 0.04 0.04 0.04 0 1 normal
+particle minecraft:squid_ink ~1.47 ~0.7 ~-0.85 0.04 0.04 0.04 0 1 normal

@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion"
+          ],
+          "nbt": "{CustomPotionColor:9643043}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kitpvp:fx/rage"
+  }
+}
