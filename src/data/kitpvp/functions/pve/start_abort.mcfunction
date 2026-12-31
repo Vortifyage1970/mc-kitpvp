@@ -1,1 +1,2 @@
-# 预留：以后要加"人数不足 / 有人在选职业"之类的校验写这里
+tellraw @a[tag=kitpvp.pve_queued] {"text":"场地未能加载，请稍后重试。","color":"red"}
+function kitpvp:pve/release

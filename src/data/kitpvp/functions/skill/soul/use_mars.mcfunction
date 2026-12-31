@@ -12,7 +12,9 @@ tellraw @a [{"text":"❖ ","color":"gold","bold":true},{"text":"火星魂石·�
 execute as @a at @s run playsound minecraft:entity.warden.roar master @s ~ ~ ~ 0.9 0.7
 execute as @a at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 0.8 0.6
 
-execute at @s run function kitpvp:skill/soul/mars_spawn
+# 竞技场有顶，按场内地面高度生成，避免出生在天花板外。
+execute if entity @s[tag=kitpvp.pve_fighting] at @s positioned ~ 42 ~ run function kitpvp:skill/soul/mars_spawn
+execute unless entity @s[tag=kitpvp.in_pve] at @s run function kitpvp:skill/soul/mars_spawn
 # 生灵节奏与火星地鸣完全一致：每 40 刻（2 秒）在巨人处刷一只地球生灵
 scoreboard players set @s kitpvp.mars_spawn_cd 40
 

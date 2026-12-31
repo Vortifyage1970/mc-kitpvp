@@ -611,8 +611,10 @@ scoreboard objectives add kitpvp.burger_announced dummy "汉堡小子 25 秒提�
 # 烛之武（kit 97）：辞令令牌 / 状态计时 / 被动掷数
 # 试炼场地：@s 记录自己在哪张图（1 靶场 / 2 竞技场 / 3 农场 / 4 收容所），#trial 是"本次要进哪张"
 # 试炼：尸潮（PVE）—— 状态 0 空闲 / 1 战斗 / 2 准备；波次、倒计时、存活数
+scoreboard objectives add kitpvp.arena_id dummy
 scoreboard objectives add kitpvp.pve dummy "PVE：玩家是否在尸潮里"
 scoreboard objectives add kitpvp.pve_kills dummy "PVE：击杀数（预留）"
+function kitpvp:pve/release
 scoreboard players set #pve kitpvp.game 0
 scoreboard players set #pve_wave kitpvp.game 0
 scoreboard players set #pve_timer kitpvp.game 0
