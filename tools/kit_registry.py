@@ -57,7 +57,9 @@ def render(rows):
     for field in ("id", "key"):
         if len({r[field] for r in rows}) != len(rows):
             raise ValueError(f"Duplicate kit {field}")
-    files = {F / "util/give_kit.mcfunction": "\n".join(dispatch) + "\n",
+    files = {F / "util/give_kit.mcfunction": "\n".join(dispatch)
+             + "\n# 个性化：装备刚发完，让插件重新套一次皮肤\n"
+             + "advancement grant @s only kitpvp:profile/refresh\n",
              F / "kit/random.mcfunction": pool(rows, "global_slot")}
     for cat, (_, _, name, _, _) in CATS.items():
         if name:
