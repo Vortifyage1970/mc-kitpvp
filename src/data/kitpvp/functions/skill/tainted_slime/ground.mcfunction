@@ -21,4 +21,5 @@ execute if score @s kitpvp.rocket_charge matches 10 run playsound minecraft:bloc
 execute if score @s kitpvp.rocket_charge matches 20 run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 0.9 1.6
 execute if score @s kitpvp.rocket_charge matches 30 run playsound minecraft:block.note_block.hat master @s ~ ~ ~ 1.0 2.0
 execute if score @s kitpvp.rocket_charge matches 40 unless entity @s[tag=kitpvp.rocket_full] run playsound minecraft:block.amethyst_block.chime master @s ~ ~ ~ 1.0 1.2
+execute if score @s kitpvp.rocket_charge matches 40 unless entity @s[tag=kitpvp.rocket_full] run particle minecraft:item_slime ~ ~0.22 ~ 0.36 0.32 0.36 0.05 13 normal
 execute if score @s kitpvp.rocket_charge matches 40 run tag @s add kitpvp.rocket_full

@@ -18,7 +18,7 @@ execute if entity @e[type=minecraft:marker,tag=kitpvp.tep_portal,limit=1] run fu
 # 实体侧的穿门免疫
 execute as @e[tag=kitpvp.tep_locked] at @s unless entity @e[tag=kitpvp.tep_portal,distance=..1.7] run tag @s remove kitpvp.tep_locked
 execute as @e[type=!minecraft:player,scores={kitpvp.tep_ready=1..}] run scoreboard players remove @s kitpvp.tep_ready 1
-execute as @e[tag=kitpvp.bomb_rider,scores={kitpvp.bomb_life=1..}] run scoreboard players remove @s kitpvp.bomb_life 1
+execute as @e[tag=kitpvp.bomb_rider,scores={kitpvp.bomb_life=1..}] run function kitpvp:skill/bomber/rider_tick
 execute as @e[tag=kitpvp.bomb_rider,scores={kitpvp.bomb_life=..0}] run kill @s
 
 # 渔夫：无戟计时器，背包无戟持续 160 刻（8 秒）才允许补发，防"投出即补"刷两把

@@ -9,7 +9,7 @@ execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~
 execute as @a at @s run playsound minecraft:entity.ender_dragon.growl master @s ~ ~ ~ 0.6 0.8
 playsound minecraft:entity.wither.spawn master @a ~ ~ ~ 0.9 0.6
 playsound minecraft:block.beacon.deactivate master @a ~ ~ ~ 1 0.5
-particle minecraft:dust 0.6 0.05 0.05 3 ~ ~1 ~ 3 2 3 0.2 200 normal
+particle minecraft:dust 0.6 0.05 0.05 3 ~ ~1 ~ 3 2 3 0.2 46 normal
 
 # 巨人从施法者脚下 +8 落地（原来写 @r 随机玩家：多人会生在别人头上，没人可选时干脆不生）
 execute at @s run function kitpvp:skill/mars/giant_spawn

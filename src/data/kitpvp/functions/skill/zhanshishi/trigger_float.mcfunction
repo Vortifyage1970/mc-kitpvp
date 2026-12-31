@@ -8,3 +8,4 @@ execute unless score @s kitpvp.trap_id matches 6 run clear @s minecraft:quartz{K
 effect give @s minecraft:levitation 1 11 true
 title @s actionbar {"text":"踩中了漂浮陷阱！","color":"aqua"}
 playsound minecraft:entity.shulker_bullet.hit master @s ~ ~ ~ 1 1.4
+execute at @s run particle minecraft:end_rod ~ ~0.4 ~ 0.36 0.32 0.36 0.05 9 normal

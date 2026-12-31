@@ -6,3 +6,4 @@ scoreboard players set #litimer kitpvp.game 0
 scoreboard players set #licount kitpvp.game 0
 execute as @e[tag=kitpvp.li_pig,tag=!kitpvp.soul_li_pig] run scoreboard players add #licount kitpvp.game 1
 execute if score #licount kitpvp.game matches 14.. run scoreboard players set #liapoc kitpvp.game 1
+execute if score #licount kitpvp.game matches 14.. at @e[tag=kitpvp.li_pig] run particle minecraft:heart ~ ~1.1 ~ 0.36 0.32 0.36 0.05 1 normal

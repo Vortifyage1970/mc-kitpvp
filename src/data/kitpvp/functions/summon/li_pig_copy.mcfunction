@@ -9,3 +9,4 @@ execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_5] run team join earth_
 execute if entity @s[tag=kitpvp.earth_ilsacul,team=earth_6] run team join earth_6 @e[tag=kitpvp.li_pig_copy_new]
 execute if entity @s[tag=kitpvp.pve_mob] as @e[tag=kitpvp.li_pig_copy_new,distance=..2] run function kitpvp:pve/earth/child
 tag @e[tag=kitpvp.li_pig_copy_new] remove kitpvp.li_pig_copy_new
+particle minecraft:dust 1 0.45 0.72 1 ~ ~0.6 ~ 0.36 0.32 0.36 0.05 4 normal

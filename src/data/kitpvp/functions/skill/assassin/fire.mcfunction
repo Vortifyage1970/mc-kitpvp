@@ -7,3 +7,4 @@ scoreboard players set @s kitpvp.cd 600
 
 title @s actionbar {"text":"隐匿：5 秒隐身 + 速度 III","color":"dark_purple"}
 playsound minecraft:entity.enderman.teleport master @s ~ ~ ~ 0.8 1.4
+execute at @s run particle minecraft:smoke ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal

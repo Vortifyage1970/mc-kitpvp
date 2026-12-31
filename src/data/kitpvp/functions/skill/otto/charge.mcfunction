@@ -13,3 +13,4 @@ execute if score @s kitpvp.momentum matches 360..399 run effect give @s minecraf
 execute if score @s kitpvp.momentum matches 400.. run effect give @s minecraft:speed 1 47 true
 execute if score @s kitpvp.momentum matches 160.. run effect give @s minecraft:weakness 1 0 true
 execute if score @s kitpvp.momentum matches 400 run effect give @s minecraft:glowing 1 0 true
+execute if score @s kitpvp.momentum matches 160 at @s run particle minecraft:electric_spark ~ ~0.55 ~ 0.36 0.32 0.36 0.05 9 normal

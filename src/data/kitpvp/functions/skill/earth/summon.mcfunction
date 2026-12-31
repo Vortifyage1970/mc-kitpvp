@@ -1,3 +1,4 @@
+particle minecraft:happy_villager ~ ~0.65 ~ 0.36 0.32 0.36 0.05 5 normal
 # 地球的召唤入口：掷一只随机生灵（skill/earth/random），再认归属、进补货冷却、播报
 function kitpvp:skill/earth/random
 

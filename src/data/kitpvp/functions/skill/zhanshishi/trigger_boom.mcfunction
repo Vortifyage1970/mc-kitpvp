@@ -8,3 +8,4 @@ execute unless score @s kitpvp.trap_id matches 6 run clear @s minecraft:poppy{Ki
 summon minecraft:creeper ~ ~ ~ {CustomName:'{"text":"爆炸陷阱"}',CustomNameVisible:0b,Fuse:1,ignited:1b,ExplosionRadius:2b,Tags:["kitpvp.trap_boom_mob"]}
 title @s actionbar {"text":"轰！","color":"dark_red"}
 playsound minecraft:entity.tnt.primed master @s ~ ~ ~ 1 0.8
+execute at @s run particle minecraft:flame ~ ~0.4 ~ 0.36 0.32 0.36 0.05 9 normal

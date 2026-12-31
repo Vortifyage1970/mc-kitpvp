@@ -9,3 +9,4 @@ scoreboard players set @s kitpvp.cd 600
 
 title @s actionbar {"text":"举盾：获得 15 秒护盾","color":"gold"}
 playsound minecraft:item.armor.equip_iron master @s ~ ~ ~ 0.8 1.0
+execute at @s run particle minecraft:wax_off ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal

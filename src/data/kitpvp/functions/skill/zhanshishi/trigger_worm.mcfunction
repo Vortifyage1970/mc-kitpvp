@@ -17,3 +17,4 @@ execute as @a[scores={kitpvp.kit=77,kitpvp.trap_id=6}] if score #trap_to kitpvp.
 function kitpvp:util/team_join
 title @s actionbar {"text":"踩中了蠹虫陷阱！","color":"gold"}
 playsound minecraft:entity.silverfish.ambient master @s ~ ~ ~ 1 0.6
+execute at @s run particle minecraft:block minecraft:stone ~ ~0.4 ~ 0.36 0.32 0.36 0.05 9 normal

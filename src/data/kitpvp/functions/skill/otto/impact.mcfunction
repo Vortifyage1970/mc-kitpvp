@@ -1,3 +1,4 @@
+function kitpvp:fx/impact
 scoreboard players set #impact kitpvp.game 0
 tag @s add kitpvp.otto_source
 execute if entity @s[tag=kitpvp.pve_fighting] as @e[tag=kitpvp.pve_mob,distance=..4] run function kitpvp:skill/otto/damage

@@ -1,3 +1,4 @@
+# 传送门轮廓沿门的局部坐标绘制。
 # @s = 使用者；执行位置 = 射线命中的那一格内部
 scoreboard players set #tep_hit kitpvp.game 1
 
@@ -31,6 +32,7 @@ execute if score #tep_pitch kitpvp.game matches ..-50 run scoreboard players set
 
 scoreboard players set @e[tag=kitpvp.tep_new] kitpvp.tep_life 400
 scoreboard players operation @e[tag=kitpvp.tep_new] kitpvp.tep_owner = @s kitpvp.tep_pid
+execute as @e[tag=kitpvp.tep_new] at @s run function kitpvp:fx/portal_open
 tag @e[tag=kitpvp.tep_new] remove kitpvp.tep_new
 
 # 冷却：里·末影人 2 秒 / 魂石 0.5 秒

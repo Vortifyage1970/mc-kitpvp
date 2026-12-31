@@ -1,3 +1,5 @@
+particle minecraft:campfire_cosy_smoke ~ ~0.55 ~ 0.36 0.32 0.36 0.05 3 normal
+particle minecraft:flame ~ ~0.5 ~ 0.36 0.32 0.36 0.05 5 normal
 # 四种形态等概率：直接掷 0..3（两个 1in2，精确均匀，不存在取模偏斜）
 # 0 火骷髅 / 1 小僵尸 / 2 TNT 骷髅 / 3 盾僵尸
 scoreboard players set @s kitpvp.rng 0

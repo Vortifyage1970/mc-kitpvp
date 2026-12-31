@@ -10,3 +10,4 @@ effect give @s minecraft:mining_fatigue 10 1 true
 effect give @s minecraft:weakness 10 0 true
 title @s actionbar {"text":"踩中了猛毒陷阱！","color":"dark_green"}
 playsound minecraft:entity.spider.ambient master @s ~ ~ ~ 1 0.6
+execute at @s run particle minecraft:dust 0.45 0.85 0.13 1 ~ ~0.4 ~ 0.36 0.32 0.36 0.05 9 normal

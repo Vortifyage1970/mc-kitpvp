@@ -19,3 +19,5 @@ function kitpvp:skill/li_general/give_bow
 
 tellraw @s [{"text":"已选择 ","color":"gray"},{"text":"李将军","color":"gold","bold":true}]
 execute at @s run playsound minecraft:entity.firework_rocket.launch master @s ~ ~ ~ 0.55 1.4
+scoreboard players add @s kitpvp.archer_shot 0
+scoreboard players operation @s kitpvp.archer_shot_last = @s kitpvp.archer_shot

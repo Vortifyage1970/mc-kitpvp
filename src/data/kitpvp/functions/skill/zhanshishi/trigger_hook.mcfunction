@@ -9,3 +9,4 @@ effect give @s minecraft:slowness 5 2 true
 effect give @s minecraft:blindness 5 0 true
 title @s actionbar {"text":"踩中了绊索陷阱！","color":"red"}
 playsound minecraft:block.tripwire.attach master @s ~ ~ ~ 1 0.8
+execute at @s run particle minecraft:item minecraft:string ~ ~0.4 ~ 0.36 0.32 0.36 0.05 9 normal

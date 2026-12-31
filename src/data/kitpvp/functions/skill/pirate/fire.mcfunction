@@ -4,3 +4,4 @@ scoreboard players set @s kitpvp.cd 600
 tag @s add kitpvp.pirate_reload_cd
 
 title @s actionbar {"text":"大型手炮已射击，换弹冷却 30 秒","color":"dark_blue"}
+execute at @s anchored eyes run function kitpvp:fx/muzzle

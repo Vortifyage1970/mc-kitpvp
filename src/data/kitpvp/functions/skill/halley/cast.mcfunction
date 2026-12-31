@@ -4,7 +4,8 @@ scoreboard players operation @s kitpvp.halley_last = @s kitpvp.halley_used
 effect give @a[tag=kitpvp.selected,scores={kitpvp.alive=1},tag=!kitpvp.spectator] minecraft:speed 1 80 true
 title @s actionbar {"text":"天堂制造","color":"gold"}
 playsound minecraft:entity.firework_rocket.launch master @s ~ ~ ~ 1 0.8
-particle minecraft:flame ~ ~1 ~ 1 1 1 0.2 30 normal
+particle minecraft:end_rod ~ ~1 ~ 0.5 0.7 0.5 0.15 14 normal
+particle minecraft:wax_on ~ ~1 ~ 0.36 0.32 0.36 0.05 8 normal
 
 # 蛋生出来的岩浆怪收掉
 execute at @s run kill @e[tag=kitpvp.halley_token,distance=..16]

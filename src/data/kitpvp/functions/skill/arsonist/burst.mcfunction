@@ -1,3 +1,4 @@
+particle minecraft:flame ~ ~0.2 ~ 0.36 0.32 0.36 0.05 9 normal
 # 喷溅药水撞地即碎，只能在"下方不再是空气"的前一刻捕捉落点
 tag @s add kitpvp.arsonist_burst
 

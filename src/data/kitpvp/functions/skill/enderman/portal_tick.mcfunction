@@ -43,7 +43,7 @@ execute if entity @s[tag=kitpvp.tep_p] if score @s kitpvp.tep_life matches 81..1
 execute if entity @s[tag=kitpvp.tep_p] if score @s kitpvp.tep_life matches 41..80 run bossbar set kitpvp:tep_hud_purple value 20
 execute if entity @s[tag=kitpvp.tep_p] if score @s kitpvp.tep_life matches 1..40 run bossbar set kitpvp:tep_hud_purple value 10
 
-execute if entity @s[tag=kitpvp.tep_a] run particle minecraft:flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 2 normal
-execute if entity @s[tag=kitpvp.tep_b] run particle minecraft:soul_fire_flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 2 normal
-execute if entity @s[tag=kitpvp.tep_r] run particle minecraft:flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 2 normal
-execute if entity @s[tag=kitpvp.tep_p] run particle minecraft:witch ~ ~0.9 ~ 0.2 0.85 0.2 0.01 2 normal
+execute if entity @s[tag=kitpvp.tep_a] run particle minecraft:flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 1 normal
+execute if entity @s[tag=kitpvp.tep_b] run particle minecraft:soul_fire_flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 1 normal
+execute if entity @s[tag=kitpvp.tep_r] run particle minecraft:flame ~ ~0.9 ~ 0.2 0.85 0.2 0.01 1 normal
+execute if entity @s[tag=kitpvp.tep_p] run particle minecraft:witch ~ ~0.9 ~ 0.2 0.85 0.2 0.01 1 normal

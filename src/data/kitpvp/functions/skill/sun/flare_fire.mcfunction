@@ -9,4 +9,5 @@ execute at @s run kill @e[type=minecraft:bee,tag=kitpvp.sun_flare_token,distance
 scoreboard players set @s kitpvp.cd 300
 tellraw @a [{"text":"☀　","color":"gold"},{"text":"太阳耀斑","color":"yellow","bold":true},{"text":"　☀","color":"gold"}]
 execute as @a at @s run playsound minecraft:entity.blaze.shoot master @s ~ ~ ~ 0.9 1.2
-particle minecraft:flame ~ ~1 ~ 3 1.5 3 0.05 200
+execute at @s run function kitpvp:fx/flare
+execute at @s run particle minecraft:flame ~ ~1 ~ 0.36 0.32 0.36 0.05 24 normal

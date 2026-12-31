@@ -1,3 +1,6 @@
+particle minecraft:item minecraft:bread ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal
+particle minecraft:item minecraft:cooked_beef ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal
+particle minecraft:item minecraft:kelp ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal
 # 汉堡兽（参照 1.12.2 原版）：50 血僵尸、完全免疫击退、超高攻击、超大追踪范围
 # 头/双手橙色混凝土粉末（原版肉饼外观），金靴(冰霜行者)/金护腿/金胸甲；抗性 V + 跳跃提升 VI + 海豚的恩惠 常驻
 # 移速不写在 Attributes 里（写 Base 会整体替换掉僵尸默认移速、变得很怪），改由主手物品给 +0.19

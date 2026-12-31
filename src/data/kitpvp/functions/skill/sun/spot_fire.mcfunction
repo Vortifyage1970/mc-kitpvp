@@ -8,5 +8,6 @@ execute at @s run kill @e[type=minecraft:bat,tag=kitpvp.sun_spot_token,distance=
 scoreboard players set @s kitpvp.cd2 1200
 tellraw @a [{"text":"◐　","color":"dark_purple"},{"text":"太阳黑子","color":"yellow","bold":true},{"text":"　◐","color":"dark_purple"}]
 execute as @a at @s run playsound minecraft:entity.illusioner.cast_spell master @s ~ ~ ~ 0.9 0.6
-particle minecraft:squid_ink ~ ~1 ~ 2 1 2 0.02 120
+execute at @s run function kitpvp:fx/spot
+execute at @s run particle minecraft:squid_ink ~ ~1 ~ 0.36 0.32 0.36 0.05 24 normal
 title @s actionbar {"text":"太阳黑子：40 秒冷却","color":"dark_purple"}

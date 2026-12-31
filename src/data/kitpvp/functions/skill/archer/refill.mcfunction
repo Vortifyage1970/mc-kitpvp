@@ -10,3 +10,4 @@ give @s minecraft:arrow 16
 
 title @s actionbar {"text":"换弹完成：16 支箭","color":"gold"}
 playsound minecraft:item.crossbow.loading_end master @s ~ ~ ~ 0.8 1.3
+execute at @s run particle minecraft:item minecraft:feather ~ ~1 ~ 0.36 0.32 0.36 0.05 5 normal @s
