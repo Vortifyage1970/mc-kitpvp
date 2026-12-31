@@ -729,7 +729,7 @@ scoreboard objectives add kitpvp.ench_aspd dummy "剑上的攻速层数（每层
 scoreboard objectives add kitpvp.li_ten_left dummy "十连流水线：剩余拍数"
 scoreboard objectives add kitpvp.li_ten_tick dummy "十连流水线：下一拍倒计时（16=0.8秒）"
 scoreboard objectives add kitpvp.li_cd dummy "里·附魔师：抽卡共享冷却（20/200 刻）"
-scoreboard objectives add kitpvp.li_pity dummy "距离上次大奖抽了多少次（70 起涨概率，90 必出）"
+scoreboard objectives add kitpvp.li_pity dummy "距离上次大奖抽了多少次（第 74 抽起涨概率，第 90 抽必出）"
 scoreboard objectives add kitpvp.ench_domain_t dummy "坐杀博徒剩余刻数（1200 = 60 秒）"
 scoreboard objectives add kitpvp.ench_domain_cd dummy "坐杀博徒冷却刻数（1200 = 60 秒）"
 scoreboard objectives add kitpvp.ench_domain_ready dummy "赌徒之蛋：1 = 下一次领域不吃冷却"

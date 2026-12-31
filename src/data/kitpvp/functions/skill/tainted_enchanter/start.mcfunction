@@ -1,8 +1,9 @@
-# 坐杀博徒：60 秒（1200 刻）；只给生命恢复 IV（不自动抽、不给吸收）
+# 坐杀博徒：60 秒（1200 刻）；生命恢复 IV、速度 II（不自动抽、不给吸收）
 scoreboard players set @s kitpvp.ench_domain_t 1200
 scoreboard players set @s kitpvp.ench_domain_cd 1200
 tag @s add kitpvp.ench_domain
 effect give @s minecraft:regeneration 60 3 true
+effect give @s minecraft:speed 60 1 true
 # 音乐 + 歌词：先 stop 归零再 play，保证每次展开都从头播
 execute as @s run function kitpvp:music/all_my_people/stop
 execute as @s run function kitpvp:music/all_my_people/play
