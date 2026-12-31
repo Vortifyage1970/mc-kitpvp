@@ -702,6 +702,7 @@ execute as @e[tag=kitpvp.displayitem] run data merge entity @s {Invulnerable:1b}
 say Kitpvp loaded
 function kitpvp:music/winning/load
 function kitpvp:music/all_my_people/load
+function kitpvp:mvpmusic/hana_bourei/load
 # 播放速度：时长 = 164080 / (speed × 20) 秒 —— 120 → 68.4s(原,偏慢)；141 → 58.2s；136 → 60.3s
 scoreboard players set speed nbs_allmypeopl 141
 

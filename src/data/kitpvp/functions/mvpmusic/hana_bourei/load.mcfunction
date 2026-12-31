@@ -1,0 +1,3 @@
+scoreboard objectives add nbs_HanaB_xe1s dummy
+scoreboard objectives add nbs_HanaB_xe1s_t dummy
+scoreboard objectives add nbs_HanaB_xe1s_s dummy

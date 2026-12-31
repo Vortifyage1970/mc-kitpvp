@@ -4,4 +4,6 @@ execute if entity @s[tag=kitpvp.preview_izanagi] run function mvpmusic:izanagi/s
 tag @s remove kitpvp.preview_izanagi
 execute if entity @s[tag=kitpvp.preview_inhuman] run function mvpmusic:inhuman/stop
 tag @s remove kitpvp.preview_inhuman
+execute if entity @s[tag=kitpvp.preview_hana_bourei] run function kitpvp:mvpmusic/hana_bourei/stop
+tag @s remove kitpvp.preview_hana_bourei
 tag @s remove kitpvp.preview

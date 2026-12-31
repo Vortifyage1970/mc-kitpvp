@@ -83,7 +83,8 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
         for (String id : section.getKeys(false)) {
             var g = Objects.requireNonNull(section.getConfigurationSection(id));
             goals.add(new Profiles.Goal(id,g.getString("event",""),g.getString("scope",""),
-                g.getInt("target"),g.getStringList("rewards"),g.getStringList("commands")));
+                g.getInt("target"),g.getStringList("rewards"),g.getStringList("commands"),
+                g.getStringList("only"),g.getBoolean("hidden",false)));
         }
         try {
             Class.forName("org.sqlite.JDBC");
@@ -761,8 +762,11 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
     private String goalName(Profiles.Goal g) {
         return getConfig().getString("achievements."+g.id()+".name",g.id());
     }
+    private List<Profiles.Goal> visibleGoals() {
+        return goals.stream().filter(g->!g.hidden()).toList();
+    }
     private String goalLink(Profiles.Goal g) {
-        var section=goals.stream().filter(x->group(x).equals(group(g))).toList();
+        var section=visibleGoals().stream().filter(x->group(x).equals(group(g))).toList();
         return "/personal "+group(g)+" "+(section.indexOf(g)/6);
     }
     private void menu(Player p,String[] args) throws SQLException {
@@ -811,12 +815,12 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
         if (tab.equals("goals")) {
             var counts=new HashMap<String,Integer>();
             int total=0;
-            for (var g:goals) if (profiles.progress(u,g.id())>=g.target()) {
+            for (var g:goals) if (!g.hidden() && profiles.progress(u,g.id())>=g.target()) {
                 counts.merge(group(g),1,Integer::sum); total++;
             }
-            p.sendMessage(Component.text("◇ 成就   "+total+" / "+goals.size(),GOLD));
+            p.sendMessage(Component.text("◇ 成就   "+total+" / "+visibleGoals().size(),GOLD));
             for (String k:List.of("a","b","p")) {
-                long n=goals.stream().filter(g->group(g).equals(k)).count();
+                long n=visibleGoals().stream().filter(g->group(g).equals(k)).count();
                 if (n==0) continue;
                 String label=k.equals("a")?"综合成就":k.equals("b")?"职业成就":"竞技场成就";
                 p.sendMessage(link(label,"/personal "+k).append(Component.text("  "+counts.getOrDefault(k,0)+" / "+n,GRAY)));
@@ -825,7 +829,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
             return;
         }
         boolean achievements=Set.of("a","b","p").contains(tab);
-        var section=goals.stream().filter(g->group(g).equals(tab)).toList();
+        var section=visibleGoals().stream().filter(g->group(g).equals(tab)).toList();
         int size=achievements ? section.size() : list.size();
         int last=Math.max(0,(size-1)/6);
         page=Math.min(page,last);
@@ -858,7 +862,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
                     p.sendMessage(Component.text((on?"◆ ":"◇ ")+name(item)+"  ",on?GREEN:WHITE)
                         .append(link(on?"恢复默认":"装备",base+" "+page+" "+item+(on?" clear":" equip"))));
                 } else {
-                    var sources=goals.stream().filter(g->g.rewards().contains(item)).toList();
+                    var sources=goals.stream().filter(g->!g.hidden() && g.rewards().contains(item)).toList();
                     p.sendMessage(Component.text("未解锁 · "+name(item)+"  ",GRAY).append(sources.isEmpty()
                         ? Component.text(getConfig().getString("hints."+item,HINTS.getOrDefault(item,"活动赠送")),GRAY)
                         : link(String.join(" / ",sources.stream().map(this::goalName).toList()),

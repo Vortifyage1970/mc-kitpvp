@@ -15,6 +15,8 @@ items:
   - title.bomber
   - title.intellectual
   - title.chell
+  - title.game_author
+  - title.test_branch
   - skin.tainted_farmer.zhaoan
   - skin.warrior.gold_sentry
   - skin.chaos.war_craft
@@ -38,6 +40,8 @@ names:
     bomber: 炸弹人
     intellectual: 知识分子
     chell: Chell
+    game_author: "1⑨70"
+    test_branch: 鸡兄弟
   skin:
     warrior:
       gold_sentry: 战士 · 金色哨兵
@@ -201,6 +205,30 @@ achievements:
     rewards: []
     commands:
       - "lp user %player% permission set kitpvp.music.inhuman true"
+  h01_game_author:
+    name: 游戏作者
+    description: 不断完善职业战争数据包
+    event: manual_game_author
+    scope: lifetime
+    target: 1
+    hidden: true
+    only: [Vortifyage1970]
+    rewards: [title.game_author]
+    commands:
+      - "lp user %player% permission set kitpvp.music.izanagi true"
+    reward_name: "音乐盒 · 伊弉諾物質"
+  h02_test_branch:
+    name: 测试分支
+    description: 设计出地球生灵讲解石
+    event: manual_test_branch
+    scope: lifetime
+    target: 1
+    hidden: true
+    only: [Chicken_brothers]
+    rewards: [title.test_branch]
+    commands:
+      - "lp user %player% permission set kitpvp.music.hana_bourei true"
+    reward_name: "音乐盒 · 花に亡霊"
 
 # 皮肤外观：完整物品 id|纹饰材质|纹饰图案|（可选）替换头盔的玩家头颅名
 trims:

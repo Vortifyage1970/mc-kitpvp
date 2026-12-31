@@ -22,7 +22,8 @@ public final class MusicBox extends JavaPlugin implements Listener {
         WINNING(1, "Laura Shigihara - Winning"),
         INHUMAN(2, "ISOxo - 非人类"),
         IZANAGI(3, "上海アリス幻楽団 - 伊弉諾物質"),
-        STATTRAK(4, "ISOxo - 非人类（StatTrak™）");
+        STATTRAK(4, "ISOxo - 非人类（StatTrak™）"),
+        HANA_BOUREI(5, "ヨルシカ - 花に亡霊");
 
         final int id;
         final String title;

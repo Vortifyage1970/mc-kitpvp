@@ -15,6 +15,7 @@ function kitpvp:tick/ench
 execute if entity @a[scores={kitpvp.kit=72}] run function kitpvp:tick/neptune
 function kitpvp:music/winning/tick
 function kitpvp:music/all_my_people/tick
+function kitpvp:mvpmusic/hana_bourei/tick
 function kitpvp:tick/world
 
 # 试炼：尸潮（PVE）状态机

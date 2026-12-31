@@ -4,7 +4,11 @@ import java.sql.*;
 import java.util.*;
 
 final class Profiles implements AutoCloseable {
-    record Goal(String id, String event, String scope, int target, List<String> rewards, List<String> commands) {}
+    record Goal(String id, String event, String scope, int target, List<String> rewards, List<String> commands, List<String> only, boolean hidden) {
+        Goal(String id, String event, String scope, int target, List<String> rewards, List<String> commands) {
+            this(id, event, scope, target, rewards, commands, List.of(), false);
+        }
+    }
     private final Connection db;
     private final Set<String> items;
     private final List<Goal> goals;
@@ -85,10 +89,16 @@ final class Profiles implements AutoCloseable {
             if (g.scope.equals("life") || (!lifeOnly && g.scope.equals("round")))
                 update("DELETE FROM progress WHERE player=? AND goal=? AND n<?",u,g.id,g.target);
     }
+    /* 仅限名单内的玩家完成（隐藏成就用）；名单为空表示不限 */
+    private boolean permitted(UUID u, Goal g) {
+        if (g.only().isEmpty()) return true;
+        String name = org.bukkit.Bukkit.getOfflinePlayer(u).getName();
+        return name != null && g.only().contains(name);
+    }
     private void event(UUID u,String event) throws SQLException {
         if (!rounds.containsKey(u)) throw new IllegalArgumentException("No active match");
         for (Goal g : goals) {
-            if (!event.equals(g.event) || progress(u,g.id())>=g.target()) continue;
+            if (!event.equals(g.event) || progress(u,g.id())>=g.target() || !permitted(u,g)) continue;
             String epoch = g.scope.equals("lifetime") ? "all" : rounds.get(u);
             update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=CASE WHEN epoch=excluded.epoch THEN n+1 ELSE 1 END,epoch=excluded.epoch WHERE n<?",
                 u,g.id,epoch,g.target);
@@ -102,6 +112,7 @@ final class Profiles implements AutoCloseable {
         Goal g = null;
         for (Goal x : goals) if (x.id().equals(goalId)) { g = x; break; }
         if (g == null) throw new IllegalArgumentException("Unknown goal: " + goalId);
+        if (!permitted(u, g)) throw new IllegalArgumentException("此成就仅限 " + String.join(" / ", g.only()) + " 完成");
         int value = Math.min(g.target(), Math.max(0, n));
         boolean wasComplete = progress(u,g.id()) >= g.target();
         db.setAutoCommit(false);
@@ -129,7 +140,7 @@ final class Profiles implements AutoCloseable {
                 if (r.next()) n = r.getInt(1);
             }
             for (Goal g : goals) {
-                if (!"win_kit".equals(g.event()) || progress(u,g.id()) >= g.target()) continue;
+                if (!"win_kit".equals(g.event()) || progress(u,g.id()) >= g.target() || !permitted(u,g)) continue;
                 update("INSERT INTO progress VALUES(?,?,?,?) ON CONFLICT(player,goal) DO UPDATE SET n=excluded.n,epoch=excluded.epoch", u, g.id(), "all", Math.min(g.target(),n));
                 if (n >= g.target()) award(u, g);
             }
