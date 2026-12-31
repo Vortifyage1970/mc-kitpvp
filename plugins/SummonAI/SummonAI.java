@@ -75,7 +75,9 @@ public final class SummonAI extends JavaPlugin implements Listener {
         return tag(e,"li_pig") || tag(e,"earth_ilsacul");
     }
 
-    private static boolean beast(Entity e) { return tag(e,"burger_beast"); }
+    private static boolean beast(Entity e) {
+        return !pig(e) && (tag(e,"burger_beast") || tag(e,"mars_wild") || tag(e,"soul_mars_wild"));
+    }
 
     private static boolean ally(Entity e) {
         return tag(e,"pve_ally") && !enemy(e) && !pig(e) && !beast(e);

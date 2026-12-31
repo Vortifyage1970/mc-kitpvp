@@ -162,7 +162,7 @@ kill @e[tag=kitpvp.mars_controller,predicate=!kitpvp:active_arena]
 kill @e[tag=kitpvp.mars_giant,predicate=!kitpvp:active_arena]
 # kitpvp.mars_token  <- mars
 kill @e[tag=kitpvp.mars_token,predicate=!kitpvp:active_arena]
-# kitpvp.mars_wild  <- wild_random, wild_spawn
+# kitpvp.mars_wild  <- earth_grass_pop, spawn_batch, wild_random
 kill @e[tag=kitpvp.mars_wild,predicate=!kitpvp:active_arena]
 # kitpvp.new_puppet  <- spawn
 kill @e[tag=kitpvp.new_puppet,predicate=!kitpvp:active_arena]
@@ -178,7 +178,7 @@ kill @e[tag=kitpvp.pve_ally,predicate=!kitpvp:active_arena]
 kill @e[tag=kitpvp.pve_boss,predicate=!kitpvp:active_arena]
 # kitpvp.pve_mob  <- boss, leader_small, skeleton, stone, wood, zombie
 kill @e[tag=kitpvp.pve_mob,predicate=!kitpvp:active_arena]
-# kitpvp.pve_wild  <- burger_beast
+# kitpvp.pve_wild  <- burger_beast, earth_grass_pop, spawn_batch
 kill @e[tag=kitpvp.pve_wild,predicate=!kitpvp:active_arena]
 # kitpvp.soul_bomb_token  <- give
 kill @e[tag=kitpvp.soul_bomb_token,predicate=!kitpvp:active_arena]
@@ -210,7 +210,7 @@ kill @e[tag=kitpvp.soul_mars_controller,predicate=!kitpvp:active_arena]
 kill @e[tag=kitpvp.soul_mars_giant,predicate=!kitpvp:active_arena]
 # kitpvp.soul_mars_token  <- give
 kill @e[tag=kitpvp.soul_mars_token,predicate=!kitpvp:active_arena]
-# kitpvp.soul_mars_wild  <- mars_wild_spawn
+# kitpvp.soul_mars_wild  <- earth_grass_pop, spawn_batch
 kill @e[tag=kitpvp.soul_mars_wild,predicate=!kitpvp:active_arena]
 # kitpvp.soul_mercury_token  <- give
 kill @e[tag=kitpvp.soul_mercury_token,predicate=!kitpvp:active_arena]
