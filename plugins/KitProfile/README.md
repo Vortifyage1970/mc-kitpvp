@@ -6,13 +6,25 @@ Paper 1.20.1 / Java 17。使用服务器自带的 SQLite JDBC。按 UUID 保存�
 
 ```yaml
 items: [skin.puppeteer.soul_binder, title.puppet_master, effect.soul_orbit]
+names:
+  skin:
+    puppeteer:
+      soul_binder: 傀儡师 · 引魂人
+  title:
+    puppet_master: 幕后之人
+  effect:
+    soul_orbit: 游魂环绕
 achievements:
   three_returns:
+    name: 谢幕之后
+    description: 单局触发三次傀儡复活
     event: puppet_revive
     scope: round
     target: 3
     rewards: [skin.puppeteer.soul_binder, title.puppet_master, effect.soul_orbit]
 ```
+
+玩家从大厅或 `/personal` 进入。列表按 items 顺序排列，每页六项。未解锁物品会链接到对应成就。没有成就来源时可以按 names 的层次写 hints，默认显示「活动赠送」。菜单只负责存档和选择，实际展示需要另接职业装备、称号和大厅特效逻辑。线上编辑 plugins/KitProfile/config.yml，更新 jar 不覆盖它。
 
 物品和成就 ID 保持稳定。每个职业独立选择一款皮肤，全局各选一个称号和大厅特效。下架物品后读取装备会自动过滤。修改条件建议使用新成就 ID。已有解锁永久保留。
 

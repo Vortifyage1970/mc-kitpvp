@@ -48,8 +48,12 @@ final class Profiles implements AutoCloseable {
         }
         return result;
     }
-    private boolean owns(UUID u,String item) throws SQLException {
+    boolean owns(UUID u,String item) throws SQLException {
         return items.contains(item) && !rows("SELECT item FROM grants WHERE player=? AND item=?",u,item).isEmpty();
+    }
+    int progress(UUID u,String goal) throws SQLException {
+        var result = rows("SELECT n FROM progress WHERE player=? AND goal=?",u,goal);
+        return result.isEmpty() ? 0 : Integer.parseInt(result.get(0));
     }
     Map<String,String> selected(UUID u) throws SQLException {
         Map<String,String> result = new TreeMap<>();
