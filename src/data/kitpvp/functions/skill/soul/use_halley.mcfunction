@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 哈雷彗星魂石：20 秒内第 3 / 7 / 13 / 17 / 19 秒各放一次「天堂制造」（所有参战玩家速度 80、1 秒）
 scoreboard players operation @s kitpvp.soul_halley_last = @s kitpvp.soul_halley_used
 

@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 由 tank_dispatch 调用（快照已在 dispatch 首行推进，此处不重复）
 execute at @s run kill @e[type=minecraft:iron_golem,tag=kitpvp.soul_tank_token,distance=..8,sort=nearest,limit=1]
 

@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 首行推进快照；发 1 把未装填的大型手炮（多重射击）+ 3 发炮弹，20 秒后由 pirate_expire 收回
 scoreboard players operation @s kitpvp.soul_pirate_last = @s kitpvp.soul_pirate_used
 

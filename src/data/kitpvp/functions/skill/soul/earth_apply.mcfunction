@@ -1,3 +1,4 @@
+function kitpvp:fx/soul
 # 地球魂石落地（执行位置 = 魂石落点，@s = 使用者）；先认出使用者当前在哪套队：绝不换他的队（他是幽灵/里·驯兽师/里·弓箭手时，换队会让他的召唤物变成敌人）
 function kitpvp:skill/soul/earth_team_id
 

@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 水星魂石：一次性 buff，20 秒速度 +200%（速度等级 X = amplifier 9）；触发走「统计 + 快照」（同表渔夫），蛋用河豚蛋：没有任何职业会发这种蛋，不会误触发
 scoreboard players operation @s kitpvp.soul_mercury_last = @s kitpvp.soul_mercury_used
 

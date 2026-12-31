@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 药剂师魂石：从 表/里/混沌 三位药剂师的药水池里随机抽 2 瓶（每次独立抽，可重复），20 秒后从背包消失
 # 首行无条件推进快照（铁律），漏写会每刻重复发
 scoreboard players operation @s kitpvp.soul_potion_last = @s kitpvp.soul_potion_used

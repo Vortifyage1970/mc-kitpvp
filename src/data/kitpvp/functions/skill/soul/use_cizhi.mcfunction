@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 烛之武魂石：20 秒内，每次攻击有 20% 几率把被攻击的玩家传送到另一名玩家处（同烛之武「辞锋」的传送）
 scoreboard players operation @s kitpvp.soul_cizhi_last = @s kitpvp.soul_cizhi_used
 

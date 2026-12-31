@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 由 assassin_dispatch 调用（快照已在 dispatch 首行推进）；tp 后位置会变，故先清生物
 execute at @s run kill @e[type=minecraft:enderman,name="刺客魂石",distance=..8,sort=nearest,limit=1]
 

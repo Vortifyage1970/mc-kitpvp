@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 炸弹兵魂石：放下时 + 放下 10 秒后，在除使用者外的每名参战玩家处各落一枚核弹（同炸弹兵核弹，半径 63）
 scoreboard players operation @s kitpvp.soul_bomb_last = @s kitpvp.soul_bomb_used
 

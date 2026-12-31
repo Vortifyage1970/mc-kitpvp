@@ -1,3 +1,4 @@
+function kitpvp:fx/soul
 kill @e[type=wither_skeleton,tag=kitpvp.soul_carson_token,distance=..0.1,limit=1,sort=nearest]
 # 先确定使用者的队伍和 UUID，后续 20 刻不再依赖他的位置。
 function kitpvp:util/team_index

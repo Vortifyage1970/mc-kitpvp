@@ -1,3 +1,4 @@
+function kitpvp:fx/soul
 effect give @s minecraft:invisibility 20 0 true
 
 tag @s add kitpvp.soul_ghost_active

@@ -1,3 +1,4 @@
+execute at @s run function kitpvp:fx/soul
 # 首行推进快照，漏写会每刻重复触发
 scoreboard players operation @s kitpvp.soul_fisher_last = @s kitpvp.soul_fisher_used
 
