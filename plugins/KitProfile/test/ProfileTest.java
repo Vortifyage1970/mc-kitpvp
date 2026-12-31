@@ -41,6 +41,19 @@ public class ProfileTest {
             assert p.progress(u,"kits")==2;
             assert awards.equals(List.of("two","three","one","kits")) : awards;
             assert p.selected(UUID.randomUUID()).isEmpty();
+            assert p.finish(u,"solo",10,89,150,false).wave()==0;
+            assert p.record(u,"solo").best()==0;
+            p.finish(u,"solo",15,34,360,true);
+            p.finish(u,"solo",15,1,400,true);
+            p.finish(u,"team",15,45,185,true);
+            assert p.record(u,"solo").bestKit()==34 && p.record(u,"team").best()==185;
+            p.finish(u,"solo",15,89,350,true);
+            assert p.record(u,"solo").best()==350;
+            assert p.effects(u).equals(List.of("effect.orbit"));
+            for (int kit=65;kit<=73;kit++) p.star(u,kit);
+            p.harvest(u,50); p.harvest(u,50);
+            assert p.effects(u).equals(List.of("effect.stars","effect.wheat"));
+            assert p.effects(u).isEmpty();
         }
         System.out.println("ProfileTest OK");
     }

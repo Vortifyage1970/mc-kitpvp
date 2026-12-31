@@ -32,6 +32,9 @@ final class Profiles implements AutoCloseable {
             s.execute("CREATE TABLE IF NOT EXISTS grants(player TEXT,item TEXT,source TEXT,PRIMARY KEY(player,item,source))");
             s.execute("CREATE TABLE IF NOT EXISTS equipped(player TEXT,slot TEXT,item TEXT,PRIMARY KEY(player,slot))");
             s.execute("CREATE TABLE IF NOT EXISTS progress(player TEXT,goal TEXT,epoch TEXT,n INTEGER,PRIMARY KEY(player,goal))");
+            s.execute("CREATE TABLE IF NOT EXISTS arena_records(player TEXT,mode TEXT,wave INTEGER,kit INTEGER,best INTEGER,bestkit INTEGER,PRIMARY KEY(player,mode))");
+            s.execute("CREATE TABLE IF NOT EXISTS stars(player TEXT,kit INTEGER,PRIMARY KEY(player,kit))");
+            s.execute("CREATE TABLE IF NOT EXISTS harvest(player TEXT PRIMARY KEY,n INTEGER)");
             s.execute("CREATE TABLE IF NOT EXISTS kitwins(player TEXT,kit TEXT,PRIMARY KEY(player,kit))");
         } catch (SQLException e) { db.close(); throw e; }
     }
@@ -171,6 +174,43 @@ final class Profiles implements AutoCloseable {
             db.rollback();
             throw e;
         } finally { db.setAutoCommit(true); }
+    }
+    record Record(int wave,int kit,int best,int bestKit) {}
+    Record record(UUID u,String mode) throws SQLException {
+        try (var s=query("SELECT wave,kit,best,bestkit FROM arena_records WHERE player=? AND mode=?",u,mode);
+             var r=s.executeQuery()) {
+            return r.next()?new Record(r.getInt(1),r.getInt(2),r.getInt(3),r.getInt(4)):new Record(0,0,0,0);
+        }
+    }
+    Record finish(UUID u,String mode,int wave,int kit,int seconds,boolean won) throws SQLException {
+        Record old=record(u,mode);
+        boolean faster=won && (old.best()==0 || seconds<old.best());
+        update("INSERT OR REPLACE INTO arena_records VALUES(?,?,?,?,?,?)",u,mode,Math.max(old.wave(),wave),
+            wave>old.wave()?kit:old.kit(),faster?seconds:old.best(),faster?kit:old.bestKit());
+        return old;
+    }
+    void star(UUID u,int kit) throws SQLException {
+        if (kit>=65 && kit<=73) update("INSERT OR IGNORE INTO stars VALUES(?,?)",u,kit);
+    }
+    void harvest(UUID u,int n) throws SQLException {
+        if (n>0) update("INSERT INTO harvest VALUES(?,?) ON CONFLICT(player) DO UPDATE SET n=min(100,n+excluded.n)",u,n);
+    }
+    List<String> effects(UUID u) throws SQLException {
+        var earned=new ArrayList<String>();
+        if (rows("SELECT kit FROM stars WHERE player=?",u).size()==9) earned.add("stars");
+        if (progress(u,"b16_mcd")>=3) earned.add("fries");
+        if (rows("SELECT kit FROM kitwins WHERE player=? AND kit IN ('ghost','tainted_ghost')",u).size()==2) earned.add("souls");
+        if (!rows("SELECT n FROM harvest WHERE player=? AND n>=100",u).isEmpty()) earned.add("wheat");
+        if (record(u,"solo").best()>0 || progress(u,"p08_solo")>0) earned.add("orbit");
+        if (progress(u,"a04_hundred_matches")>=100) earned.add("veteran");
+        var added=new ArrayList<String>();
+        for (String key:earned) {
+            String id="effect."+key;
+            try (var s=query("INSERT OR IGNORE INTO grants VALUES(?,?,'@effect')",u,id)) {
+                if (s.executeUpdate()>0) added.add(id);
+            }
+        }
+        return added;
     }
     public void close() throws SQLException { db.close(); }
 }

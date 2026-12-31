@@ -1,3 +1,4 @@
+function kitpvp:pve/clear_shells
 kill @e[type=minecraft:bee,tag=kitpvp.frost_drone,tag=kitpvp.frost_pve]
 # 收场：清怪、收 HUD、把所有人送回大厅
 execute if score #pve kitpvp.game matches 1.. run scoreboard players set #arena_dirty kitpvp.game 1

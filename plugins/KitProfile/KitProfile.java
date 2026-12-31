@@ -13,6 +13,59 @@ import net.kyori.adventure.text.event.ClickEvent;
 import static net.kyori.adventure.text.format.NamedTextColor.*;
 
 public final class KitProfile extends JavaPlugin implements org.bukkit.event.Listener {
+    private static final Map<Integer,String> KIT_NAMES=Map.ofEntries(
+        Map.entry(1,"战士"),
+        Map.entry(2,"弓箭手"),
+        Map.entry(3,"坦克"),
+        Map.entry(4,"刺客"),
+        Map.entry(5,"纵火狂"),
+        Map.entry(6,"幽灵"),
+        Map.entry(7,"渔夫"),
+        Map.entry(8,"末影人"),
+        Map.entry(9,"海盗"),
+        Map.entry(10,"史莱姆"),
+        Map.entry(11,"驯兽师"),
+        Map.entry(12,"药剂师"),
+        Map.entry(35,"里·药剂师"),
+        Map.entry(36,"混沌药剂师"),
+        Map.entry(37,"混沌纵火狂"),
+        Map.entry(98,"李将军"),
+        Map.entry(13,"农夫"),
+        Map.entry(18,"狼人"),
+        Map.entry(19,"炸弹兵"),
+        Map.entry(23,"里·战士"),
+        Map.entry(24,"里·弓箭手"),
+        Map.entry(25,"里·坦克"),
+        Map.entry(27,"里·纵火狂"),
+        Map.entry(28,"里·幽灵"),
+        Map.entry(29,"里·渔夫"),
+        Map.entry(30,"里·驯兽师"),
+        Map.entry(31,"里·史莱姆"),
+        Map.entry(32,"里·炸弹兵"),
+        Map.entry(33,"里·末影人"),
+        Map.entry(34,"里·农夫"),
+        Map.entry(45,"混沌战士"),
+        Map.entry(69,"哈雷彗星"),
+        Map.entry(46,"混沌弓箭手"),
+        Map.entry(70,"火星"),
+        Map.entry(65,"太阳"),
+        Map.entry(66,"水星"),
+        Map.entry(67,"金星"),
+        Map.entry(87,"文明小子"),
+        Map.entry(88,"李朱俊泽"),
+        Map.entry(68,"地球"),
+        Map.entry(14,"僵尸"),
+        Map.entry(71,"冥王星"),
+        Map.entry(89,"汉堡小子"),
+        Map.entry(97,"烛之武"),
+        Map.entry(77,"陷阱师"),
+        Map.entry(15,"附魔师"),
+        Map.entry(99,"里·附魔师"),
+        Map.entry(78,"斗士"),
+        Map.entry(80,"傀儡师"),
+        Map.entry(90,"电棍"),
+        Map.entry(72,"海王星"),
+        Map.entry(73,"天王星"));
     private Profiles profiles;
     private final List<Profiles.Goal> goals = new ArrayList<>();
     private final List<String> items = new ArrayList<>();
@@ -20,6 +73,8 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
     @Override public void onEnable() {
         saveDefaultConfig();
         items.addAll(getConfig().getStringList("items"));
+        for (String id:EFFECT_NAMES.keySet()) if (!items.contains(id)) items.add(id);
+        Bukkit.getScheduler().runTaskTimer(this,this::lobbyParticles,10L,10L);
         var section = Objects.requireNonNull(getConfig().getConfigurationSection("achievements"));
         for (String id : section.getKeys(false)) {
             var g = Objects.requireNonNull(section.getConfigurationSection(id));
@@ -75,25 +130,32 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
                 case "begin" -> {
                     profiles.run(u, "begin", "");
                     Player p = getServer().getPlayer(u);
-                    if (p != null) applySkin(p);
+                    if (p != null) {
+                        sessions.put(u,new Run(p));
+                        applySkin(p);
+                    }
                 }
                 case "life" -> profiles.run(u, "life", "");
                 case "refresh" -> {
                     Player p = getServer().getPlayer(u);
                     if (p != null) applySkin(p);
                 }
-                case "end" -> { if (profiles.active(u)) profiles.run(u, "end", ""); }
+                case "shade" -> shade(Bukkit.getPlayer(u));
+                case "arena_failed" -> result(u,false);
+                case "end" -> {
+                    Run r=sessions.remove(u);
+                    if (profiles.active(u)) profiles.run(u,"end","");
+                    if (r!=null) {
+                        profiles.harvest(u,r.tilled);
+                        checkEffects(u);
+                    }
+                }
                 default -> {
                     if (!rest.startsWith("ev/")) return;
                     String ev = rest.substring(3);
-                    if (ev.equals("match_win") && titles.containsKey(u)) {
-                        Player winner=Bukkit.getPlayer(u);
-                        if (winner!=null) winner.addScoreboardTag("kitpvp.titled");
-                        if (winner!=null) for (Player v:Bukkit.getOnlinePlayers())
-                            if (!v.getScoreboardTags().contains("kitpvp.in_pve"))
-                                v.sendMessage(Component.text("[胜利] ",GOLD).append(titles.get(u))
-                                    .append(Component.text(winner.getName()+" 赢了！",YELLOW)));
-                    }
+                    if (ev.equals("match_played")) result(u,false);
+                    if (ev.equals("pve_clear")) result(u,true);
+                    if (ev.equals("match_win")) victory(Bukkit.getPlayer(u));
                     if (ev.startsWith("win_kit_")) {
                         if (profiles.active(u)) profiles.winKit(u, ev.substring("win_kit_".length()));
                     } else if (profiles.active(u)) profiles.run(u, "event", ev);
@@ -214,12 +276,22 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
             var ap=p.getAdvancementProgress(a);
             for (String c : List.copyOf(ap.getAwardedCriteria())) ap.revokeCriteria(c);
         }
+        Run previous=sessions.get(p.getUniqueId());
+        if (previous!=null && (score("kitpvp.game",previous.arena?"#pve":"#state")==0 ||
+                previous.instance!=score("kitpvp.game",previous.arena?"#arena_id":"#profile_round")))
+            discard(p.getUniqueId(),previous);
         refresh(p);
+        try { checkEffects(p.getUniqueId()); }
+        catch (SQLException ex) { getLogger().log(Level.WARNING,"Effect unlock",ex); }
     }
     @org.bukkit.event.EventHandler
     public void quit(org.bukkit.event.player.PlayerQuitEvent e) {
         UUID u=e.getPlayer().getUniqueId();
         cache.remove(u); titles.remove(u); hats.remove(u);
+        Run previous=sessions.get(u);
+        if (previous!=null) Bukkit.getScheduler().runTaskLater(this,()->{
+            if (Bukkit.getPlayer(u)==null) discard(u,previous);
+        },24000L);
         e.getPlayer().removeScoreboardTag("kitpvp.titled");
         for (String item:skins.keySet()) e.getPlayer().removeScoreboardTag("kitpvp."+item);
     }
@@ -381,10 +453,258 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
         return true;
     }
 
+    private static int score(String objective,String key) {
+        var obj=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(objective);
+        return obj==null?0:obj.getScore(key).getScore();
+    }
+    private static String kitName(int id) { return KIT_NAMES.getOrDefault(id,"职业 #"+id); }
+    private static String clock(int s) { return "%d:%02d".formatted(s/60,s%60); }
+    private final Map<UUID,Run> sessions=new HashMap<>();
+    private static final class Run {
+        final boolean arena;
+        final int kit,kills,damage;
+        final long started=System.nanoTime();
+        int tilled,summonKills;
+        final int instance;
+        boolean done;
+        Run(Player p) {
+            arena=p.getScoreboardTags().contains("kitpvp.in_pve");
+            instance=score("kitpvp.game",arena?"#arena_id":"#profile_round");
+            kit=score("kitpvp.kit",p.getName());
+            kills=p.getStatistic(arena?org.bukkit.Statistic.MOB_KILLS:org.bukkit.Statistic.PLAYER_KILLS);
+            damage=p.getStatistic(org.bukkit.Statistic.DAMAGE_DEALT);
+        }
+    }
+    private void discard(UUID u,Run previous) {
+        if (!sessions.remove(u,previous)) return;
+        try { profiles.run(u,"end",""); }
+        catch (SQLException e) { getLogger().log(Level.WARNING,"Discard disconnected run",e); }
+    }
+
+    // Add only final blows with an explicit UUID binding. Never infer the owner from a recycled team.
+    @org.bukkit.event.EventHandler(priority=org.bukkit.event.EventPriority.MONITOR,ignoreCancelled=true)
+    public void summonKill(org.bukkit.event.entity.EntityDeathEvent event) {
+        var victim=event.getEntity();
+        if (!(victim instanceof Player) && !victim.getScoreboardTags().contains("kitpvp.pve_mob")) return;
+        if (!(victim.getLastDamageCause() instanceof org.bukkit.event.entity.EntityDamageByEntityEvent last)) return;
+        var source=last.getDamager();
+        if (source instanceof org.bukkit.entity.Projectile shot && shot.getShooter() instanceof org.bukkit.entity.Entity shooter)
+            source=shooter;
+        var tags=source.getScoreboardTags();
+        if (!tags.contains("kitpvp.owned") || tags.contains("kitpvp.pve_mob") || tags.contains("kitpvp.pve_wild")
+                || tags.contains("kitpvp.burger_beast") || tags.contains("kitpvp.li_pig")) return;
+        long[] bits=new long[2];
+        for (int i=0;i<4;i++) {
+            var obj=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("kitpvp.uid"+i);
+            if (obj==null) return;
+            var part=obj.getScore(source.getUniqueId().toString());
+            if (!part.isScoreSet()) return;
+            bits[i/2]=(bits[i/2]<<32)|Integer.toUnsignedLong(part.getScore());
+        }
+        UUID owner=new UUID(bits[0],bits[1]);
+        Run run=sessions.get(owner);
+        if (run==null || run.done || owner.equals(victim.getUniqueId()) || Bukkit.getPlayer(owner)==null) return;
+        if (victim instanceof Player other) {
+            if (run.arena || !other.getScoreboardTags().contains("kitpvp.selected") || other.getScoreboardTags().contains("kitpvp.in_pve")) return;
+        } else if (!run.arena) return;
+        run.summonKills++;
+    }
+
+    private String summonNote(Run r) {
+        return r.summonKills>0?"   召唤物补刀 "+r.summonKills:"";
+    }
+    private void result(UUID u,boolean won) throws SQLException {
+        Player p=Bukkit.getPlayer(u);
+        Run r=sessions.get(u);
+        if (p==null || r==null || r.done) return;
+        r.done=true;
+        int seconds=Math.max(1,(int)((System.nanoTime()-r.started)/1_000_000_000L));
+        profiles.star(u,r.kit);
+        if (!r.arena) {
+            String line=kitName(r.kit)+"   击杀 "+Math.max(0,p.getStatistic(org.bukkit.Statistic.PLAYER_KILLS)-r.kills)
+                +"   阵亡 "+score("kitpvp.round_deaths",p.getName())+"   伤害 "
+                +String.format(Locale.ROOT,"%.1f",Math.max(0,p.getStatistic(org.bukkit.Statistic.DAMAGE_DEALT)-r.damage)/10.0);
+            p.sendMessage(Component.text("本局  ",GOLD).append(Component.text(line+summonNote(r),WHITE))
+                .hoverEvent(Component.text("击杀与伤害按原版统计，部分召唤物、爆炸与间接伤害不计。")));
+            return;
+        }
+        int wave=score("kitpvp.game","#pve_wave");
+        int size=score("kitpvp.game","#pve_top");
+        if (wave<1 || size<1) return;
+        boolean solo=size==1;
+        String mode=solo?"solo":"team";
+        var old=profiles.finish(u,mode,wave,r.kit,seconds,won);
+        var line=Component.text((solo?"单人":"组队")+" · "+kitName(r.kit)+"   第 "+wave+" 波   "+clock(seconds)
+            +"   击杀 "+Math.max(0,p.getStatistic(org.bukkit.Statistic.MOB_KILLS)-r.kills)+summonNote(r),WHITE);
+        p.sendMessage(Component.text(won?"通关  ":"止步  ",won?GOLD:RED).append(line)
+            .hoverEvent(Component.text("按原版生物击杀统计，部分召唤物击杀不计。")));
+        if (won && old.best()==0)
+            Bukkit.broadcast(Component.text("★ "+p.getName()+" 使用"+kitName(r.kit)+"首次"+(solo?"单人":"组队")+"通关竞技场 I · "+clock(seconds),GOLD));
+        else if (won && seconds<old.best()) p.sendMessage(Component.text("刷新纪录！快了 "+(old.best()-seconds)+" 秒",GREEN));
+        else if (!won && wave>old.wave()) p.sendMessage(Component.text("新的个人最远波次！",GREEN));
+        p.sendMessage(link("再战 · "+kitName(r.kit),"/function kitpvp:pve/retry").append(Component.text("  "))
+            .append(link("我的记录","/personal records")));
+    }
+    private void records(Player p) throws SQLException {
+        p.sendMessage(Component.text("◇ 竞技场 I   个人记录",GOLD));
+        for (String mode:List.of("solo","team")) {
+            var r=profiles.record(p.getUniqueId(),mode);
+            String best=r.best()>0?clock(r.best())+" · "+kitName(r.bestKit()):"尚未通关";
+            String far=r.wave()>0?"第 "+r.wave()+" 波 · "+kitName(r.kit()):"暂无记录";
+            p.sendMessage(Component.text(mode.equals("solo")?"单人  ":"组队  ",AQUA)
+                .append(Component.text(far+"   最快 "+best,WHITE)));
+        }
+        p.sendMessage(link("返回竞技场","/function kitpvp:pve/menu"));
+    }
+    private void victory(Player p) {
+        if (p==null) return;
+        UUID u=p.getUniqueId();
+        Run r=sessions.get(u);
+        if (r==null || r.arena) return;
+        p.addScoreboardTag("kitpvp.titled");
+        String quote=switch(r.kit) {
+            case 80 -> "谢幕了。";
+            case 89 -> "今天的营业额不错。";
+            case 34 -> "诸位，解甲归田吧。";
+            case 72 -> "我的心已作出判决。";
+            case 73 -> "风雪停了。";
+            case 32 -> "现在安全了。";
+            default -> "";
+        };
+        var msg=Component.text("✦ 胜者  ",GOLD).append(titles.getOrDefault(u,Component.empty()))
+            .append(Component.text(p.getName()+"  ·  "+kitName(r.kit),YELLOW));
+        msg=msg.append(Component.text("   "+Math.max(0,p.getStatistic(org.bukkit.Statistic.PLAYER_KILLS)-r.kills)
+            +" 杀 / "+score("kitpvp.round_deaths",p.getName())+" 死   伤害 "
+            +String.format(Locale.ROOT,"%.1f",Math.max(0,p.getStatistic(org.bukkit.Statistic.DAMAGE_DEALT)-r.damage)/10.0)
+            +summonNote(r),WHITE));
+        if (!quote.isEmpty() && java.util.concurrent.ThreadLocalRandom.current().nextBoolean())
+            msg=msg.append(Component.text("  「"+quote+"」",GRAY));
+        for (Player v:Bukkit.getOnlinePlayers()) if (!v.getScoreboardTags().contains("kitpvp.in_pve")) v.sendMessage(msg);
+        String skin=cache.getOrDefault(u,Map.of()).entrySet().stream()
+            .filter(e->e.getKey().startsWith("skin.") && kitIds.getOrDefault(e.getKey().substring(5),-1)==r.kit)
+            .map(Map.Entry::getValue).findFirst().orElse("");
+        int rgb=switch(skin) {
+            case "skin.assassin.nightwalker" -> 0x7052C9;
+            case "skin.burger.gold_manager" -> 0xFF392D;
+            case "skin.tainted_farmer.zhaoan" -> 0xC570FF;
+            case "skin.chaos.war_craft" -> 0xFF843E;
+            default -> 0xFFCF50;
+        };
+        ring(p.getLocation(),rgb,18,1.15);
+    }
+    private void ring(org.bukkit.Location at,int rgb,int n,double radius) {
+        var dust=new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(rgb),1.3f);
+        for (int i=0;i<n;i++) {
+            double a=2*Math.PI*i/n;
+            at.getWorld().spawnParticle(org.bukkit.Particle.REDSTONE,at.clone().add(radius*Math.cos(a),0.14,radius*Math.sin(a)),1,0,0,0,0,dust);
+        }
+    }
+    @org.bukkit.event.EventHandler(priority=org.bukkit.event.EventPriority.MONITOR,ignoreCancelled=true)
+    public void critical(org.bukkit.event.entity.EntityDamageByEntityEvent e) {
+        if (!(e.getDamager() instanceof Player p) || !p.getScoreboardTags().contains("kitpvp.skin.warrior.gold_sentry")
+                || score("kitpvp.kit",p.getName())!=1 || !e.isCritical() || e.getFinalDamage()<=0) return;
+        p.getWorld().spawnParticle(org.bukkit.Particle.ITEM_CRACK,e.getEntity().getLocation().add(0,1,0),
+            6,0.22,0.25,0.22,0.08,new org.bukkit.inventory.ItemStack(org.bukkit.Material.GOLD_NUGGET));
+    }
+    private void shade(Player p) {
+        if (p==null) return;
+        var at=p.getLocation();
+        var right=at.clone(); right.setPitch(0);
+        var axis=right.getDirection().rotateAroundY(Math.PI/2);
+        var dust=new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(0x241831),1.4f);
+        for (double y=0.15;y<1.9;y+=0.15) {
+            double width=y<0.8?0.13:y<1.45?0.29:0.18;
+            for (int side:new int[]{-1,1})
+                p.getWorld().spawnParticle(org.bukkit.Particle.REDSTONE,at.clone().add(axis.clone().multiply(width*side)).add(0,y,0),1,0,0,0,0,dust);
+        }
+    }
+
+    private static final Map<String,String> EFFECT_NAMES=Map.of(
+        "effect.stars","星尘","effect.fries","麦旋风","effect.souls","百鬼夜行",
+        "effect.wheat","丰收","effect.orbit","无人之境","effect.veteran","老登");
+    private static final Map<String,String> HINTS=Map.of(
+        "effect.stars","使用九个星象职业分别完成对局","effect.fries","完成「麦门」",
+        "effect.souls","幽灵和里·幽灵各赢一局","effect.wheat","使用农夫或里·农夫累计耕地 100 次",
+        "effect.orbit","单人通关竞技场 I","effect.veteran","完成 100 场对战");
+    private void checkEffects(UUID u) throws SQLException {
+        for (String id:profiles.effects(u)) {
+            Player p=Bukkit.getPlayer(u);
+            if (p!=null) p.sendMessage(Component.text("解锁大厅特效 · "+name(id)+"  ",GREEN)
+                .append(link("立即装备","/personal effect 0 "+id+" equip")));
+        }
+    }
+    @org.bukkit.event.EventHandler(priority=org.bukkit.event.EventPriority.MONITOR,ignoreCancelled=true)
+    public void till(org.bukkit.event.player.PlayerInteractEvent e) {
+        if (e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK || e.getClickedBlock()==null
+                || e.getItem()==null || e.getItem().getType()!=org.bukkit.Material.IRON_HOE) return;
+        var r=sessions.get(e.getPlayer().getUniqueId());
+        if (r==null || r.done || (r.kit!=13 && r.kit!=34)) return;
+        var b=e.getClickedBlock();
+        if (b.getType()==org.bukkit.Material.FARMLAND) return;
+        Bukkit.getScheduler().runTask(this,()->{ if (b.getType()==org.bukkit.Material.FARMLAND) r.tilled++; });
+    }
+    private boolean hidden(Player v) {
+        return v.getPersistentDataContainer().has(new NamespacedKey(this,"hide_effects"),org.bukkit.persistence.PersistentDataType.BYTE);
+    }
+    private int phase;
+    private void lobbyParticles() {
+        phase++;
+        var lobby=Bukkit.getOnlinePlayers().stream().filter(p->p.getScoreboardTags().contains("kitpvp.in_lobby")
+            && !p.getScoreboardTags().contains("kitpvp.in_pve") && p.getGameMode()==org.bukkit.GameMode.ADVENTURE).toList();
+        for (Player p:lobby) {
+            String effect=cache.getOrDefault(p.getUniqueId(),Map.of()).get("effect");
+            if (effect==null) continue;
+            var loc=p.getLocation().add(0,0.15,0);
+            org.bukkit.Particle type;
+            switch (effect) {
+                case "effect.stars" -> type=org.bukkit.Particle.END_ROD;
+                case "effect.fries" -> { type=org.bukkit.Particle.WAX_ON; loc.add(Math.cos(phase)*0.6,0.7,Math.sin(phase)*0.6); }
+                case "effect.souls" -> { type=org.bukkit.Particle.SOUL_FIRE_FLAME; loc.subtract(loc.getDirection().setY(0).multiply(0.5)); }
+                case "effect.wheat" -> type=org.bukkit.Particle.VILLAGER_HAPPY;
+                case "effect.orbit" -> { type=org.bukkit.Particle.END_ROD; loc.add(Math.cos(phase*0.6),0.8,Math.sin(phase*0.6)); }
+                case "effect.veteran" -> { if (phase%8!=0) continue; type=org.bukkit.Particle.VILLAGER_ANGRY; loc.add(0,2,0); }
+                default -> { continue; }
+            }
+            for (Player v:lobby) if (v.getWorld()==p.getWorld() && v.getLocation().distanceSquared(loc)<576
+                    && (v==p || (!hidden(v) && v.canSee(p)))) v.spawnParticle(type,loc,1,0.12,0.06,0.12,0.005);
+        }
+    }
+
+    @org.bukkit.event.EventHandler(ignoreCancelled=true)
+    public void shellChild(org.bukkit.event.entity.CreatureSpawnEvent event) {
+        if (!(event.getEntity() instanceof org.bukkit.entity.Shulker shell)
+            || !event.getSpawnReason().name().equals("BREEDING") || score("kitpvp.game","#pve")==0) return;
+        for (var nearby:shell.getNearbyEntities(10,10,10))
+            if (nearby instanceof org.bukkit.entity.Shulker && nearby.getScoreboardTags().contains("kitpvp.pve_mob")) {
+                shell.addScoreboardTag("kitpvp.pve_mob");
+                break;
+            }
+    }
+    @org.bukkit.event.EventHandler(ignoreCancelled=true)
+    public void shellShot(org.bukkit.event.entity.ProjectileLaunchEvent event) {
+        if (event.getEntity() instanceof org.bukkit.entity.ShulkerBullet bullet
+                && bullet.getShooter() instanceof org.bukkit.entity.Shulker owner
+                && owner.getScoreboardTags().contains("kitpvp.pve_mob"))
+            bullet.addScoreboardTag("kitpvp.arena_shell_shot");
+    }
+
+    // Arena chunks stay loaded during play. Remove escaped tagged shells when a dormant chunk comes back.
+    @org.bukkit.event.EventHandler
+    public void shells(org.bukkit.event.world.EntitiesLoadEvent e) {
+        for (var entity:e.getEntities()) if ((entity instanceof org.bukkit.entity.Shulker
+                && entity.getScoreboardTags().contains("kitpvp.pve_mob"))
+                || entity.getScoreboardTags().contains("kitpvp.arena_shell_shot")) {
+            var l=entity.getLocation();
+            if (score("kitpvp.game","#pve")==0 || l.getX()<984 || l.getX()>=1024
+                    || l.getY()<39 || l.getY()>=71 || l.getZ()<984 || l.getZ()>=1018)
+                entity.remove();
+        }
+    }
+
     private Component link(String text,String cmd) {
         return Component.text("[ " + text + " ]",AQUA).clickEvent(ClickEvent.runCommand(cmd));
     }
-    private String name(String id) { return getConfig().getString("names."+id,id); }
+    private String name(String id) { return getConfig().getString("names."+id,EFFECT_NAMES.getOrDefault(id,id)); }
     private String goalName(Profiles.Goal g) {
         return getConfig().getString("achievements."+g.id()+".name",g.id());
     }
@@ -395,6 +715,13 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
     private void menu(Player p,String[] args) throws SQLException {
         UUID u=p.getUniqueId();
         String tab=args.length==0 ? "" : args[0];
+        if (tab.equals("records")) { records(p); return; }
+        if (tab.equals("effect") && args.length==2 && args[1].equals("toggle")) {
+            var key=new NamespacedKey(this,"hide_effects");
+            if (hidden(p)) p.getPersistentDataContainer().remove(key);
+            else p.getPersistentDataContainer().set(key,org.bukkit.persistence.PersistentDataType.BYTE,(byte)1);
+            args=new String[]{"effect"};
+        }
         String title=switch(tab) {
             case "skin" -> "职业皮肤";
             case "title" -> "称号";
@@ -457,6 +784,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
             refresh(p);
         }
         p.sendMessage(Component.text("◇ "+title+"   "+(page+1)+" / "+(last+1),GOLD));
+        if (tab.equals("effect")) p.sendMessage(link(hidden(p)?"显示其他人的特效":"隐藏其他人的特效","/personal effect toggle"));
         if (size==0) p.sendMessage(Component.text("暂无"+title+"，敬请期待。",GRAY));
         var selected=profiles.selected(u);
         for(int i=page*6;i<Math.min(size,page*6+6);i++) {
@@ -478,7 +806,7 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
                 } else {
                     var sources=goals.stream().filter(g->g.rewards().contains(item)).toList();
                     p.sendMessage(Component.text("未解锁 · "+name(item)+"  ",GRAY).append(sources.isEmpty()
-                        ? Component.text(getConfig().getString("hints."+item,"活动赠送"),GRAY)
+                        ? Component.text(getConfig().getString("hints."+item,HINTS.getOrDefault(item,"活动赠送")),GRAY)
                         : link(String.join(" / ",sources.stream().map(this::goalName).toList()),
                             goalLink(sources.get(0)))));
                 }

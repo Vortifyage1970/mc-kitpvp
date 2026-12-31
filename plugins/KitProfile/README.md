@@ -24,7 +24,7 @@ achievements:
     rewards: [skin.puppeteer.soul_binder, title.puppet_master, effect.soul_orbit]
 ```
 
-玩家从大厅或 `/personal` 进入。列表按 items 顺序排列，每页六项。未解锁物品会链接到对应成就。没有成就来源时可以按 names 的层次写 hints，默认显示「活动赠送」。称号显示于聊天、Tab 和胜利消息。皮肤按 kits 和 trims 配置套用。大厅特效仅保留选择接口。线上编辑 plugins/KitProfile/config.yml，更新 jar 不覆盖它。
+玩家从大厅或 `/personal` 进入。列表按 items 顺序排列，每页六项。未解锁物品会链接到对应成就。没有成就来源时可以按 names 的层次写 hints，默认显示「活动赠送」。称号显示于聊天、Tab 和胜利消息。皮肤按 kits 和 trims 配置套用。大厅特效在大厅冒险模式显示。可独立隐藏他人的特效。线上编辑 plugins/KitProfile/config.yml，更新 jar 不覆盖它。
 
 物品和成就 ID 保持稳定。每个职业独立选择一款皮肤，全局各选一个称号和大厅特效。下架物品后读取装备会自动过滤。修改条件建议使用新成就 ID。已有解锁永久保留。
 
@@ -45,3 +45,11 @@ achievements:
 - /kitprofile apply P 重新应用外观。按装备变化和给装事件刷新，无全服轮询。
 - 麦当劳头使用 [Minecraft Heads #6762](https://www.minecraft-heads.com/custom-heads/head/6762-mcdonalds) 的固定 textures 属性。可在 textures 下按头饰名配置 Base64 覆盖值。客户端首次加载仍需访问 textures.minecraft.net。头饰只发送装备显示包，不占实际头盔槽。
 - 竞技场使用外置包时请用最新版 tools/arena_editor.py 导出，防止旧 win 和 finish 函数遮盖成就。
+
+## 0.3 本地候选版
+
+- `/personal records` 查看单人和组队的最远到达波次、最快通关时间以及对应职业。用时从入场算起，包含波间休息。重置、中途退出不提交成绩。历史通关不补造用时。
+- 星尘按九个星象职业的参赛情况收集，丰收按农夫及里·农夫实际耕地累计。两项从新版开始记录。麦旋风、老登、百鬼夜行和无人之境可读取旧的成就或胜场数据。
+- 战报的伤害和杀敌数取自原版统计差值，悬浮提示说明局限。额外显示有明确主人绑定的召唤物补刀，不能与原版击杀简单相加。没有绑定的环境伤害、持续伤害和间接爆炸不推断主人。
+- 竞技场外置包需与新版主包和插件一起升级。使用最新一份 waves.json 重新导出，避免外置包中旧 start_go 和 lose 覆盖再战、清场和记录。仅限正式开局、战败和通关触发记录。再战仅上局单人且当前无其他人排队时自动开场。
+- 先停服备份插件、数据库、数据包和外置关卡。回退时恢复旧插件与两份包，原有配置和数据库可保留。新增表 arena_records、stars、harvest 不影响 0.2 的读取。

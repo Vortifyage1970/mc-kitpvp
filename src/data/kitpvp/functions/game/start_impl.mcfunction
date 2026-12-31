@@ -1,3 +1,4 @@
+scoreboard players add #profile_round kitpvp.game 1
 scoreboard players set @a[tag=kitpvp.pve_queued] kitpvp.pve 0
 tag @a remove kitpvp.pve_queued
 execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.preview] run function kitpvp:music/preview/stop

@@ -11,4 +11,5 @@ execute if score #pve_wave kitpvp.game matches 6 run title @a[tag=kitpvp.in_pve]
 execute if score #pve_wave kitpvp.game matches 7 run title @a[tag=kitpvp.in_pve] subtitle {"text":"止步第 7 波","color":"gray"}
 execute if score #pve_wave kitpvp.game matches 8 run title @a[tag=kitpvp.in_pve] subtitle {"text":"倒在首领脚下","color":"gray"}
 tellraw @a [{"text":"[尸潮] ","color":"red","bold":true},{"text":"全员阵亡，本局结束。","color":"gray"}]
+advancement grant @a[tag=kitpvp.in_pve] only kitpvp:profile/arena_failed
 function kitpvp:pve/end

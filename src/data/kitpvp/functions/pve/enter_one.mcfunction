@@ -1,3 +1,4 @@
+scoreboard players operation @s kitpvp.retry = @s kitpvp.kit
 scoreboard players operation @s kitpvp.arena_id = #arena_id kitpvp.game
 # 单个玩家进场
 scoreboard players set @s kitpvp.pve 1

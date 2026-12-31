@@ -7,3 +7,5 @@ execute if entity @s[tag=kitpvp.in_lobby,tag=!kitpvp.selected] run tellraw @s {"
 execute if score #pve kitpvp.game matches 0 if entity @s[tag=kitpvp.in_lobby,tag=kitpvp.selected,tag=!kitpvp.pve_queued] run tellraw @s {"text":"[ 加入队伍 ]","color":"green","clickEvent":{"action":"run_command","value":"/function kitpvp:pve/join"}}
 execute if entity @s[tag=kitpvp.pve_queued] run tellraw @s [{"text":"[ 开始挑战 ]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/function kitpvp:pve/start"}},{"text":"  [ 退出队伍 ]","color":"gray","clickEvent":{"action":"run_command","value":"/function kitpvp:pve/leave"}}]
 tellraw @s {"text":"[ 返回主菜单 ]","color":"aqua","clickEvent":{"action":"run_command","value":"/function kitpvp:lobby/menu"}}
+tellraw @s {"text":"[ 我的记录 ]","color":"aqua","clickEvent":{"action":"run_command","value":"/personal records"}}
+execute if score @s kitpvp.retry matches 1.. if entity @s[tag=kitpvp.in_lobby,tag=!kitpvp.ready,tag=!kitpvp.pve_queued] if score #pve kitpvp.game matches 0 run tellraw @s {"text":"[ 用上次职业再战 ]","color":"gold","clickEvent":{"action":"run_command","value":"/function kitpvp:pve/retry"}}

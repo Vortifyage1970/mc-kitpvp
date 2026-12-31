@@ -1,3 +1,4 @@
+function kitpvp:pve/clear_shells
 # 真正开局：把队列里的人送进竞技场
 scoreboard players set #pve kitpvp.game 2
 scoreboard players set #arena_hackers kitpvp.game 0
@@ -13,6 +14,8 @@ scoreboard players set #pve_top kitpvp.game 0
 # 进场：保留背包（他们在大厅选好的职业装备），摘掉大厅状态
 execute as @a[tag=kitpvp.pve_queued] run function kitpvp:pve/enter_one
 
+tag @a[tag=kitpvp.in_pve] remove kitpvp.retry_solo
+execute if score #pve_top kitpvp.game matches 1 run tag @a[tag=kitpvp.in_pve] add kitpvp.retry_solo
 # 广播 + HUD
 tellraw @a [{"text":"[尸潮] ","color":"red","bold":true},{"text":"竞技场大门关闭。","color":"gray"}]
 bossbar set kitpvp:pve players @a[tag=kitpvp.in_pve]

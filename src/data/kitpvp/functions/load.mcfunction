@@ -967,3 +967,4 @@ scoreboard objectives add kitpvp.w_skin dummy
 scoreboard objectives add kitpvp.pvp_wins dummy
 scoreboard objectives add kitpvp.bow_back dummy
 scoreboard objectives add kitpvp.gun_back dummy
+scoreboard objectives add kitpvp.retry dummy
