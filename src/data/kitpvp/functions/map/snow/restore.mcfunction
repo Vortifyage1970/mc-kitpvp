@@ -1,4 +1,4 @@
-kill @e[name="海龟蛋"]
+kill @e[name="海龟蛋",predicate=!kitpvp:active_arena]
 # BEGIN generated air
 fill -211 112 312 -204 143 319 minecraft:air
 fill -211 112 320 -204 143 327 minecraft:air

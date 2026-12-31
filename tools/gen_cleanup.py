@@ -74,7 +74,7 @@ def render(tags: dict[str, list[str]]) -> str:
         for tag in first:
             why = dict(ORDER_FIRST)[tag]
             lines.append(f"# {why}")
-            lines.append(f"kill @e[tag={tag}]")
+            lines.append(f"kill @e[tag={tag},predicate=!kitpvp:active_arena]")
     rest = [t for t in sorted(tags) if t not in first]
     lines.append("")
     lines.append(f"# ---- 其余按 tag 清（{len(rest)} 个；来源写在每行上面的注释里）----")
@@ -82,7 +82,7 @@ def render(tags: dict[str, list[str]]) -> str:
         src = sorted(set(tags[tag]))
         short = ", ".join(sorted({Path(s).stem for s in src}))
         lines.append(f"# {tag}  <- {short}")
-        lines.append(f"kill @e[tag={tag}]")
+        lines.append(f"kill @e[tag={tag},predicate=!kitpvp:active_arena]")
     return "\n".join(lines) + "\n"
 
 
@@ -93,7 +93,7 @@ def main(argv: list[str]) -> int:
         current = TARGET.read_text(encoding="utf-8") if TARGET.exists() else ""
         if current != text:
             print(f"[FAIL] {TARGET.relative_to(ROOT).as_posix()} 与 summon 里的 Tags 不一致，跑 tools/gen_cleanup.py")
-            old = {m for m in re.findall(r"kill @e\[tag=(kitpvp\.[a-z0-9_]+)\]", current)}
+            old = {m for m in re.findall(r"kill @e\[tag=(kitpvp\.[a-z0-9_]+),predicate=!kitpvp:active_arena\]", current)}
             new = set(tags)
             for tag in sorted(new - old):
                 print(f"  缺: {tag}  <- {', '.join(sorted(set(tags[tag])))}")

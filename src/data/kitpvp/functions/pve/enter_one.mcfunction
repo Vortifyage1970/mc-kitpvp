@@ -20,8 +20,7 @@ effect give @s minecraft:instant_health 1 5 true
 effect give @s minecraft:saturation 1 5 true
 scoreboard players set @s kitpvp.lives 1
 scoreboard players set @s kitpvp.alive 1
-tag @s add kitpvp.invincible
-scoreboard players set @s kitpvp.inv 100
+function kitpvp:player/invincible
 
 tp @s 995.5 50 994.5 0 0
 execute if score @s kitpvp.kit matches 67 at @s run function kitpvp:skill/venus/dog_follow

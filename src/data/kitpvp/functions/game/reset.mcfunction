@@ -1,41 +1,41 @@
-execute as @a[tag=kitpvp.preview] run function kitpvp:music/preview/stop
+execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.preview] run function kitpvp:music/preview/stop
 # 手动和定时重置共用入口。先取消旧回调，再安排本次复原的补扫。
 function kitpvp:game/cancel_pending
-execute as @a run function kitpvp:util/clear_player
+execute as @a[tag=!kitpvp.in_pve] run function kitpvp:util/clear_player
 
 # iLsacuL 再清一遍：结算到重置这 10 秒里玩家还可能把新蛋放出来（见 04 §十四）
 function kitpvp:game/li_purge
 
 # 非玩家实体：清掉落物 + 我们自己召唤出来的东西，避免误伤画 / 物品展示框 / 地图装饰。⚠ 这一整段必须排在下面"回大厅"之前：玩家一走，地图区块随时可能卸下、实体随之离开世界实体列表，；这些 kill 会静默什么也清不掉（驯兽师留在旧地图里的狼就是这么活到下一局的，见 04 §五）。
-kill @e[type=item]
+kill @e[type=item,predicate=!kitpvp:active_arena]
 # 按 tag 清：清单由 tools/gen_cleanup.py 从所有 summon 与刷怪蛋的 EntityTag 反推生成。新增召唤物只需重跑那个工具（check.py 会拦住"忘了重跑"），不再往这里手写逐条 kill。
 function kitpvp:game/reset_entities
 
 # 下面三类 tag 管不到：载体是按名字召出来的、投掷物是独立实体、动物后代不带 tag
-kill @e[type=minecraft:mooshroom,name="开始一场起义"]
-kill @e[type=minecraft:husk,name="召集农民"]
-kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilSpit:1b}}}]
-kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilDemonSpit:1b}}}]
+kill @e[type=minecraft:mooshroom,name="开始一场起义",predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:husk,name="召集农民",predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilSpit:1b}}},predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:potion,nbt={Item:{tag:{KitCivilDemonSpit:1b}}},predicate=!kitpvp:active_arena]
 # 驯兽师（kit 11）放出的动物是本职业的产品，不当场清，改在这里按类型清。必须按类型而不是按 tag：繁殖出的后代不带 tag，认不出来（见 04 §五）。tag=!kitpvp.displayitem 护住模板里的装饰动物（见 04 §七）。
-kill @e[type=minecraft:wolf,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:horse,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:parrot,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:dolphin,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:fox,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:frog,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:tadpole,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:turtle,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:goat,tag=!kitpvp.displayitem]
-kill @e[type=minecraft:salmon,tag=!kitpvp.displayitem]
+kill @e[type=minecraft:wolf,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:horse,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:parrot,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:dolphin,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:fox,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:frog,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:tadpole,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:turtle,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:goat,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
+kill @e[type=minecraft:salmon,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
 # 溺尸：僵尸浸水转化会丢 tag（见 tick/kits_e），结算按类型兜底清
-kill @e[type=minecraft:drowned,tag=!kitpvp.displayitem]
+kill @e[type=minecraft:drowned,tag=!kitpvp.displayitem,predicate=!kitpvp:active_arena]
 
 # 结算状态复位：与实体清理无关，放在回大厅之前即可
 scoreboard players set #mars_active kitpvp.game 0
 scoreboard players set #tf_wave kitpvp.game 0
 scoreboard players set #tf_wave2 kitpvp.game 0
-tag @a remove kitpvp.soul_venus_owner
-tag @a remove kitpvp.sun_hit
+tag @a[tag=!kitpvp.in_pve] remove kitpvp.soul_venus_owner
+tag @a[tag=!kitpvp.in_pve] remove kitpvp.sun_hit
 # 汉堡小子：收起 bossbar 与蓄力状态
 bossbar set kitpvp:burger_hud_1 players
 bossbar set kitpvp:burger_hud_2 players
@@ -45,12 +45,12 @@ bossbar set kitpvp:burger_hud_5 players
 bossbar set kitpvp:burger_hud_6 players
 bossbar set kitpvp:burger_hud_7 players
 bossbar set kitpvp:burger_hud_8 players
-scoreboard players set @a kitpvp.burger_charge 0
-scoreboard players set @a kitpvp.burger_snd 20
-scoreboard players set @a kitpvp.burger_slot 0
-scoreboard players set @a kitpvp.burger_announced 0
-tag @a remove kitpvp.soul_ep_active
-clear @a minecraft:spyglass{KitPortalGunSoul:1b}
+scoreboard players set @a[tag=!kitpvp.in_pve] kitpvp.burger_charge 0
+scoreboard players set @a[tag=!kitpvp.in_pve] kitpvp.burger_snd 20
+scoreboard players set @a[tag=!kitpvp.in_pve] kitpvp.burger_slot 0
+scoreboard players set @a[tag=!kitpvp.in_pve] kitpvp.burger_announced 0
+tag @a[tag=!kitpvp.in_pve] remove kitpvp.soul_ep_active
+clear @a[tag=!kitpvp.in_pve] minecraft:spyglass{KitPortalGunSoul:1b}
 bossbar set kitpvp:tep_hud_orange name {"text":"□ 橙门","color":"dark_gray"}
 bossbar set kitpvp:tep_hud_orange color white
 bossbar set kitpvp:tep_hud_orange value 0
@@ -70,14 +70,14 @@ weather clear
 # 回大厅（坐标见 lobby/spawn 顶部的坐标注册表）—— 只能在上面把实体清完之后走人
 execute as @a[tag=!kitpvp.in_trial,tag=!kitpvp.in_pve] run function kitpvp:lobby/enter
 # 试炼场地里的玩家不参与结算：不拉回大厅，保持创造模式留在原地（上面 clear_player 会把他们切成冒险）
-execute as @a[tag=kitpvp.in_trial] run gamemode creative @s
+execute as @a[tag=!kitpvp.in_pve,tag=kitpvp.in_trial] run gamemode creative @s
 # PVE 中的玩家不参与结算：活着保持冒险，出局的保持旁观
 execute as @a[tag=kitpvp.in_pve,tag=kitpvp.pve_fighting] run gamemode survival @s
 execute as @a[tag=kitpvp.in_pve,tag=kitpvp.pve_dead] run gamemode spectator @s
 
 function kitpvp:map/restore
 # 地图复原会重新载入其区域；再扫一次，避免刚载入的旧狼漏过前面的清理
-kill @e[tag=kitpvp.tamer_wolf]
+kill @e[tag=kitpvp.tamer_wolf,predicate=!kitpvp:active_arena]
 
 scoreboard players set #survivors kitpvp.game 0
 scoreboard players set #state kitpvp.game 0
@@ -86,8 +86,8 @@ scoreboard players set #state kitpvp.game 0
 scoreboard players set #wolfsweep kitpvp.game 0
 schedule function kitpvp:game/wolf_sweep 20t replace
 
-tellraw @a [{"text":"[系统] ","color":"gray","bold":true},{"text":"本局已重置，回到主大厅","color":"gray"}]
-execute as @a run function kitpvp:music/winning/stop
+tellraw @a[tag=!kitpvp.in_pve] [{"text":"[系统] ","color":"gray","bold":true},{"text":"本局已重置，回到主大厅","color":"gray"}]
+execute as @a[tag=!kitpvp.in_pve] run function kitpvp:music/winning/stop
 # 随机地图：本局是掷出来的话，把选择归 0，下一局 start_impl 会重新掷（不会一直同一张）
 execute if score #global kitpvp.map_random matches 1 run scoreboard players set #global kitpvp.map 0
 

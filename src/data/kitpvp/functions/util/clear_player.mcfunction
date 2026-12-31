@@ -213,3 +213,31 @@ attribute @s minecraft:generic.movement_speed modifier remove 00000000-0000-0000
 attribute @s minecraft:generic.attack_damage modifier remove 00000000-0000-0000-0000-00000000c702
 scoreboard players reset @s kitpvp.bow_back
 scoreboard players reset @s kitpvp.gun_back
+
+# PVE 回大厅、PVP 重置、直接换职业都要清掉的职业状态。
+scoreboard players set @s kitpvp.waitSoul 0
+scoreboard players set @s kitpvp.souls 0
+scoreboard players set @s kitpvp.boost 0
+scoreboard players set @s kitpvp.pp_use 0
+scoreboard players set @s kitpvp.ft_use 0
+scoreboard players set @s kitpvp.ft_power 0
+scoreboard players set @s kitpvp.stance 0
+scoreboard players set @s kitpvp.fist 0
+scoreboard players set @s kitpvp.growth 0
+scoreboard players set @s kitpvp.blows 0
+scoreboard players set @s kitpvp.fistBank 0
+scoreboard players set @s kitpvp.empowered 0
+scoreboard players set @s kitpvp.momentum 0
+scoreboard players set @s kitpvp.wolves 0
+scoreboard players set @s kitpvp.ot_use 0
+scoreboard players set @s kitpvp.ot_hit 0
+scoreboard players set @s kitpvp.ot_hurt 0
+scoreboard players set @s kitpvp.ot_kill 0
+scoreboard players set @s kitpvp.np_cd 0
+scoreboard players set @s kitpvp.np_hit 0
+scoreboard players set @s kitpvp.np_wave 0
+scoreboard players set @s kitpvp.np_need 0
+scoreboard players set @s kitpvp.np_time 0
+scoreboard players set @s kitpvp.np_egg 0
+scoreboard players set @s kitpvp.ur_snow 0
+scoreboard players set @s kitpvp.ur_bee 0
