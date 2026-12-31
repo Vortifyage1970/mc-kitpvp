@@ -1,0 +1,111 @@
+package kitpvp;
+
+import java.sql.*;
+import java.util.*;
+
+final class Profiles implements AutoCloseable {
+    record Goal(String id, String event, String scope, int target, List<String> rewards) {}
+    private final Connection db;
+    private final Set<String> items;
+    private final List<Goal> goals;
+    private final Map<UUID,String> rounds = new HashMap<>();
+
+    static String slot(String item) {
+        if (!item.matches("(skin[.][a-z0-9_]+|title|effect)[.][a-z0-9_]+"))
+            throw new IllegalArgumentException("Invalid cosmetic: " + item);
+        return item.substring(0, item.lastIndexOf('.'));
+    }
+
+    Profiles(String url, Set<String> items, List<Goal> goals) throws SQLException {
+        this.items = Set.copyOf(items);
+        this.goals = List.copyOf(goals);
+        items.forEach(Profiles::slot);
+        for (Goal g : goals)
+            if (!g.id.matches("[a-z0-9_]+") || !g.event.matches("[a-z0-9_]+")
+                || !Set.of("round","life","lifetime").contains(g.scope) || g.target < 1
+                || g.rewards.isEmpty() || !items.containsAll(g.rewards))
+                throw new IllegalArgumentException("Invalid goal: " + g.id);
+        db = DriverManager.getConnection(url);
+        try (Statement s = db.createStatement()) {
+            s.execute("CREATE TABLE IF NOT EXISTS grants(player TEXT,item TEXT,source TEXT,PRIMARY KEY(player,item,source))");
+            s.execute("CREATE TABLE IF NOT EXISTS equipped(player TEXT,slot TEXT,item TEXT,PRIMARY KEY(player,slot))");
+            s.execute("CREATE TABLE IF NOT EXISTS progress(player TEXT,goal TEXT,epoch TEXT,n INTEGER,PRIMARY KEY(player,goal))");
+        } catch (SQLException e) { db.close(); throw e; }
+    }
+
+    private PreparedStatement query(String sql, Object... args) throws SQLException {
+        PreparedStatement s = db.prepareStatement(sql);
+        for (int i=0; i<args.length; i++) s.setString(i+1, args[i].toString());
+        return s;
+    }
+    private void update(String sql, Object... args) throws SQLException {
+        try (var s = query(sql,args)) { s.executeUpdate(); }
+    }
+    private List<String> rows(String sql, Object... args) throws SQLException {
+        List<String> result = new ArrayList<>();
+        try (var s = query(sql,args); var r = s.executeQuery()) {
+            while (r.next()) result.add(r.getString(1));
+        }
+        return result;
+    }
+    private boolean owns(UUID u,String item) throws SQLException {
+        return items.contains(item) && !rows("SELECT item FROM grants WHERE player=? AND item=?",u,item).isEmpty();
+    }
+    Map<String,String> selected(UUID u) throws SQLException {
+        Map<String,String> result = new TreeMap<>();
+        for (String item : rows("SELECT item FROM equipped WHERE player=?",u))
+            if (owns(u,item)) result.put(slot(item),item);
+        return Map.copyOf(result);
+    }
+    private void reset(UUID u,boolean lifeOnly) throws SQLException {
+        for (Goal g : goals)
+            if (g.scope.equals("life") || (!lifeOnly && g.scope.equals("round")))
+                update("DELETE FROM progress WHERE player=? AND goal=? AND n<?",u,g.id,g.target);
+    }
+    private void event(UUID u,String event) throws SQLException {
+        if (!rounds.containsKey(u)) throw new IllegalArgumentException("No active match");
+        for (Goal g : goals) {
+            if (!event.equals(g.event)) continue;
+            String epoch = g.scope.equals("lifetime") ? "all" : rounds.get(u);
+            update("INSERT INTO progress VALUES(?,?,?,1) ON CONFLICT(player,goal) DO UPDATE SET n=CASE WHEN epoch=excluded.epoch THEN n+1 ELSE 1 END,epoch=excluded.epoch WHERE n<?",
+                u,g.id,epoch,g.target);
+            if (!rows("SELECT goal FROM progress WHERE player=? AND goal=? AND n=?",u,g.id,g.target).isEmpty())
+                for (String item : g.rewards)
+                    update("INSERT OR IGNORE INTO grants VALUES(?,?,?)",u,item,g.id);
+        }
+    }
+    String run(UUID u,String op,String arg) throws SQLException {
+        if (op.equals("show")) return "grants=" + rows("SELECT item||'@'||source FROM grants WHERE player=?",u)
+            + " equipped=" + selected(u) + " progress=" + rows("SELECT goal||'='||n FROM progress WHERE player=?",u);
+        db.setAutoCommit(false);
+        try {
+            switch (op) {
+                case "grant" -> {
+                    if (!items.contains(arg)) throw new IllegalArgumentException("Unknown cosmetic");
+                    update("INSERT OR IGNORE INTO grants VALUES(?,?,'@admin')",u,arg);
+                }
+                case "revoke" -> {
+                    update("DELETE FROM grants WHERE player=? AND item=? AND source='@admin'",u,arg);
+                    if (!owns(u,arg)) update("DELETE FROM equipped WHERE player=? AND item=?",u,arg);
+                }
+                case "equip" -> {
+                    if (!owns(u,arg)) throw new IllegalArgumentException("Locked");
+                    update("INSERT OR REPLACE INTO equipped VALUES(?,?,?)",u,slot(arg),arg);
+                }
+                case "clear" -> update("DELETE FROM equipped WHERE player=? AND slot=?",u,arg);
+                case "begin","end" -> reset(u,false);
+                case "life" -> reset(u,true);
+                case "event" -> event(u,arg);
+                default -> throw new IllegalArgumentException("Unknown action");
+            }
+            db.commit();
+            if (op.equals("begin")) rounds.put(u,UUID.randomUUID().toString());
+            if (op.equals("end")) rounds.remove(u);
+            return "OK";
+        } catch (SQLException | RuntimeException e) {
+            db.rollback();
+            throw e;
+        } finally { db.setAutoCommit(true); }
+    }
+    public void close() throws SQLException { db.close(); }
+}
