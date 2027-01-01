@@ -17,6 +17,7 @@ function kitpvp:music/winning/tick
 function kitpvp:music/all_my_people/tick
 function kitpvp:mvpmusic/hana_bourei/tick
 function kitpvp:mvpmusic/bad_apple/tick
+function kitpvp:mvpmusic/blade/tick
 function kitpvp:tick/world
 
 # 试炼：尸潮（PVE）状态机

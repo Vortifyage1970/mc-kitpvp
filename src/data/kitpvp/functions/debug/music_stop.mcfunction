@@ -3,6 +3,7 @@ execute as @a run function mvpmusic:inhuman/stop
 execute as @a run function mvpmusic:izanagi/stop
 execute as @a run function kitpvp:mvpmusic/hana_bourei/stop
 execute as @a run function kitpvp:mvpmusic/bad_apple/stop
+execute as @a run function kitpvp:mvpmusic/blade/stop
 execute as @a run function othermusic:inhuman/stop
 execute as @a run function kitpvp:music/yu_ai/stop
 execute as @a run function kitpvp:music/rumbling/stop

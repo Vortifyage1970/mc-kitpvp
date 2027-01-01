@@ -704,6 +704,7 @@ function kitpvp:music/winning/load
 function kitpvp:music/all_my_people/load
 function kitpvp:mvpmusic/hana_bourei/load
 function kitpvp:mvpmusic/bad_apple/load
+function kitpvp:mvpmusic/blade/load
 # 播放速度：时长 = 164080 / (speed × 20) 秒 —— 120 → 68.4s(原,偏慢)；141 → 58.2s；136 → 60.3s
 scoreboard players set speed nbs_allmypeopl 141
 

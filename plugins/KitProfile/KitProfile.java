@@ -543,6 +543,8 @@ public final class KitProfile extends JavaPlugin implements org.bukkit.event.Lis
         boolean solo=size==1;
         String mode=solo?"solo":"team";
         var old=profiles.finish(u,mode,wave,r.kit,seconds,won);
+        // 疾跑者：竞技场 I 通关用时不超过 8 分钟（480 秒，单人/组队都算）
+        if (won && seconds <= 480) profiles.run(u, "event", "pve_clear_fast");
         var line=Component.text((solo?"单人":"组队")+" · "+kitName(r.kit)+"   第 "+wave+" 波   "+clock(seconds)
             +"   击杀 "+Math.max(0,p.getStatistic(org.bukkit.Statistic.MOB_KILLS)-r.kills)+summonNote(r),WHITE);
         p.sendMessage(Component.text(won?"通关  ":"止步  ",won?GOLD:RED).append(line)

@@ -1,0 +1,3 @@
+scoreboard objectives add nbs_blade_h53x dummy
+scoreboard objectives add nbs_blade_h53x_t dummy
+scoreboard objectives add nbs_blade_h53x_s dummy

@@ -24,7 +24,8 @@ public final class MusicBox extends JavaPlugin implements Listener {
         IZANAGI(3, "上海アリス幻楽団 - 伊弉諾物質"),
         STATTRAK(4, "ISOxo - 非人类（StatTrak™）"),
         HANA_BOUREI(5, "ヨルシカ - 花に亡霊"),
-        BAD_APPLE(6, "Alstroemeria Records - Bad Apple!!");
+        BAD_APPLE(6, "Alstroemeria Records - Bad Apple!!"),
+        BLADE(7, "塞壬唱片-MSR / 陈雪燃 - Operation Blade");
 
         final int id;
         final String title;

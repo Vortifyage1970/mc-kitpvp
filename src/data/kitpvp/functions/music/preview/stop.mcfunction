@@ -8,4 +8,6 @@ execute if entity @s[tag=kitpvp.preview_hana_bourei] run function kitpvp:mvpmusi
 tag @s remove kitpvp.preview_hana_bourei
 execute if entity @s[tag=kitpvp.preview_bad_apple] run function kitpvp:mvpmusic/bad_apple/stop
 tag @s remove kitpvp.preview_bad_apple
+execute if entity @s[tag=kitpvp.preview_blade] run function kitpvp:mvpmusic/blade/stop
+tag @s remove kitpvp.preview_blade
 tag @s remove kitpvp.preview

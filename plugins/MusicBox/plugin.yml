@@ -18,3 +18,5 @@ permissions:
     default: false
   kitpvp.music.bad_apple:
     default: false
+  kitpvp.music.blade:
+    default: false

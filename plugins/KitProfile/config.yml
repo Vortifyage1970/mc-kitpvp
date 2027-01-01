@@ -208,6 +208,16 @@ achievements:
     rewards: []
     commands:
       - "lp user %player% permission set kitpvp.music.inhuman true"
+  p09_sprinter:
+    name: 疾跑者
+    description: 在 8 分钟内通关竞技场 I
+    event: pve_clear_fast
+    scope: lifetime
+    target: 1
+    rewards: []
+    commands:
+      - "lp user %player% permission set kitpvp.music.blade true"
+    reward_name: "音乐盒 · Operation Blade"
   h01_game_author:
     name: 游戏作者
     description: 不断完善职业战争数据包
