@@ -67,8 +67,12 @@
 | P06 | 知识分子 | 用附魔师通关 | 称号 知识分子 |
 | P07 | Chell | 用表 / 里末影人通关 | 称号 Chell |
 | P08 | 非人类 | 任意职业**单人**通关 | 音乐盒「非人类」（LuckPerms 授权） |
+| P09 | 疾跑者 | 在 8 分钟内通关竞技场 I（单人 / 组队均可） | 音乐盒「Operation Blade」（LuckPerms 授权） |
 
 PVE 里在 `pve/enter_one` 发 `profile/begin`、`pve/return_lobby` 发 `profile/end`，所以不打 PVP 也能积累成就。
+
+**P09 疾跑者** 不是数据包事件：通关用时由插件 `result()` 计算（`Run.started` 到 `pve_clear` 的秒数），
+`won && seconds <= 480` 时由插件直接触发 `pve_clear_fast` 事件。
 
 **命令型奖励**：`achievements.<id>.commands` 支持控制台命令，`%player%` / `%uuid%` 会被替换。
 P08 就是靠它执行 `lp user %player% permission set kitpvp.music.inhuman true`。
@@ -108,6 +112,7 @@ P08 就是靠它执行 `lp user %player% permission set kitpvp.music.inhuman tru
 | 4 | stattrak | 非人类（StatTrak™） | `kitpvp.music.stattrak`（legacy） |
 | 5 | hana_bourei | ヨルシカ - 花に亡霊 | `kitpvp.music.hana_bourei`（h02 测试分支） |
 | 6 | bad_apple | Alstroemeria Records - Bad Apple!! | `kitpvp.music.bad_apple`（a05 博采众长） |
+| 7 | blade | 塞壬唱片-MSR / 陈雪燃 - Operation Blade | `kitpvp.music.blade`（p09 疾跑者） |
 
 花に亡霊的音源来自 `out/Hana_Bourei` 的 NBS 导出，函数放在主包的 `mvpmusic/hana_bourei/`
 （namespace `kitpvp`，未改导出里的引用）；`load`/`tick` 由 `kitpvp:load` / `kitpvp:tick` 调用。
