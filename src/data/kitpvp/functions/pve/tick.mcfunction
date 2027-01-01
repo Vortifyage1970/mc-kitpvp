@@ -4,8 +4,8 @@ execute if entity @e[tag=kitpvp.arena_farmer] run function kitpvp:pve/reinforce
 execute if entity @e[tag=kitpvp.arena_timed] run function kitpvp:pve/timed
 # #pve: 0 空闲 / 1 战斗中 / 2 准备中
 execute if score #pve kitpvp.game matches 2 run scoreboard players remove #pve_timer kitpvp.game 1
-# 第 10 波（潜影贝干扰波）结束后，把场上所有潜影贝和飞行中的潜影弹清干净
-execute if score #pve kitpvp.game matches 2 if score #pve_wave kitpvp.game matches 10 run function kitpvp:pve/clear_shells
+# 只有潜影贝按空气墙内沿判定。先移除目标标记，避免墙外残留卡住清场波。
+execute as @e[type=minecraft:shulker,tag=kitpvp.pve_mob] at @s unless entity @s[x=992,y=47,z=992,dx=23,dy=11,dz=17] run function kitpvp:pve/escaped_shell
 execute if score #pve kitpvp.game matches 2 if score #pve_timer kitpvp.game matches ..0 run function kitpvp:pve/wave_start
 
 execute if score #pve kitpvp.game matches 1 run function kitpvp:pve/count
